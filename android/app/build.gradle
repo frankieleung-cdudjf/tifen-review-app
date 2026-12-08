@@ -41,6 +41,14 @@ dependencies {
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
 }
 
+// 锁定 androidx.core 到 1.18.0：1.19.1 要求 compileSdk 37，但 Google 仓库
+// 尚未发布 platforms;android-37；1.18.0 的 minCompileSdk 为 36，与工程一致。
+configurations.all {
+    resolutionStrategy {
+        force 'androidx.core:core:1.18.0', 'androidx.core:core-ktx:1.18.0'
+    }
+}
+
 apply from: 'capacitor.build.gradle'
 
 try {
