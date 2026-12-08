@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>理科核心提分复习系统</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
 <meta name="theme-color" content="#16386B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19302,6 +19303,11 @@ html[data-theme="light"] .g-card{background:rgba(255,255,255,.68);}
 .g-book-card .g-name{font-size:13.5px; font-weight:600; margin-top:8px; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
 .g-book-card .g-meta{font-size:11.5px; color:var(--label2); margin-top:2px;}
 .g-import-fab{position:fixed; right:18px; bottom:calc(96px + env(safe-area-inset-bottom)); z-index:90;}
+.g-import-err{display:block; margin:14px 0 0; padding:10px 12px; border-radius:12px; background:rgba(255,59,48,.1); border:1px solid rgba(255,59,48,.35); color:#FF3B30; font-size:13px; line-height:1.5; word-break:break-all;}
+.g-diag-panel{margin-top:14px;}
+.g-diag-item{padding:10px 0; border-top:.5px solid var(--sep); font-size:13px; line-height:1.6; color:var(--label); word-break:break-all;}
+.g-diag-item:first-child{border-top:none; padding-top:2px;}
+.g-diag-item div{margin:1px 0;}
 
 /* ===== 阅读器 ===== */
 #g-reader{position:fixed; inset:0; z-index:200; background:var(--bg); display:none; flex-direction:column;}
@@ -19438,6 +19444,34 @@ html[data-theme="light"] .g-card{background:rgba(255,255,255,.68);}
 .tf-remind-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .tf-remind-row input[type=time]{font:inherit;padding:7px 10px;border:1px solid var(--sep);border-radius:9px;background:var(--card);color:var(--label)}
 .tf-note{font-size:12px;color:var(--label3);margin:10px 0 0;line-height:1.5}
+/* ===== v4：首页“+”菜单 / AI 解题 / 下载管理 / 习题接线 ===== */
+.g-home-head{display:flex;align-items:flex-start;max-width:920px;margin:0 auto}
+.g-home-head .g-largetitle{flex:1;min-width:0}
+.g-plus-wrap{position:relative;margin:calc(20px + env(safe-area-inset-top)) 16px 0 0}
+.g-plus-btn{width:38px;height:38px;border-radius:50%;border:0;background:var(--card);color:var(--label);font-size:24px;line-height:1;box-shadow:var(--shadow);cursor:pointer}
+.g-plus-menu{position:absolute;top:46px;right:0;z-index:80;min-width:216px;background:var(--card);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:6px;display:none}
+.g-plus-menu.open{display:block}
+.g-plus-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:12px;border-radius:10px;font-size:15px;color:var(--label);cursor:pointer}
+.g-plus-item:active{background:var(--fill)}
+.g-switch{flex:none;width:52px;height:32px;border-radius:999px;border:0;background:var(--fill);position:relative;cursor:pointer;padding:0;transition:background .2s}
+.g-switch::after{content:"";position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:left .2s}
+.g-switch.on{background:#34C759}
+.g-switch.on::after{left:22px}
+.g-ai-img{max-width:100%;border-radius:12px;display:block;margin:0 auto}
+.g-ai-result{line-height:1.8;font-size:15.5px;word-break:break-word}
+.g-ai-result h3{font-size:17px;margin:16px 0 6px}
+.g-ai-result p{margin:6px 0}
+.g-ai-result ul{margin:6px 0;padding-left:22px}
+.g-ai-result li{margin:4px 0}
+.g-ai-result code{background:var(--fill);border-radius:6px;padding:1px 6px;font-size:13.5px}
+.g-ai-result pre{background:var(--fill);border-radius:10px;padding:12px;overflow-x:auto;font-size:13.5px}
+.g-ex-opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--sep);border-radius:10px;padding:11px 12px;margin:7px 0;font-size:15px;color:var(--label);cursor:pointer}
+.g-ex-opt.sel-correct{border-color:#34C759;background:rgba(52,199,89,.12)}
+.g-ex-opt.sel-wrong{border-color:#FF3B30;background:rgba(255,59,48,.10)}
+.g-ex-opt:disabled{opacity:.85}
+.g-chip{border:1px solid var(--sep);background:var(--card);color:var(--label);border-radius:999px;padding:7px 13px;font-size:13.5px;margin:0 6px 6px 0;cursor:pointer}
+.g-chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.g-input-ai{width:100%;box-sizing:border-box}
 #tf-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-8px);z-index:9999;background:rgba(26,35,51,.92);color:#fff;font-size:14px;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity.25s,transform.25s;max-width:86%;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 #tf-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
@@ -19910,7 +19944,17 @@ checkMasterAch();
     <!-- Tab 1 首页 -->
     <section class="g-page active" id="g-tab-home">
       <div id="g-home-main">
-        <h1 class="g-largetitle">高中理科核心提分复习系统</h1>
+        <div class="g-home-head">
+          <h1 class="g-largetitle">高中理科核心提分复习系统</h1>
+          <div class="g-plus-wrap">
+            <button type="button" class="g-plus-btn" id="g-plus-btn" aria-label="更多" aria-haspopup="true">＋</button>
+            <div class="g-plus-menu" id="g-plus-menu" role="menu">
+              <button type="button" class="g-plus-item" data-ai-mode="solve" data-ai-source="camera"><span class="g-ic">📷</span>拍照解题</button>
+              <button type="button" class="g-plus-item" data-ai-mode="translate" data-ai-source="camera"><span class="g-ic">🌐</span>拍照翻译</button>
+              <button type="button" class="g-plus-item" data-ai-mode="solve" data-ai-source="photos"><span class="g-ic">🖼️</span>从相册选择图片识别解题</button>
+            </div>
+          </div>
+        </div>
         <p class="g-largesub">新疆新高考 3+1+2｜物理方向</p>
         <div class="g-wrap">
           <div class="g-subj-grid" id="g-subj-grid"></div>
@@ -19959,21 +20003,14 @@ checkMasterAch();
     <!-- Tab 2 习题（占位） -->
     <section class="g-page" id="g-tab-ex">
       <h1 class="g-largetitle">习题库</h1>
-      <p class="g-largesub">按科目、章节练题，错题自动进错题本</p>
+      <p class="g-largesub" id="g-ex-count">正在加载题库…</p>
       <div class="g-wrap">
-        <div class="g-card g-empty">
-          <div class="g-big">📝</div>
-          <div style="font-size:17px;font-weight:600;color:var(--label)">习题库持续更新中</div>
-          <p class="g-note" style="margin:8px 0 0">习题矢量库后续分批导入，导入后这里会自动生成<br>按科目、章节分组的练题卡片。</p>
-        </div>
-        <div class="g-group-label">即将上线</div>
-        <div class="g-card">
-          <div class="g-row"><div class="g-ic">🔍</div><div class="g-t"><b>按科目、章节筛选</b><span>导入题目后开启</span></div></div>
-          <div class="g-row"><div class="g-ic">❤️</div><div class="g-t"><b>收藏习题</b><span>导入题目后开启</span></div></div>
-          <div class="g-row"><div class="g-ic">📓</div><div class="g-t"><b>错题本</b><span>做错的题自动收录</span></div></div>
-          <div class="g-row"><div class="g-ic">📊</div><div class="g-t"><b>作答记录与正确率</b><span>导入题目后开启</span></div></div>
-        </div>
-        <p class="g-note" style="text-align:center;margin-top:18px">现阶段仅保留页面框架，不强行填充内容。</p>
+        <div id="g-ex-filter" style="margin-bottom:4px"></div>
+        <div id="g-ex-groups"></div>
+        <div id="g-ex-practice" style="display:none"></div>
+        <div id="g-ex-deleted-note" style="display:none"></div>
+        <div class="g-group-label">收藏习题 · 错题本</div>
+        <div class="g-card" id="g-ex-collections"></div>
       </div>
     </section>
 
@@ -19989,6 +20026,18 @@ checkMasterAch();
           <p class="g-note" style="margin:8px 0 0">点右下角 ＋ 导入 PDF 或 Word 教材，<br>文件会保存在本机，随时离线阅读。</p>
         </div>
         <p class="g-note" style="text-align:center;margin-top:18px">长按书籍卡片可重命名、删除、分享或用其他 App 打开。</p>
+        <div id="g-import-error" class="g-import-err" style="display:none"></div>
+        <div style="text-align:center;margin-top:14px">
+          <button class="g-btn ghost small" type="button" id="g-import-diag-btn">导入诊断</button>
+        </div>
+        <div id="g-import-diag" class="g-card g-diag-panel" style="display:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <div style="font-size:15px;font-weight:700">最近导入诊断</div>
+            <button class="g-btn ghost small" type="button" id="g-import-diag-copy">复制诊断</button>
+          </div>
+          <div id="g-import-diag-list" style="margin-top:6px"></div>
+          <p class="g-note" style="margin:10px 0 0">导入失败时把这里的记录发回来，即可定位原因。只保留最近 5 条。</p>
+        </div>
       </div>
       <button class="g-btn g-import-fab" type="button" id="g-import-btn" aria-label="导入教材" style="border-radius:50%;width:56px;height:56px;padding:0;font-size:28px;box-shadow:0 8px 24px rgba(47,111,237,.4)">＋</button>
     </section>
@@ -20015,7 +20064,7 @@ checkMasterAch();
           <div class="g-group-label">学习笔记</div>
           <div class="g-card" id="g-notes-card"></div>
           <div class="g-group-label">收藏习题</div>
-          <div class="g-card"><div class="g-row"><div class="g-ic">❤️</div><div class="g-t"><b>收藏习题</b><span>等习题模块上线后生效</span></div></div></div>
+          <div class="g-card" id="g-me-exfav-card"><div class="g-row"><div class="g-ic">❤️</div><div class="g-t"><b>收藏习题</b><span id="g-me-exfav-sub">习题模块加载中…</span></div></div></div>
           <div class="g-group-label">云端备份</div>
           <div class="g-card"><div class="g-row"><div class="g-ic">☁️</div><div class="g-t"><b>云端备份</b><span>预留入口，现阶段未实现；数据默认只保存在本机</span></div><span class="g-chev">即将上线</span></div></div>
           <p class="g-note" style="text-align:center;margin:22px 0 6px">提分复习系统 · 数据只保存在本机</p>
@@ -20029,6 +20078,10 @@ checkMasterAch();
         <div class="g-wrap" style="padding-top:14px">
           <div class="g-group-label">版本更新</div>
           <div class="g-card" id="g-update-card"></div>
+          <div class="g-group-label">AI 解题</div>
+          <div class="g-card" id="g-ai-card"></div>
+          <div class="g-group-label">下载管理</div>
+          <div class="g-card" id="g-dl-card"></div>
           <div class="g-group-label">显示模式</div>
           <div class="g-card"><div style="padding:14px 16px">
             <div class="g-seg" id="g-theme-seg">
@@ -20085,6 +20138,21 @@ checkMasterAch();
     <button class="g-btn ghost small" type="button" id="g-reader-next">下一页 ›</button>
   </div>
 </div>
+<!-- AI 解题 -->
+<div id="g-ai-view" aria-label="AI 解题" style="display:none;position:fixed;inset:0;z-index:120;background:var(--bg);overflow-y:auto">
+  <div class="g-rbar">
+    <button class="g-back" type="button" id="g-ai-close">&#8249; 返回</button>
+    <span class="g-rtitle" id="g-ai-title">AI 解题</span>
+    <span style="width:60px"></span>
+  </div>
+  <div class="g-wrap" style="padding-top:14px">
+    <img class="g-ai-img" id="g-ai-img" alt="待识别的图片" style="display:none">
+    <p class="g-note" id="g-ai-mode-note" style="text-align:center"></p>
+    <button class="g-btn" type="button" id="g-ai-run" style="width:100%">开始解题</button>
+    <div class="g-card" style="margin-top:14px;padding:16px"><div class="g-ai-result" id="g-ai-result">点“开始解题”，AI 会分步给出中文解答。</div></div>
+    <p class="g-note" style="text-align:center;margin-top:14px">图片只发往你所选渠道的视觉模型，不会保存到服务器；Key 只保存在本机。</p>
+  </div>
+</div>
 <div id="g-outline"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
   <b style="font-size:18px">目录</b>
   <button type="button" id="g-outline-close" style="font-size:18px;color:var(--label2);padding:6px">✕</button>
@@ -20106,6 +20174,7 @@ checkMasterAch();
 </div></div>
 <div id="g-toast"></div>
 
+<script src="vendor/katex/katex.min.js"></script>
 <script>
 /* ===== 提分 App v3 液态玻璃壳（glass-shell-v1）=====
  * 只读原有数据与进度键；在原有渲染引擎（renderModules/openModule/pointBodyHTML）
@@ -20448,19 +20517,260 @@ function shareTextFile(fileName, content, mime){
   }).catch(function(e){ toast("导出失败：" + (e && e.message ? e.message : "未知错误")); });
 }
 
-/* ---------- 习题（占位框架；TODO：矢量题库分批导入后填充） ---------- */
+/* ---------- 习题（向量题库 + 按需下载包；v4 接线） ---------- */
 var EX = {
-  /* TODO(习题导入)：把题目按 { id, subject, chapter, stem, options, answer, explain, figure } 填入 questions；
-     exRender() 会自动按科目/章节生成分组卡片，并启用收藏、错题本、作答记录与正确率统计。 */
-  questions: [],
+  questions: [], /* {id, subject, chapter, group, groupTitle, packId, packTitle, type, stem, options, answer, analysis, source} */
+  packs: [], /* 已加载包 {id, title, count, builtin} */
   favorites: loadJSON("tifen-ex-fav-v1", []),
   wrong: loadJSON("tifen-ex-wrong-v1", []),
-  records: loadJSON("tifen-ex-records-v1", [])
+  records: loadJSON("tifen-ex-records-v1", []), /* {id, ok, at} 每题只留最近一次作答 */
+  loaded: false, loadError: "",
+  filter: "全部",
+  openGroup: null, practiceList: null, practiceTitle: "",
+  revealed: {}, selected: {},
+  deletedNote: ""
 };
+var PACK_INDEX_KEY = "tifen-packs-v1";
+var PACK_DIR = "question-packs";
+var BUILTIN_HIDDEN_KEY = "tifen-builtin-hidden-v1";
+var MANIFEST_URL = "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/manifest.json";
+function exBuiltinHidden(){ try { return localStorage.getItem(BUILTIN_HIDDEN_KEY) === "1"; } catch (e) { return false; } }
+function exLoad(){
+  if (EX.loaded) return Promise.resolve();
+  var jobs = [];
+  if (!exBuiltinHidden()){
+    jobs.push(fetch("./data/questions/vector-bank.json").then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function(list){
+      exAddPackQuestions("vector-bank", "向量题库", list);
+    }).catch(function(){ EX.loadError = "内置题库加载失败"; }));
+  }
+  var idx = loadJSON(PACK_INDEX_KEY, []);
+  if (Array.isArray(idx)){
+    idx.forEach(function(p){
+      jobs.push(exReadPackFile(p.id).then(function(list){ exAddPackQuestions(p.id, p.title || p.id, list); }).catch(function(){
+        if (EX.deletedNote.indexOf(p.id) < 0) EX.deletedNote = (EX.deletedNote ? EX.deletedNote + "；" : "") + "“" + (p.title || p.id) + "”的文件找不到了，可在设置-下载管理中重新下载。";
+      }));
+    });
+  }
+  return Promise.all(jobs).then(function(){ EX.loaded = true; exRender(); });
+}
+function exReload(){
+  EX.questions = []; EX.packs = []; EX.loaded = false; EX.openGroup = null; EX.practiceList = null; EX.revealed = {}; EX.selected = {};
+  return exLoad();
+}
+function exReadPackFile(id){
+  var fs = capPlugin("Filesystem");
+  if (!fs || !isNative()) return Promise.reject(new Error("非原生环境"));
+  return fs.readFile({ path: PACK_DIR + "/" + id + ".json", directory: "DOCUMENTS" }).then(function(r){
+    /* Filesystem.readFile 默认返回 base64，需先解回 UTF-8 文本再 JSON.parse */
+    var text = "";
+    try { text = decodeURIComponent(escape(atob(r.data || ""))); } catch (e) { text = r.data || ""; }
+    return JSON.parse(text);
+  });
+}
+function exAddPackQuestions(packId, packTitle, list){
+  if (!Array.isArray(list)) return;
+  list.forEach(function(q){
+    if (!q || !q.id) return;
+    var ch = q.chapter || "";
+    var prefix = ch.split("·")[0].trim() || "未分类";
+    EX.questions.push({ id: q.id, subject: q.subject || "综合", chapter: ch,
+      group: packId + "|" + (q.subject || "综合") + "|" + prefix,
+      groupTitle: (q.subject || "综合") + " · " + prefix,
+      packId: packId, packTitle: packTitle, type: q.type || "", stem: q.stem || "",
+      options: q.options || [], answer: q.answer || "", analysis: q.analysis || "", source: q.source || "" });
+  });
+  var ex = null;
+  EX.packs.forEach(function(p){ if (p.id === packId) ex = p; });
+  if (!ex) EX.packs.push({ id: packId, title: packTitle, count: list.length, builtin: packId === "vector-bank" });
+  else ex.count = list.length;
+}
+function exGroups(){
+  var map = {}, order = [];
+  EX.questions.forEach(function(q){
+    if (!map[q.group]){ map[q.group] = { key: q.group, title: q.groupTitle, packId: q.packId, packTitle: q.packTitle, subject: q.subject, list: [] }; order.push(map[q.group]); }
+    map[q.group].list.push(q);
+  });
+  return order;
+}
+function exRecordMap(){
+  var rec = {};
+  (Array.isArray(EX.records) ? EX.records : []).forEach(function(r){ if (r && r.id) rec[r.id] = r; });
+  return rec;
+}
+function exStats(list){
+  var rec = exRecordMap(), done = 0, ok = 0;
+  list.forEach(function(q){ var r = rec[q.id]; if (r){ done++; if (r.ok) ok++; } });
+  return { done: done, ok: ok, rate: done ? Math.round(ok / done * 100) : null };
+}
+function exSaveState(){
+  saveJSON("tifen-ex-fav-v1", EX.favorites);
+  saveJSON("tifen-ex-wrong-v1", EX.wrong);
+  saveJSON("tifen-ex-records-v1", EX.records);
+}
+function exMarkRecord(id, ok){
+  EX.records = (Array.isArray(EX.records) ? EX.records : []).filter(function(r){ return r.id !== id; });
+  EX.records.push({ id: id, ok: !!ok, at: Date.now() });
+  if (EX.records.length > 2000) EX.records = EX.records.slice(-2000);
+  var w = EX.wrong.indexOf(id);
+  if (ok && w >= 0) EX.wrong.splice(w, 1);
+  if (!ok && w < 0) EX.wrong.push(id);
+  exSaveState();
+}
+function exPdfForGroup(g){
+  /* 2 条套卷 PDF：讲义 PDF 本身未拷入 App 包内，点开提示去教材页导入后用阅读器打开 */
+  if (g.packId !== "vector-bank") return null;
+  if (g.title.indexOf("电流") >= 0) return "《吃透：电流与恒定电流》（讲义 PDF）";
+  if (g.title.indexOf("电阻") >= 0) return "《吃透：电阻与电阻定律》（讲义 PDF）";
+  return null;
+}
 function exRender(){
-  /* 现阶段 questions 为空，只保留占位页；导入题目后此处自动生成分组卡片。 */
-  if (!EX.questions.length) return;
-  /* TODO: 分组卡片渲染（按科目/章节），接入收藏/错题/正确率统计。 */
+  var cnt = $("g-ex-count");
+  if (cnt){
+    if (!EX.loaded){ cnt.textContent = "正在加载题库…"; }
+    else {
+      var builtin = 0;
+      EX.questions.forEach(function(q){ if (q.packId === "vector-bank") builtin++; });
+      cnt.textContent = "已收录 " + EX.questions.length + " 道（内置 " + builtin + " + 已下载 " + (EX.questions.length - builtin) + "）";
+    }
+  }
+  var fc = $("g-ex-filter");
+  if (fc){
+    var subs = ["全部"], seen = {};
+    EX.questions.forEach(function(q){ if (!seen[q.subject]){ seen[q.subject] = 1; subs.push(q.subject); } });
+    var fh = "";
+    subs.forEach(function(s){ fh += '<button type="button" class="g-chip' + (EX.filter === s ? " on" : "") + '" data-ex-filter="' + esc(s) + '">' + esc(s) + '</button>'; });
+    fc.innerHTML = fh;
+  }
+  var host = $("g-ex-groups"), prac = $("g-ex-practice");
+  if (!host) return;
+  if (EX.openGroup || EX.practiceList){
+    host.style.display = "none";
+    if (prac){ prac.style.display = ""; prac.innerHTML = exPracticeHTML(); }
+  } else {
+    host.style.display = "";
+    if (prac){ prac.style.display = "none"; prac.innerHTML = ""; }
+    var groups = exGroups().filter(function(g){ return EX.filter === "全部" || g.subject === EX.filter; });
+    var gh = "";
+    if (!EX.loaded){ gh = '<div class="g-card g-empty"><div class="g-big">📝</div><div style="font-size:16px;font-weight:600">题库加载中…</div></div>'; }
+    else if (!groups.length){
+      gh = '<div class="g-card g-empty"><div class="g-big">📝</div><div style="font-size:16px;font-weight:600">暂无习题</div>'
+        + '<p class="g-note" style="margin:8px 0 0">' + (EX.questions.length ? "该科目下还没有分组，换个筛选试试。" : "内置题库已移除，可在设置-下载管理中恢复；也可以下载更多题库。") + '</p></div>';
+    } else {
+      groups.forEach(function(g){
+        var st = exStats(g.list);
+        var pdf = exPdfForGroup(g);
+        gh += '<div class="g-card" style="margin-bottom:12px"><button type="button" class="g-row" data-ex-group="' + esc(g.key) + '" style="width:100%;text-align:left;background:none;border:0;padding:0">'
+          + '<div class="g-ic">📝</div><div class="g-t"><b>' + esc(g.title) + '</b><span>' + esc(g.packTitle) + ' · ' + g.list.length + ' 道'
+          + (st.done ? ' · 已练 ' + st.done + ' 道，正确率 ' + st.rate + '%' : ' · 未开始') + '</span></div><span class="g-chev">›</span></button>'
+          + (pdf ? '<div class="g-row" data-ex-pdf="' + esc(pdf) + '" style="border-top:.5px solid var(--sep);cursor:pointer"><div class="g-ic">📄</div><div class="g-t"><b>' + esc(pdf) + '</b><span>套卷 PDF，走阅读器打开</span></div><span class="g-chev">›</span></div>' : '')
+          + '</div>';
+      });
+    }
+    host.innerHTML = gh;
+  }
+  var dn = $("g-ex-deleted-note");
+  if (dn){
+    if (EX.deletedNote){ dn.style.display = ""; dn.innerHTML = '<div class="g-card" style="padding:14px 16px;margin-top:4px"><div style="font-size:14.5px;line-height:1.6">⚠️ ' + esc(EX.deletedNote) + '</div></div>'; }
+    else { dn.style.display = "none"; dn.innerHTML = ""; }
+  }
+  var coll = $("g-ex-collections");
+  if (coll){
+    var favN = (EX.favorites || []).length, wrongN = (EX.wrong || []).length;
+    coll.innerHTML = '<div class="g-row" data-ex-list="fav" style="cursor:pointer"><div class="g-ic">❤️</div><div class="g-t"><b>收藏习题</b><span>' + favN + ' 道，点击查看</span></div><span class="g-chev">›</span></div>'
+      + '<div class="g-row" data-ex-list="wrong" style="cursor:pointer"><div class="g-ic">📓</div><div class="g-t"><b>错题本</b><span>' + wrongN + ' 道，做错的题自动收录</span></div><span class="g-chev">›</span></div>';
+  }
+  var meSub = $("g-me-exfav-sub");
+  if (meSub) meSub.textContent = "已收藏 " + (EX.favorites || []).length + " 道 · 错题 " + (EX.wrong || []).length + " 道 · 已收录 " + EX.questions.length + " 道";
+}
+function exFind(id){
+  var f = null;
+  EX.questions.forEach(function(q){ if (q.id === id) f = q; });
+  return f;
+}
+function exOpenGroup(key){
+  var g = null;
+  exGroups().forEach(function(x){ if (x.key === key) g = x; });
+  if (!g) return;
+  EX.openGroup = key; EX.practiceList = g.list; EX.practiceTitle = g.title + "（" + g.list.length + " 道）";
+  EX.revealed = {}; EX.selected = {};
+  exRender();
+}
+function exOpenList(kind){
+  var ids = kind === "fav" ? (EX.favorites || []) : (EX.wrong || []);
+  var list = [];
+  ids.forEach(function(id){ var q = exFind(id); if (q) list.push(q); });
+  EX.openGroup = null; EX.practiceList = list;
+  EX.practiceTitle = (kind === "fav" ? "收藏习题" : "错题本") + "（" + list.length + " 道）";
+  EX.revealed = {}; EX.selected = {};
+  exRender();
+}
+function exPracticeHTML(){
+  var list = EX.practiceList || [];
+  var h = '<div style="display:flex;align-items:center;gap:10px;margin:4px 0 12px"><button class="g-btn ghost small" type="button" data-ex-back>‹ 返回分组</button><b style="font-size:16px">' + esc(EX.practiceTitle) + '</b></div>';
+  if (!list.length){ h += '<div class="g-card g-empty"><div style="font-size:15px">这里还没有题目。</div></div>'; return h; }
+  var rec = exRecordMap();
+  list.forEach(function(q, i){
+    var fav = (EX.favorites || []).indexOf(q.id) >= 0;
+    var r = rec[q.id];
+    h += '<div class="g-card" style="margin-bottom:12px;padding:14px 16px">'
+      + '<div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:15px">第 ' + (i + 1) + ' 题 · ' + esc(q.type || "习题") + '</b>'
+      + '<button type="button" data-ex-fav="' + esc(q.id) + '" style="background:none;border:0;font-size:19px;color:var(--label2)">' + (fav ? "★" : "☆") + '</button></div>'
+      + '<div style="font-size:15.5px;line-height:1.75;margin-top:6px">' + esc(q.stem) + '</div>';
+    if (q.options && q.options.length){
+      var sel = EX.selected[q.id] || [];
+      var judged = !!r;
+      q.options.forEach(function(opt, oi){
+        var letter = String(opt).charAt(0);
+        var cls = "g-ex-opt";
+        if (judged){
+          var isAns = (q.answer || "").indexOf(letter) >= 0;
+          var isSel = sel.indexOf(letter) >= 0;
+          if (isAns) cls += " sel-correct";
+          else if (isSel) cls += " sel-wrong";
+        } else if (sel.indexOf(letter) >= 0){ cls += " sel-correct"; }
+        h += '<button type="button" class="' + cls + '" data-ex-opt="' + esc(q.id) + '" data-ex-oi="' + oi + '"' + (judged ? " disabled" : "") + '>' + esc(opt) + '</button>';
+      });
+      var multi = (q.answer || "").length > 1;
+      if (!judged && multi) h += '<button class="g-btn small" type="button" data-ex-submit="' + esc(q.id) + '" style="margin-top:4px">确认答案</button>';
+      if (judged){
+        h += '<div style="margin-top:8px;font-size:15px">答案：<b>' + esc(q.answer) + '</b>　' + (r.ok ? "✅ 答对了" : "❌ 答错了，已进错题本") + '</div>';
+        if (q.analysis) h += '<div style="margin-top:6px;font-size:14.5px;line-height:1.7;color:var(--label2)">解析：' + esc(q.analysis) + '</div>';
+      }
+    } else {
+      if (EX.revealed[q.id]){
+        h += '<div style="margin-top:8px;font-size:15px">答案：<b>' + esc(q.answer) + '</b></div>';
+        if (q.analysis) h += '<div style="margin-top:6px;font-size:14.5px;line-height:1.7;color:var(--label2)">解析：' + esc(q.analysis) + '</div>';
+        if (!r) h += '<div style="display:flex;gap:8px;margin-top:10px"><button class="g-btn small" type="button" data-ex-mark="' + esc(q.id) + '" data-ex-ok="1">我答对了</button><button class="g-btn ghost small" type="button" data-ex-mark="' + esc(q.id) + '" data-ex-ok="0">我答错了</button></div>';
+        else h += '<div style="margin-top:8px;font-size:15px">' + (r.ok ? "✅ 已记为答对" : "❌ 已记为答错，已进错题本") + '</div>';
+      } else {
+        h += '<button class="g-btn ghost small" type="button" data-ex-show="' + esc(q.id) + '" style="margin-top:10px">查看答案</button>';
+      }
+    }
+    h += '</div>';
+  });
+  return h;
+}
+function exAnswerOpt(qid, oi){
+  var q = exFind(qid); if (!q || !q.options || !q.options.length) return;
+  var letter = String(q.options[oi]).charAt(0);
+  var sel = EX.selected[qid] || (EX.selected[qid] = []);
+  var multi = (q.answer || "").length > 1;
+  if (multi){
+    var ix = sel.indexOf(letter);
+    if (ix >= 0) sel.splice(ix, 1); else sel.push(letter);
+    exRender();
+  } else {
+    EX.selected[qid] = [letter];
+    exMarkRecord(qid, letter === (q.answer || ""));
+    exRender();
+  }
+}
+function exSubmitMulti(qid){
+  var q = exFind(qid); if (!q) return;
+  var sel = (EX.selected[qid] || []).slice().sort().join("");
+  var ans = String(q.answer || "").split("").sort().join("");
+  exMarkRecord(qid, sel === ans && sel.length > 0);
+  exRender();
 }
 /* ===== v3 第二部分：书架 / 阅读器 / 提醒 / 设置 / 更新 / 启动 ===== */
 
@@ -20555,66 +20865,214 @@ function renderBooks(){
     }).catch(function(){ /* 无缩略图就用图标 */ });
   });
 }
+/* ---------- 导入诊断（最近 5 条，存 localStorage，键 tifen-import-diag-v1） ---------- */
+var DIAG_KEY = "tifen-import-diag-v1";
+function loadImportDiags(){ var v = loadJSON(DIAG_KEY, []); return Array.isArray(v) ? v : []; }
+function saveImportDiag(d){
+  var list = loadImportDiags();
+  list.unshift(d);
+  if (list.length > 5) list.length = 5;
+  saveJSON(DIAG_KEY, list);
+}
+function newImportDiag(f){
+  return {
+    time: new Date().toISOString(),
+    name: (f && f.name) || "未命名文件",
+    size: (f && f.size) || 0,
+    channel: "", step: "", status: "failed", error: "", detail: ""
+  };
+}
+function showImportError(msg){
+  var el = $("g-import-error");
+  if (el){ el.textContent = "\u26a0\ufe0f " + msg; el.style.display = ""; }
+}
+function clearImportError(){
+  var el = $("g-import-error");
+  if (el){ el.textContent = ""; el.style.display = "none"; }
+}
+function renderImportDiag(){
+  var host = $("g-import-diag-list"); if (!host) return;
+  var list = loadImportDiags();
+  if (!list.length){ host.innerHTML = '<p class="g-note">暂无导入记录。</p>'; return; }
+  var h = "";
+  list.forEach(function(d){
+    h += '<div class="g-diag-item">'
+      + '<div><b>' + (d.status === "ok" ? "\u2705 成功" : "\u274c 失败") + '</b> \u00b7 ' + esc(d.name) + ' \u00b7 ' + fmtSize(d.size || 0) + '</div>'
+      + '<div>时间：' + esc(d.time || "") + '</div>'
+      + '<div>取数通道：' + esc(d.channel || "—") + '</div>'
+      + '<div>步骤：' + esc(d.step || "—") + '</div>'
+      + (d.error ? '<div>错误：' + esc(d.error) + '</div>' : '')
+      + (d.detail ? '<div>详情：' + esc(d.detail) + '</div>' : '')
+      + '</div>';
+  });
+  host.innerHTML = h;
+}
+function showImportDiag(){
+  var panel = $("g-import-diag"); if (!panel) return;
+  var open = panel.style.display === "none";
+  panel.style.display = open ? "" : "none";
+  if (open) renderImportDiag();
+}
+function importDiagText(){
+  var list = loadImportDiags();
+  if (!list.length) return "暂无导入诊断记录。";
+  return list.map(function(d){
+    return ["时间：" + (d.time || ""), "文件：" + d.name, "大小：" + (d.size || 0) + " B", "结果：" + d.status,
+      "取数通道：" + (d.channel || "—"), "步骤：" + (d.step || "—"), "错误：" + (d.error || "—"), "详情：" + (d.detail || "—")].join("\n");
+  }).join("\n\n");
+}
+function copyImportDiag(){
+  var txt = importDiagText();
+  var ok = function(){ toast("诊断记录已复制"); };
+  var bad = function(){ toast("复制失败，请手动截图"); };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(ok, bad);
+  } else {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var done = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (done) ok(); else bad();
+    } catch (e){ bad(); }
+  }
+}
+/* 取数三通道：data(base64) → blob(FileReader) → path(Filesystem.readFile) */
+function getFileData(f, fs, diag){
+  if (f.data){
+    diag.channel = "data(base64)";
+    return Promise.resolve(f.data);
+  }
+  if (f.blob){
+    diag.channel = "blob(FileReader)";
+    return new Promise(function(resolve, reject){
+      var r = new FileReader();
+      r.onload = function(){ resolve(String(r.result).split(",")[1] || ""); };
+      r.onerror = function(){ reject(new Error("FileReader 读取 blob 失败")); };
+      r.readAsDataURL(f.blob);
+    });
+  }
+  if (f.path){
+    diag.channel = "path(Filesystem.readFile)";
+    var p = String(f.path).replace(/^file:\/\//, "");
+    return fs.readFile({ path: p }).then(function(r){ return r.data; }).catch(function(e1){
+      diag.detail = "绝对路径读取失败（" + (e1 && e1.message ? e1.message : e1) + "），改试 DOCUMENTS 相对路径";
+      return fs.readFile({ path: p, directory: "DOCUMENTS" }).then(function(r){ return r.data; });
+    });
+  }
+  return Promise.reject(new Error("文件选择器未返回任何数据（无 data / blob / path）"));
+}
+/* 写入后校验：stat 核大小；stat 不可用时回读 base64 长度换算；大小为 0 即失败 */
+function verifyWrittenFile(fs, relPath, b64len, reportedSize, diag){
+  var expectBytes = Math.floor((b64len * 3) / 4);
+  var checkSize = function(sz){
+    var note = "校验：实际 " + sz + " B，期望约 " + expectBytes + " B" + (reportedSize ? "，选择器上报 " + reportedSize + " B" : "");
+    diag.detail = (diag.detail ? diag.detail + "；" : "") + note;
+    if (!(sz > 0)){
+      var e0 = new Error("写入后文件大小为 0");
+      e0._verify = true;
+      throw e0;
+    }
+    if (reportedSize && Math.abs(sz - reportedSize) > Math.max(1024, Math.round(reportedSize * 0.02))){
+      diag.detail += "；提示：实际大小与选择器上报大小相差较大";
+    }
+    return true;
+  };
+  var byRead = function(){
+    return fs.readFile({ path: relPath, directory: "DOCUMENTS" }).then(function(r){
+      return checkSize(Math.floor((((r && r.data) || "").length * 3) / 4));
+    });
+  };
+  if (fs.stat){
+    return fs.stat({ path: relPath, directory: "DOCUMENTS" }).then(function(st){
+      if (!st || st.size == null) return byRead();
+      return checkSize(st.size);
+    }).catch(function(e){
+      if (e && e._verify) throw e;
+      return byRead();
+    });
+  }
+  return byRead();
+}
 function importBooks(){
   var fp = capPlugin("FilePicker");
   if (!fp || !isNative()){ toast("请在 App 内使用导入功能"); return; }
+  clearImportError();
   fp.pickFiles({
     types: ["application/pdf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
     multiple: true, readData: true
   }).then(function(res){
     var files = (res && res.files) || [];
     if (!files.length){ toast("未选择文件"); return; }
-    var chain = Promise.resolve(), added = 0;
+    var chain = Promise.resolve(), added = 0, failed = 0;
     files.forEach(function(f){
-      chain = chain.then(function(){ return importOneFile(f).then(function(ok){ if (ok) added++; }); });
+      chain = chain.then(function(){
+        return importOneFile(f).then(function(ok){ if (ok) added++; else failed++; }).catch(function(){ failed++; });
+      });
     });
     return chain.then(function(){
       saveBooks(loadBooks());
       renderBooks();
-      toast(added ? ("已导入 " + added + " 个文件") : "导入失败，请重试");
+      if (added && failed) toast("已导入 " + added + " 本，失败 " + failed + " 本，详见教材页提示");
+      else if (added) toast("已导入 " + added + " 个文件");
+      else toast("导入失败 " + failed + " 本，详见教材页提示");
     });
   }).catch(function(e){
     if (e && /cancel/i.test(String(e.message || ""))) return;
+    var msg = "无法打开文件选择器：" + (e && e.message ? e.message : "未知错误");
+    showImportError(msg);
     toast("导入失败：" + (e && e.message ? e.message : "无法打开文件选择器"));
   });
 }
 function importOneFile(f){
   var fs = capPlugin("Filesystem");
-  if (!fs) return Promise.resolve(false);
-  var name = f.name || "未命名文件";
+  var diag = newImportDiag(f);
+  var name = diag.name;
   var type = bookTypeOf(name);
-  if (type === "other"){ toast("只支持 PDF 与 Word（docx）文件"); return Promise.resolve(false); }
+  var fail = function(step, err){
+    diag.step = step || diag.step || "未知步骤";
+    diag.status = "failed";
+    diag.error = err && err.message ? err.message : String(err || "未知错误");
+    saveImportDiag(diag);
+    showImportError("导入\u201c" + name + "\u201d失败（" + diag.step + "）：" + diag.error);
+    toast("导入失败：" + diag.error);
+    return false;
+  };
+  if (!fs) return Promise.resolve(fail("环境检查", new Error("Filesystem 插件不可用")));
+  if (type === "other") return Promise.resolve(fail("类型检查", new Error("不支持的文件类型（只支持 PDF 与 docx）")));
   var id = "b" + Date.now() + Math.floor(Math.random() * 1000);
   var storedName = id + "_" + sanitizeName(name);
-  var dataPromise;
-  if (f.data){ dataPromise = Promise.resolve(f.data); }
-  else if (f.path){
-    dataPromise = fs.readFile({ path: f.path }).then(function(r){ return r.data; });
-  } else if (f.blob){
-    dataPromise = new Promise(function(resolve, reject){
-      var r = new FileReader();
-      r.onload = function(){ resolve(String(r.result).split(",")[1] || ""); };
-      r.onerror = reject; r.readAsDataURL(f.blob);
-    });
-  } else { return Promise.resolve(false); }
-  return dataPromise.then(function(b64){
-    return fs.writeFile({ path: BOOK_DIR + "/" + storedName, data: b64, directory: "DOCUMENTS", recursive: true }).then(function(){
+  var relPath = BOOKS_DIR + "/" + storedName;
+  diag.step = "取数";
+  return getFileData(f, fs, diag).then(function(b64){
+    if (!b64) throw new Error("取到的文件数据为空");
+    diag.step = "写入文件";
+    return fs.writeFile({ path: relPath, data: b64, directory: "DOCUMENTS", recursive: true }).then(function(){
+      diag.step = "校验文件";
+      return verifyWrittenFile(fs, relPath, b64.length, f.size || 0, diag);
+    }).then(function(){
       var books = loadBooks();
-      books.push({ id:id, name:name, type:type, size:f.size || 0, path: BOOK_DIR + "/" + storedName, addedAt:Date.now(), broken:false });
+      books.push({ id:id, name:name, type:type, size:f.size || 0, path: relPath, addedAt:Date.now(), broken:false });
       saveBooks(books);
-      if (type === "pdf") makePdfThumb(id, storedName);
+      diag.status = "ok"; diag.step = "完成"; diag.error = "";
+      saveImportDiag(diag);
+      if (type === "pdf"){ try { makePdfThumb(id, storedName); } catch (e) { /* 缩略图失败不阻塞导入（import() 同步抛错时也一样） */ } }
+      renderBooks();
       return true;
     });
   }).catch(function(e){
-    toast("导入“" + name + "”失败：" + (e && e.message ? e.message : "写入失败"));
-    return false;
+    /* 写入/校验失败：删半成品，不记入书架，报真实错误 */
+    return fs.deleteFile({ path: relPath, directory: "DOCUMENTS" }).catch(function(){}).then(function(){
+      return fail(diag.step || "写入文件", e);
+    });
   });
 }
 function makePdfThumb(id, storedName){
   /* 后台生成首面缩略图；失败不阻塞导入 */
   loadPdfJs().then(function(pdfjs){
     var fs = capPlugin("Filesystem"); if (!fs) return;
-    return fs.readFile({ path: BOOK_DIR + "/" + storedName, directory: "DOCUMENTS" }).then(function(r){
+    return fs.readFile({ path: BOOKS_DIR + "/" + storedName, directory: "DOCUMENTS" }).then(function(r){
       var bin = atob(r.data), bytes = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       return pdfjs.getDocument({ data: bytes }).promise;
@@ -20660,17 +21118,18 @@ function renameBook(b){
     if (v === b.name) return;
     var fs = capPlugin("Filesystem");
     var newStored = b.id + "_" + sanitizeName(v);
+    var toPath = BOOKS_DIR + "/" + newStored; /* 先算好目标路径字符串，再调 API，避免参数求值抛错变成未处理 rejection */
     var doRename = function(){
       var books = loadBooks();
-      books.forEach(function(x){ if (x.id === b.id){ x.name = v; x.type = bookTypeOf(v); x.path = BOOK_DIR + "/" + newStored; } });
+      books.forEach(function(x){ if (x.id === b.id){ x.name = v; x.type = bookTypeOf(v); x.path = toPath; } });
       saveBooks(books); renderBooks(); toast("已重命名");
     };
     if (!fs || !isNative()){ doRename(); return; }
     if (fs.rename){
-      fs.rename({ from: b.path, to: BOOK_DIR + "/" + newStored, directory: "DOCUMENTS" }).then(doRename).catch(function(){
+      fs.rename({ from: b.path, to: toPath, directory: "DOCUMENTS" }).then(doRename).catch(function(){
         fs.readFile({ path: b.path, directory: "DOCUMENTS" }).then(function(r){
-          return fs.writeFile({ path: BOOK_DIR + "/" + newStored, data: r.data, directory: "DOCUMENTS", recursive: true });
-        }).then(function(){ return fs.deleteFile({ path: b.path, directory: "DOCUMENTS" }); }).then(doRename).catch(function(){ toast("重命名失败"); });
+          return fs.writeFile({ path: toPath, data: r.data, directory: "DOCUMENTS", recursive: true });
+        }).then(function(){ return fs.deleteFile({ path: b.path, directory: "DOCUMENTS" }); }).then(doRename).catch(function(e){ toast("重命名失败：" + (e && e.message ? e.message : "未知错误")); });
       });
     } else { doRename(); }
   });
@@ -20926,40 +21385,65 @@ function renderMe(){
 
 /* ---------- 设置：版本更新 / 阅读偏好 ---------- */
 var APP_VERSION = "1.0.0";
-var APP_BUILD = 2026120801;
+/* 发版必须同步改 version.json 的 build，否则更新弹窗复发（2026-12-08 教训：
+   APP_BUILD 2026120801 与 version.json 202612080519 不同步，导致每次启动都弹窗；
+   另见 .github/workflows/release.yml：发布时取 APP_BUILD 写入 version.json，不再用发布时间戳）。 */
+var APP_BUILD = 202612081400;
 var VERSION_URL = "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/version.json";
 var RELEASE_URL = "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/tag/latest";
 var lastRemote = null;
+var AUTO_UPDATE_KEY = "tifen-auto-update-v1";
+var UPDATE_SEEN_KEY = "tifen-update-seen";
+function autoUpdateEnabled(){
+  try { return localStorage.getItem(AUTO_UPDATE_KEY) === "1"; } catch (e) { return false; }
+}
 function renderUpdateCard(){
   var card = $("g-update-card"); if (!card) return;
-  var seen = loadJSON("tifen-update-seen", {});
+  var seen = loadJSON(UPDATE_SEEN_KEY, {});
+  var on = autoUpdateEnabled();
   card.innerHTML = '<div class="g-row"><div class="g-ic">⬆️</div><div class="g-t"><b>版本 ' + APP_VERSION + '</b><span id="g-update-status">'
     + (lastRemote ? ("云端最新版本 " + esc(lastRemote.version || "") + "（构建 " + (lastRemote.build || "—") + "）") : (seen.checkedAt ? ("上次检查：" + esc(seen.checkedAt)) : "尚未检查云端版本"))
     + '</span></div><button class="g-btn ghost small" type="button" id="g-check-update">检查更新</button></div>'
-    + '<p class="g-note" style="padding:0 16px 14px">打开 App 时会自动在后台静默校验一次；发现新版会弹窗提示。</p>';
+    + '<div style="display:flex;align-items:center;gap:10px;padding:4px 16px 14px"><div style="flex:1"><b style="font-size:15px">自动检测新版本</b><div class="g-note">开启后启动时自动检查，发现新版只提醒一次；关闭后启动不做任何检查</div></div>'
+    + '<button class="g-switch' + (on ? " on" : "") + '" type="button" id="g-auto-update-toggle" role="switch" aria-checked="' + (on ? "true" : "false") + '" aria-label="自动检测新版本"></button></div>';
   var btn = $("g-check-update");
   if (btn) btn.addEventListener("click", function(){ checkUpdate(true); });
+  var tg = $("g-auto-update-toggle");
+  if (tg) tg.addEventListener("click", function(){
+    var next = !autoUpdateEnabled();
+    try { localStorage.setItem(AUTO_UPDATE_KEY, next ? "1" : "0"); } catch (e) {}
+    renderUpdateCard();
+    toast(next ? "已开启自动检测新版本" : "已关闭自动检测新版本");
+    if (next) checkUpdate(false);
+  });
 }
 function checkUpdate(manual){
-  fetch(VERSION_URL + "?t=" + Date.now()).then(function(r){
+  if (!manual && !autoUpdateEnabled()) return Promise.resolve(false); /* 默认关：启动不校验、不弹窗、不发请求 */
+  return fetch(VERSION_URL + "?t=" + Date.now()).then(function(r){
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
   }).then(function(v){
     lastRemote = v;
-    var seen = loadJSON("tifen-update-seen", {});
+    var seen = loadJSON(UPDATE_SEEN_KEY, {});
     seen.checkedAt = new Date().toLocaleString("zh-CN", { hour12:false });
-    saveJSON("tifen-update-seen", seen);
+    saveJSON(UPDATE_SEEN_KEY, seen);
     renderUpdateCard();
     var remoteBuild = parseInt(v.build || "0", 10) || 0;
     if (remoteBuild > APP_BUILD){
-      nativeConfirm("发现新版本", "云端已有新版（" + (v.version || "") + "，构建 " + remoteBuild + "）" + (v.notes ? "：" + v.notes : "") + "，现在更新吗？").then(function(ok){
+      if (!manual && seen.promptedBuild === remoteBuild) return false; /* 同一版本只提醒一次 */
+      seen.promptedBuild = remoteBuild;
+      saveJSON(UPDATE_SEEN_KEY, seen);
+      return nativeConfirm("发现新版本", "云端已有新版（" + (v.version || "") + "，构建 " + remoteBuild + "）" + (v.notes ? "：" + v.notes : "") + "，现在更新吗？").then(function(ok){
         if (ok) doUpdate(v);
+        return true;
       });
     } else if (manual){
       toast("已经是最新版本");
     }
+    return false;
   }).catch(function(){
     if (manual) toast("检查更新失败，请检查网络后重试");
+    return false;
   });
 }
 function doUpdate(v){
@@ -21027,6 +21511,231 @@ function clearCache(){
   });
 }
 
+
+/* ---------- AI 解题（拍照 / 相册 + 视觉模型；v4） ---------- */
+var AI_KEY = "tifen-ai-key-v1";
+var AI_CFG_KEY = "tifen-ai-cfg-v1";
+var AI_DEFAULT_MODELS = { deepseek: "deepseek-chat", doubao: "doubao-seed-1-6-vision" };
+var AI_ENDPOINTS = { deepseek: "https://api.deepseek.com/v1/chat/completions", doubao: "https://ark.cn-beijing.volces.com/api/v3/chat/completions" };
+var AI_STATE = { image: null, mode: "solve" };
+function aiCfg(){
+  var c = loadJSON(AI_CFG_KEY, {});
+  if (!c.channel) c.channel = "deepseek";
+  if (!c.model) c.model = AI_DEFAULT_MODELS[c.channel] || "";
+  return c;
+}
+function aiSaveCfg(c){ saveJSON(AI_CFG_KEY, c); }
+function aiKey(){ try { return (localStorage.getItem(AI_KEY) || "").trim(); } catch (e) { return ""; } }
+function aiSetKey(k){ try { localStorage.setItem(AI_KEY, k); } catch (e) {} }
+function aiSolvePrompt(mode){
+  if (mode === "translate") return "请把图片中的文字翻译成中文，并保留原文对照：先给出中文译文，再逐段列出原文。只输出译文与原文对照，不要多余解释。";
+  return "你是高中理科解题助手。请看图中的题目，用中文分步解答：先写思路，再逐步推导计算，最后给出答案。公式用 LaTeX（行内 $...$，独立公式 $$...$$）。只讲图中这道题，不要编造图中没有的条件。";
+}
+function aiBuildRequest(imageBase64, mode, cfg, key){
+  cfg = cfg || aiCfg(); key = (key === undefined ? aiKey() : key);
+  var ep = AI_ENDPOINTS[cfg.channel] || AI_ENDPOINTS.deepseek;
+  var body = { model: cfg.model || AI_DEFAULT_MODELS[cfg.channel], messages: [{ role: "user", content: [
+    { type: "text", text: aiSolvePrompt(mode) },
+    { type: "image_url", image_url: { url: "data:image/jpeg;base64," + imageBase64 } }
+  ] }] };
+  return { url: ep, body: body, key: key };
+}
+function aiCall(imageBase64, mode){
+  var cfg = aiCfg();
+  var key = aiKey();
+  if (!key) return Promise.reject(new Error("NO_KEY"));
+  var req = aiBuildRequest(imageBase64, mode, cfg, key);
+  return fetch(req.url, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key }, body: JSON.stringify(req.body) }).then(function(r){
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then(function(j){
+    var txt = (((j.choices || [])[0] || {}).message || {}).content || "";
+    if (typeof txt !== "string") txt = JSON.stringify(txt);
+    return txt;
+  });
+}
+function aiPickImage(source, mode){
+  var cam = capPlugin("Camera");
+  if (!cam || !cam.getPhoto){ toast("当前环境不支持拍照/选图，请在 App 内使用"); return Promise.resolve(null); }
+  return cam.getPhoto({ quality: 85, allowEditing: false, resultType: "base64", source: source }).then(function(photo){
+    var b64 = photo && (photo.base64String || photo.base64);
+    if (!b64 && photo && photo.dataUrl) b64 = String(photo.dataUrl).split(",")[1];
+    if (!b64) throw new Error("未取到图片数据");
+    AI_STATE.image = b64; AI_STATE.mode = mode || "solve";
+    aiOpenView();
+    return b64;
+  }).catch(function(e){ toast("取图失败：" + (e && e.message ? e.message : "未知错误")); return null; });
+}
+function aiOpenView(){
+  var v = $("g-ai-view"); if (!v) return;
+  var img = $("g-ai-img"), note = $("g-ai-mode-note"), run = $("g-ai-run"), title = $("g-ai-title"), res = $("g-ai-result");
+  if (img && AI_STATE.image){ img.src = "data:image/jpeg;base64," + AI_STATE.image; img.style.display = ""; }
+  if (note) note.textContent = AI_STATE.mode === "translate" ? "拍照翻译：把图片里的文字译成中文，保留原文对照。" : "拍照解题：AI 会看图分步解答（中文，公式用 LaTeX 渲染）。";
+  if (title) title.textContent = AI_STATE.mode === "translate" ? "拍照翻译" : "AI 解题";
+  if (run) run.textContent = AI_STATE.mode === "translate" ? "开始翻译" : "开始解题";
+  if (res) res.textContent = "点“" + (AI_STATE.mode === "translate" ? "开始翻译" : "开始解题") + "”，AI 会给出结果。";
+  v.style.display = "";
+  window.scrollTo(0, 0);
+}
+function aiCloseView(){ var v = $("g-ai-view"); if (v) v.style.display = "none"; }
+function aiRun(){
+  var res = $("g-ai-result");
+  if (!AI_STATE.image){ if (res) res.textContent = "请先从首页“＋”菜单拍照或选图。"; return; }
+  if (!aiKey()){
+    if (res) res.innerHTML = "还没有填写 API Key。请去“我的 → 设置 → AI 解题”填写 Key 后再试（Key 只保存在本机，不会上传）。";
+    toast("请先在设置里填写 API Key");
+    return;
+  }
+  if (res) res.textContent = "AI 正在看图解题…";
+  aiCall(AI_STATE.image, AI_STATE.mode).then(function(txt){
+    if (res) res.innerHTML = aiRenderMarkdown(txt || "（AI 没有返回内容）");
+  }).catch(function(e){
+    if (res) res.textContent = "解题失败：" + (e && e.message === "NO_KEY" ? "还没有填写 API Key，请去设置里填写。" : (e && e.message ? e.message : "未知错误"));
+  });
+}
+function aiRenderMarkdown(md){
+  /* 轻量 Markdown：标题/加粗/列表/代码块；公式走本地 KaTeX（无 CDN） */
+  var html = esc(md);
+  var blocks = [];
+  html = html.replace(/```([\s\S]*?)```/g, function(m, code){ blocks.push(code); return "\u0000" + (blocks.length - 1) + "\u0000"; });
+  var maths = [];
+  html = html.replace(/\$\$([\s\S]*?)\$\$/g, function(m, tex){ maths.push({ tex: tex, display: true }); return "\u0001" + (maths.length - 1) + "\u0001"; });
+  html = html.replace(/\$([^$\n]+)\$/g, function(m, tex){ maths.push({ tex: tex, display: false }); return "\u0001" + (maths.length - 1) + "\u0001"; });
+  var lines = html.split("\n"), out = "", inList = false;
+  lines.forEach(function(ln){
+    if (/^#{1,3}\s+/.test(ln)){ if (inList){ out += "</ul>"; inList = false; } out += "<h3>" + ln.replace(/^#+\s+/, "") + "</h3>"; }
+    else if (/^[-*]\s+/.test(ln)){ if (!inList){ out += "<ul>"; inList = true; } out += "<li>" + ln.replace(/^[-*]\s+/, "") + "</li>"; }
+    else if (/^\s*$/.test(ln)){ if (inList){ out += "</ul>"; inList = false; } }
+    else { if (inList){ out += "</ul>"; inList = false; } out += "<p>" + ln + "</p>"; }
+  });
+  if (inList) out += "</ul>";
+  out = out.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  out = out.replace(/\u0000(\d+)\u0000/g, function(m, i){ return "<pre><code>" + blocks[+i] + "</code></pre>"; });
+  out = out.replace(/\u0001(\d+)\u0001/g, function(m, i){
+    var t = maths[+i];
+    try { if (window.katex) return window.katex.renderToString(t.tex, { displayMode: t.display, throwOnError: false }); } catch (e) {}
+    return t.display ? "<p>$$" + esc(t.tex) + "$$</p>" : "$" + esc(t.tex) + "$";
+  });
+  return out;
+}
+function renderAICard(){
+  var card = $("g-ai-card"); if (!card) return;
+  var cfg = aiCfg();
+  var hasKey = !!aiKey();
+  card.innerHTML = '<div style="padding:14px 16px">'
+    + '<div class="g-note" style="margin:0 0 8px">渠道</div><div class="g-seg" id="g-ai-channel-seg">'
+    + '<button type="button" data-ai-channel="deepseek" class="' + (cfg.channel === "deepseek" ? "on" : "") + '">DeepSeek</button>'
+    + '<button type="button" data-ai-channel="doubao" class="' + (cfg.channel === "doubao" ? "on" : "") + '">豆包</button></div>'
+    + '<div class="g-note" style="margin:14px 0 8px">API Key（只保存在本机，不会上传）</div>'
+    + '<input class="g-input g-input-ai" id="g-ai-key" type="password" placeholder="粘贴你的 API Key" autocomplete="off" value="' + esc(aiKey()) + '">'
+    + '<div class="g-note" style="margin:14px 0 8px">模型名</div>'
+    + '<input class="g-input g-input-ai" id="g-ai-model" type="text" autocomplete="off" value="' + esc(cfg.model || "") + '">'
+    + '<p class="g-note" style="margin:10px 0 0">' + (hasKey ? "已填写 Key。" : "未填写 Key：拍照解题前请先在这里填写，否则会提示去设置里填 Key。") + '解题走视觉模型（DeepSeek 默认 deepseek-chat；豆包默认 doubao-seed-1-6-vision），图片发往所选渠道。</p></div>';
+  Array.prototype.forEach.call(card.querySelectorAll("[data-ai-channel]"), function(b){
+    b.addEventListener("click", function(){
+      var c = aiCfg(), old = c.channel;
+      c.channel = b.getAttribute("data-ai-channel");
+      if (!c.model || c.model === AI_DEFAULT_MODELS[old]) c.model = AI_DEFAULT_MODELS[c.channel];
+      aiSaveCfg(c); renderAICard(); toast("AI 渠道已切换为 " + (c.channel === "deepseek" ? "DeepSeek" : "豆包"));
+    });
+  });
+  var ki = $("g-ai-key");
+  if (ki) ki.addEventListener("change", function(){ aiSetKey(ki.value.trim()); renderAICard(); toast("API Key 已保存到本机"); });
+  var mi = $("g-ai-model");
+  if (mi) mi.addEventListener("change", function(){ var c = aiCfg(); c.model = mi.value.trim() || AI_DEFAULT_MODELS[c.channel]; aiSaveCfg(c); renderAICard(); });
+}
+
+/* ---------- 下载管理（设置页；v4） ---------- */
+var DL_STATE = { manifest: null, manifestError: false, loading: false, metaById: {} };
+function dlRemoteManifest(){
+  if (DL_STATE.manifest) return Promise.resolve(DL_STATE.manifest);
+  if (DL_STATE.loading) return Promise.resolve(null);
+  DL_STATE.loading = true;
+  return fetch(MANIFEST_URL + "?t=" + Date.now()).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function(m){
+    DL_STATE.manifest = m; DL_STATE.loading = false; return m;
+  }).catch(function(){ DL_STATE.manifestError = true; DL_STATE.loading = false; return null; });
+}
+function dlIndex(){ var v = loadJSON(PACK_INDEX_KEY, []); return Array.isArray(v) ? v : []; }
+function dlSaveIndex(v){ saveJSON(PACK_INDEX_KEY, v); }
+function renderDownloadManager(){
+  var card = $("g-dl-card"); if (!card) return;
+  var idx = dlIndex();
+  var byId = {};
+  idx.forEach(function(p){ byId[p.id] = p; });
+  var h = '<div style="padding:6px 0">';
+  h += '<div class="g-row"><div class="g-ic">📦</div><div class="g-t"><b>向量题库（内置）</b><span>物理 · 119 道 · ' + fmtSize(102829) + (exBuiltinHidden() ? " · 已移除（可恢复）" : " · 已收录") + '</span></div>'
+    + (exBuiltinHidden() ? '<button class="g-btn ghost small" type="button" data-dl-restore-builtin>恢复</button>' : '<button class="g-btn ghost small" type="button" data-dl-remove-builtin>移除</button>') + '</div>';
+  idx.forEach(function(p){
+    h += '<div class="g-row"><div class="g-ic">✅</div><div class="g-t"><b>' + esc(p.title || p.id) + '</b><span>' + esc(p.subject || "") + ' · ' + (p.count || 0) + ' 道 · ' + fmtSize(p.bytes || 0) + ' · 已下载</span></div>'
+      + '<button class="g-btn ghost small" type="button" data-dl-delete="' + esc(p.id) + '" data-dl-title="' + esc(p.title || p.id) + '">删除</button></div>';
+  });
+  var man = DL_STATE.manifest;
+  if (man && Array.isArray(man.downloadable)){
+    DL_STATE.metaById = {};
+    man.downloadable.forEach(function(m){
+      if (!m || !m.id || byId[m.id]) return;
+      if (!m.count) return; /* 空包（如 chitoh，0 道）不上架 */
+      DL_STATE.metaById[m.id] = m;
+      h += '<div class="g-row"><div class="g-ic">⬇️</div><div class="g-t"><b>' + esc(m.title || m.id) + '</b><span>' + esc(m.subject || "") + ' · ' + (m.count || 0) + ' 道 · ' + fmtSize(m.bytes || 0) + '</span></div>'
+        + '<button class="g-btn ghost small" type="button" data-dl-download="' + esc(m.id) + '">下载</button></div>';
+    });
+    if (Array.isArray(man.pdfPacks)){
+      man.pdfPacks.forEach(function(p){
+        h += '<div class="g-row"><div class="g-ic">📄</div><div class="g-t"><b>' + esc(p.title || "套卷 PDF") + '</b><span>套卷 PDF，走阅读器打开（需先在教材页导入讲义 PDF）</span></div></div>';
+      });
+    }
+  } else if (DL_STATE.manifestError){
+    h += '<p class="g-note" style="padding:8px 16px 12px">需要联网查看可下载内容（当前离线或拉取失败）。已下载的包不受影响。</p>';
+  } else {
+    h += '<p class="g-note" style="padding:8px 16px 12px">正在拉取可下载内容…</p>';
+  }
+  h += '<div style="text-align:center;padding:2px 0 10px"><button class="g-btn ghost small" type="button" data-dl-refresh>刷新可下载列表</button></div></div>';
+  card.innerHTML = h;
+  if (!man && !DL_STATE.manifestError){
+    dlRemoteManifest().then(function(m){ if (m) renderDownloadManager(); else renderDownloadManager(); });
+  }
+}
+function dlDownloadPack(meta){
+  if (!meta || !meta.downloadUrl){ toast("该题库没有下载地址"); return Promise.resolve(false); }
+  var fs = capPlugin("Filesystem");
+  if (!fs || !isNative()){ toast("下载需在 App 内使用（需联网）"); return Promise.resolve(false); }
+  toast("正在下载 " + (meta.title || meta.id) + "…");
+  return fetch(meta.downloadUrl).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(function(text){
+    var list = JSON.parse(text);
+    if (!Array.isArray(list)) throw new Error("题库格式不对");
+    var b64 = "";
+    try { b64 = btoa(unescape(encodeURIComponent(text))); } catch (e) { throw new Error("编码失败"); }
+    return fs.writeFile({ path: PACK_DIR + "/" + meta.id + ".json", data: b64, directory: "DOCUMENTS", recursive: true }).then(function(){
+      var idx = dlIndex().filter(function(p){ return p.id !== meta.id; });
+      idx.push({ id: meta.id, title: meta.title || meta.id, subject: meta.subject || "", count: list.length, bytes: meta.bytes || text.length });
+      dlSaveIndex(idx);
+      EX.deletedNote = "";
+      return exReload().then(function(){ renderDownloadManager(); toast("已下载 " + (meta.title || meta.id) + "（" + list.length + " 道），习题里已出现对应分组"); return true; });
+    });
+  }).catch(function(e){ toast("下载失败：" + (e && e.message ? e.message : "未知错误")); return false; });
+}
+function dlDeletePack(id, title){
+  nativeConfirm("删除题库", "确定删除“" + title + "”吗？已下载的题目会从习题里移除，可随时重新下载。").then(function(ok){
+    if (!ok) return;
+    var fs = capPlugin("Filesystem");
+    var done = function(){
+      dlSaveIndex(dlIndex().filter(function(p){ return p.id !== id; }));
+      EX.deletedNote = "“" + title + "”分组已删除，可在设置-下载管理中重新下载。";
+      exReload().then(function(){ renderDownloadManager(); toast("已删除 " + title); });
+    };
+    if (fs && isNative() && fs.deleteFile) fs.deleteFile({ path: PACK_DIR + "/" + id + ".json", directory: "DOCUMENTS" }).catch(function(){}).then(done);
+    else done();
+  });
+}
+function dlRemoveBuiltin(){
+  try { localStorage.setItem(BUILTIN_HIDDEN_KEY, "1"); } catch (e) {}
+  exReload().then(function(){ renderDownloadManager(); toast("已移除内置向量题库，可在同一页恢复"); });
+}
+function dlRestoreBuiltin(){
+  try { localStorage.removeItem(BUILTIN_HIDDEN_KEY); } catch (e) {}
+  exReload().then(function(){ renderDownloadManager(); toast("已恢复内置向量题库"); });
+}
+
 /* ---------- 启动 ---------- */
 function initGlass(){
   applyTheme();
@@ -21039,17 +21748,55 @@ function initGlass(){
   }
   renderHome(); renderHomeQuick();
   renderFavList(); renderNotes(); renderRemindModule(); renderUpdateCard(); renderReadPrefs();
+  renderAICard(); renderDownloadManager(); exLoad();
   renderBooks();
   syncReminders();
   var about = $("g-about-ver");
   if (about) about.textContent = "版本 " + APP_VERSION + " · 构建 " + APP_BUILD + " · 高中理科核心提分复习系统";
   wireEvents();
-  setTimeout(function(){ checkUpdate(false); }, 1500);
+  if (autoUpdateEnabled()) setTimeout(function(){ checkUpdate(false); }, 1500); /* 默认关闭：启动不自动校验、不弹窗 */
   document.addEventListener("visibilitychange", function(){ if (!document.hidden && currentTab === "home") renderHomeQuick(); });
 }
+function closePlusMenu(){ var m = $("g-plus-menu"); if (m) m.classList.remove("open"); }
 function wireEvents(){
   document.addEventListener("click", function(ev){
     var t = ev.target;
+    var plusItem = t.closest ? t.closest("[data-ai-source]") : null;
+    if (plusItem){ closePlusMenu(); aiPickImage(plusItem.getAttribute("data-ai-source"), plusItem.getAttribute("data-ai-mode")); return; }
+    var exGroup = t.closest ? t.closest("[data-ex-group]") : null;
+    if (exGroup){ exOpenGroup(exGroup.getAttribute("data-ex-group")); return; }
+    var exBack = t.closest ? t.closest("[data-ex-back]") : null;
+    if (exBack){ EX.openGroup = null; EX.practiceList = null; exRender(); return; }
+    var exList = t.closest ? t.closest("[data-ex-list]") : null;
+    if (exList){ exOpenList(exList.getAttribute("data-ex-list")); return; }
+    var exFilter = t.closest ? t.closest("[data-ex-filter]") : null;
+    if (exFilter){ EX.filter = exFilter.getAttribute("data-ex-filter"); exRender(); return; }
+    var exOpt = t.closest ? t.closest("[data-ex-opt]") : null;
+    if (exOpt){ exAnswerOpt(exOpt.getAttribute("data-ex-opt"), parseInt(exOpt.getAttribute("data-ex-oi"), 10) || 0); return; }
+    var exSubmit = t.closest ? t.closest("[data-ex-submit]") : null;
+    if (exSubmit){ exSubmitMulti(exSubmit.getAttribute("data-ex-submit")); return; }
+    var exShow = t.closest ? t.closest("[data-ex-show]") : null;
+    if (exShow){ EX.revealed[exShow.getAttribute("data-ex-show")] = true; exRender(); return; }
+    var exMark = t.closest ? t.closest("[data-ex-mark]") : null;
+    if (exMark){ exMarkRecord(exMark.getAttribute("data-ex-mark"), exMark.getAttribute("data-ex-ok") === "1"); exRender(); return; }
+    var exFav = t.closest ? t.closest("[data-ex-fav]") : null;
+    if (exFav){
+      var fid = exFav.getAttribute("data-ex-fav"), fi = EX.favorites.indexOf(fid);
+      if (fi >= 0) EX.favorites.splice(fi, 1); else EX.favorites.push(fid);
+      exSaveState(); exRender(); toast(fi >= 0 ? "已取消收藏" : "已收藏"); return;
+    }
+    var exPdf = t.closest ? t.closest("[data-ex-pdf]") : null;
+    if (exPdf){ toast("套卷 PDF 需先在教材页导入讲义 PDF，导入后在书架阅读器打开"); switchTab("books"); return; }
+    var dlDown = t.closest ? t.closest("[data-dl-download]") : null;
+    if (dlDown){ var meta = DL_STATE.metaById[dlDown.getAttribute("data-dl-download")]; if (meta) dlDownloadPack(meta); return; }
+    var dlDel = t.closest ? t.closest("[data-dl-delete]") : null;
+    if (dlDel){ dlDeletePack(dlDel.getAttribute("data-dl-delete"), dlDel.getAttribute("data-dl-title") || dlDel.getAttribute("data-dl-delete")); return; }
+    var dlRb = t.closest ? t.closest("[data-dl-remove-builtin]") : null;
+    if (dlRb){ dlRemoveBuiltin(); return; }
+    var dlSb = t.closest ? t.closest("[data-dl-restore-builtin]") : null;
+    if (dlSb){ dlRestoreBuiltin(); return; }
+    var dlRef = t.closest ? t.closest("[data-dl-refresh]") : null;
+    if (dlRef){ DL_STATE.manifest = null; DL_STATE.manifestError = false; renderDownloadManager(); return; }
     var tabBtn = t.closest ? t.closest("#g-tabbar button[data-tab]") : null;
     if (tabBtn){ switchTab(tabBtn.getAttribute("data-tab")); return; }
     var subj = t.closest ? t.closest("[data-subj]") : null;
@@ -21166,7 +21913,22 @@ function wireEvents(){
     if (tfClick("checkin")){ setTimeout(function(){ renderHomeQuick(); renderMe(); }, 150); toast("打卡成功"); }
     else toast("今日已打卡");
   });
+  var plusBtn = $("g-plus-btn");
+  if (plusBtn) plusBtn.addEventListener("click", function(ev){
+    ev.stopPropagation();
+    var m = $("g-plus-menu"); if (m) m.classList.toggle("open");
+  });
+  document.addEventListener("click", function(ev){
+    var w = ev.target.closest ? ev.target.closest(".g-plus-wrap") : null;
+    if (!w) closePlusMenu();
+  });
+  var aiClose = $("g-ai-close");
+  if (aiClose) aiClose.addEventListener("click", aiCloseView);
+  var aiRunBtn = $("g-ai-run");
+  if (aiRunBtn) aiRunBtn.addEventListener("click", aiRun);
   $("g-import-btn").addEventListener("click", importBooks);
+  $("g-import-diag-btn").addEventListener("click", showImportDiag);
+  $("g-import-diag-copy").addEventListener("click", copyImportDiag);
   $("g-detail-fav").addEventListener("click", toggleFav);
   $("g-detail-note").addEventListener("click", function(){
     if (!detailModule){ toast("请先打开一个考点"); return; }
@@ -21265,7 +22027,7 @@ function wireEvents(){
   $("g-sheet-cancel").addEventListener("click", closeSheet);
 }
 /* 对外暴露少量调试/测试入口（不影响正常使用） */
-window.__glass = { switchTab:switchTab, openSubject:openSubject, renderTree:renderTree, loadBooks:loadBooks, importBooks:importBooks, openBook:openBook, checkUpdate:checkUpdate, loadFav:loadFav, loadNotes:loadNotes, loadRemind:loadRemind, funState:funState };
+window.__glass = { switchTab:switchTab, openSubject:openSubject, renderTree:renderTree, loadBooks:loadBooks, importBooks:importBooks, importOneFile:importOneFile, showImportDiag:showImportDiag, copyImportDiag:copyImportDiag, loadImportDiags:loadImportDiags, openBook:openBook, checkUpdate:checkUpdate, loadFav:loadFav, loadNotes:loadNotes, loadRemind:loadRemind, funState:funState, exLoad:exLoad, exRender:exRender, exReload:exReload, exGroups:exGroups, aiBuildRequest:aiBuildRequest, aiRenderMarkdown:aiRenderMarkdown, aiPickImage:aiPickImage, aiRun:aiRun, autoUpdateEnabled:autoUpdateEnabled, renderDownloadManager:renderDownloadManager, dlIndex:dlIndex, dlDownloadPack:dlDownloadPack, EX:EX, AI_STATE:AI_STATE };
 initGlass();
 })();
 

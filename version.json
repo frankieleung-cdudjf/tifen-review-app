@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/app-release.apk",
-  "build": 202612080519,
+  "build": 202612081400,
   "ipaUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/tifen-review-unsigned.ipa",
-  "notes": "液态玻璃 4 Tab 重构：首页科目导航、习题占位、教材书架、我的学习中心",
+  "notes": "v4：更新开关（默认关）、首页“+”菜单+AI 解题（DeepSeek/豆包视觉模型）、下载管理、习题模块接线（内置 119 + 按需下载包）、27 道叉乘答案按课标重写",
   "releaseUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/tag/latest",
   "version": "1.0.0"
 }
