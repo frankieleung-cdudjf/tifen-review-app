@@ -1,0 +1,71 @@
+# 发布最新版 Release（latest）并更新 version.json
+#
+# 用途：双端构建（Android APK / iOS IPA）任一完成后触发；等两边产物都齐了，
+# 把它们发布到同一个 `latest` Release，供 App 内“检查更新”下载。
+# version.json 的 build 会被更新为本次发布时间戳，App 对比后提示更新。
+# version.json 的提交带 [skip ci]，不会再次触发构建。
+#
+# 触发：任一构建工作流在 main 分支成功完成；或手动 Run workflow。
+
+name: Publish Release (latest)
+
+on:
+  workflow_run:
+    workflows: ["Build Android (release APK)", "Build iOS (unsigned IPA)"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出工程
+        uses: actions/checkout@v4
+
+      - name: 下载双端最新成功产物
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir -p rel
+          ANDROID_RUN=$(gh run list --workflow "build-android.yml" --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          IOS_RUN=$(gh run list --workflow "build-ios.yml" --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          echo "android run: ${ANDROID_RUN:-none}, ios run: ${IOS_RUN:-none}"
+          if [ -z "$ANDROID_RUN" ] || [ -z "$IOS_RUN" ]; then
+            echo "双端产物尚未齐全，等另一条构建完成后再发布。"
+            exit 0
+          fi
+          gh run download "$ANDROID_RUN" --name android-release-apk --dir rel/android
+          gh run download "$IOS_RUN" --name ios-unsigned-ipa --dir rel/ios
+          ls -lh rel/android rel/ios
+          test -f rel/android/app-release.apk || { echo "缺少 APK，暂不发布"; exit 0; }
+          test -f "rel/ios/提分复习系统-unsigned.ipa" || { echo "缺少 IPA，暂不发布"; exit 0; }
+
+      - name: 发布 latest Release 并更新 version.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          BUILD=$(date -u +%Y%m%d%H%M)
+          echo "发布构建号：$BUILD"
+          gh release delete latest --cleanup-tag -y || true
+          gh release create latest \
+            rel/android/app-release.apk \
+            "rel/ios/提分复习系统-unsigned.ipa" \
+            --title "最新版（构建 $BUILD）" \
+            --notes "提分复习系统最新构建。APK 已签名可直接安装；IPA 未签名，需用 SideStore 自签后安装。"
+          python3 -c "import json; v=json.load(open('version.json')); v['build']=int('$BUILD'); json.dump(v, open('version.json','w'), ensure_ascii=False, indent=2); print(open('version.json').read())"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add version.json
+          git commit -m "更新 version.json 构建号 $BUILD [skip ci]" || echo "version.json 无变化"
+          git push || echo "推送失败（可能无变化）"
