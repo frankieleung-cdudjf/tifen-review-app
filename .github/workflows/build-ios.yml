@@ -34,8 +34,10 @@ jobs:
 
       - name: Xcode 编译未签名 .app
         run: |
+          # Capacitor 9 已弃用 CocoaPods，改用本地 Swift Package（CapApp-SPM），
+          # 不再生成 App.xcworkspace，直接用 App.xcodeproj 编译。
           xcodebuild \
-            -project ios/App/App.xcworkspace \
+            -project ios/App/App.xcodeproj \
             -scheme App \
             -configuration Release \
             -sdk iphoneos \
