@@ -19147,5 +19147,536 @@ uxRefreshAggregates();
 
 </script>
 
+<!-- ===== 提分 App 单机可玩功能（命名空间 tifen-fun-v1）=====
+说明：全部本地实现，不登录、不用后端，只读写 localStorage 键 tifen-fun-v1；
+原有进度键 wuli-tifen-mastered-v1 只读不写；只用原生 JS/CSS，无外部资源。
+插入位置在 body 结束标签之前。 -->
+<style>
+/* ===== 学习中心（我的） ===== */
+#tf-fab{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:9990;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);border:0}
+#tf-fab:active{opacity:.85}
+#tf-panel{position:fixed;inset:0;z-index:9991;background:var(--bg);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#tf-panel.open{display:block}
+.tf-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--nav-bg);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--sep)}
+.tf-head b{font-size:17px}
+.tf-close{width:32px;height:32px;border-radius:50%;background:var(--fill);font-size:16px;color:var(--label)}
+.tf-body{padding:14px 16px calc(28px + env(safe-area-inset-bottom))}
+.tf-sec{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.tf-sec h3{margin:0 0 4px;font-size:16px}
+.tf-sub{color:var(--label2);font-size:13px;margin:0 0 12px}
+.tf-btn{display:inline-block;background:var(--blue);color:#fff;border-radius:10px;padding:9px 16px;font-size:15px;font-weight:600}
+.tf-btn.ghost{background:var(--fill);color:var(--label)}
+.tf-btn.small{padding:6px 12px;font-size:14px}
+.tf-btn:disabled{opacity:.45}
+.tf-chip{display:inline-block;min-width:44px;text-align:center;padding:6px 10px;border-radius:9px;background:var(--fill);font-size:14px;margin-right:8px}
+.tf-chip.on{background:var(--blue);color:#fff}
+.tf-streak{font-size:40px;font-weight:700;line-height:1;color:var(--blue)}
+.tf-streak-lbl{color:var(--label2);font-size:13px;margin-top:4px}
+.tf-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px}
+.tf-cal.wd{color:var(--label3);font-size:12px;padding:4px 0}
+.tf-cal.d{padding:7px 0;border-radius:8px;color:var(--label)}
+.tf-cal.d.today{outline:1.5px solid var(--blue)}
+.tf-cal.d.hit{background:rgba(52,199,89,.16);color:var(--green);font-weight:700}
+.tf-cal.d.dim{color:var(--label3)}
+.tf-cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.tf-cal-nav b{font-size:15px}
+.tf-cal-nav button{color:var(--blue);font-size:15px;padding:4px 10px}
+.tf-ring-wrap{display:flex;align-items:center;gap:18px}
+.tf-ring-txt b{font-size:22px}
+.tf-ring-txt p{margin:2px 0 10px;color:var(--label2);font-size:13px}
+.tf-quiz-q{font-size:15px;line-height:1.6;white-space:pre-wrap}
+.tf-quiz-a{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--tip-bg);font-size:14px;line-height:1.65;white-space:pre-wrap}
+.tf-quiz-a.warn{color:var(--red)}
+.tf-quiz-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.tf-quiz-prog{color:var(--label2);font-size:13px;margin-bottom:8px}
+.tf-weak{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.tf-weak li{padding:9px 2px;border-top:.5px solid var(--sep)}
+.tf-weak li:first-child{border-top:0}
+.tf-ach{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tf-badge{border-radius:12px;background:var(--fill);padding:10px 6px;text-align:center}
+.tf-badge.ic{font-size:22px;line-height:1}
+.tf-badge.nm{font-size:13px;font-weight:600;margin-top:5px}
+.tf-badge.ds{font-size:11px;color:var(--label2);margin-top:2px;line-height:1.35}
+.tf-badge.locked{opacity:.42;filter:grayscale(1)}
+.tf-badge.got{background:rgba(255,149,0,.13)}
+.tf-pomo-time{font-size:44px;font-weight:700;text-align:center;letter-spacing:2px;font-variant-numeric:tabular-nums}
+.tf-pomo-mode{text-align:center;color:var(--label2);font-size:14px;margin:2px 0 12px}
+.tf-pomo-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tf-bars{display:flex;align-items:flex-end;gap:8px;height:110px;padding-top:6px}
+.tf-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.tf-bar{width:100%;max-width:34px;border-radius:6px 6px 0 0;background:var(--blue);min-height:3px}
+.tf-bar-col span{font-size:11px;color:var(--label2)}
+.tf-bar-col b{font-size:11px;color:var(--label)}
+.tf-stats-line{color:var(--label2);font-size:13px;margin:10px 0 0}
+.tf-remind-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tf-remind-row input[type=time]{font:inherit;padding:7px 10px;border:1px solid var(--sep);border-radius:9px;background:var(--card);color:var(--label)}
+.tf-note{font-size:12px;color:var(--label3);margin:10px 0 0;line-height:1.5}
+#tf-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-8px);z-index:9999;background:rgba(26,35,51,.92);color:#fff;font-size:14px;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity.25s,transform.25s;max-width:86%;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#tf-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<script>
+/* ===== 提分 App 单机可玩功能（tifen-fun-v1）=====
+只读原有进度键 wuli-tifen-mastered-v1；全部新增状态存 tifen-fun-v1。
+依赖：全局 DATA（考点数据）；掌握变化通过监听 [data-master] 复选框捕获。
+本地提醒优先用 Capacitor LocalNotifications 插件，不可用时降级为应用内提醒。 */
+(function(){
+"use strict";
+var FUN_KEY = "tifen-fun-v1";
+var MASTER_KEY = "wuli-tifen-mastered-v1";
+var TOTAL_POINTS = 2503;
+
+/* ---------- 工具 ---------- */
+function $(id){ return document.getElementById(id);}
+function esc(s){ return String(s == null? "": s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function nl(s){ return esc(s).replace(/\n/g,"<br>");}
+function pad(n){ return (n < 10? "0": "") + n;}
+function dayStr(d){ d = d || new Date(); return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());}
+function dayOffset(off){ var d = new Date(); d.setDate(d.getDate() + off); return dayStr(d);}
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t;} return a;}
+
+/* ---------- 状态 ---------- */
+function loadFun(){
+try { var o = JSON.parse(localStorage.getItem(FUN_KEY) || "{}"); if (o && typeof o === "object") return o;} catch (e) {}
+return {};
+}
+var S = loadFun();
+S.v = 1;
+S.checkins = S.checkins || {};
+S.dayStart = S.dayStart || {};
+S.focus = S.focus || {};
+S.visits = S.visits || {};
+S.quizTotal = S.quizTotal || 0;
+S.weak = S.weak || [];
+S.ach = S.ach || {};
+S.goal = S.goal || 10;
+S.remind = S.remind || { on:false, time:"20:00"};
+S.pomo = S.pomo || { mode:"focus", remain:1500, running:false, endsAt:0};
+S.remindShownDay = S.remindShownDay || "";
+function save(){ try { localStorage.setItem(FUN_KEY, JSON.stringify(S));} catch (e) {}}
+
+var today = dayStr();
+S.visits[today] = true;
+save();
+
+/* ---------- 原有进度（只读） ---------- */
+function masteredMap(){
+try { var o = JSON.parse(localStorage.getItem(MASTER_KEY) || "{}"); return (o && typeof o === "object")? o: {};} catch (e) { return {};}
+}
+function totalMastered(){ return Object.keys(masteredMap()).length;}
+if (S.dayStart[today] === undefined){ S.dayStart[today] = totalMastered(); save();}
+function todayNew(){ var t = totalMastered() - (S.dayStart[today] || 0); return t > 0? t: 0;}
+function totalFocus(){ var s = 0; for (var k in S.focus) s += (S.focus[k] || 0); return s;}
+
+/* ---------- 考点数据（只读全局 DATA） ---------- */
+var DATA = (typeof window.DATA!== "undefined")? window.DATA: null;
+var modById = {}, allPids = [];
+if (DATA && DATA.modules){
+DATA.modules.forEach(function(m){
+modById[m.id] = m;
+(m.points || []).forEach(function(p, i){
+allPids.push({ pid: m.id + "-" + (i + 1), mid: m.id, modName: m.name, pointName: p.name});
+});
+});
+}
+function lessonOf(pid){ return (DATA && DATA.lessons)? DATA.lessons[pid]: null;}
+function pointLabel(pid){
+for (var i = 0; i < allPids.length; i++) if (allPids[i].pid === pid) return allPids[i].modName + " · " + allPids[i].pointName;
+return pid;
+}
+
+/* ---------- Toast ---------- */
+var toastTimer = null;
+function toast(msg){
+var t = $("tf-toast"); if (!t) return;
+t.textContent = msg; t.classList.add("show");
+if (toastTimer) clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ t.classList.remove("show");}, 2600);
+}
+
+/* ---------- 成就 ---------- */
+var ACH = [
+{ id:"first-checkin", ic:"🎉", name:"初露锋芒", desc:"完成首次打卡"},
+{ id:"streak-3", ic:"🔥", name:"三日不辍", desc:"连续打卡 3 天"},
+{ id:"streak-7", ic:"🌟", name:"一周坚持", desc:"连续打卡 7 天"},
+{ id:"master-100", ic:"📖", name:"百炼成钢", desc:"累计掌握 100 个考点"},
+{ id:"master-500", ic:"📚", name:"五百强基", desc:"累计掌握 500 个考点"},
+{ id:"master-1000", ic:"🏅", name:"千题过手", desc:"累计掌握 1000 个考点"},
+{ id:"master-2000", ic:"👑", name:"两千关山", desc:"累计掌握 2000 个考点"},
+{ id:"master-2503", ic:"💎", name:"全部吃透", desc:"累计掌握全部 2503 个考点"},
+{ id:"first-quiz", ic:"🎯", name:"首战抽测", desc:"完成首次抽测"},
+{ id:"quiz-10", ic:"🏆", name:"抽测达人", desc:"累计抽测 10 次"},
+{ id:"day-20", ic:"⚡", name:"一日二十", desc:"单日掌握 20 个考点"},
+{ id:"focus-10h", ic:"⏳", name:"专注十小时", desc:"累计专注 10 小时"}
+];
+function unlock(id, label){
+if (S.ach[id]) return;
+S.ach[id] = true; save();
+toast("成就解锁：" + label);
+}
+function checkMasterAch(){
+var t = totalMastered();
+if (t >= 100) unlock("master-100", "累计掌握 100 个考点");
+if (t >= 500) unlock("master-500", "累计掌握 500 个考点");
+if (t >= 1000) unlock("master-1000", "累计掌握 1000 个考点");
+if (t >= 2000) unlock("master-2000", "累计掌握 2000 个考点");
+if (t >= TOTAL_POINTS) unlock("master-2503", "累计掌握全部 2503 个考点");
+if (todayNew() >= 20) unlock("day-20", "单日掌握 20 个考点");
+}
+function checkFocusAch(){ if (totalFocus() >= 600) unlock("focus-10h", "累计专注 10 小时");}
+
+/* ---------- 打卡 ---------- */
+function streak(){
+var n = 0, d = new Date();
+if (!S.checkins[dayStr(d)]) d.setDate(d.getDate() - 1);
+while (S.checkins[dayStr(d)]){ n++; d.setDate(d.getDate() - 1);}
+return n;
+}
+function doCheckin(auto){
+if (S.checkins[today]) return false;
+S.checkins[today] = true; save();
+unlock("first-checkin", "完成首次打卡");
+var st = streak();
+if (st >= 3) unlock("streak-3", "连续打卡 3 天");
+if (st >= 7) unlock("streak-7", "连续打卡 7 天");
+if (!auto) toast("今日打卡成功");
+renderCheckin(); renderAch();
+return true;
+}
+
+/* ---------- 监听原有“已掌握”复选框 ---------- */
+document.addEventListener("change", function(ev){
+var cb = ev.target && ev.target.closest? ev.target.closest("[data-master]"): null;
+if (!cb) return;
+setTimeout(function(){
+if (todayNew() >= 1) doCheckin(true);
+checkMasterAch();
+if (panelOpen){ renderCheckin(); renderGoal(); renderAch();}
+}, 0);
+});
+
+/* ---------- 界面骨架 ---------- */
+var panelOpen = false;
+var calOffset = 0; /* 日历月份偏移（0=本月） */
+function buildShell(){
+if ($("tf-fab")) return;
+var fab = document.createElement("button");
+fab.id = "tf-fab"; fab.type = "button"; fab.textContent = "我的";
+fab.addEventListener("click", openPanel);
+document.body.appendChild(fab);
+var panel = document.createElement("div");
+panel.id = "tf-panel";
+panel.innerHTML =
+'<div class="tf-head"><b>我的学习中心</b><button class="tf-close" type="button" data-tf="close" aria-label="关闭">✕</button></div>' +
+'<div class="tf-body">' +
+'<div class="tf-sec" id="tf-sec-checkin"></div>' +
+'<div class="tf-sec" id="tf-sec-goal"></div>' +
+'<div class="tf-sec" id="tf-sec-quiz"></div>' +
+'<div class="tf-sec" id="tf-sec-ach"></div>' +
+'<div class="tf-sec" id="tf-sec-pomo"></div>' +
+'<div class="tf-sec" id="tf-sec-stats"></div>' +
+'<div class="tf-sec" id="tf-sec-remind"></div>' +
+'<p class="tf-note">学习进度与以上记录全部只保存在本机，不登录、不上传。</p>' +
+'</div>';
+document.body.appendChild(panel);
+var toastEl = document.createElement("div");
+toastEl.id = "tf-toast";
+document.body.appendChild(toastEl);
+panel.addEventListener("click", onPanelClick);
+}
+function openPanel(){ panelOpen = true; calOffset = 0; renderPanel(); $("tf-panel").classList.add("open");}
+function closePanel(){ panelOpen = false; $("tf-panel").classList.remove("open");}
+function renderPanel(){
+renderCheckin(); renderGoal(); renderQuiz(); renderAch(); renderPomo(); renderStats(); renderRemind();
+}
+
+/* ---------- 打卡日历 ---------- */
+function renderCheckin(){
+var el = $("tf-sec-checkin"); if (!el) return;
+var base = new Date(); base.setDate(1); base.setMonth(base.getMonth() + calOffset);
+var y = base.getFullYear(), m = base.getMonth();
+var firstWd = new Date(y, m, 1).getDay();
+var daysInMonth = new Date(y, m + 1, 0).getDate();
+var wd = ["日","一","二","三","四","五","六"];
+var h = '<h3>打卡日历</h3><p class="tf-sub">当天掌握 ≥1 个考点即自动打卡，也可以手动打卡。</p>';
+h += '<div style="display:flex;gap:18px;align-items:center;margin-bottom:12px"><div><div class="tf-streak">' + streak() + '</div><div class="tf-streak-lbl">连续打卡（天）</div></div>' +
+'<div><div class="tf-streak" style="color:var(--green)">' + (S.checkins[today]? "已打卡": "未打卡") + '</div><div class="tf-streak-lbl">今日状态 · 已掌握 ' + todayNew() + ' 个考点</div></div></div>';
+h += '<div class="tf-cal-nav"><button type="button" data-tf="cal-prev">‹ 上月</button><b>' + y + "年" + (m + 1) + '月</b><button type="button" data-tf="cal-next">下月 ›</button></div>';
+h += '<div class="tf-cal">';
+wd.forEach(function(w){ h += '<div class="wd">' + w + "</div>";});
+for (var i = 0; i < firstWd; i++) h += '<div class="d dim"></div>';
+for (var d = 1; d <= daysInMonth; d++){
+var ds = y + "-" + pad(m + 1) + "-" + pad(d);
+var cls = "d" + (S.checkins[ds]? " hit": "") + (ds === today? " today": "");
+h += '<div class="' + cls + '">' + d + "</div>";
+}
+h += "</div>";
+h += '<div style="margin-top:12px"><button class="tf-btn" type="button" data-tf="checkin" ' + (S.checkins[today]? "disabled": "") + '>今日打卡</button></div>';
+el.innerHTML = h;
+}
+
+/* ---------- 每日目标进度环 ---------- */
+function renderGoal(){
+var el = $("tf-sec-goal"); if (!el) return;
+var x = todayNew(), g = S.goal || 10;
+var pct = Math.min(1, x / g);
+var C = 2 * Math.PI * 54;
+var off = (C * (1 - pct)).toFixed(1);
+var h = "<h3>今日目标</h3><p class=\"tf-sub\">每天掌握目标个考点，完成后自动打卡。</p>";
+h += '<div class="tf-ring-wrap"><svg width="130" height="130" viewBox="0 0 130 130">' +
+'<circle cx="65" cy="65" r="54" fill="none" stroke="var(--fill)" stroke-width="10"/>' +
+'<circle cx="65" cy="65" r="54" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 65 65)" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off + '"/>' +
+'<text x="65" y="62" text-anchor="middle" font-size="24" font-weight="700" fill="var(--label)">' + x + "/" + g + '</text>' +
+'<text x="65" y="84" text-anchor="middle" font-size="12" fill="var(--label2)">今日已掌握</text></svg>' +
+'<div class="tf-ring-txt"><b>' + Math.round(pct * 100) + '%</b><p>' + (x >= g? "今日目标已达成，继续加油！": ("还差 " + (g - x) + " 个考点达成今日目标")) + "</p>" +
+[5, 10, 20].map(function(v){ return '<button class="tf-chip' + (g === v? " on": "") + '" type="button" data-tf="goal" data-v="' + v + '">' + v + " 个</button>";}).join("") +
+"</div></div>";
+el.innerHTML = h;
+}
+
+/* ---------- 随机抽测 ---------- */
+var quiz = null; /* {list:[{pid,mid,modName,pointName}], idx, shown, good, bad} */
+function startQuiz(){
+if (!allPids.length){ toast("题库暂不可用"); return;}
+var m = masteredMap();
+var un = allPids.filter(function(p){ return!m[p.pid];});
+var dn = allPids.filter(function(p){ return!!m[p.pid];});
+shuffle(un); shuffle(dn);
+var list = un.slice(0, 10);
+if (list.length < 10) list = list.concat(dn.slice(0, 10 - list.length));
+quiz = { list: list, idx: 0, shown: false, good: 0, bad: 0};
+renderQuiz();
+}
+function renderQuiz(){
+var el = $("tf-sec-quiz"); if (!el) return;
+var h = "<h3>随机抽测</h3><p class=\"tf-sub\">每次抽 10 个考点，优先抽未掌握的；答“不会”的会进入待巩固列表。</p>";
+if (!quiz){
+h += '<button class="tf-btn" type="button" data-tf="quiz-start">开始抽测</button>';
+h += '<span style="color:var(--label2);font-size:13px;margin-left:10px">已完成抽测 ' + S.quizTotal + " 次</span>";
+} else if (quiz.idx >= quiz.list.length){
+h += '<p style="font-size:15px">本次抽测完成：会了 ' + quiz.good + " 个，不会 " + quiz.bad + " 个。</p>";
+h += '<div class="tf-quiz-row"><button class="tf-btn" type="button" data-tf="quiz-start">再来一组</button><button class="tf-btn ghost" type="button" data-tf="quiz-exit">返回</button></div>';
+} else {
+var cur = quiz.list[quiz.idx];
+var L = lessonOf(cur.pid);
+h += '<div class="tf-quiz-prog">第 ' + (quiz.idx + 1) + " / " + quiz.list.length + " 题 · 优先未掌握</div>";
+h += '<div class="tf-quiz-q"><b>' + esc(cur.modName) + " · " + esc(cur.pointName) + "</b>";
+if (L){
+h += "<br><br>" + nl(L.conclusion || "");
+if (L.example && L.example.q) h += "<br><br><br>" + nl(L.example.q);
+} else {
+h += "<br><br>（该考点暂无详解）";
+}
+h += "</div>";
+if (quiz.shown && L){
+h += '<div class="tf-quiz-a">';
+if (L.example && L.example.sol) h += nl(L.example.sol.join("\n"));
+if (L.example && L.example.comment) h += "<br>" + nl(L.example.comment);
+if (L.pitfall) h += '<br><span class="warn">' + nl(L.pitfall) + "</span>";
+h += "</div>";
+h += '<div class="tf-quiz-row"><button class="tf-btn" type="button" data-tf="quiz-good">会了</button><button class="tf-btn ghost" type="button" data-tf="quiz-bad">不会，进待巩固</button></div>';
+} else if (quiz.shown){
+h += '<div class="tf-quiz-a">暂无该考点详解，可直接翻书复习。</div>';
+h += '<div class="tf-quiz-row"><button class="tf-btn" type="button" data-tf="quiz-good">会了</button><button class="tf-btn ghost" type="button" data-tf="quiz-bad">不会，进待巩固</button></div>';
+} else {
+h += '<div class="tf-quiz-row"><button class="tf-btn" type="button" data-tf="quiz-show">显示答案</button><button class="tf-btn ghost" type="button" data-tf="quiz-exit">退出抽测</button></div>';
+}
+}
+h += renderWeak();
+el.innerHTML = h;
+}
+function renderWeak(){
+if (!S.weak.length) return '<p class="tf-note">待巩固列表为空。抽测中答“不会”的考点会出现在这里。</p>';
+var h = '<ul class="tf-weak">';
+S.weak.forEach(function(pid){ h += "<li>" + esc(pointLabel(pid)) + "</li>";});
+h += '</ul><div style="margin-top:10px"><button class="tf-btn ghost small" type="button" data-tf="weak-clear">清空待巩固</button></div>';
+return h;
+}
+function quizNext(good){
+if (!quiz) return;
+var cur = quiz.list[quiz.idx];
+if (good){ quiz.good++;}
+else {
+quiz.bad++;
+if (S.weak.indexOf(cur.pid) === -1){ S.weak.push(cur.pid); save();}
+}
+quiz.idx++; quiz.shown = false;
+if (quiz.idx >= quiz.list.length){
+S.quizTotal++; save();
+unlock("first-quiz", "完成首次抽测");
+if (S.quizTotal >= 10) unlock("quiz-10", "累计抽测 10 次");
+}
+renderQuiz();
+}
+
+/* ---------- 成就 ---------- */
+function renderAch(){
+var el = $("tf-sec-ach"); if (!el) return;
+var got = ACH.filter(function(a){ return!!S.ach[a.id];}).length;
+var h = "<h3>成就徽章</h3><p class=\"tf-sub\">已解锁 " + got + " / " + ACH.length + "，解锁时会有提示。</p><div class=\"tf-ach\">";
+ACH.forEach(function(a){
+var g =!!S.ach[a.id];
+h += '<div class="tf-badge' + (g? " got": " locked") + '"><div class="ic">' + a.ic + '</div><div class="nm">' + a.name + '</div><div class="ds">' + (g? "已解锁": a.desc) + "</div></div>";
+});
+h += "</div>";
+el.innerHTML = h;
+}
+
+/* ---------- 番茄钟 ---------- */
+function pomoRemain(){
+if (S.pomo.running) return Math.max(0, Math.round((S.pomo.endsAt - Date.now()) / 1000));
+return S.pomo.remain;
+}
+function pomoFmt(sec){
+sec = Math.max(0, sec);
+return pad(Math.floor(sec / 60)) + ":" + pad(sec % 60);
+}
+function pomoFinish(){
+var wasFocus = S.pomo.mode === "focus";
+S.pomo.running = false;
+if (wasFocus){
+S.focus[today] = (S.focus[today] || 0) + 25;
+S.pomo.mode = "break"; S.pomo.remain = 300;
+toast("专注完成，已累计 25 分钟");
+} else {
+S.pomo.mode = "focus"; S.pomo.remain = 1500;
+toast("休息结束，开始新的专注");
+}
+save(); checkFocusAch();
+renderPomo(); renderStats(); renderAch();
+}
+function pomoTick(){
+if (!S.pomo.running) return;
+var r = pomoRemain();
+var t = $("tf-pomo-time"); if (t) t.textContent = pomoFmt(r);
+if (r <= 0) pomoFinish();
+}
+function renderPomo(){
+var el = $("tf-sec-pomo"); if (!el) return;
+var focusMin = S.focus[today] || 0;
+var h = "<h3>番茄钟</h3><p class=\"tf-sub\">25 分钟专注 + 5 分钟休息，完成后自动计入专注时长（今日已专注 " + focusMin + " 分钟）。</p>";
+h += '<div class="tf-pomo-time" id="tf-pomo-time">' + pomoFmt(pomoRemain()) + "</div>";
+h += '<div class="tf-pomo-mode">' + (S.pomo.mode === "focus"? "专注时间": "休息时间") + (S.pomo.running? " · 进行中": " · 已暂停") + "</div>";
+h += '<div class="tf-pomo-row">';
+if (S.pomo.running) h += '<button class="tf-btn" type="button" data-tf="pomo-pause">暂停</button>';
+else h += '<button class="tf-btn" type="button" data-tf="pomo-start">开始</button>';
+h += '<button class="tf-btn ghost" type="button" data-tf="pomo-reset">重置</button>';
+h += '<button class="tf-btn ghost" type="button" data-tf="pomo-mode">' + (S.pomo.mode === "focus"? "切换到休息": "切换到专注") + "</button></div>";
+el.innerHTML = h;
+}
+
+/* ---------- 本周统计 ---------- */
+function renderStats(){
+var el = $("tf-sec-stats"); if (!el) return;
+var labels = [], vals = [];
+for (var off = -6; off <= 0; off++){
+var ds = dayOffset(off);
+var d = new Date(); d.setDate(d.getDate() + off);
+labels.push((d.getMonth() + 1) + "/" + d.getDate());
+vals.push(S.focus[ds] || 0);
+}
+var max = 0; vals.forEach(function(v){ if (v > max) max = v;});
+if (max < 30) max = 30;
+var h = "<h3>学习时长统计</h3><p class=\"tf-sub\">按天累计的专注分钟（番茄钟完成 25 分钟计一次）。</p><div class=\"tf-bars\">";
+vals.forEach(function(v, i){
+var pct = Math.round((v / max) * 100);
+h += '<div class="tf-bar-col"><b>' + v + '</b><div class="tf-bar" style="height:' + Math.max(3, pct) + '%"></div><span>' + labels[i] + "</span></div>";
+});
+h += "</div>";
+h += '<p class="tf-stats-line">累计专注 ' + totalFocus() + " 分钟（约 " + (totalFocus() / 60).toFixed(1) + " 小时） · 累计打开 " + Object.keys(S.visits).length + " 天 · 累计抽测 " + S.quizTotal + " 次</p>";
+el.innerHTML = h;
+}
+
+/* ---------- 本地提醒 ---------- */
+function capLN(){
+try { return (window.Capacitor && window.Capacitor.Plugins)? window.Capacitor.Plugins.LocalNotifications: null;} catch (e) { return null;}
+}
+function applyReminder(){
+var ln = capLN();
+if (!ln){ S.remindFallback = true; save(); return;}
+S.remindFallback = false;
+if (!S.remind.on){ try { ln.cancel({ notifications: [{ id: 1}]});} catch (e) {} save(); return;}
+var parts = (S.remind.time || "20:00").split(":");
+var hh = parseInt(parts[0], 10) || 20, mm = parseInt(parts[1], 10) || 0;
+try {
+ln.cancel({ notifications: [{ id: 1}]}).catch(function(){});
+ln.requestPermissions().then(function(){
+return ln.schedule({ notifications: [{ id: 1, title: "提分复习系统", body: "今天的学习目标完成了吗？来打卡复习吧", schedule: { on: { hour: hh, minute: mm}, repeats: true, allowWhileIdle: true}}]});
+}).catch(function(){ S.remindFallback = true; save();});
+} catch (e) { S.remindFallback = true; save();}
+}
+function renderRemind(){
+var el = $("tf-sec-remind"); if (!el) return;
+var ln = capLN();
+var h = "<h3>每日学习提醒</h3><p class=\"tf-sub\">到点提醒你回来复习打卡。</p>";
+h += '<div class="tf-remind-row"><button class="tf-btn' + (S.remind.on? "": " ghost") + '" type="button" data-tf="remind-toggle">' + (S.remind.on? "提醒已开启": "提醒已关闭") + "</button>" +
+'<input type="time" id="tf-remind-time" value="' + esc(S.remind.time || "20:00") + '" data-tf-time>' +
+'<button class="tf-btn ghost small" type="button" data-tf="remind-save">保存时间</button></div>';
+if (ln) h += '<p class="tf-note">已接入系统通知（App 在后台也能收到）。</p>';
+else h += '<p class="tf-note">当前环境不支持系统通知（例如在浏览器里打开本页），已降级为应用内提醒：到点打开 App 时会弹出提示。</p>';
+el.innerHTML = h;
+}
+function maybeFallbackRemind(){
+if (!S.remind.on || capLN()) return;
+if (S.remindShownDay === today) return;
+var parts = (S.remind.time || "20:00").split(":");
+var now = new Date();
+if (now.getHours() * 60 + now.getMinutes() < (parseInt(parts[0], 10) || 20) * 60 + (parseInt(parts[1], 10) || 0)) return;
+if (todayNew() >= 1) return;
+S.remindShownDay = today; save();
+setTimeout(function(){ toast("学习提醒：今天还没掌握新考点，抽空复习一下吧");}, 1200);
+}
+
+/* ---------- 面板事件 ---------- */
+function onPanelClick(ev){
+var t = ev.target && ev.target.closest? ev.target.closest("[data-tf]"): null;
+if (!t) return;
+var act = t.getAttribute("data-tf");
+if (act === "close"){ closePanel();}
+else if (act === "checkin"){ doCheckin(false);}
+else if (act === "cal-prev"){ calOffset--; renderCheckin();}
+else if (act === "cal-next"){ calOffset++; renderCheckin();}
+else if (act === "goal"){ S.goal = parseInt(t.getAttribute("data-v"), 10) || 10; save(); renderGoal();}
+else if (act === "quiz-start"){ startQuiz();}
+else if (act === "quiz-show"){ if (quiz){ quiz.shown = true; renderQuiz();}}
+else if (act === "quiz-good"){ quizNext(true);}
+else if (act === "quiz-bad"){ quizNext(false);}
+else if (act === "quiz-exit"){ quiz = null; renderQuiz();}
+else if (act === "weak-clear"){ S.weak = []; save(); renderQuiz(); toast("待巩固列表已清空");}
+else if (act === "pomo-start"){
+if (!S.pomo.running){ S.pomo.running = true; S.pomo.endsAt = Date.now() + S.pomo.remain * 1000; save(); renderPomo();}
+}
+else if (act === "pomo-pause"){
+if (S.pomo.running){ S.pomo.remain = pomoRemain(); S.pomo.running = false; save(); renderPomo();}
+}
+else if (act === "pomo-reset"){
+S.pomo.running = false; S.pomo.remain = (S.pomo.mode === "focus")? 1500: 300; save(); renderPomo();
+}
+else if (act === "pomo-mode"){
+S.pomo.running = false;
+S.pomo.mode = (S.pomo.mode === "focus")? "break": "focus";
+S.pomo.remain = (S.pomo.mode === "focus")? 1500: 300;
+save(); renderPomo();
+}
+else if (act === "remind-toggle"){
+S.remind.on =!S.remind.on; save(); applyReminder(); renderRemind();
+toast(S.remind.on? ("每日提醒已开启（" + S.remind.time + "）"): "每日提醒已关闭");
+}
+else if (act === "remind-save"){
+var inp = $("tf-remind-time");
+if (inp && inp.value){ S.remind.time = inp.value; save(); applyReminder(); renderRemind(); toast("提醒时间已保存为 " + inp.value);}
+}
+}
+
+/* ---------- 启动 ---------- */
+buildShell();
+if (S.pomo.running && S.pomo.endsAt && Date.now() >= S.pomo.endsAt){ pomoFinish();}
+setInterval(pomoTick, 1000);
+applyReminder();
+maybeFallbackRemind();
+if (todayNew() >= 1) doCheckin(true);
+checkMasterAch();
+})();
+</script>
+
 </body>
 </html>
