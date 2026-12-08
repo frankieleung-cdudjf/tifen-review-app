@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/app-release.apk",
-  "build": 202612081936,
+  "build": 202612081952,
   "ipaUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/tifen-review-unsigned.ipa",
-  "notes": "v6：底部 Tab 改为 mini 悬浮胶囊（修安全区重复计算与操作表残留白线）、AI 解题页安全区重排（返回键可点、图片区适配）",
+  "notes": "v6：底部 Tab 改为 mini 悬浮胶囊（修安全区重复计算与操作表残留白线）、AI 解题页安全区重排（返回键可点、图片区适配）；物理必修三向量题库 849 套 6792 道上线（第十二章补图 82 道、修题干拼接毛病 43 道）",
   "releaseUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/tag/latest",
   "version": "1.0.0"
 }
