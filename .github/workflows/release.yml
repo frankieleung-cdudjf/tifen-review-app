@@ -2,7 +2,10 @@
 #
 # 用途：双端构建（Android APK / iOS IPA）任一完成后触发；等两边产物都齐了，
 # 把它们发布到同一个 `latest` Release，供 App 内“检查更新”下载。
-# version.json 的 build 会被更新为本次发布时间戳，App 对比后提示更新。
+# version.json 的 build 必须与 www/index.html 里的 APP_BUILD 完全一致
+# （发布时取 APP_BUILD 写入 version.json），否则 App 内“云端构建 > 本地构建”
+# 会让已是最新版的用户每次启动都被反复提示更新。2026-12-08 教训：发布工作流
+# 曾用发布时间戳写 version.json，导致弹窗复发。
 # version.json 的提交带 [skip ci]，不会再次触发构建。
 #
 # 触发：任一构建工作流在 main 分支成功完成；或手动 Run workflow。
@@ -77,8 +80,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          BUILD=$(date -u +%Y%m%d%H%M)
-          echo "发布构建号：$BUILD"
+          # 构建号取 APP_BUILD（与 App 内置一致），不用发布时间戳，否则已是最新版
+          # 的用户仍会被提示更新（2026-12-08 弹窗复发真因）。
+          BUILD=$(grep -o 'var APP_BUILD = [0-9]*' www/index.html | grep -o '[0-9]*')
+          echo "发布构建号（= APP_BUILD）：$BUILD"
           gh release delete latest --cleanup-tag -y || true
           gh release create latest \
             rel/android/app-release.apk \
