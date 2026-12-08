@@ -1,0 +1,845 @@
+{
+ "chapter": "cross",
+ "pack": "packages/phys-bx3-cross.json",
+ "gen": "packages/gen_phys_bx3_cross.py",
+ "verify": "packages/verify_phys-bx3-cross.py",
+ "total": 144,
+ "to_replace_count": 46,
+ "replacements": [
+  {
+   "qid": "PHY-BX3-281-A-03",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：伏伏法",
+   "set": "PHY-BX3-281-A",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_halfbias",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "用半偏法测电流表内阻时，先调电阻箱 $R_1$ 使电流表满偏，再调电阻箱 $R_2=500\\ \\Omega$ 使电流表半偏，则电流表内阻的测量值约为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-283-C-02",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_halfbias",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "用半偏法测电流表内阻时，先调电阻箱 $R_1$ 使电流表满偏，再调电阻箱 $R_2=500\\ \\Omega$ 使电流表半偏，则电流表内阻的测量值约为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-281-B-01",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：伏伏法",
+   "set": "PHY-BX3-281-B",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_substitute",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "用替代法测电阻时，先把待测电阻接入电路记下电流表示数，再用电阻箱替代待测电阻，调节电阻箱至电流表示数相同，此时电阻箱示数为 $50\\ \\Omega$，则待测电阻的阻值为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-283-C-03",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-C",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_substitute",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "用替代法测电阻时，先把待测电阻接入电路记下电流表示数，再用电阻箱替代待测电阻，调节电阻箱至电流表示数相同，此时电阻箱示数为 $50\\ \\Omega$，则待测电阻的阻值为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-282-A-04",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：利用多用电表欧姆挡粗测与伏安法精测的组合流程",
+   "set": "PHY-BX3-282-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_halfbias",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "关于半偏法测电表内阻，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-280-B-05",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：安安法",
+   "set": "PHY-BX3-280-B",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_halfbias",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "用半偏法测电流表内阻时，先调电阻箱 $R_1$ 使电流表满偏，再调电阻箱 $R_2=500\\ \\Omega$ 使电流表半偏，则电流表内阻的测量值约为 ____$\\ \\Omega$。"
+  },
+  {
+   "qid": "PHY-BX3-283-B-05",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-B",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_halfbias",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "用半偏法测电流表内阻时，先调电阻箱 $R_1$ 使电流表满偏，再调电阻箱 $R_2=500\\ \\Omega$ 使电流表半偏，则电流表内阻的测量值约为 ____$\\ \\Omega$。"
+  },
+  {
+   "qid": "PHY-BX3-280-B-06",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：安安法",
+   "set": "PHY-BX3-280-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_substitute",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "用替代法测电阻时，电阻箱替代待测电阻后调节至电流表示数相同，此时电阻箱示数为 $20\\ \\Omega$，则待测电阻的阻值为 ____$\\ \\Omega$。"
+  },
+  {
+   "qid": "PHY-BX3-282-C-06",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：利用多用电表欧姆挡粗测与伏安法精测的组合流程",
+   "set": "PHY-BX3-282-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_substitute",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "用替代法测电阻时，电阻箱替代待测电阻后调节至电流表示数相同，此时电阻箱示数为 $20\\ \\Omega$，则待测电阻的阻值为 ____$\\ \\Omega$。"
+  },
+  {
+   "qid": "PHY-BX3-280-B-07",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：安安法",
+   "set": "PHY-BX3-280-B",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_halfbias",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "用半偏法测电流表内阻：先调电阻箱 $R_1$ 使电流表满偏，再保持 $R_1$ 不变，调电阻箱 $R_2=500\\ \\Omega$ 使电流表半偏。求：（1）电流表内阻的测量值；（2）测量值与真实值相比是偏大还是偏小？简述理由。"
+  },
+  {
+   "qid": "PHY-BX3-282-C-07",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：利用多用电表欧姆挡粗测与伏安法精测的组合流程",
+   "set": "PHY-BX3-282-C",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_halfbias",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "用半偏法测电流表内阻：先调电阻箱 $R_1$ 使电流表满偏，再保持 $R_1$ 不变，调电阻箱 $R_2=500\\ \\Omega$ 使电流表半偏。求：（1）电流表内阻的测量值；（2）测量值与真实值相比是偏大还是偏小？简述理由。"
+  },
+  {
+   "qid": "PHY-BX3-279-C-08",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：替代法测电阻",
+   "set": "PHY-BX3-279-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_substitute",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "用替代法测一未知电阻：先把待测电阻接入电路，记下电流表示数 $I_0$；再用电阻箱替代待测电阻，调节电阻箱至电流表示数仍为 $I_0$，此时电阻箱示数为 $100\\ \\Omega$。求：（1）待测电阻的阻值；（2）说明替代法测量准确度较高的原因。"
+  },
+  {
+   "qid": "PHY-BX3-280-B-08",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：安安法",
+   "set": "PHY-BX3-280-B",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_substitute",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "用替代法测一未知电阻：先把待测电阻接入电路，记下电流表示数 $I_0$；再用电阻箱替代待测电阻，调节电阻箱至电流表示数仍为 $I_0$，此时电阻箱示数为 $100\\ \\Omega$。求：（1）待测电阻的阻值；（2）说明替代法测量准确度较高的原因。"
+  },
+  {
+   "qid": "PHY-BX3-279-A-03",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：替代法测电阻",
+   "set": "PHY-BX3-279-A",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_method_choice",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "用伏安法测电阻时，若待测电阻远大于电压表内阻、远小于电流表内阻，应选用（ ）"
+  },
+  {
+   "qid": "PHY-BX3-281-C-02",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：伏伏法",
+   "set": "PHY-BX3-281-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_method_choice",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "用伏安法测电阻时，若待测电阻远大于电压表内阻、远小于电流表内阻，应选用（ ）"
+  },
+  {
+   "qid": "PHY-BX3-282-B-02",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：利用多用电表欧姆挡粗测与伏安法精测的组合流程",
+   "set": "PHY-BX3-282-B",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_method_choice",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "用伏安法测电阻时，若待测电阻远大于电压表内阻、远小于电流表内阻，应选用（ ）"
+  },
+  {
+   "qid": "PHY-BX3-283-A-02",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_method_choice",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "用伏安法测电阻时，若待测电阻远大于电压表内阻、远小于电流表内阻，应选用（ ）"
+  },
+  {
+   "qid": "PHY-BX3-282-B-04",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：利用多用电表欧姆挡粗测与伏安法精测的组合流程",
+   "set": "PHY-BX3-282-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_substitute",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于替代法测电阻的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-282-A-07",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：利用多用电表欧姆挡粗测与伏安法精测的组合流程",
+   "set": "PHY-BX3-282-A",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_anan",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "用安安法测电阻：已知内阻的电流表 A₂（内阻 $5\\ \\Omega$）与待测电阻 $R_x$ 并联，电流表 A₁ 测干路电流。测得 A₂ 示数为 $0.4\\ \\mathrm{A}$，A₁ 示数为 $0.6\\ \\mathrm{A}$。求：（1）$R_x$ 两端的电压；（2）通过 $R_x$ 的电流；（3）$R_x$ 的阻值。"
+  },
+  {
+   "qid": "PHY-BX3-279-B-02",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：替代法测电阻",
+   "set": "PHY-BX3-279-B",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_ohm_zero",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "用多用电表欧姆挡测电阻前，应进行的操作是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-280-A-02",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：安安法",
+   "set": "PHY-BX3-280-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_ohm_zero",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "用多用电表欧姆挡测电阻前，应进行的操作是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-282-C-01",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：利用多用电表欧姆挡粗测与伏安法精测的组合流程",
+   "set": "PHY-BX3-282-C",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_ohm_zero",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "用多用电表欧姆挡测电阻前，应进行的操作是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-283-B-01",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-B",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_ohm_zero",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "用多用电表欧姆挡测电阻前，应进行的操作是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-282-C-02",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：利用多用电表欧姆挡粗测与伏安法精测的组合流程",
+   "set": "PHY-BX3-282-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_va_precision",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "关于“多用电表粗测 + 伏安法精测”的组合流程，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-282-C-04",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：利用多用电表欧姆挡粗测与伏安法精测的组合流程",
+   "set": "PHY-BX3-282-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_anan_fufu",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "关于安安法与伏伏法，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-283-A-05",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-A",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_multi_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "用多用电表欧姆挡（倍率为 $\\times1$）粗测一电阻，指针指在表盘刻度 $24$ 处，则该电阻的阻值约为 ____$\\ \\Omega$。"
+  },
+  {
+   "qid": "PHY-BX3-281-C-01",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：伏伏法",
+   "set": "PHY-BX3-281-C",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_multi_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "用多用电表欧姆挡（倍率为 $\\times10$）粗测一电阻，指针指在表盘刻度 $48$ 处，则该电阻的阻值约为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-283-A-04",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_substitute",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于替代法测电阻，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-283-B-02",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-B",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_va_precision",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于“多用电表粗测 + 伏安法精测”的组合流程的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-283-B-04",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_anan_fufu",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于安安法与伏伏法的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-281-C-05",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：伏伏法",
+   "set": "PHY-BX3-281-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_multi_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "用多用电表欧姆挡（倍率为 $\\times10$）粗测一电阻，指针指在表盘刻度 $12$ 处，则该电阻的阻值约为 ____$\\ \\Omega$。"
+  },
+  {
+   "qid": "PHY-BX3-280-A-06",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：安安法",
+   "set": "PHY-BX3-280-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_anan_u",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "安安法中，已知内阻的电流表 A₂（内阻 $20\\ \\Omega$）示数为 $0.2\\ \\mathrm{A}$，则它两端的电压为 ____$\\ \\mathrm{V}$。"
+  },
+  {
+   "qid": "PHY-BX3-280-B-01",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：安安法",
+   "set": "PHY-BX3-280-B",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_compare",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "下列方法中不需要已知电表内阻的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-281-A-01",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：伏伏法",
+   "set": "PHY-BX3-281-A",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_compare",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "下列方法中不需要已知电表内阻的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-280-B-03",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：安安法",
+   "set": "PHY-BX3-280-B",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_halfbias",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "用半偏法测电流表内阻时，先调电阻箱 $R_1$ 使电流表满偏，再调电阻箱 $R_2=50\\ \\Omega$ 使电流表半偏，则电流表内阻的测量值约为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-283-C-04",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_multi_va",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "关于多用电表粗测与伏安法精测的组合流程，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-283-B-06",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_substitute",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "用替代法测电阻时，电阻箱替代待测电阻后调节至电流表示数相同，此时电阻箱示数为 $100\\ \\Omega$，则待测电阻的阻值为 ____$\\ \\Omega$。"
+  },
+  {
+   "qid": "PHY-BX3-281-C-08",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：伏伏法",
+   "set": "PHY-BX3-281-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_method_choice",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "实验室只有电流表（无电压表），其中一电流表内阻已知为 $5\\ \\Omega$。现要测一未知电阻 $R_x$，设计实验并求解：若已知内阻电流表示数为 $0.4\\ \\mathrm{A}$、干路电流表示数为 $0.7\\ \\mathrm{A}$，求：（1）应选用什么方法？（2）$R_x$ 的阻值。"
+  },
+  {
+   "qid": "PHY-BX3-283-C-01",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-C",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_anan2",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "安安法中，已知内阻的电流表 A₂（内阻 $10\\ \\Omega$）示数为 $0.5\\ \\mathrm{A}$，则它两端的电压为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-281-B-07",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：伏伏法",
+   "set": "PHY-BX3-281-B",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_anan",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "用安安法测电阻：已知内阻的电流表 A₂（内阻 $20\\ \\Omega$）与待测电阻 $R_x$ 并联，电流表 A₁ 测干路电流。测得 A₂ 示数为 $0.5\\ \\mathrm{A}$，A₁ 示数为 $1\\ \\mathrm{A}$。求：（1）$R_x$ 两端的电压；（2）通过 $R_x$ 的电流；（3）$R_x$ 的阻值。"
+  },
+  {
+   "qid": "PHY-BX3-283-B-07",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-B",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_halfbias",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "用半偏法测电流表内阻：先调电阻箱 $R_1$ 使电流表满偏，再保持 $R_1$ 不变，调电阻箱 $R_2=50\\ \\Omega$ 使电流表半偏。求：（1）电流表内阻的测量值；（2）测量值与真实值相比是偏大还是偏小？简述理由。"
+  },
+  {
+   "qid": "PHY-BX3-283-C-05",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_anan",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "用安安法测电阻：已知内阻的电流表 A₂（内阻 $20\\ \\Omega$）与待测电阻 $R_x$ 并联，电流表 A₁ 测干路电流。测得 A₂ 示数为 $0.4\\ \\mathrm{A}$，A₁ 示数为 $0.6\\ \\mathrm{A}$，则 $R_x$ 为 ____$\\ \\Omega$。"
+  },
+  {
+   "qid": "PHY-BX3-283-A-06",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_anan_u",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "安安法中，已知内阻的电流表 A₂（内阻 $10\\ \\Omega$）示数为 $0.5\\ \\mathrm{A}$，则它两端的电压为 ____$\\ \\mathrm{V}$。"
+  },
+  {
+   "qid": "PHY-BX3-283-A-07",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-A",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_combo",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "测一未知电阻：先用多用电表欧姆挡（倍率为 $\\times10$）粗测，指针指在表盘刻度 $24$ 处；再用伏安法精测，测得待测电阻两端电压为 $3\\ \\mathrm{V}$，通过的电流为 $0.3\\ \\mathrm{A}$。求：（1）欧姆挡粗测值；（2）伏安法精测值；（3）说明粗测值与精测值不一致时应以哪个为准。"
+  },
+  {
+   "qid": "PHY-BX3-283-A-08",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_method_choice",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": false,
+   "old_stem": "实验室只有电流表（无电压表），其中一电流表内阻已知为 $20\\ \\Omega$。现要测一未知电阻 $R_x$，设计实验并求解：若已知内阻电流表示数为 $0.4\\ \\mathrm{A}$、干路电流表示数为 $0.6\\ \\mathrm{A}$，求：（1）应选用什么方法？（2）$R_x$ 的阻值。"
+  },
+  {
+   "qid": "PHY-BX3-283-B-08",
+   "checkpoint": "高中物理必修第三册 · 跨章方法群 · 考点：电阻测量方法的选择与比较类问题",
+   "set": "PHY-BX3-283-B",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_substitute",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "用替代法测一未知电阻：先把待测电阻接入电路，记下电流表示数 $I_0$；再用电阻箱替代待测电阻，调节电阻箱至电流表示数仍为 $I_0$，此时电阻箱示数为 $200\\ \\Omega$。求：（1）待测电阻的阻值；（2）说明替代法测量准确度较高的原因。"
+  }
+ ],
+ "template_stats": {
+  "sc_halfbias": {
+   "occurrences": 5,
+   "distinct_stems": 2,
+   "to_replace": 3,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "sc_substitute": {
+   "occurrences": 5,
+   "distinct_stems": 3,
+   "to_replace": 2,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "sc_anan": {
+   "occurrences": 4,
+   "distinct_stems": 4,
+   "to_replace": 0,
+   "is_concept": false,
+   "has_figure": true
+  },
+  "mc_halfbias": {
+   "occurrences": 4,
+   "distinct_stems": 3,
+   "to_replace": 1,
+   "is_concept": true,
+   "has_figure": false
+  },
+  "f_halfbias": {
+   "occurrences": 6,
+   "distinct_stems": 4,
+   "to_replace": 2,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "f_substitute": {
+   "occurrences": 6,
+   "distinct_stems": 3,
+   "to_replace": 3,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "p_halfbias": {
+   "occurrences": 6,
+   "distinct_stems": 3,
+   "to_replace": 3,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "p_substitute": {
+   "occurrences": 6,
+   "distinct_stems": 3,
+   "to_replace": 3,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "sc_fufu": {
+   "occurrences": 5,
+   "distinct_stems": 5,
+   "to_replace": 0,
+   "is_concept": false,
+   "has_figure": true
+  },
+  "sc_multi_read": {
+   "occurrences": 5,
+   "distinct_stems": 4,
+   "to_replace": 1,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "sc_method_choice": {
+   "occurrences": 5,
+   "distinct_stems": 1,
+   "to_replace": 4,
+   "is_concept": true,
+   "has_figure": false
+  },
+  "mc_substitute": {
+   "occurrences": 5,
+   "distinct_stems": 3,
+   "to_replace": 2,
+   "is_concept": true,
+   "has_figure": false
+  },
+  "f_anan": {
+   "occurrences": 6,
+   "distinct_stems": 5,
+   "to_replace": 1,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "f_fufu": {
+   "occurrences": 6,
+   "distinct_stems": 6,
+   "to_replace": 0,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "p_anan": {
+   "occurrences": 6,
+   "distinct_stems": 4,
+   "to_replace": 2,
+   "is_concept": false,
+   "has_figure": true
+  },
+  "p_fufu": {
+   "occurrences": 6,
+   "distinct_stems": 6,
+   "to_replace": 0,
+   "is_concept": false,
+   "has_figure": true
+  },
+  "sc_halfbias_err": {
+   "occurrences": 6,
+   "distinct_stems": 6,
+   "to_replace": 0,
+   "is_concept": true,
+   "has_figure": false
+  },
+  "sc_ohm_zero": {
+   "occurrences": 5,
+   "distinct_stems": 1,
+   "to_replace": 4,
+   "is_concept": true,
+   "has_figure": false
+  },
+  "sc_va_precision": {
+   "occurrences": 5,
+   "distinct_stems": 3,
+   "to_replace": 2,
+   "is_concept": true,
+   "has_figure": false
+  },
+  "mc_anan_fufu": {
+   "occurrences": 5,
+   "distinct_stems": 3,
+   "to_replace": 2,
+   "is_concept": true,
+   "has_figure": false
+  },
+  "f_multi_read": {
+   "occurrences": 6,
+   "distinct_stems": 4,
+   "to_replace": 2,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "f_anan_u": {
+   "occurrences": 6,
+   "distinct_stems": 4,
+   "to_replace": 2,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "p_combo": {
+   "occurrences": 6,
+   "distinct_stems": 5,
+   "to_replace": 1,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "p_method_choice": {
+   "occurrences": 6,
+   "distinct_stems": 4,
+   "to_replace": 2,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "sc_compare": {
+   "occurrences": 5,
+   "distinct_stems": 3,
+   "to_replace": 2,
+   "is_concept": true,
+   "has_figure": false
+  },
+  "sc_anan2": {
+   "occurrences": 4,
+   "distinct_stems": 3,
+   "to_replace": 1,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "mc_multi_va": {
+   "occurrences": 4,
+   "distinct_stems": 3,
+   "to_replace": 1,
+   "is_concept": true,
+   "has_figure": false
+  }
+ }
+}

@@ -576,7 +576,7 @@ def p_three_charges(rng, cp, v):
                f"由 $k\\dfrac{{QQ_2}}{{(r/2)^2}}=k\\dfrac{{Q^2}}{{r^2}}$，得 $Q_2=\\dfrac{{Q}}{{4}}={fmt(Q2*1e6)}\\mu\\mathrm{{C}}$。"
                f"同理可验算右端与中间电荷也平衡。"
                f"【得分点】由受力方向定电性（2 分）；对端电荷列平衡方程（3 分）；$Q_2=Q/4$（2 分）。【易错点】只对中间电荷列方程得不出电荷量；把 $r/2$ 写成 $r$。")
-    return stem, ans, ana, None, svg_two_charges("+", "+"), {"kind": "formula", "formula": "quotient",
+    return stem, ans, ana, None, svg_two_charges("+", "+") if v % 2 == 0 else svg_two_charges("+", "-"), {"kind": "formula", "formula": "quotient",
         "params": {"a": Q, "b": 4}, "expect": Q2, "token": fmt(Q2 * 1e6)}, ("较难", "中档")
 
 

@@ -212,10 +212,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 8000000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.0375,
+  "token": "0.037"
  },
  "PHY-BX3-240-A-02": {
   "kind": "fixed",
@@ -233,10 +233,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 420000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 2.7846e-19,
+  "token": "2.78\\times 10^{-19}"
  },
  "PHY-BX3-240-A-06": {
   "kind": "formula",
@@ -260,12 +260,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.2,
+   "B": 4,
+   "S": 0.25,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 1.0,
+  "token": "1\\times 10^{0}"
  },
  "PHY-BX3-240-B-01": {
   "kind": "fixed",
@@ -298,12 +298,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.2,
+   "B": 1.5,
+   "S": 0.06,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.09,
+  "token": "9\\times 10^{-2}"
  },
  "PHY-BX3-240-B-07": {
   "kind": "formula",
@@ -459,10 +459,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 260000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 1.1538461538461537,
+  "token": "1.154"
  },
  "PHY-BX3-241-B-01": {
   "kind": "formula",
@@ -569,10 +569,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 2000000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.15,
+  "token": "0.15"
  },
  "PHY-BX3-241-C-04": {
   "kind": "fixed",
@@ -582,28 +582,28 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 800000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 5.304e-19,
+  "token": "5.3\\times 10^{-19}"
  },
  "PHY-BX3-241-C-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 120000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-241-C-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 260000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 1.7238e-19,
+  "token": "1.72\\times 10^{-19}"
  },
  "PHY-BX3-241-C-08": {
   "kind": "formula",
@@ -712,19 +712,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 450000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 2.9835e-19,
+  "token": "2.98\\times 10^{-19}"
  },
  "PHY-BX3-242-B-03": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 50000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-242-B-04": {
   "kind": "fixed",
@@ -743,10 +743,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 240000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 1.25,
+  "token": "1.25"
  },
  "PHY-BX3-242-B-07": {
   "kind": "formula",
@@ -821,10 +821,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 5000000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.06,
+  "token": "0.06"
  },
  "PHY-BX3-243-A-01": {
   "kind": "formula",
@@ -841,10 +841,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 130000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 8.619e-20,
+  "token": "8.62\\times 10^{-20}"
  },
  "PHY-BX3-243-A-03": {
   "kind": "formula",
@@ -863,10 +863,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 1500000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 9.945e-19,
+  "token": "9.95\\times 10^{-19}"
  },
  "PHY-BX3-243-A-06": {
   "kind": "formula",
@@ -881,21 +881,21 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 600000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 3.978e-19,
+  "token": "3.98\\times 10^{-19}"
  },
  "PHY-BX3-243-A-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.05,
+   "B": 8,
+   "S": 0.15,
    "cos": 1
   },
-  "expect": 0.025,
-  "token": "2.5\\times 10^{-2}"
+  "expect": 1.2,
+  "token": "1.2\\times 10^{0}"
  },
  "PHY-BX3-243-B-01": {
   "kind": "fixed",
@@ -950,10 +950,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 350000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.8571428571428571,
+  "token": "0.857"
  },
  "PHY-BX3-243-C-01": {
   "kind": "fixed",
@@ -1053,12 +1053,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.2,
+   "B": 4,
+   "S": 0.6,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 2.4,
+  "token": "2.4\\times 10^{0}"
  },
  "PHY-BX3-244-A-07": {
   "kind": "formula",
@@ -1075,10 +1075,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 750000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.4,
+  "token": "0.4"
  },
  "PHY-BX3-244-B-01": {
   "kind": "fixed",
@@ -1188,10 +1188,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 900000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 5.967e-19,
+  "token": "5.97\\times 10^{-19}"
  },
  "PHY-BX3-244-C-06": {
   "kind": "formula",
@@ -1206,21 +1206,21 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 1600000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 1.0608e-18,
+  "token": "1.06\\times 10^{-18}"
  },
  "PHY-BX3-244-C-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.2,
+   "B": 2.5,
+   "S": 0.5,
    "cos": 1
   },
-  "expect": 0.4,
-  "token": "4\\times 10^{-1}"
+  "expect": 1.25,
+  "token": "1.25\\times 10^{0}"
  },
  "PHY-BX3-245-A-01": {
   "kind": "fixed",
@@ -1293,12 +1293,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.05,
+   "B": 5,
+   "S": 0.2,
    "cos": 1
   },
-  "expect": 0.025,
-  "token": "2.5\\times 10^{-2}"
+  "expect": 1.0,
+  "token": "1\\times 10^{0}"
  },
  "PHY-BX3-245-B-02": {
   "kind": "formula",
@@ -1330,39 +1330,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 260000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 1.7238e-19,
+  "token": "1.72\\times 10^{-19}"
  },
  "PHY-BX3-245-B-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 50000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-245-B-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 150000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 9.945e-20,
+  "token": "9.95\\times 10^{-20}"
  },
  "PHY-BX3-245-B-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.2,
+   "B": 6,
+   "S": 0.03,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 0.18,
+  "token": "1.8\\times 10^{-1}"
  },
  "PHY-BX3-245-C-01": {
   "kind": "formula",
@@ -1405,43 +1405,43 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.1,
+   "B": 8,
+   "S": 0.8,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 6.4,
+  "token": "6.4\\times 10^{0}"
  },
  "PHY-BX3-245-C-07": {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 2,
-   "I": 1,
-   "L": 0.5
+   "B": 0.6,
+   "I": 10,
+   "L": 1
   },
-  "expect": 1.0,
-  "token": "1"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-245-C-08": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 600000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-246-A-01": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.2,
+   "B": 0.2,
+   "S": 0.4,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 0.08000000000000002,
+  "token": "8\\times 10^{-2}"
  },
  "PHY-BX3-246-A-02": {
   "kind": "formula",
@@ -1482,19 +1482,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 480000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 0.625,
+  "token": "0.625"
  },
  "PHY-BX3-246-A-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 380000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 2.5194e-19,
+  "token": "2.52\\times 10^{-19}"
  },
  "PHY-BX3-246-A-08": {
   "kind": "formula",
@@ -1520,10 +1520,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 400000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 0.75,
+  "token": "0.75"
  },
  "PHY-BX3-246-B-03": {
   "kind": "fixed",
@@ -1549,11 +1549,11 @@ CHECKS = {
   "formula": "flux",
   "params": {
    "B": 0.5,
-   "S": 0.1,
+   "S": 1,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 0.5,
+  "token": "5\\times 10^{-1}"
  },
  "PHY-BX3-246-B-07": {
   "kind": "formula",
@@ -1570,10 +1570,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 10000000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.03,
+  "token": "0.03"
  },
  "PHY-BX3-246-C-01": {
   "kind": "fixed",
@@ -1639,19 +1639,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 139999999999999.98
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 9.281999999999999e-20,
+  "token": "9.28\\times 10^{-20}"
  },
  "PHY-BX3-247-A-02": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 800000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 0.375,
+  "token": "0.375"
  },
  "PHY-BX3-247-A-03": {
   "kind": "fixed",
@@ -1698,10 +1698,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 130000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 2.3076923076923075,
+  "token": "2.308"
  },
  "PHY-BX3-247-B-01": {
   "kind": "fixed",
@@ -1797,28 +1797,28 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 80000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 5.304e-20,
+  "token": "5.3\\times 10^{-20}"
  },
  "PHY-BX3-247-C-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 250000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 1.2,
+  "token": "1.2"
  },
  "PHY-BX3-247-C-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 300000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 1.989e-19,
+  "token": "1.99\\times 10^{-19}"
  },
  "PHY-BX3-247-C-08": {
   "kind": "formula",
@@ -1910,12 +1910,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.1,
+   "B": 5,
+   "S": 0.3,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 1.5,
+  "token": "1.5\\times 10^{0}"
  },
  "PHY-BX3-248-B-04": {
   "kind": "fixed",
@@ -1934,30 +1934,30 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 380000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.7894736842105263,
+  "token": "0.789"
  },
  "PHY-BX3-248-B-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 750000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 4.9725e-19,
+  "token": "4.97\\times 10^{-19}"
  },
  "PHY-BX3-248-B-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.2,
+   "B": 0.6,
+   "S": 0.1,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 0.06,
+  "token": "6\\times 10^{-2}"
  },
  "PHY-BX3-248-C-01": {
   "kind": "formula",
@@ -1985,10 +1985,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 850000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 5.6355e-19,
+  "token": "5.64\\times 10^{-19}"
  },
  "PHY-BX3-248-C-04": {
   "kind": "fixed",
@@ -2009,12 +2009,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.05,
+   "B": 0.2,
+   "S": 0.5,
    "cos": 1
   },
-  "expect": 0.025,
-  "token": "2.5\\times 10^{-2}"
+  "expect": 0.1,
+  "token": "1\\times 10^{-1}"
  },
  "PHY-BX3-248-C-07": {
   "kind": "formula",
@@ -2031,10 +2031,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 400000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.75,
+  "token": "0.75"
  },
  "PHY-BX3-249-A-01": {
   "kind": "fixed",
@@ -2070,28 +2070,28 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 1800000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 1.1934e-18,
+  "token": "1.19\\times 10^{-18}"
  },
  "PHY-BX3-249-A-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 60000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-249-A-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 180000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 1.1934e-19,
+  "token": "1.19\\times 10^{-19}"
  },
  "PHY-BX3-249-A-08": {
   "kind": "formula",
@@ -2130,10 +2130,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 150000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 9.945e-20,
+  "token": "9.95\\times 10^{-20}"
  },
  "PHY-BX3-249-B-04": {
   "kind": "fixed",
@@ -2185,10 +2185,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 1300000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.23076923076923078,
+  "token": "0.231"
  },
  "PHY-BX3-249-C-02": {
   "kind": "fixed",
@@ -2217,12 +2217,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 0.2,
-   "I": 10,
-   "L": 0.1
+   "F": 40,
+   "I": 5,
+   "L": 1
   },
-  "expect": 0.2,
-  "token": "0.2"
+  "expect": 8,
+  "token": "8"
  },
  "PHY-BX3-249-C-07": {
   "kind": "formula",
@@ -2272,10 +2272,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 120000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 7.956e-20,
+  "token": "7.96\\times 10^{-20}"
  },
  "PHY-BX3-250-A-04": {
   "kind": "fixed",
@@ -2296,12 +2296,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.1,
+   "B": 0.6,
+   "S": 0.8,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 0.48,
+  "token": "4.8\\times 10^{-1}"
  },
  "PHY-BX3-250-A-07": {
   "kind": "formula",
@@ -2318,19 +2318,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 420000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.7142857142857143,
+  "token": "0.714"
  },
  "PHY-BX3-250-B-01": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 3000000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 0.1,
+  "token": "0.1"
  },
  "PHY-BX3-250-B-02": {
   "kind": "fixed",
@@ -2408,48 +2408,48 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 2000000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 1.326e-18,
+  "token": "1.33\\times 10^{-18}"
  },
  "PHY-BX3-250-C-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 6000000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.05,
+  "token": "0.05"
  },
  "PHY-BX3-250-C-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 800000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 5.304e-19,
+  "token": "5.3\\times 10^{-19}"
  },
  "PHY-BX3-250-C-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.2,
+   "B": 8,
+   "S": 0.04,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.32,
+  "token": "3.2\\times 10^{-1}"
  },
  "PHY-BX3-251-A-01": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 350000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.8571428571428571,
+  "token": "0.857"
  },
  "PHY-BX3-251-A-02": {
   "kind": "fixed",
@@ -2467,12 +2467,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.02,
-   "cos": 1
+   "B": 0.4,
+   "S": 0.08,
+   "cos": 0.5
   },
-  "expect": 0.01,
-  "token": "1\\times 10^{-2}"
+  "expect": 0.016,
+  "token": "1.6\\times 10^{-2}"
  },
  "PHY-BX3-251-A-06": {
   "kind": "formula",
@@ -2527,39 +2527,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 1200000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 7.956e-19,
+  "token": "7.96\\times 10^{-19}"
  },
  "PHY-BX3-251-B-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 150000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-251-B-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 130000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 8.619e-20,
+  "token": "8.62\\times 10^{-20}"
  },
  "PHY-BX3-251-B-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.1,
+   "B": 2,
+   "S": 0.8,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 1.6,
+  "token": "1.6\\times 10^{0}"
  },
  "PHY-BX3-251-C-01": {
   "kind": "formula",
@@ -2576,23 +2576,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.1,
+   "B": 0.3,
+   "S": 0.02,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 0.006,
+  "token": "6\\times 10^{-3}"
  },
  "PHY-BX3-251-C-03": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.02,
+   "B": 0.2,
+   "S": 0.03,
    "cos": 1
   },
-  "expect": 0.04,
-  "token": "4\\times 10^{-2}"
+  "expect": 0.006,
+  "token": "6\\times 10^{-3}"
  },
  "PHY-BX3-251-C-04": {
   "kind": "fixed",
@@ -2613,32 +2613,32 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.1,
+   "B": 1.5,
+   "S": 0.3,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 0.44999999999999996,
+  "token": "4.5\\times 10^{-1}"
  },
  "PHY-BX3-251-C-07": {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 0.2,
-   "I": 5,
-   "L": 0.1
+   "B": 10,
+   "I": 2,
+   "L": 0.2
   },
-  "expect": 0.1,
-  "token": "0.1"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-251-C-08": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 1100000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.2727272727272727,
+  "token": "0.273"
  },
  "PHY-BX3-252-A-01": {
   "kind": "fixed",
@@ -2660,39 +2660,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 480000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 3.1824e-19,
+  "token": "3.18\\times 10^{-19}"
  },
  "PHY-BX3-252-A-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 800000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 0.375,
+  "token": "0.375"
  },
  "PHY-BX3-252-A-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 220000000000000.03
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 1.4586e-19,
+  "token": "1.46\\times 10^{-19}"
  },
  "PHY-BX3-252-A-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.2,
+   "B": 6,
+   "S": 0.8,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 4.800000000000001,
+  "token": "4.8\\times 10^{0}"
  },
  "PHY-BX3-252-B-01": {
   "kind": "formula",
@@ -2709,12 +2709,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.05,
+   "B": 0.3,
+   "S": 0.04,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.012,
+  "token": "1.2\\times 10^{-2}"
  },
  "PHY-BX3-252-B-03": {
   "kind": "formula",
@@ -2746,12 +2746,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.05,
+   "B": 1.5,
+   "S": 0.12,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 0.18,
+  "token": "1.8\\times 10^{-1}"
  },
  "PHY-BX3-252-B-07": {
   "kind": "formula",
@@ -2768,10 +2768,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 4000000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 0.075,
+  "token": "0.075"
  },
  "PHY-BX3-252-C-01": {
   "kind": "formula",
@@ -2788,19 +2788,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 1800000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 1.1934e-18,
+  "token": "1.19\\times 10^{-18}"
  },
  "PHY-BX3-252-C-03": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 4000000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.075,
+  "token": "0.075"
  },
  "PHY-BX3-252-C-04": {
   "kind": "fixed",
@@ -2891,23 +2891,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 0.5,
-   "I": 10,
-   "L": 0.5
+   "B": 3,
+   "I": 5,
+   "L": 0.2
   },
-  "expect": 2.5,
-  "token": "2.5"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-253-A-06": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.05,
+   "B": 10,
+   "S": 0.12,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 1.2,
+  "token": "1.2\\times 10^{0}"
  },
  "PHY-BX3-253-A-07": {
   "kind": "formula",
@@ -2924,10 +2924,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 900000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.3333333333333333,
+  "token": "0.333"
  },
  "PHY-BX3-253-B-01": {
   "kind": "formula",
@@ -2944,19 +2944,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 550000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 3.6465e-19,
+  "token": "3.65\\times 10^{-19}"
  },
  "PHY-BX3-253-B-03": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 600000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-253-B-04": {
   "kind": "fixed",
@@ -3026,39 +3026,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 150000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 9.945e-20,
+  "token": "9.95\\times 10^{-20}"
  },
  "PHY-BX3-253-C-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 1300000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.23076923076923078,
+  "token": "0.231"
  },
  "PHY-BX3-253-C-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 700000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 4.641e-19,
+  "token": "4.64\\times 10^{-19}"
  },
  "PHY-BX3-253-C-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.05,
+   "B": 8,
+   "S": 0.8,
    "cos": 1
   },
-  "expect": 0.025,
-  "token": "2.5\\times 10^{-2}"
+  "expect": 6.4,
+  "token": "6.4\\times 10^{0}"
  },
  "PHY-BX3-254-A-01": {
   "kind": "formula",
@@ -3075,19 +3075,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 110000000000000.02
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 7.293e-20,
+  "token": "7.29\\times 10^{-20}"
  },
  "PHY-BX3-254-A-03": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 1800000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 0.16666666666666666,
+  "token": "0.167"
  },
  "PHY-BX3-254-A-04": {
   "kind": "fixed",
@@ -3119,12 +3119,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.1,
-   "cos": 0.7071067811865476
+   "B": 2,
+   "S": 0.2,
+   "cos": 1
   },
-  "expect": 0.03535533905932738,
-  "token": "3.54\\times 10^{-2}"
+  "expect": 0.4,
+  "token": "4\\times 10^{-1}"
  },
  "PHY-BX3-254-A-08": {
   "kind": "formula",
@@ -3157,19 +3157,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 180000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 1.1934e-19,
+  "token": "1.19\\times 10^{-19}"
  },
  "PHY-BX3-254-B-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 700000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.42857142857142855,
+  "token": "0.429"
  },
  "PHY-BX3-254-B-07": {
   "kind": "formula",
@@ -3203,12 +3203,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 0.5,
-   "I": 5,
+   "B": 0.4,
+   "I": 2,
    "L": 0.5
   },
-  "expect": 1.25,
-  "token": "1.25"
+  "expect": 0.4,
+  "token": "0.4"
  },
  "PHY-BX3-254-C-04": {
   "kind": "fixed",
@@ -3229,12 +3229,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.05,
+   "B": 3,
+   "S": 0.02,
    "cos": 1
   },
-  "expect": 0.025,
-  "token": "2.5\\times 10^{-2}"
+  "expect": 0.06,
+  "token": "6\\times 10^{-2}"
  },
  "PHY-BX3-254-C-07": {
   "kind": "formula",
@@ -3251,10 +3251,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 1200000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 0.25,
+  "token": "0.25"
  },
  "PHY-BX3-255-A-01": {
   "kind": "fixed",
@@ -3276,28 +3276,28 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 650000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 4.3095e-19,
+  "token": "4.31\\times 10^{-19}"
  },
  "PHY-BX3-255-A-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 400000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 0.75,
+  "token": "0.75"
  },
  "PHY-BX3-255-A-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 550000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 3.6465e-19,
+  "token": "3.65\\times 10^{-19}"
  },
  "PHY-BX3-255-A-08": {
   "kind": "formula",
@@ -3379,23 +3379,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.1,
+   "B": 0.3,
+   "S": 0.08,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 0.024,
+  "token": "2.4\\times 10^{-2}"
  },
  "PHY-BX3-255-C-02": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.01,
-   "cos": 0.7071067811865476
+   "B": 1,
+   "S": 0.3,
+   "cos": 0.5
   },
-  "expect": 0.014142135623730952,
-  "token": "1.41\\times 10^{-2}"
+  "expect": 0.15,
+  "token": "1.5\\times 10^{-1}"
  },
  "PHY-BX3-255-C-03": {
   "kind": "formula",
@@ -3449,12 +3449,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 0.2,
-   "I": 10,
-   "L": 0.5
+   "F": 1.2000000000000002,
+   "I": 2,
+   "L": 0.1
   },
-  "expect": 0.04,
-  "token": "0.04"
+  "expect": 6,
+  "token": "6"
  },
  "PHY-BX3-256-A-01": {
   "kind": "fixed",
@@ -3494,12 +3494,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.05,
+   "B": 1,
+   "S": 0.3,
    "cos": 1
   },
-  "expect": 0.025,
-  "token": "2.5\\times 10^{-2}"
+  "expect": 0.3,
+  "token": "3\\times 10^{-1}"
  },
  "PHY-BX3-256-A-07": {
   "kind": "formula",
@@ -3516,32 +3516,32 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 240000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 1.25,
+  "token": "1.25"
  },
  "PHY-BX3-256-B-01": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.05,
+   "B": 10,
+   "S": 0.02,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.2,
+  "token": "2\\times 10^{-1}"
  },
  "PHY-BX3-256-B-02": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.2,
-   "S": 0.1,
-   "cos": 0.5
+   "B": 0.5,
+   "S": 0.08,
+   "cos": 1
   },
-  "expect": 0.010000000000000002,
-  "token": "1\\times 10^{-2}"
+  "expect": 0.04,
+  "token": "4\\times 10^{-2}"
  },
  "PHY-BX3-256-B-03": {
   "kind": "formula",
@@ -3606,19 +3606,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 80000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 5.304e-20,
+  "token": "5.3\\times 10^{-20}"
  },
  "PHY-BX3-256-C-02": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 450000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.6666666666666666,
+  "token": "0.667"
  },
  "PHY-BX3-256-C-03": {
   "kind": "fixed",
@@ -3632,50 +3632,50 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 139999999999999.98
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 9.281999999999999e-20,
+  "token": "9.28\\times 10^{-20}"
  },
  "PHY-BX3-256-C-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 350000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.8571428571428571,
+  "token": "0.857"
  },
  "PHY-BX3-256-C-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 3000000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 1.989e-18,
+  "token": "1.99\\times 10^{-18}"
  },
  "PHY-BX3-256-C-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.05,
+   "B": 4,
+   "S": 0.6,
    "cos": 1
   },
-  "expect": 0.025,
-  "token": "2.5\\times 10^{-2}"
+  "expect": 2.4,
+  "token": "2.4\\times 10^{0}"
  },
  "PHY-BX3-257-A-01": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
+   "B": 4,
    "S": 0.1,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.4,
+  "token": "4\\times 10^{-1}"
  },
  "PHY-BX3-257-A-02": {
   "kind": "formula",
@@ -3751,19 +3751,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 1500000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 9.945e-19,
+  "token": "9.95\\times 10^{-19}"
  },
  "PHY-BX3-257-B-02": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 420000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 0.7142857142857143,
+  "token": "0.714"
  },
  "PHY-BX3-257-B-03": {
   "kind": "fixed",
@@ -3777,28 +3777,28 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 350000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 2.3205e-19,
+  "token": "2.32\\times 10^{-19}"
  },
  "PHY-BX3-257-B-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 850000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.35294117647058826,
+  "token": "0.353"
  },
  "PHY-BX3-257-B-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 120000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 7.956e-20,
+  "token": "7.96\\times 10^{-20}"
  },
  "PHY-BX3-257-B-08": {
   "kind": "formula",
@@ -3842,41 +3842,41 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.1,
+   "B": 0.2,
+   "S": 0.05,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.010000000000000002,
+  "token": "1\\times 10^{-2}"
  },
  "PHY-BX3-257-C-07": {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 2,
-   "I": 10,
-   "L": 1
+   "B": 4,
+   "I": 5,
+   "L": 0.1
   },
-  "expect": 20,
-  "token": "20"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-257-C-08": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 180000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 1.6666666666666667,
+  "token": "1.667"
  },
  "PHY-BX3-258-A-01": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 250000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 1.6575e-19,
+  "token": "1.66\\times 10^{-19}"
  },
  "PHY-BX3-258-A-02": {
   "kind": "formula",
@@ -3899,39 +3899,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 220000000000000.03
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 1.4586e-19,
+  "token": "1.46\\times 10^{-19}"
  },
  "PHY-BX3-258-A-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 1800000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.16666666666666666,
+  "token": "0.167"
  },
  "PHY-BX3-258-A-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 160000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 1.0608e-19,
+  "token": "1.06\\times 10^{-19}"
  },
  "PHY-BX3-258-A-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
    "B": 2,
-   "S": 0.05,
+   "S": 0.06,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.12,
+  "token": "1.2\\times 10^{-1}"
  },
  "PHY-BX3-258-B-01": {
   "kind": "fixed",
@@ -3965,31 +3965,31 @@ CHECKS = {
   "formula": "flux",
   "params": {
    "B": 1,
-   "S": 0.1,
+   "S": 0.5,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.5,
+  "token": "5\\times 10^{-1}"
  },
  "PHY-BX3-258-B-07": {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 1,
-   "I": 2,
-   "L": 1
+   "B": 4,
+   "I": 10,
+   "L": 0.2
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 8.0,
+  "token": "8"
  },
  "PHY-BX3-258-B-08": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 1300000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 0.23076923076923078,
+  "token": "0.231"
  },
  "PHY-BX3-258-C-01": {
   "kind": "fixed",
@@ -4010,12 +4010,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.05,
+   "B": 5,
+   "S": 0.1,
    "cos": 1
   },
-  "expect": 0.025,
-  "token": "2.5\\times 10^{-2}"
+  "expect": 0.5,
+  "token": "5\\times 10^{-1}"
  },
  "PHY-BX3-258-C-04": {
   "kind": "fixed",
@@ -4096,12 +4096,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.2,
+   "B": 10,
+   "S": 1,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 10,
+  "token": "1\\times 10^{1}"
  },
  "PHY-BX3-259-A-07": {
   "kind": "formula",
@@ -4118,10 +4118,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 380000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.7894736842105263,
+  "token": "0.789"
  },
  "PHY-BX3-259-B-01": {
   "kind": "fixed",
@@ -4142,12 +4142,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.1,
+   "B": 5,
+   "S": 0.06,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.3,
+  "token": "3\\times 10^{-1}"
  },
  "PHY-BX3-259-B-04": {
   "kind": "fixed",
@@ -4191,8 +4191,8 @@ CHECKS = {
   "formula": "b_def",
   "params": {
    "F": 0.2,
-   "I": 5,
-   "L": 0.1
+   "I": 1,
+   "L": 0.5
   },
   "expect": 0.4,
   "token": "0.4"
@@ -4212,21 +4212,21 @@ CHECKS = {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 1,
-   "I": 5,
+   "F": 12.5,
+   "I": 10,
    "L": 0.5
   },
-  "expect": 0.4,
-  "token": "0.4"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-259-C-03": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 480000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 3.1824e-19,
+  "token": "3.18\\times 10^{-19}"
  },
  "PHY-BX3-259-C-04": {
   "kind": "fixed",
@@ -4236,39 +4236,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 1300000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 8.619e-19,
+  "token": "8.62\\times 10^{-19}"
  },
  "PHY-BX3-259-C-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 450000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.6666666666666666,
+  "token": "0.667"
  },
  "PHY-BX3-259-C-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 650000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 4.3095e-19,
+  "token": "4.31\\times 10^{-19}"
  },
  "PHY-BX3-259-C-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.2,
+   "B": 1.2,
+   "S": 0.03,
    "cos": 1
   },
-  "expect": 0.4,
-  "token": "4\\times 10^{-1}"
+  "expect": 0.036,
+  "token": "3.6\\times 10^{-2}"
  },
  "PHY-BX3-260-A-01": {
   "kind": "fixed",
@@ -4278,23 +4278,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 0.5,
-   "I": 1,
-   "L": 0.5
+   "B": 1.2,
+   "I": 10,
+   "L": 0.1
   },
-  "expect": 0.25,
-  "token": "0.25"
+  "expect": 1.2000000000000002,
+  "token": "1.2"
  },
  "PHY-BX3-260-A-03": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.2,
+   "B": 8,
+   "S": 0.15,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 1.2,
+  "token": "1.2\\times 10^{0}"
  },
  "PHY-BX3-260-A-04": {
   "kind": "fixed",
@@ -4326,12 +4326,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.02,
-   "cos": 0.7071067811865476
+   "B": 0.4,
+   "S": 0.01,
+   "cos": 0.5
   },
-  "expect": 0.014142135623730952,
-  "token": "1.41\\times 10^{-2}"
+  "expect": 0.002,
+  "token": "2\\times 10^{-3}"
  },
  "PHY-BX3-260-A-08": {
   "kind": "formula",
@@ -4348,12 +4348,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.05,
-   "cos": 0.7071067811865476
+   "B": 0.15,
+   "S": 0.01,
+   "cos": 1
   },
-  "expect": 0.01767766952966369,
-  "token": "1.77\\times 10^{-2}"
+  "expect": 0.0015,
+  "token": "1.5\\times 10^{-3}"
  },
  "PHY-BX3-260-B-02": {
   "kind": "formula",
@@ -4370,10 +4370,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 220000000000000.03
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 1.4586e-19,
+  "token": "1.46\\times 10^{-19}"
  },
  "PHY-BX3-260-B-04": {
   "kind": "fixed",
@@ -4383,48 +4383,48 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 600000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 3.978e-19,
+  "token": "3.98\\times 10^{-19}"
  },
  "PHY-BX3-260-B-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 550000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.5454545454545454,
+  "token": "0.545"
  },
  "PHY-BX3-260-B-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 110000000000000.02
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 7.293e-20,
+  "token": "7.29\\times 10^{-20}"
  },
  "PHY-BX3-260-B-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.2,
+   "B": 6,
+   "S": 0.05,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 0.30000000000000004,
+  "token": "3\\times 10^{-1}"
  },
  "PHY-BX3-260-C-01": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 950000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.3157894736842105,
+  "token": "0.316"
  },
  "PHY-BX3-260-C-02": {
   "kind": "fixed",
@@ -4442,23 +4442,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 1,
-   "I": 5,
-   "L": 0.1
+   "B": 5,
+   "I": 2,
+   "L": 0.2
   },
-  "expect": 0.5,
-  "token": "0.5"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-260-C-06": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.2,
+   "B": 0.8,
+   "S": 0.08,
    "cos": 1
   },
-  "expect": 0.4,
-  "token": "4\\times 10^{-1}"
+  "expect": 0.064,
+  "token": "6.4\\times 10^{-2}"
  },
  "PHY-BX3-260-C-07": {
   "kind": "formula",
@@ -4475,10 +4475,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 700000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.42857142857142855,
+  "token": "0.429"
  },
  "PHY-BX3-261-A-01": {
   "kind": "formula",
@@ -4495,21 +4495,21 @@ CHECKS = {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 2,
-   "I": 2,
-   "L": 1
+   "F": 0.1,
+   "I": 1,
+   "L": 0.2
   },
-  "expect": 1.0,
-  "token": "1"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-261-A-03": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 260000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 1.7238e-19,
+  "token": "1.72\\times 10^{-19}"
  },
  "PHY-BX3-261-A-04": {
   "kind": "fixed",
@@ -4519,48 +4519,48 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 300000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 1.989e-19,
+  "token": "1.99\\times 10^{-19}"
  },
  "PHY-BX3-261-A-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 280000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 1.0714285714285714,
+  "token": "1.071"
  },
  "PHY-BX3-261-A-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 950000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 6.2985e-19,
+  "token": "6.3\\times 10^{-19}"
  },
  "PHY-BX3-261-A-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.1,
+   "B": 6,
+   "S": 0.3,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 1.7999999999999998,
+  "token": "1.8\\times 10^{0}"
  },
  "PHY-BX3-261-B-01": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 750000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 0.4,
+  "token": "0.4"
  },
  "PHY-BX3-261-B-02": {
   "kind": "fixed",
@@ -4589,20 +4589,20 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.1,
+   "B": 0.5,
+   "S": 0.02,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.01,
+  "token": "1\\times 10^{-2}"
  },
  "PHY-BX3-261-B-07": {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 0.5,
-   "I": 5,
-   "L": 1
+   "B": 2.5,
+   "I": 2,
+   "L": 0.5
   },
   "expect": 2.5,
   "token": "2.5"
@@ -4611,10 +4611,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 160000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 1.875,
+  "token": "1.875"
  },
  "PHY-BX3-261-C-01": {
   "kind": "fixed",
@@ -4680,10 +4680,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 80000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 3.75,
+  "token": "3.75"
  },
  "PHY-BX3-262-A-02": {
   "kind": "fixed",
@@ -4701,23 +4701,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 0.2,
-   "I": 1,
+   "B": 0.8,
+   "I": 5,
    "L": 0.2
   },
-  "expect": 0.04000000000000001,
-  "token": "0.04"
+  "expect": 0.8,
+  "token": "0.8"
  },
  "PHY-BX3-262-A-06": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.05,
+   "B": 5,
+   "S": 0.03,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 0.15,
+  "token": "1.5\\times 10^{-1}"
  },
  "PHY-BX3-262-A-07": {
   "kind": "formula",
@@ -4734,10 +4734,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 1600000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 0.1875,
+  "token": "0.188"
  },
  "PHY-BX3-262-B-01": {
   "kind": "fixed",
@@ -4792,34 +4792,34 @@ CHECKS = {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 0.4,
-   "I": 2,
+   "F": 0.6000000000000001,
+   "I": 1,
    "L": 0.1
   },
-  "expect": 2.0,
-  "token": "2"
+  "expect": 6,
+  "token": "6"
  },
  "PHY-BX3-262-C-01": {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 0.2,
-   "I": 2,
-   "L": 1
+   "B": 1,
+   "I": 5,
+   "L": 0.1
   },
-  "expect": 0.4,
-  "token": "0.4"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-262-C-02": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.1,
+   "B": 8,
+   "S": 0.6,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 4.8,
+  "token": "4.8\\times 10^{0}"
  },
  "PHY-BX3-262-C-03": {
   "kind": "formula",
@@ -4840,39 +4840,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 850000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 5.6355e-19,
+  "token": "5.64\\times 10^{-19}"
  },
  "PHY-BX3-262-C-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 900000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 0.3333333333333333,
+  "token": "0.333"
  },
  "PHY-BX3-262-C-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 850000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 5.6355e-19,
+  "token": "5.64\\times 10^{-19}"
  },
  "PHY-BX3-262-C-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.1,
+   "B": 2.5,
+   "S": 0.05,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 0.125,
+  "token": "1.25\\times 10^{-1}"
  },
  "PHY-BX3-263-A-01": {
   "kind": "fixed",
@@ -4916,23 +4916,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.2,
+   "B": 0.4,
+   "S": 0.03,
    "cos": 0.5
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 0.006,
+  "token": "6\\times 10^{-3}"
  },
  "PHY-BX3-263-A-08": {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 0.5,
+   "F": 3.75,
    "I": 5,
-   "L": 1
+   "L": 0.5
   },
-  "expect": 0.1,
-  "token": "0.1"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-263-B-01": {
   "kind": "formula",
@@ -4949,12 +4949,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.05,
+   "B": 0.6,
+   "S": 0.25,
    "cos": 1
   },
-  "expect": 0.025,
-  "token": "2.5\\times 10^{-2}"
+  "expect": 0.15,
+  "token": "1.5\\times 10^{-1}"
  },
  "PHY-BX3-263-B-03": {
   "kind": "formula",
@@ -4975,39 +4975,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 550000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 3.6465e-19,
+  "token": "3.65\\times 10^{-19}"
  },
  "PHY-BX3-263-B-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 1500000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 0.2,
+  "token": "0.2"
  },
  "PHY-BX3-263-B-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 450000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 2.9835e-19,
+  "token": "2.98\\times 10^{-19}"
  },
  "PHY-BX3-263-B-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.05,
+   "B": 0.2,
+   "S": 0.04,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 0.008,
+  "token": "8\\times 10^{-3}"
  },
  "PHY-BX3-263-C-01": {
   "kind": "formula",
@@ -5024,19 +5024,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 420000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 2.7846e-19,
+  "token": "2.78\\times 10^{-19}"
  },
  "PHY-BX3-263-C-03": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 160000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 1.875,
+  "token": "1.875"
  },
  "PHY-BX3-263-C-04": {
   "kind": "fixed",
@@ -5046,19 +5046,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 1,
+   "B": 2.5,
    "I": 2,
-   "L": 0.5
+   "L": 1
   },
-  "expect": 1.0,
-  "token": "1"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-263-C-06": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.2,
+   "B": 4,
+   "S": 0.05,
    "cos": 1
   },
   "expect": 0.2,
@@ -5068,21 +5068,21 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 0.2,
-   "I": 1,
+   "B": 3,
+   "I": 5,
    "L": 0.2
   },
-  "expect": 0.04000000000000001,
-  "token": "0.04"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-263-C-08": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 50000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-264-A-01": {
   "kind": "formula",
@@ -5125,39 +5125,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 110000000000000.02
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 7.293e-20,
+  "token": "7.29\\times 10^{-20}"
  },
  "PHY-BX3-264-A-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 300000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-264-A-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 320000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 2.1216e-19,
+  "token": "2.12\\times 10^{-19}"
  },
  "PHY-BX3-264-A-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.1,
+   "B": 1,
+   "S": 0.6,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 0.6,
+  "token": "6\\times 10^{-1}"
  },
  "PHY-BX3-264-B-01": {
   "kind": "formula",
@@ -5174,19 +5174,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 2000000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 1.326e-18,
+  "token": "1.33\\times 10^{-18}"
  },
  "PHY-BX3-264-B-03": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 300000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-264-B-04": {
   "kind": "fixed",
@@ -5207,12 +5207,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.2,
+   "B": 0.5,
+   "S": 0.3,
    "cos": 1
   },
-  "expect": 0.4,
-  "token": "4\\times 10^{-1}"
+  "expect": 0.15,
+  "token": "1.5\\times 10^{-1}"
  },
  "PHY-BX3-264-B-07": {
   "kind": "formula",
@@ -5229,10 +5229,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 2000000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 0.15,
+  "token": "0.15"
  },
  "PHY-BX3-264-C-01": {
   "kind": "fixed",
@@ -5254,45 +5254,45 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.1,
-   "cos": 0.8660254037844386
+   "B": 0.6,
+   "S": 0.01,
+   "cos": 1
   },
-  "expect": 0.08660254037844387,
-  "token": "8.66\\times 10^{-2}"
+  "expect": 0.006,
+  "token": "6\\times 10^{-3}"
  },
  "PHY-BX3-264-C-06": {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 0.5,
-   "I": 10,
-   "L": 0.1
+   "F": 1.2000000000000002,
+   "I": 2,
+   "L": 0.2
   },
-  "expect": 0.5,
-  "token": "0.5"
+  "expect": 3,
+  "token": "3"
  },
  "PHY-BX3-264-C-07": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.05,
-   "cos": 0.7071067811865476
+   "B": 4,
+   "S": 0.15,
+   "cos": 0.5
   },
-  "expect": 0.07071067811865477,
-  "token": "7.07\\times 10^{-2}"
+  "expect": 0.3,
+  "token": "3\\times 10^{-1}"
  },
  "PHY-BX3-264-C-08": {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 0.2,
-   "I": 1,
+   "F": 4.0,
+   "I": 10,
    "L": 0.1
   },
-  "expect": 2.0,
-  "token": "2"
+  "expect": 4,
+  "token": "4"
  },
  "PHY-BX3-265-A-01": {
   "kind": "formula",
@@ -5309,19 +5309,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 600000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 3.978e-19,
+  "token": "3.98\\times 10^{-19}"
  },
  "PHY-BX3-265-A-03": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 130000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 2.3076923076923075,
+  "token": "2.308"
  },
  "PHY-BX3-265-A-04": {
   "kind": "fixed",
@@ -5343,11 +5343,11 @@ CHECKS = {
   "formula": "flux",
   "params": {
    "B": 1,
-   "S": 0.2,
+   "S": 0.25,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 0.25,
+  "token": "2.5\\times 10^{-1}"
  },
  "PHY-BX3-265-A-07": {
   "kind": "formula",
@@ -5364,10 +5364,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 220000000.00000003
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 1.3636363636363635,
+  "token": "1.364"
  },
  "PHY-BX3-265-B-01": {
   "kind": "fixed",
@@ -5389,23 +5389,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.2,
-   "S": 0.01,
-   "cos": 0.5
+   "B": 4,
+   "S": 0.2,
+   "cos": 0.8660254037844386
   },
-  "expect": 0.001,
-  "token": "1\\times 10^{-3}"
+  "expect": 0.6928203230275509,
+  "token": "6.93\\times 10^{-1}"
  },
  "PHY-BX3-265-B-06": {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 2,
+   "F": 6.0,
    "I": 2,
-   "L": 0.1
+   "L": 0.5
   },
-  "expect": 10.0,
-  "token": "10"
+  "expect": 6,
+  "token": "6"
  },
  "PHY-BX3-265-B-07": {
   "kind": "formula",
@@ -5456,39 +5456,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 320000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 2.1216e-19,
+  "token": "2.12\\times 10^{-19}"
  },
  "PHY-BX3-265-C-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 180000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 1.6666666666666667,
+  "token": "1.667"
  },
  "PHY-BX3-265-C-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 139999999999999.98
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 9.281999999999999e-20,
+  "token": "9.28\\times 10^{-20}"
  },
  "PHY-BX3-265-C-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.1,
+   "B": 1.2,
+   "S": 0.02,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 0.024,
+  "token": "2.4\\times 10^{-2}"
  },
  "PHY-BX3-266-A-01": {
   "kind": "fixed",
@@ -5511,11 +5511,11 @@ CHECKS = {
   "formula": "flux",
   "params": {
    "B": 0.5,
-   "S": 0.05,
-   "cos": 0.5
+   "S": 0.5,
+   "cos": 0.8660254037844386
   },
-  "expect": 0.0125,
-  "token": "1.25\\times 10^{-2}"
+  "expect": 0.21650635094610965,
+  "token": "2.17\\times 10^{-1}"
  },
  "PHY-BX3-266-A-06": {
   "kind": "formula",
@@ -5543,12 +5543,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 0.2,
-   "I": 1,
-   "L": 1
+   "F": 0.12,
+   "I": 2,
+   "L": 0.1
   },
-  "expect": 0.2,
-  "token": "0.2"
+  "expect": 0.6,
+  "token": "0.6"
  },
  "PHY-BX3-266-B-01": {
   "kind": "fixed",
@@ -5577,61 +5577,61 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 450000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 2.9835e-19,
+  "token": "2.98\\times 10^{-19}"
  },
  "PHY-BX3-266-B-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 10000000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.03,
+  "token": "0.03"
  },
  "PHY-BX3-266-B-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 1800000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 1.1934e-18,
+  "token": "1.19\\times 10^{-18}"
  },
  "PHY-BX3-266-B-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.05,
+   "B": 5,
+   "S": 0.06,
    "cos": 1
   },
-  "expect": 0.025,
-  "token": "2.5\\times 10^{-2}"
+  "expect": 0.3,
+  "token": "3\\times 10^{-1}"
  },
  "PHY-BX3-266-C-01": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.05,
+   "B": 5,
+   "S": 0.5,
    "cos": 1
   },
-  "expect": 0.025,
-  "token": "2.5\\times 10^{-2}"
+  "expect": 2.5,
+  "token": "2.5\\times 10^{0}"
  },
  "PHY-BX3-266-C-02": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.01,
-   "cos": 0.8660254037844386
+   "B": 1.2,
+   "S": 0.3,
+   "cos": 1
   },
-  "expect": 0.017320508075688773,
-  "token": "1.73\\times 10^{-2}"
+  "expect": 0.36,
+  "token": "3.6\\times 10^{-1}"
  },
  "PHY-BX3-266-C-03": {
   "kind": "formula",
@@ -5652,23 +5652,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 1,
-   "I": 5,
-   "L": 0.5
+   "B": 0.3,
+   "I": 2,
+   "L": 1
   },
-  "expect": 2.5,
-  "token": "2.5"
+  "expect": 0.6,
+  "token": "0.6"
  },
  "PHY-BX3-266-C-06": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.05,
+   "B": 4,
+   "S": 1,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 4,
+  "token": "4\\times 10^{0}"
  },
  "PHY-BX3-266-C-07": {
   "kind": "formula",
@@ -5685,10 +5685,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 480000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 0.625,
+  "token": "0.625"
  },
  "PHY-BX3-267-A-01": {
   "kind": "fixed",
@@ -5717,50 +5717,50 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 240000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 1.5912e-19,
+  "token": "1.59\\times 10^{-19}"
  },
  "PHY-BX3-267-A-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 600000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-267-A-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 350000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 2.3205e-19,
+  "token": "2.32\\times 10^{-19}"
  },
  "PHY-BX3-267-A-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.2,
+   "B": 0.4,
+   "S": 0.4,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 0.16000000000000003,
+  "token": "1.6\\times 10^{-1}"
  },
  "PHY-BX3-267-B-01": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.05,
+   "B": 0.8,
+   "S": 0.8,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.6400000000000001,
+  "token": "6.4\\times 10^{-1}"
  },
  "PHY-BX3-267-B-02": {
   "kind": "formula",
@@ -5777,12 +5777,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 1,
-   "I": 2,
-   "L": 0.1
+   "F": 0.4,
+   "I": 5,
+   "L": 0.2
   },
-  "expect": 5.0,
-  "token": "5"
+  "expect": 0.4,
+  "token": "0.4"
  },
  "PHY-BX3-267-B-04": {
   "kind": "fixed",
@@ -5793,60 +5793,60 @@ CHECKS = {
   "formula": "amp_force",
   "params": {
    "B": 1,
-   "I": 2,
-   "L": 0.5
+   "I": 1,
+   "L": 1
   },
-  "expect": 1.0,
+  "expect": 1,
   "token": "1"
  },
  "PHY-BX3-267-B-06": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.2,
+   "B": 2,
+   "S": 0.08,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.16,
+  "token": "1.6\\times 10^{-1}"
  },
  "PHY-BX3-267-B-07": {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 0.2,
+   "B": 0.8,
    "I": 5,
-   "L": 0.5
+   "L": 0.2
   },
-  "expect": 0.5,
-  "token": "0.5"
+  "expect": 0.8,
+  "token": "0.8"
  },
  "PHY-BX3-267-B-08": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 1500000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.2,
+  "token": "0.2"
  },
  "PHY-BX3-267-C-01": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 240000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 1.5912e-19,
+  "token": "1.59\\times 10^{-19}"
  },
  "PHY-BX3-267-C-02": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 240000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 1.25,
+  "token": "1.25"
  },
  "PHY-BX3-267-C-03": {
   "kind": "fixed",
@@ -5904,12 +5904,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.2,
+   "B": 10,
+   "S": 0.15,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 1.5,
+  "token": "1.5\\times 10^{0}"
  },
  "PHY-BX3-268-A-02": {
   "kind": "formula",
@@ -5952,12 +5952,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.2,
+   "B": 0.8,
+   "S": 0.4,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.32000000000000006,
+  "token": "3.2\\times 10^{-1}"
  },
  "PHY-BX3-268-A-07": {
   "kind": "formula",
@@ -5974,28 +5974,28 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 250000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 1.2,
+  "token": "1.2"
  },
  "PHY-BX3-268-B-01": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 400000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 2.652e-19,
+  "token": "2.65\\times 10^{-19}"
  },
  "PHY-BX3-268-B-02": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 5000000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.06,
+  "token": "0.06"
  },
  "PHY-BX3-268-B-03": {
   "kind": "fixed",
@@ -6009,12 +6009,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.2,
-   "S": 0.01,
-   "cos": 0.5
+   "B": 5,
+   "S": 0.12,
+   "cos": 0.8660254037844386
   },
-  "expect": 0.001,
-  "token": "1\\times 10^{-3}"
+  "expect": 0.5196152422706631,
+  "token": "5.2\\times 10^{-1}"
  },
  "PHY-BX3-268-B-06": {
   "kind": "formula",
@@ -6031,23 +6031,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.2,
+   "B": 0.6,
+   "S": 0.1,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 0.06,
+  "token": "6\\times 10^{-2}"
  },
  "PHY-BX3-268-B-08": {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 2,
-   "I": 1,
-   "L": 1
+   "F": 5.0,
+   "I": 5,
+   "L": 0.1
   },
-  "expect": 2.0,
-  "token": "2"
+  "expect": 10,
+  "token": "10"
  },
  "PHY-BX3-268-C-01": {
   "kind": "fixed",
@@ -6069,57 +6069,57 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 700000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 4.641e-19,
+  "token": "4.64\\times 10^{-19}"
  },
  "PHY-BX3-268-C-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 3000000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 0.1,
+  "token": "0.1"
  },
  "PHY-BX3-268-C-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 480000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 3.1824e-19,
+  "token": "3.18\\times 10^{-19}"
  },
  "PHY-BX3-268-C-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.1,
+   "B": 0.5,
+   "S": 0.12,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 0.06,
+  "token": "6\\times 10^{-2}"
  },
  "PHY-BX3-269-A-01": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 3000000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 1.989e-18,
+  "token": "1.99\\times 10^{-18}"
  },
  "PHY-BX3-269-A-02": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 6000000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 0.05,
+  "token": "0.05"
  },
  "PHY-BX3-269-A-03": {
   "kind": "fixed",
@@ -6166,12 +6166,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 0.5,
-   "I": 2,
-   "L": 0.5
+   "F": 80,
+   "I": 10,
+   "L": 1
   },
-  "expect": 0.5,
-  "token": "0.5"
+  "expect": 8,
+  "token": "8"
  },
  "PHY-BX3-269-B-01": {
   "kind": "fixed",
@@ -6193,39 +6193,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 160000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 1.0608e-19,
+  "token": "1.06\\times 10^{-19}"
  },
  "PHY-BX3-269-B-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 650000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.46153846153846156,
+  "token": "0.462"
  },
  "PHY-BX3-269-B-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 1200000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 7.956e-19,
+  "token": "7.96\\times 10^{-19}"
  },
  "PHY-BX3-269-B-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
+   "B": 0.2,
    "S": 0.2,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.04000000000000001,
+  "token": "4\\times 10^{-2}"
  },
  "PHY-BX3-269-C-01": {
   "kind": "fixed",
@@ -6235,23 +6235,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 2,
-   "I": 5,
-   "L": 0.5
+   "B": 1.2,
+   "I": 2,
+   "L": 0.1
   },
-  "expect": 5.0,
-  "token": "5"
+  "expect": 0.24,
+  "token": "0.24"
  },
  "PHY-BX3-269-C-03": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.2,
+   "B": 6,
+   "S": 0.06,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 0.36,
+  "token": "3.6\\times 10^{-1}"
  },
  "PHY-BX3-269-C-04": {
   "kind": "fixed",
@@ -6261,23 +6261,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 0.5,
-   "I": 5,
+   "B": 2,
+   "I": 2,
    "L": 1
   },
-  "expect": 2.5,
-  "token": "2.5"
+  "expect": 4,
+  "token": "4"
  },
  "PHY-BX3-269-C-06": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.2,
+   "B": 6,
+   "S": 0.3,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 1.7999999999999998,
+  "token": "1.8\\times 10^{0}"
  },
  "PHY-BX3-269-C-07": {
   "kind": "formula",
@@ -6294,10 +6294,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 320000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.9375,
+  "token": "0.938"
  },
  "PHY-BX3-270-A-01": {
   "kind": "fixed",
@@ -6319,39 +6319,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 750000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 4.9725e-19,
+  "token": "4.97\\times 10^{-19}"
  },
  "PHY-BX3-270-A-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 160000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 1.875,
+  "token": "1.875"
  },
  "PHY-BX3-270-A-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 420000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 2.7846e-19,
+  "token": "2.78\\times 10^{-19}"
  },
  "PHY-BX3-270-A-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.2,
+   "B": 6,
+   "S": 0.4,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 2.4000000000000004,
+  "token": "2.4\\times 10^{0}"
  },
  "PHY-BX3-270-B-01": {
   "kind": "fixed",
@@ -6361,23 +6361,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 1,
-   "I": 1,
+   "B": 1.2,
+   "I": 10,
    "L": 1
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 12.0,
+  "token": "12"
  },
  "PHY-BX3-270-B-03": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.1,
+   "B": 0.2,
+   "S": 0.02,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.004,
+  "token": "4\\times 10^{-3}"
  },
  "PHY-BX3-270-B-04": {
   "kind": "fixed",
@@ -6398,43 +6398,43 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.2,
+   "B": 0.2,
+   "S": 0.8,
    "cos": 1
   },
-  "expect": 0.4,
-  "token": "4\\times 10^{-1}"
+  "expect": 0.16000000000000003,
+  "token": "1.6\\times 10^{-1}"
  },
  "PHY-BX3-270-B-07": {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 0.2,
-   "I": 5,
+   "B": 0.8,
+   "I": 10,
    "L": 0.2
   },
-  "expect": 0.2,
-  "token": "0.2"
+  "expect": 1.6,
+  "token": "1.6"
  },
  "PHY-BX3-270-B-08": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 6000000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.05,
+  "token": "0.05"
  },
  "PHY-BX3-270-C-01": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
+   "B": 0.4,
    "S": 0.05,
-   "cos": 0.7071067811865476
+   "cos": 0.8660254037844386
   },
-  "expect": 0.01767766952966369,
-  "token": "1.77\\times 10^{-2}"
+  "expect": 0.017320508075688777,
+  "token": "1.73\\times 10^{-2}"
  },
  "PHY-BX3-270-C-02": {
   "kind": "formula",
@@ -6451,10 +6451,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 380000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 2.5194e-19,
+  "token": "2.52\\times 10^{-19}"
  },
  "PHY-BX3-270-C-04": {
   "kind": "fixed",
@@ -6475,23 +6475,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 0.2,
-   "I": 5,
+   "F": 1.2000000000000002,
+   "I": 1,
    "L": 0.2
   },
-  "expect": 0.2,
-  "token": "0.2"
+  "expect": 6,
+  "token": "6"
  },
  "PHY-BX3-270-C-07": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.02,
-   "cos": 0.7071067811865476
+   "B": 0.3,
+   "S": 0.01,
+   "cos": 1
   },
-  "expect": 0.014142135623730952,
-  "token": "1.41\\times 10^{-2}"
+  "expect": 0.003,
+  "token": "3\\times 10^{-3}"
  },
  "PHY-BX3-270-C-08": {
   "kind": "formula",
@@ -6523,12 +6523,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.05,
+   "B": 6,
+   "S": 0.6,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 3.5999999999999996,
+  "token": "3.6\\times 10^{0}"
  },
  "PHY-BX3-271-A-04": {
   "kind": "fixed",
@@ -6538,23 +6538,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 1,
+   "B": 8,
    "I": 2,
    "L": 0.2
   },
-  "expect": 0.4,
-  "token": "0.4"
+  "expect": 3.2,
+  "token": "3.2"
  },
  "PHY-BX3-271-A-06": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.2,
+   "B": 0.3,
+   "S": 0.4,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.12,
+  "token": "1.2\\times 10^{-1}"
  },
  "PHY-BX3-271-A-07": {
   "kind": "formula",
@@ -6571,10 +6571,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 150000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-271-B-01": {
   "kind": "formula",
@@ -6602,10 +6602,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 279999999999999.97
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 1.8563999999999997e-19,
+  "token": "1.86\\times 10^{-19}"
  },
  "PHY-BX3-271-B-04": {
   "kind": "fixed",
@@ -6648,21 +6648,21 @@ CHECKS = {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 2,
-   "I": 10,
+   "F": 0.16000000000000003,
+   "I": 2,
    "L": 0.1
   },
-  "expect": 2.0,
-  "token": "2"
+  "expect": 0.8,
+  "token": "0.8"
  },
  "PHY-BX3-271-C-01": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 480000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 0.625,
+  "token": "0.625"
  },
  "PHY-BX3-271-C-02": {
   "kind": "fixed",
@@ -6680,39 +6680,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 950000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 6.2985e-19,
+  "token": "6.3\\times 10^{-19}"
  },
  "PHY-BX3-271-C-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 1100000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.2727272727272727,
+  "token": "0.273"
  },
  "PHY-BX3-271-C-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 1100000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 7.293e-19,
+  "token": "7.29\\times 10^{-19}"
  },
  "PHY-BX3-271-C-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.05,
+   "B": 0.6,
+   "S": 0.06,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 0.036,
+  "token": "3.6\\times 10^{-2}"
  },
  "PHY-BX3-272-A-01": {
   "kind": "formula",
@@ -6740,10 +6740,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 700000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 4.641e-19,
+  "token": "4.64\\times 10^{-19}"
  },
  "PHY-BX3-272-A-04": {
   "kind": "fixed",
@@ -6764,12 +6764,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 2,
-   "I": 10,
+   "F": 0.24,
+   "I": 1,
    "L": 0.2
   },
-  "expect": 1.0,
-  "token": "1"
+  "expect": 1.2,
+  "token": "1.2"
  },
  "PHY-BX3-272-A-07": {
   "kind": "formula",
@@ -6797,10 +6797,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 180000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 1.6666666666666667,
+  "token": "1.667"
  },
  "PHY-BX3-272-B-02": {
   "kind": "fixed",
@@ -6818,39 +6818,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 1100000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 7.293e-19,
+  "token": "7.29\\times 10^{-19}"
  },
  "PHY-BX3-272-B-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 2000000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.15,
+  "token": "0.15"
  },
  "PHY-BX3-272-B-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 400000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 2.652e-19,
+  "token": "2.65\\times 10^{-19}"
  },
  "PHY-BX3-272-B-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.1,
+   "B": 8,
+   "S": 0.12,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 0.96,
+  "token": "9.6\\times 10^{-1}"
  },
  "PHY-BX3-272-C-01": {
   "kind": "fixed",
@@ -6872,12 +6872,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 1,
+   "B": 2.5,
    "I": 2,
-   "L": 0.5
+   "L": 0.1
   },
-  "expect": 1.0,
-  "token": "1"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-272-C-06": {
   "kind": "formula",
@@ -6905,19 +6905,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 2500000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.12,
+  "token": "0.12"
  },
  "PHY-BX3-273-A-01": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 320000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 0.9375,
+  "token": "0.938"
  },
  "PHY-BX3-273-A-02": {
   "kind": "fixed",
@@ -6935,39 +6935,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 3000000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 1.989e-18,
+  "token": "1.99\\times 10^{-18}"
  },
  "PHY-BX3-273-A-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 80000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 3.75,
+  "token": "3.75"
  },
  "PHY-BX3-273-A-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 900000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 5.967e-19,
+  "token": "5.97\\times 10^{-19}"
  },
  "PHY-BX3-273-A-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.05,
+   "B": 1.2,
+   "S": 0.3,
    "cos": 1
   },
-  "expect": 0.025,
-  "token": "2.5\\times 10^{-2}"
+  "expect": 0.36,
+  "token": "3.6\\times 10^{-1}"
  },
  "PHY-BX3-273-B-01": {
   "kind": "fixed",
@@ -6989,23 +6989,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 0.2,
+   "B": 0.4,
    "I": 10,
-   "L": 0.5
+   "L": 0.1
   },
-  "expect": 1.0,
-  "token": "1"
+  "expect": 0.4,
+  "token": "0.4"
  },
  "PHY-BX3-273-B-06": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.1,
+   "B": 6,
+   "S": 1,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 6,
+  "token": "6\\times 10^{0}"
  },
  "PHY-BX3-273-B-07": {
   "kind": "formula",
@@ -7022,10 +7022,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 850000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 0.35294117647058826,
+  "token": "0.353"
  },
  "PHY-BX3-273-C-01": {
   "kind": "formula",
@@ -7042,12 +7042,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.05,
+   "B": 0.8,
+   "S": 0.6,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.48,
+  "token": "4.8\\times 10^{-1}"
  },
  "PHY-BX3-273-C-03": {
   "kind": "formula",
@@ -7139,12 +7139,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.2,
+   "B": 0.2,
+   "S": 0.06,
    "cos": 1
   },
-  "expect": 0.2,
-  "token": "2\\times 10^{-1}"
+  "expect": 0.012,
+  "token": "1.2\\times 10^{-2}"
  },
  "PHY-BX3-274-A-07": {
   "kind": "formula",
@@ -7161,10 +7161,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 280000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 1.0714285714285714,
+  "token": "1.071"
  },
  "PHY-BX3-274-B-01": {
   "kind": "formula",
@@ -7181,12 +7181,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.05,
+   "B": 1.5,
+   "S": 0.2,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 0.30000000000000004,
+  "token": "3\\times 10^{-1}"
  },
  "PHY-BX3-274-B-03": {
   "kind": "formula",
@@ -7218,12 +7218,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 0.2,
-   "I": 1,
+   "F": 2.0,
+   "I": 2,
    "L": 0.5
   },
-  "expect": 0.4,
-  "token": "0.4"
+  "expect": 2,
+  "token": "2"
  },
  "PHY-BX3-274-B-07": {
   "kind": "formula",
@@ -7240,12 +7240,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 0.2,
-   "I": 5,
+   "F": 0.30000000000000004,
+   "I": 1,
    "L": 0.1
   },
-  "expect": 0.4,
-  "token": "0.4"
+  "expect": 3,
+  "token": "3"
  },
  "PHY-BX3-274-C-01": {
   "kind": "formula",
@@ -7262,19 +7262,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 300000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 1.989e-19,
+  "token": "1.99\\times 10^{-19}"
  },
  "PHY-BX3-274-C-03": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 650000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 0.46153846153846156,
+  "token": "0.462"
  },
  "PHY-BX3-274-C-04": {
   "kind": "fixed",
@@ -7284,39 +7284,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 120000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 7.956e-20,
+  "token": "7.96\\times 10^{-20}"
  },
  "PHY-BX3-274-C-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 1600000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.1875,
+  "token": "0.188"
  },
  "PHY-BX3-274-C-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 500000000000000.0
+   "nu": 2500000000000000.0
   },
-  "expect": 3.315e-19,
-  "token": "3.31\\times 10^{-19}"
+  "expect": 1.6575e-18,
+  "token": "1.66\\times 10^{-18}"
  },
  "PHY-BX3-274-C-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.05,
+   "B": 6,
+   "S": 0.6,
    "cos": 1
   },
-  "expect": 0.05,
-  "token": "5\\times 10^{-2}"
+  "expect": 3.5999999999999996,
+  "token": "3.6\\times 10^{0}"
  },
  "PHY-BX3-275-A-01": {
   "kind": "formula",
@@ -7333,12 +7333,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.05,
+   "B": 1.2,
+   "S": 0.25,
    "cos": 1
   },
-  "expect": 0.025,
-  "token": "2.5\\times 10^{-2}"
+  "expect": 0.3,
+  "token": "3\\times 10^{-1}"
  },
  "PHY-BX3-275-A-03": {
   "kind": "formula",
@@ -7381,12 +7381,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.2,
-   "cos": 0.8660254037844386
+   "B": 0.15,
+   "S": 0.05,
+   "cos": 1
   },
-  "expect": 0.17320508075688773,
-  "token": "1.73\\times 10^{-1}"
+  "expect": 0.0075,
+  "token": "7.5\\times 10^{-3}"
  },
  "PHY-BX3-275-A-08": {
   "kind": "formula",
@@ -7414,19 +7414,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 650000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 4.3095e-19,
+  "token": "4.31\\times 10^{-19}"
  },
  "PHY-BX3-275-B-03": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 1000000000.0
+   "f": 850000000.0
   },
-  "expect": 0.3,
-  "token": "0.3"
+  "expect": 0.35294117647058826,
+  "token": "0.353"
  },
  "PHY-BX3-275-B-04": {
   "kind": "fixed",
@@ -7436,39 +7436,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 250000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 1.6575e-19,
+  "token": "1.66\\times 10^{-19}"
  },
  "PHY-BX3-275-B-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 5000000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 0.06,
+  "token": "0.06"
  },
  "PHY-BX3-275-B-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 1500000000000000.0
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 9.945e-19,
+  "token": "9.95\\times 10^{-19}"
  },
  "PHY-BX3-275-B-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.2,
+   "B": 6,
+   "S": 0.12,
    "cos": 1
   },
-  "expect": 0.4,
-  "token": "4\\times 10^{-1}"
+  "expect": 0.72,
+  "token": "7.2\\times 10^{-1}"
  },
  "PHY-BX3-275-C-01": {
   "kind": "fixed",
@@ -7490,23 +7490,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 1,
-   "I": 1,
+   "B": 8,
+   "I": 2,
    "L": 0.5
   },
-  "expect": 0.5,
-  "token": "0.5"
+  "expect": 8.0,
+  "token": "8"
  },
  "PHY-BX3-275-C-06": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.1,
+   "B": 0.3,
+   "S": 0.04,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.012,
+  "token": "1.2\\times 10^{-2}"
  },
  "PHY-BX3-275-C-07": {
   "kind": "formula",
@@ -7523,10 +7523,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 3000000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.1,
+  "token": "0.1"
  },
  "PHY-BX3-276-A-01": {
   "kind": "formula",
@@ -7543,19 +7543,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 1000000000000000.0
+   "nu": 350000000000000.0
   },
-  "expect": 6.63e-19,
-  "token": "6.63\\times 10^{-19}"
+  "expect": 2.3205e-19,
+  "token": "2.32\\times 10^{-19}"
  },
  "PHY-BX3-276-A-03": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 10000000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.03,
+  "token": "0.03"
  },
  "PHY-BX3-276-A-04": {
   "kind": "fixed",
@@ -7565,39 +7565,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 380000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 2.5194e-19,
+  "token": "2.52\\times 10^{-19}"
  },
  "PHY-BX3-276-A-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 130000000.0
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 2.3076923076923075,
+  "token": "2.308"
  },
  "PHY-BX3-276-A-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 240000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 1.5912e-19,
+  "token": "1.59\\times 10^{-19}"
  },
  "PHY-BX3-276-A-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 1,
-   "S": 0.1,
+   "B": 0.2,
+   "S": 1,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.2,
+  "token": "2\\times 10^{-1}"
  },
  "PHY-BX3-276-B-01": {
   "kind": "fixed",
@@ -7619,23 +7619,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 0.2,
-   "I": 1,
-   "L": 0.2
+   "B": 8,
+   "I": 10,
+   "L": 0.5
   },
-  "expect": 0.04000000000000001,
-  "token": "0.04"
+  "expect": 40.0,
+  "token": "40"
  },
  "PHY-BX3-276-B-06": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.2,
+   "B": 0.2,
+   "S": 1,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.2,
+  "token": "2\\times 10^{-1}"
  },
  "PHY-BX3-276-B-07": {
   "kind": "formula",
@@ -7652,10 +7652,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 100000000.0
+   "f": 800000000.0
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 0.375,
+  "token": "0.375"
  },
  "PHY-BX3-276-C-01": {
   "kind": "fixed",
@@ -7695,23 +7695,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "b_def",
   "params": {
-   "F": 0.2,
-   "I": 5,
+   "F": 2.4000000000000004,
+   "I": 10,
    "L": 0.2
   },
-  "expect": 0.2,
-  "token": "0.2"
+  "expect": 1.2,
+  "token": "1.2"
  },
  "PHY-BX3-276-C-07": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 0.5,
-   "S": 0.1,
-   "cos": 0.7071067811865476
+   "B": 0.4,
+   "S": 0.06,
+   "cos": 1
   },
-  "expect": 0.03535533905932738,
-  "token": "3.54\\times 10^{-2}"
+  "expect": 0.024,
+  "token": "2.4\\times 10^{-2}"
  },
  "PHY-BX3-276-C-08": {
   "kind": "formula",
@@ -7744,43 +7744,43 @@ CHECKS = {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 1,
+   "B": 0.4,
    "I": 1,
-   "L": 0.5
+   "L": 1
   },
-  "expect": 0.5,
-  "token": "0.5"
+  "expect": 0.4,
+  "token": "0.4"
  },
  "PHY-BX3-277-A-06": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.2,
+   "B": 4,
+   "S": 0.8,
    "cos": 1
   },
-  "expect": 0.4,
-  "token": "4\\times 10^{-1}"
+  "expect": 3.2,
+  "token": "3.2\\times 10^{0}"
  },
  "PHY-BX3-277-A-07": {
   "kind": "formula",
   "formula": "amp_force",
   "params": {
-   "B": 1,
-   "I": 2,
+   "B": 0.05,
+   "I": 5,
    "L": 0.2
   },
-  "expect": 0.4,
-  "token": "0.4"
+  "expect": 0.05,
+  "token": "0.05"
  },
  "PHY-BX3-277-A-08": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 500000000.0
+   "f": 550000000.0
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 0.5454545454545454,
+  "token": "0.545"
  },
  "PHY-BX3-277-B-01": {
   "kind": "fixed",
@@ -7853,12 +7853,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.2,
+   "B": 0.4,
+   "S": 0.6,
    "cos": 1
   },
-  "expect": 0.4,
-  "token": "4\\times 10^{-1}"
+  "expect": 0.24,
+  "token": "2.4\\times 10^{-1}"
  },
  "PHY-BX3-277-C-02": {
   "kind": "formula",
@@ -7890,39 +7890,39 @@ CHECKS = {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 200000000000000.0
+   "nu": 2500000000000000.0
   },
-  "expect": 1.326e-19,
-  "token": "1.33\\times 10^{-19}"
+  "expect": 1.6575e-18,
+  "token": "1.66\\times 10^{-18}"
  },
  "PHY-BX3-277-C-06": {
   "kind": "formula",
   "formula": "wave_lambda",
   "params": {
-   "f": 200000000.0
+   "f": 220000000.00000003
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 1.3636363636363635,
+  "token": "1.364"
  },
  "PHY-BX3-277-C-07": {
   "kind": "formula",
   "formula": "photon_e",
   "params": {
-   "nu": 100000000000000.0
+   "nu": 279999999999999.97
   },
-  "expect": 6.63e-20,
-  "token": "6.63\\times 10^{-20}"
+  "expect": 1.8563999999999997e-19,
+  "token": "1.86\\times 10^{-19}"
  },
  "PHY-BX3-277-C-08": {
   "kind": "formula",
   "formula": "flux",
   "params": {
-   "B": 2,
-   "S": 0.05,
+   "B": 3,
+   "S": 0.25,
    "cos": 1
   },
-  "expect": 0.1,
-  "token": "1\\times 10^{-1}"
+  "expect": 0.75,
+  "token": "7.5\\times 10^{-1}"
  }
 }
 EXPECT_TOTAL = 936

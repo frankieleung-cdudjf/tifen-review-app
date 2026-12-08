@@ -265,11 +265,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 4,
-   "r": 3
+   "R": 12,
+   "r": 20
   },
-  "expect": 0.5714285714285714,
-  "token": "57.143"
+  "expect": 0.375,
+  "token": "37.5"
  },
  "PHY-BX3-173-A-04": {
   "kind": "fixed",
@@ -458,12 +458,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 1,
+   "U": 18,
+   "I": 4,
    "R": 2
   },
-  "expect": 22,
-  "token": "22"
+  "expect": 40,
+  "token": "40"
  },
  "PHY-BX3-174-A-02": {
   "kind": "fixed",
@@ -616,12 +616,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 9,
-   "I": 2,
-   "r": 1
+   "E": 18,
+   "I": 2.5,
+   "r": 4
   },
-  "expect": 7,
-  "token": "7"
+  "expect": 8.0,
+  "token": "8"
  },
  "PHY-BX3-174-C-04": {
   "kind": "fixed",
@@ -664,11 +664,11 @@ CHECKS = {
   "formula": "closed_i",
   "params": {
    "E": 12,
-   "R": 6,
+   "R": 2,
    "r": 1
   },
-  "expect": 1.7142857142857142,
-  "token": "1.714"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-175-A-01": {
   "kind": "fixed",
@@ -728,13 +728,13 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 5,
-   "U2": 3,
-   "I1": 1,
-   "I2": 3
+   "U1": 6,
+   "U2": 1.5,
+   "I1": 2,
+   "I2": 3.5
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 3,
+  "token": "3"
  },
  "PHY-BX3-175-B-01": {
   "kind": "formula",
@@ -876,10 +876,10 @@ CHECKS = {
   "formula": "quotient",
   "params": {
    "a": 3,
-   "b": 0.4
+   "b": 0.1
   },
-  "expect": 7.5,
-  "token": "7.5"
+  "expect": 30.0,
+  "token": "30"
  },
  "PHY-BX3-175-C-08": {
   "kind": "formula",
@@ -918,12 +918,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 2,
+   "E": 9,
+   "I": 1.5,
    "r": 2
   },
-  "expect": 8,
-  "token": "8"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-176-A-04": {
   "kind": "fixed",
@@ -1066,12 +1066,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
+   "U": 60,
    "I": 2,
-   "R": 4
+   "R": 0.5
   },
-  "expect": 424,
-  "token": "424"
+  "expect": 118.0,
+  "token": "118"
  },
  "PHY-BX3-176-C-04": {
   "kind": "fixed",
@@ -1160,21 +1160,21 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
+   "E": 48,
    "r": 4
   },
-  "expect": 2.25,
-  "token": "2.25"
+  "expect": 144.0,
+  "token": "144"
  },
  "PHY-BX3-177-A-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 9.999999999999999e-06,
-   "dU": 50
+   "C": 4e-06,
+   "dU": 15
   },
-  "expect": 0.0005,
-  "token": "5\\times 10^{-4}"
+  "expect": 5.9999999999999995e-05,
+  "token": "6\\times 10^{-5}"
  },
  "PHY-BX3-177-A-07": {
   "kind": "formula",
@@ -1190,12 +1190,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 3,
-   "R": 1
+   "U": 48,
+   "I": 8,
+   "R": 3
   },
-  "expect": 651,
-  "token": "651"
+  "expect": 192,
+  "token": "192"
  },
  "PHY-BX3-177-B-01": {
   "kind": "fixed",
@@ -1271,11 +1271,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 3,
-   "I": 1
+   "U": 4,
+   "I": 0.2
   },
-  "expect": 3,
-  "token": "3"
+  "expect": 0.8,
+  "token": "0.8"
  },
  "PHY-BX3-177-C-03": {
   "kind": "formula",
@@ -1343,11 +1343,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 2e-06,
-   "U": 5
+   "C": 1.9999999999999998e-05,
+   "U": 10
   },
-  "expect": 9.999999999999999e-06,
-  "token": "1\\times 10^{-5}"
+  "expect": 0.00019999999999999998,
+  "token": "2\\times 10^{-4}"
  },
  "PHY-BX3-178-A-03": {
   "kind": "fixed",
@@ -1382,9 +1382,9 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 2,
-   "r": 2
+   "E": 54,
+   "R": 7.5,
+   "r": 1.5
   },
   "expect": 6.0,
   "token": "6"
@@ -1466,12 +1466,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 6,
+   "E": 18,
+   "R": 5,
    "r": 1
   },
-  "expect": 1.7142857142857142,
-  "token": "1.714"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-178-C-01": {
   "kind": "formula",
@@ -1499,11 +1499,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 1
+   "E": 4,
+   "r": 0.5
   },
-  "expect": 144.0,
-  "token": "144"
+  "expect": 8.0,
+  "token": "8"
  },
  "PHY-BX3-178-C-04": {
   "kind": "fixed",
@@ -1533,11 +1533,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 3,
-   "b": 0.4
+   "a": 12,
+   "b": 1
   },
-  "expect": 7.5,
-  "token": "7.5"
+  "expect": 12.0,
+  "token": "12"
  },
  "PHY-BX3-178-C-08": {
   "kind": "formula",
@@ -1648,11 +1648,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 1
+   "E": 16,
+   "r": 4
   },
-  "expect": 144.0,
-  "token": "144"
+  "expect": 16.0,
+  "token": "16"
  },
  "PHY-BX3-179-B-04": {
   "kind": "fixed",
@@ -1662,8 +1662,8 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 2
+   "E": 3,
+   "r": 0.5
   },
   "expect": 4.5,
   "token": "4.5"
@@ -1672,21 +1672,21 @@ CHECKS = {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 2e-06,
-   "dU": 20
+   "C": 6e-06,
+   "dU": 4
   },
-  "expect": 3.9999999999999996e-05,
-  "token": "4\\times 10^{-5}"
+  "expect": 2.4e-05,
+  "token": "2.4\\times 10^{-5}"
  },
  "PHY-BX3-179-B-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 6,
-   "b": 0.4
+   "a": 5,
+   "b": 0.2
   },
-  "expect": 15.0,
-  "token": "15"
+  "expect": 25.0,
+  "token": "25"
  },
  "PHY-BX3-179-B-08": {
   "kind": "formula",
@@ -1703,22 +1703,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 6,
-   "r": 1
+   "R": 18,
+   "r": 6
   },
-  "expect": 0.8571428571428571,
-  "token": "85.714"
+  "expect": 0.75,
+  "token": "75"
  },
  "PHY-BX3-179-C-02": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 1,
-   "R": 4
+   "U": 60,
+   "I": 3,
+   "R": 6
   },
-  "expect": 32,
-  "token": "32"
+  "expect": 126,
+  "token": "126"
  },
  "PHY-BX3-179-C-03": {
   "kind": "fixed",
@@ -1733,10 +1733,10 @@ CHECKS = {
   "formula": "power_ui",
   "params": {
    "U": 12,
-   "I": 3
+   "I": 0.8
   },
-  "expect": 36,
-  "token": "36"
+  "expect": 9.600000000000001,
+  "token": "9.6"
  },
  "PHY-BX3-179-C-06": {
   "kind": "formula",
@@ -1764,13 +1764,13 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 3,
-   "I1": 2,
-   "I2": 3
+   "U1": 6.0,
+   "U2": 4.0,
+   "I1": 0.5,
+   "I2": 1.0
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 4,
+  "token": "4"
  },
  "PHY-BX3-180-A-01": {
   "kind": "formula",
@@ -1798,11 +1798,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 1
+   "E": 12,
+   "r": 0.5
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 72.0,
+  "token": "72"
  },
  "PHY-BX3-180-A-04": {
   "kind": "fixed",
@@ -1812,11 +1812,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 2
+   "E": 8,
+   "r": 1
   },
-  "expect": 4.5,
-  "token": "4.5"
+  "expect": 16.0,
+  "token": "16"
  },
  "PHY-BX3-180-A-06": {
   "kind": "formula",
@@ -1914,23 +1914,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 2.5,
+   "U2": 0.5,
+   "I1": 0.5,
+   "I2": 2.5
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 1,
+  "token": "1"
  },
  "PHY-BX3-180-C-01": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
    "C": 2e-06,
-   "U": 6
+   "U": 5.0
   },
-  "expect": 1.2e-05,
-  "token": "1.2\\times 10^{-5}"
+  "expect": 9.999999999999999e-06,
+  "token": "1\\times 10^{-5}"
  },
  "PHY-BX3-180-C-02": {
   "kind": "fixed",
@@ -1991,11 +1991,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 6,
-   "r": 1
+   "R": 3,
+   "r": 12
   },
-  "expect": 0.8571428571428571,
-  "token": "85.714"
+  "expect": 0.2,
+  "token": "20"
  },
  "PHY-BX3-181-A-02": {
   "kind": "formula",
@@ -2052,23 +2052,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 8.5,
+   "U2": 2.5,
+   "I1": 0.5,
+   "I2": 2.5
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 3,
+  "token": "3"
  },
  "PHY-BX3-181-B-01": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 9.999999999999999e-06,
-   "U": 3
+   "C": 1.4999999999999999e-05,
+   "U": 3.0
   },
-  "expect": 2.9999999999999997e-05,
-  "token": "3\\times 10^{-5}"
+  "expect": 4.4999999999999996e-05,
+  "token": "4.5\\times 10^{-5}"
  },
  "PHY-BX3-181-B-02": {
   "kind": "fixed",
@@ -2165,11 +2165,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 3
+   "E": 48,
+   "r": 2.5
   },
-  "expect": 12.0,
-  "token": "12"
+  "expect": 230.4,
+  "token": "230.4"
  },
  "PHY-BX3-181-C-06": {
   "kind": "formula",
@@ -2239,12 +2239,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 24,
-   "I": 1,
-   "r": 2
+   "E": 15,
+   "I": 1.5,
+   "r": 3
   },
-  "expect": 22,
-  "token": "22"
+  "expect": 10.5,
+  "token": "10.5"
  },
  "PHY-BX3-182-A-07": {
   "kind": "formula",
@@ -2327,11 +2327,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 6,
-   "b": 0.3
+   "a": 9,
+   "b": 1.5
   },
-  "expect": 20.0,
-  "token": "20"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-182-B-08": {
   "kind": "formula",
@@ -2369,11 +2369,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 4,
-   "r": 3
+   "R": 40,
+   "r": 24
   },
-  "expect": 0.5714285714285714,
-  "token": "57.143"
+  "expect": 0.625,
+  "token": "62.5"
  },
  "PHY-BX3-182-C-04": {
   "kind": "fixed",
@@ -2383,11 +2383,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 220,
-   "I": 0.5
+   "U": 3,
+   "I": 2.5
   },
-  "expect": 110.0,
-  "token": "110"
+  "expect": 7.5,
+  "token": "7.5"
  },
  "PHY-BX3-182-C-06": {
   "kind": "formula",
@@ -2404,12 +2404,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 4,
-   "r": 1
+   "E": 24,
+   "R": 6,
+   "r": 2
   },
-  "expect": 1.2,
-  "token": "1.2"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-182-C-08": {
   "kind": "formula",
@@ -2463,11 +2463,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 3
+   "E": 6,
+   "r": 5
   },
-  "expect": 12.0,
-  "token": "12"
+  "expect": 1.8,
+  "token": "1.8"
  },
  "PHY-BX3-183-A-06": {
   "kind": "formula",
@@ -2515,11 +2515,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 4
+   "E": 18,
+   "r": 2
   },
-  "expect": 36.0,
-  "token": "36"
+  "expect": 40.5,
+  "token": "40.5"
  },
  "PHY-BX3-183-B-03": {
   "kind": "formula",
@@ -2549,35 +2549,35 @@ CHECKS = {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 3,
-   "R": 6,
+   "I": 0.5,
+   "R": 15,
    "t": 10
   },
-  "expect": 540,
-  "token": "540"
+  "expect": 37.5,
+  "token": "37.5"
  },
  "PHY-BX3-183-B-07": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 4,
-   "r": 1
+   "E": 30,
+   "R": 14.5,
+   "r": 0.5
   },
-  "expect": 1.2,
-  "token": "1.2"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-183-B-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
+   "U1": 5,
+   "U2": 3.5,
    "I1": 1,
-   "I2": 2
+   "I2": 1.5
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 3,
+  "token": "3"
  },
  "PHY-BX3-183-C-01": {
   "kind": "formula",
@@ -2644,12 +2644,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 4,
+   "E": 24,
+   "R": 3,
    "r": 1
   },
-  "expect": 2.4,
-  "token": "2.4"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-184-A-01": {
   "kind": "formula",
@@ -2666,11 +2666,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 1
+   "E": 15,
+   "r": 0.5
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 112.5,
+  "token": "112.5"
  },
  "PHY-BX3-184-A-03": {
   "kind": "formula",
@@ -2690,11 +2690,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 3,
-   "I": 3
+   "U": 15,
+   "I": 5
   },
-  "expect": 9,
-  "token": "9"
+  "expect": 75,
+  "token": "75"
  },
  "PHY-BX3-184-A-06": {
   "kind": "formula",
@@ -2722,10 +2722,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
+   "U1": 7,
+   "U2": 3,
    "I1": 1,
-   "I2": 2
+   "I2": 3
   },
   "expect": 2,
   "token": "2"
@@ -2774,12 +2774,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
+   "E": 18,
    "I": 1,
-   "r": 1
+   "r": 0.5
   },
-  "expect": 5,
-  "token": "5"
+  "expect": 17.5,
+  "token": "17.5"
  },
  "PHY-BX3-184-B-07": {
   "kind": "formula",
@@ -2858,12 +2858,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 3,
-   "R": 4
+   "U": 60,
+   "I": 5,
+   "R": 3
   },
-  "expect": 72,
-  "token": "72"
+  "expect": 225,
+  "token": "225"
  },
  "PHY-BX3-185-A-01": {
   "kind": "formula",
@@ -2911,10 +2911,10 @@ CHECKS = {
   "params": {
    "E": 9,
    "I": 2,
-   "r": 1
+   "r": 3
   },
-  "expect": 7,
-  "token": "7"
+  "expect": 3,
+  "token": "3"
  },
  "PHY-BX3-185-A-07": {
   "kind": "formula",
@@ -2963,11 +2963,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 1
+   "E": 18,
+   "r": 3
   },
-  "expect": 144.0,
-  "token": "144"
+  "expect": 27.0,
+  "token": "27"
  },
  "PHY-BX3-185-B-06": {
   "kind": "formula",
@@ -2993,12 +2993,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 2,
-   "R": 4
+   "U": 240,
+   "I": 4,
+   "R": 3
   },
-  "expect": 32,
-  "token": "32"
+  "expect": 912,
+  "token": "912"
  },
  "PHY-BX3-185-C-01": {
   "kind": "formula",
@@ -3073,13 +3073,13 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 10,
-   "U2": 9,
-   "I1": 2,
-   "I2": 3
+   "U1": 12,
+   "U2": 10.0,
+   "I1": 3,
+   "I2": 3.5
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 4,
+  "token": "4"
  },
  "PHY-BX3-186-A-01": {
   "kind": "fixed",
@@ -3093,11 +3093,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 220,
-   "I": 5
+   "U": 4,
+   "I": 6
   },
-  "expect": 1100,
-  "token": "1100"
+  "expect": 24,
+  "token": "24"
  },
  "PHY-BX3-186-A-04": {
   "kind": "fixed",
@@ -3107,42 +3107,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 3
+   "E": 12,
+   "r": 8
   },
-  "expect": 48.0,
-  "token": "48"
+  "expect": 4.5,
+  "token": "4.5"
  },
  "PHY-BX3-186-A-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "dU": 5
+   "C": 4e-06,
+   "dU": 40
   },
-  "expect": 2.4999999999999998e-05,
-  "token": "2.5\\times 10^{-5}"
+  "expect": 0.00015999999999999999,
+  "token": "1.6\\times 10^{-4}"
  },
  "PHY-BX3-186-A-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 3,
-   "b": 0.3
+   "a": 5,
+   "b": 1
   },
-  "expect": 10.0,
-  "token": "10"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-186-A-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 3,
-   "R": 4
+   "U": 60,
+   "I": 1.5,
+   "R": 6
   },
-  "expect": 72,
-  "token": "72"
+  "expect": 76.5,
+  "token": "76.5"
  },
  "PHY-BX3-186-B-01": {
   "kind": "formula",
@@ -3170,12 +3170,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 1,
+   "E": 36,
+   "I": 1.5,
    "r": 2
   },
-  "expect": 10,
-  "token": "10"
+  "expect": 33.0,
+  "token": "33"
  },
  "PHY-BX3-186-B-04": {
   "kind": "fixed",
@@ -3206,24 +3206,24 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 5,
-   "r": 2
+   "E": 15,
+   "R": 12,
+   "r": 3
   },
-  "expect": 1.2857142857142858,
-  "token": "1.286"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-186-B-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 10,
+   "U1": 9,
    "U2": 6,
    "I1": 1,
-   "I2": 3
+   "I2": 2
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 3,
+  "token": "3"
  },
  "PHY-BX3-186-C-01": {
   "kind": "formula",
@@ -3239,11 +3239,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 9,
-   "r": 2
+   "R": 19,
+   "r": 1
   },
-  "expect": 0.8181818181818182,
-  "token": "81.818"
+  "expect": 0.95,
+  "token": "95"
  },
  "PHY-BX3-186-C-03": {
   "kind": "formula",
@@ -3264,19 +3264,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 4,
-   "r": 2
+   "E": 18,
+   "R": 2.5,
+   "r": 0.5
   },
-  "expect": 4.0,
-  "token": "4"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-186-C-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 24,
-   "I": 2,
+   "E": 30,
+   "I": 5,
    "r": 2
   },
   "expect": 20,
@@ -3329,12 +3329,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 24,
+   "E": 36,
    "I": 1,
-   "r": 2
+   "r": 4
   },
-  "expect": 22,
-  "token": "22"
+  "expect": 32,
+  "token": "32"
  },
  "PHY-BX3-187-A-04": {
   "kind": "fixed",
@@ -3376,33 +3376,33 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 10,
-   "U2": 9,
-   "I1": 2,
-   "I2": 3
+   "U1": 4.0,
+   "U2": 2.0,
+   "I1": 0.5,
+   "I2": 1.0
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 4,
+  "token": "4"
  },
  "PHY-BX3-187-B-01": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 1
+   "E": 60,
+   "r": 4
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 225.0,
+  "token": "225"
  },
  "PHY-BX3-187-B-02": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 3,
-   "r": 2
+   "R": 5,
+   "r": 20
   },
-  "expect": 0.6,
-  "token": "60"
+  "expect": 0.2,
+  "token": "20"
  },
  "PHY-BX3-187-B-03": {
   "kind": "formula",
@@ -3434,29 +3434,29 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 2,
+   "E": 30,
+   "I": 2.5,
    "r": 1
   },
-  "expect": 10,
-  "token": "10"
+  "expect": 27.5,
+  "token": "27.5"
  },
  "PHY-BX3-187-B-07": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 4e-06,
-   "U": 8.0
+   "C": 3e-06,
+   "U": 7.5
   },
-  "expect": 3.2e-05,
-  "token": "3.2\\times 10^{-5}"
+  "expect": 2.25e-05,
+  "token": "2.25\\times 10^{-5}"
  },
  "PHY-BX3-187-B-08": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 5,
+   "E": 24,
+   "R": 11,
    "r": 1
   },
   "expect": 2.0,
@@ -3488,31 +3488,31 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 3
+   "E": 48,
+   "r": 10
   },
-  "expect": 12.0,
-  "token": "12"
+  "expect": 57.6,
+  "token": "57.6"
  },
  "PHY-BX3-187-C-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 2e-06,
-   "dU": 50
+   "C": 6e-06,
+   "dU": 5
   },
-  "expect": 9.999999999999999e-05,
-  "token": "1\\times 10^{-4}"
+  "expect": 3e-05,
+  "token": "3\\times 10^{-5}"
  },
  "PHY-BX3-187-C-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
    "a": 4,
-   "b": 0.5
+   "b": 2.5
   },
-  "expect": 8.0,
-  "token": "8"
+  "expect": 1.6,
+  "token": "1.6"
  },
  "PHY-BX3-187-C-08": {
   "kind": "formula",
@@ -3529,21 +3529,21 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 3
+   "E": 6,
+   "r": 1.5
   },
-  "expect": 12.0,
-  "token": "12"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-188-A-02": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 4,
-   "r": 3
+   "R": 8,
+   "r": 12
   },
-  "expect": 0.5714285714285714,
-  "token": "57.143"
+  "expect": 0.4,
+  "token": "40"
  },
  "PHY-BX3-188-A-03": {
   "kind": "formula",
@@ -3575,12 +3575,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 2,
-   "r": 2
+   "E": 6,
+   "I": 5,
+   "r": 0.5
   },
-  "expect": 8,
-  "token": "8"
+  "expect": 3.5,
+  "token": "3.5"
  },
  "PHY-BX3-188-A-07": {
   "kind": "formula",
@@ -3596,12 +3596,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 7,
+   "E": 24,
+   "R": 5,
    "r": 1
   },
-  "expect": 0.75,
-  "token": "0.75"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-188-B-01": {
   "kind": "fixed",
@@ -3630,10 +3630,10 @@ CHECKS = {
   "formula": "pmax",
   "params": {
    "E": 6,
-   "r": 4
+   "r": 6
   },
-  "expect": 2.25,
-  "token": "2.25"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-188-B-06": {
   "kind": "formula",
@@ -3659,12 +3659,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 1,
-   "R": 2
+   "U": 12,
+   "I": 6,
+   "R": 1
   },
-  "expect": 34,
-  "token": "34"
+  "expect": 36,
+  "token": "36"
  },
  "PHY-BX3-188-C-01": {
   "kind": "fixed",
@@ -3720,12 +3720,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 4,
-   "r": 2
+   "E": 90,
+   "R": 13.5,
+   "r": 1.5
   },
-  "expect": 4.0,
-  "token": "4"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-188-C-08": {
   "kind": "formula",
@@ -3734,10 +3734,10 @@ CHECKS = {
    "U1": 4,
    "U2": 2,
    "I1": 1,
-   "I2": 2
+   "I2": 3
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 1,
+  "token": "1"
  },
  "PHY-BX3-189-A-01": {
   "kind": "fixed",
@@ -3775,21 +3775,21 @@ CHECKS = {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "dU": 10
+   "C": 4e-06,
+   "dU": 8
   },
-  "expect": 4.9999999999999996e-05,
-  "token": "5\\times 10^{-5}"
+  "expect": 3.2e-05,
+  "token": "3.2\\times 10^{-5}"
  },
  "PHY-BX3-189-A-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
    "a": 6,
-   "b": 0.4
+   "b": 0.15
   },
-  "expect": 15.0,
-  "token": "15"
+  "expect": 40.0,
+  "token": "40"
  },
  "PHY-BX3-189-A-08": {
   "kind": "formula",
@@ -3810,11 +3810,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 6,
-   "I": 5
+   "U": 9,
+   "I": 1
   },
-  "expect": 30,
-  "token": "30"
+  "expect": 9,
+  "token": "9"
  },
  "PHY-BX3-189-B-03": {
   "kind": "formula",
@@ -3856,12 +3856,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 4,
-   "r": 2
+   "E": 15,
+   "R": 14,
+   "r": 1
   },
-  "expect": 4.0,
-  "token": "4"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-189-B-08": {
   "kind": "formula",
@@ -3890,12 +3890,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 1,
-   "r": 2
+   "E": 36,
+   "I": 5,
+   "r": 3
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 21,
+  "token": "21"
  },
  "PHY-BX3-189-C-03": {
   "kind": "formula",
@@ -4008,24 +4008,24 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 4,
-   "r": 2
+   "E": 27,
+   "R": 8,
+   "r": 1
   },
-  "expect": 4.0,
-  "token": "4"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-190-A-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 5,
-   "U2": 3,
+   "U1": 8,
+   "U2": 4,
    "I1": 1,
-   "I2": 3
+   "I2": 2
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 4,
+  "token": "4"
  },
  "PHY-BX3-190-B-01": {
   "kind": "formula",
@@ -4042,22 +4042,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
+   "E": 15,
    "I": 2,
-   "r": 2
+   "r": 0.5
   },
-  "expect": 8,
-  "token": "8"
+  "expect": 14.0,
+  "token": "14"
  },
  "PHY-BX3-190-B-03": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 1
+   "E": 36,
+   "r": 6
   },
-  "expect": 144.0,
-  "token": "144"
+  "expect": 54.0,
+  "token": "54"
  },
  "PHY-BX3-190-B-04": {
   "kind": "fixed",
@@ -4099,22 +4099,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 4,
+   "E": 9,
+   "R": 5,
    "r": 1
   },
-  "expect": 1.2,
-  "token": "1.2"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-190-C-01": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 3,
-   "r": 2
+   "R": 12,
+   "r": 4
   },
-  "expect": 0.6,
-  "token": "60"
+  "expect": 0.75,
+  "token": "75"
  },
  "PHY-BX3-190-C-02": {
   "kind": "formula",
@@ -4139,42 +4139,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 3
+   "E": 30,
+   "r": 2.5
   },
-  "expect": 12.0,
-  "token": "12"
+  "expect": 90.0,
+  "token": "90"
  },
  "PHY-BX3-190-C-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4e-06,
-   "dU": 5
+   "C": 2e-06,
+   "dU": 8
   },
-  "expect": 1.9999999999999998e-05,
-  "token": "2\\times 10^{-5}"
+  "expect": 1.6e-05,
+  "token": "1.6\\times 10^{-5}"
  },
  "PHY-BX3-190-C-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 3,
-   "b": 0.4
+   "a": 12,
+   "b": 1.5
   },
-  "expect": 7.5,
-  "token": "7.5"
+  "expect": 8.0,
+  "token": "8"
  },
  "PHY-BX3-190-C-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 2,
+   "U": 240,
+   "I": 1.5,
    "R": 4
   },
-  "expect": 32,
-  "token": "32"
+  "expect": 351.0,
+  "token": "351"
  },
  "PHY-BX3-191-A-01": {
   "kind": "formula",
@@ -4191,22 +4191,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 1,
-   "r": 2
+   "E": 36,
+   "I": 2.5,
+   "r": 3
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 28.5,
+  "token": "28.5"
  },
  "PHY-BX3-191-A-03": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 3
+   "E": 36,
+   "r": 8
   },
-  "expect": 48.0,
-  "token": "48"
+  "expect": 40.5,
+  "token": "40.5"
  },
  "PHY-BX3-191-A-04": {
   "kind": "fixed",
@@ -4227,12 +4227,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 2,
+   "E": 6,
+   "I": 3,
    "r": 1
   },
-  "expect": 10,
-  "token": "10"
+  "expect": 3,
+  "token": "3"
  },
  "PHY-BX3-191-A-07": {
   "kind": "formula",
@@ -4269,12 +4269,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 1,
-   "R": 2
+   "U": 12,
+   "I": 1.5,
+   "R": 4
   },
-  "expect": 22,
-  "token": "22"
+  "expect": 9.0,
+  "token": "9"
  },
  "PHY-BX3-191-B-03": {
   "kind": "fixed",
@@ -4288,31 +4288,31 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 4
+   "E": 30,
+   "r": 1.5
   },
-  "expect": 36.0,
-  "token": "36"
+  "expect": 150.0,
+  "token": "150"
  },
  "PHY-BX3-191-B-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4e-06,
+   "C": 1.4999999999999999e-05,
    "dU": 20
   },
-  "expect": 7.999999999999999e-05,
-  "token": "8\\times 10^{-5}"
+  "expect": 0.0003,
+  "token": "3\\times 10^{-4}"
  },
  "PHY-BX3-191-B-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 6,
-   "b": 0.4
+   "a": 4.5,
+   "b": 0.2
   },
-  "expect": 15.0,
-  "token": "15"
+  "expect": 22.5,
+  "token": "22.5"
  },
  "PHY-BX3-191-B-08": {
   "kind": "formula",
@@ -4383,9 +4383,9 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 10,
-   "U2": 9,
-   "I1": 2,
+   "U1": 17,
+   "U2": 15,
+   "I1": 1,
    "I2": 3
   },
   "expect": 1,
@@ -4434,32 +4434,32 @@ CHECKS = {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "dU": 10
+   "C": 9.999999999999999e-06,
+   "dU": 4
   },
-  "expect": 4.9999999999999996e-05,
-  "token": "5\\times 10^{-5}"
+  "expect": 3.9999999999999996e-05,
+  "token": "4\\times 10^{-5}"
  },
  "PHY-BX3-192-A-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.4
+   "a": 18,
+   "b": 1
   },
-  "expect": 10.0,
-  "token": "10"
+  "expect": 18.0,
+  "token": "18"
  },
  "PHY-BX3-192-A-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 1,
-   "R": 2
+   "U": 24,
+   "I": 4,
+   "R": 1.5
   },
-  "expect": 34,
-  "token": "34"
+  "expect": 72.0,
+  "token": "72"
  },
  "PHY-BX3-192-B-01": {
   "kind": "formula",
@@ -4487,22 +4487,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 12,
-   "I": 10
+   "U": 15,
+   "I": 0.8
   },
-  "expect": 120,
-  "token": "120"
+  "expect": 12.0,
+  "token": "12"
  },
  "PHY-BX3-192-B-06": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 4,
-   "R": 4,
-   "t": 30
+   "I": 3,
+   "R": 20,
+   "t": 180
   },
-  "expect": 1920,
-  "token": "1920"
+  "expect": 32400,
+  "token": "32400"
  },
  "PHY-BX3-192-B-07": {
   "kind": "formula",
@@ -4519,10 +4519,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 3,
-   "I1": 2,
-   "I2": 3
+   "U1": 11,
+   "U2": 8,
+   "I1": 1,
+   "I2": 4
   },
   "expect": 1,
   "token": "1"
@@ -4543,21 +4543,21 @@ CHECKS = {
   "params": {
    "I": 2,
    "R": 2,
-   "t": 60
+   "t": 20
   },
-  "expect": 480,
-  "token": "480"
+  "expect": 160,
+  "token": "160"
  },
  "PHY-BX3-192-C-03": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 3,
-   "R": 5,
-   "r": 2
+   "E": 27,
+   "R": 7.5,
+   "r": 1.5
   },
-  "expect": 0.42857142857142855,
-  "token": "0.429"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-192-C-04": {
   "kind": "fixed",
@@ -4567,23 +4567,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 3,
-   "R": 5,
-   "r": 1
+   "E": 7.5,
+   "R": 4.5,
+   "r": 0.5
   },
-  "expect": 0.5,
-  "token": "0.5"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-192-C-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 1,
-   "r": 2
+   "E": 15,
+   "I": 3,
+   "r": 3
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 6,
+  "token": "6"
  },
  "PHY-BX3-192-C-07": {
   "kind": "formula",
@@ -4599,8 +4599,8 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 5,
+   "E": 24,
+   "R": 11,
    "r": 1
   },
   "expect": 2.0,
@@ -4664,13 +4664,13 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 10,
-   "U2": 9,
-   "I1": 2,
-   "I2": 3
+   "U1": 4,
+   "U2": 1.0,
+   "I1": 1,
+   "I2": 2.5
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 2,
+  "token": "2"
  },
  "PHY-BX3-193-B-01": {
   "kind": "formula",
@@ -4723,12 +4723,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 1,
-   "r": 1
+   "E": 15,
+   "I": 4,
+   "r": 2
   },
-  "expect": 5,
-  "token": "5"
+  "expect": 7,
+  "token": "7"
  },
  "PHY-BX3-193-B-07": {
   "kind": "formula",
@@ -4744,43 +4744,43 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 7,
+   "E": 8,
+   "R": 3,
    "r": 1
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-193-C-01": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
    "E": 9,
-   "I": 2,
+   "I": 4,
    "r": 2
   },
-  "expect": 5,
-  "token": "5"
+  "expect": 1,
+  "token": "1"
  },
  "PHY-BX3-193-C-02": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 1
+   "E": 60,
+   "r": 5
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 180.0,
+  "token": "180"
  },
  "PHY-BX3-193-C-03": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 2,
-   "r": 2
+   "R": 9,
+   "r": 15
   },
-  "expect": 0.5,
-  "token": "50"
+  "expect": 0.375,
+  "token": "37.5"
  },
  "PHY-BX3-193-C-04": {
   "kind": "fixed",
@@ -4790,42 +4790,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 4
+   "E": 60,
+   "r": 2
   },
-  "expect": 36.0,
-  "token": "36"
+  "expect": 450.0,
+  "token": "450"
  },
  "PHY-BX3-193-C-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "dU": 5
+   "C": 4.9999999999999996e-05,
+   "dU": 100
   },
-  "expect": 2.4999999999999998e-05,
-  "token": "2.5\\times 10^{-5}"
+  "expect": 0.004999999999999999,
+  "token": "5\\times 10^{-3}"
  },
  "PHY-BX3-193-C-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 6,
-   "b": 0.2
+   "a": 12,
+   "b": 2
   },
-  "expect": 30.0,
-  "token": "30"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-193-C-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 3,
-   "R": 4
+   "U": 60,
+   "I": 2.5,
+   "R": 6
   },
-  "expect": 624,
-  "token": "624"
+  "expect": 112.5,
+  "token": "112.5"
  },
  "PHY-BX3-194-A-01": {
   "kind": "formula",
@@ -4867,23 +4867,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 22,
-   "r": 2
+   "E": 25,
+   "R": 3.5,
+   "r": 1.5
   },
-  "expect": 0.375,
-  "token": "0.375"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-194-A-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 2,
-   "r": 2
+   "E": 30,
+   "I": 1.5,
+   "r": 4
   },
-  "expect": 8,
-  "token": "8"
+  "expect": 24.0,
+  "token": "24"
  },
  "PHY-BX3-194-A-07": {
   "kind": "formula",
@@ -4899,23 +4899,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 6,
+   "E": 24,
+   "R": 3,
    "r": 1
   },
-  "expect": 0.8571428571428571,
-  "token": "0.857"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-194-B-01": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 1,
-   "r": 2
+   "E": 30,
+   "I": 2,
+   "r": 0.5
   },
-  "expect": 10,
-  "token": "10"
+  "expect": 29.0,
+  "token": "29"
  },
  "PHY-BX3-194-B-02": {
   "kind": "formula",
@@ -4931,11 +4931,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 2,
-   "r": 1
+   "R": 45,
+   "r": 5
   },
-  "expect": 0.6666666666666666,
-  "token": "66.667"
+  "expect": 0.9,
+  "token": "90"
  },
  "PHY-BX3-194-B-04": {
   "kind": "fixed",
@@ -4945,21 +4945,21 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 2
+   "E": 8,
+   "r": 2.5
   },
-  "expect": 18.0,
-  "token": "18"
+  "expect": 6.4,
+  "token": "6.4"
  },
  "PHY-BX3-194-B-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 9.999999999999999e-06,
-   "dU": 5
+   "C": 2.4999999999999998e-05,
+   "dU": 30
   },
-  "expect": 4.9999999999999996e-05,
-  "token": "5\\times 10^{-5}"
+  "expect": 0.0007499999999999999,
+  "token": "7.5\\times 10^{-4}"
  },
  "PHY-BX3-194-B-07": {
   "kind": "formula",
@@ -4975,23 +4975,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 2,
+   "U": 24,
+   "I": 3,
    "R": 1
   },
-  "expect": 436,
-  "token": "436"
+  "expect": 63,
+  "token": "63"
  },
  "PHY-BX3-194-C-01": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 2,
+   "U": 18,
+   "I": 8,
    "R": 2
   },
-  "expect": 432,
-  "token": "432"
+  "expect": 16,
+  "token": "16"
  },
  "PHY-BX3-194-C-02": {
   "kind": "fixed",
@@ -5002,10 +5002,10 @@ CHECKS = {
   "formula": "cap_q",
   "params": {
    "C": 4.9999999999999996e-06,
-   "U": 4
+   "U": 4.5
   },
-  "expect": 1.9999999999999998e-05,
-  "token": "2\\times 10^{-5}"
+  "expect": 2.2499999999999998e-05,
+  "token": "2.25\\times 10^{-5}"
  },
  "PHY-BX3-194-C-04": {
   "kind": "fixed",
@@ -5015,11 +5015,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 36,
-   "I": 5
+   "U": 48,
+   "I": 1.5
   },
-  "expect": 180,
-  "token": "180"
+  "expect": 72.0,
+  "token": "72"
  },
  "PHY-BX3-194-C-06": {
   "kind": "formula",
@@ -5036,55 +5036,55 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
+   "E": 60,
    "R": 10,
    "r": 2
   },
-  "expect": 0.75,
-  "token": "0.75"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-194-C-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 10,
-   "U2": 6,
-   "I1": 1,
-   "I2": 3
+   "U1": 16.0,
+   "U2": 4.0,
+   "I1": 0.5,
+   "I2": 3.5
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 4,
+  "token": "4"
  },
  "PHY-BX3-195-A-01": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 1,
-   "r": 2
+   "E": 24,
+   "I": 2,
+   "r": 4
   },
-  "expect": 10,
-  "token": "10"
+  "expect": 16,
+  "token": "16"
  },
  "PHY-BX3-195-A-02": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 3
+   "E": 60,
+   "r": 8
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 112.5,
+  "token": "112.5"
  },
  "PHY-BX3-195-A-03": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 6,
-   "r": 3
+   "R": 36,
+   "r": 14
   },
-  "expect": 0.6666666666666666,
-  "token": "66.667"
+  "expect": 0.72,
+  "token": "72"
  },
  "PHY-BX3-195-A-04": {
   "kind": "fixed",
@@ -5094,18 +5094,18 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 4
+   "E": 24,
+   "r": 1.5
   },
-  "expect": 2.25,
-  "token": "2.25"
+  "expect": 96.0,
+  "token": "96"
  },
  "PHY-BX3-195-A-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4e-06,
-   "dU": 20
+   "C": 8e-06,
+   "dU": 10
   },
   "expect": 7.999999999999999e-05,
   "token": "8\\times 10^{-5}"
@@ -5114,11 +5114,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
+   "a": 9,
    "b": 0.5
   },
-  "expect": 8.0,
-  "token": "8"
+  "expect": 18.0,
+  "token": "18"
  },
  "PHY-BX3-195-A-08": {
   "kind": "formula",
@@ -5135,12 +5135,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 3,
-   "R": 4
+   "U": 48,
+   "I": 4,
+   "R": 1
   },
-  "expect": 624,
-  "token": "624"
+  "expect": 176,
+  "token": "176"
  },
  "PHY-BX3-195-B-02": {
   "kind": "fixed",
@@ -5185,24 +5185,24 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 8,
+   "E": 25,
+   "R": 4,
    "r": 1
   },
-  "expect": 0.6666666666666666,
-  "token": "0.667"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-195-B-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 9,
+   "U2": 7,
+   "I1": 3,
+   "I2": 5
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 1,
+  "token": "1"
  },
  "PHY-BX3-195-C-01": {
   "kind": "fixed",
@@ -5252,11 +5252,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 2e-06,
-   "U": 3.5999999999999996
+   "C": 8e-06,
+   "U": 3.0
   },
-  "expect": 7.199999999999999e-06,
-  "token": "7.2\\times 10^{-6}"
+  "expect": 2.4e-05,
+  "token": "2.4\\times 10^{-5}"
  },
  "PHY-BX3-195-C-08": {
   "kind": "formula",
@@ -5379,12 +5379,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 1,
+   "E": 36,
+   "I": 1.5,
    "r": 1
   },
-  "expect": 5,
-  "token": "5"
+  "expect": 34.5,
+  "token": "34.5"
  },
  "PHY-BX3-196-B-07": {
   "kind": "formula",
@@ -5400,12 +5400,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 6,
+   "E": 10,
+   "R": 3,
    "r": 1
   },
-  "expect": 1.7142857142857142,
-  "token": "1.714"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-196-C-01": {
   "kind": "formula",
@@ -5422,12 +5422,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 11,
-   "r": 2
+   "E": 8,
+   "R": 3.5,
+   "r": 0.5
   },
-  "expect": 0.6923076923076923,
-  "token": "0.692"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-196-C-03": {
   "kind": "formula",
@@ -5448,31 +5448,31 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 4
+   "E": 12,
+   "r": 0.5
   },
-  "expect": 36.0,
-  "token": "36"
+  "expect": 72.0,
+  "token": "72"
  },
  "PHY-BX3-196-C-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 2e-06,
-   "dU": 50
+   "C": 1.2e-05,
+   "dU": 25
   },
-  "expect": 9.999999999999999e-05,
-  "token": "1\\times 10^{-4}"
+  "expect": 0.00030000000000000003,
+  "token": "3\\times 10^{-4}"
  },
  "PHY-BX3-196-C-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 6,
+   "a": 5,
    "b": 0.4
   },
-  "expect": 15.0,
-  "token": "15"
+  "expect": 12.5,
+  "token": "12.5"
  },
  "PHY-BX3-196-C-08": {
   "kind": "formula",
@@ -5543,12 +5543,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 7,
+   "E": 20,
+   "R": 3,
    "r": 1
   },
-  "expect": 0.75,
-  "token": "0.75"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-197-B-01": {
   "kind": "formula",
@@ -5576,12 +5576,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 9,
-   "I": 2,
-   "r": 2
+   "E": 15,
+   "I": 3,
+   "r": 3
   },
-  "expect": 5,
-  "token": "5"
+  "expect": 6,
+  "token": "6"
  },
  "PHY-BX3-197-B-04": {
   "kind": "fixed",
@@ -5591,62 +5591,62 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 1
+   "E": 8,
+   "r": 2
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 8.0,
+  "token": "8"
  },
  "PHY-BX3-197-B-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
    "C": 4.9999999999999996e-06,
-   "dU": 10
+   "dU": 8
   },
-  "expect": 4.9999999999999996e-05,
-  "token": "5\\times 10^{-5}"
+  "expect": 3.9999999999999996e-05,
+  "token": "4\\times 10^{-5}"
  },
  "PHY-BX3-197-B-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 3,
-   "b": 0.5
+   "a": 6,
+   "b": 2.5
   },
-  "expect": 6.0,
-  "token": "6"
+  "expect": 2.4,
+  "token": "2.4"
  },
  "PHY-BX3-197-B-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
+   "U": 48,
    "I": 3,
-   "R": 2
+   "R": 8
   },
-  "expect": 54,
-  "token": "54"
+  "expect": 72,
+  "token": "72"
  },
  "PHY-BX3-197-C-01": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 3
+   "E": 20,
+   "r": 2.5
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 40.0,
+  "token": "40"
  },
  "PHY-BX3-197-C-02": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 4,
-   "r": 3
+   "R": 10,
+   "r": 10
   },
-  "expect": 0.5714285714285714,
-  "token": "57.143"
+  "expect": 0.5,
+  "token": "50"
  },
  "PHY-BX3-197-C-03": {
   "kind": "formula",
@@ -5699,24 +5699,24 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 3.5,
+   "U2": 0.5,
+   "I1": 0.5,
+   "I2": 3.5
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 1,
+  "token": "1"
  },
  "PHY-BX3-198-A-01": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 4,
-   "R": 10,
-   "t": 120
+   "I": 3,
+   "R": 20,
+   "t": 15
   },
-  "expect": 19200,
-  "token": "19200"
+  "expect": 2700,
+  "token": "2700"
  },
  "PHY-BX3-198-A-02": {
   "kind": "formula",
@@ -5734,11 +5734,11 @@ CHECKS = {
   "formula": "terminal_u",
   "params": {
    "E": 12,
-   "I": 1,
-   "r": 2
+   "I": 3,
+   "r": 2.5
   },
-  "expect": 10,
-  "token": "10"
+  "expect": 4.5,
+  "token": "4.5"
  },
  "PHY-BX3-198-A-04": {
   "kind": "fixed",
@@ -5748,8 +5748,8 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 2
+   "E": 6,
+   "r": 0.5
   },
   "expect": 18.0,
   "token": "18"
@@ -5768,22 +5768,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 6,
+   "a": 8,
    "b": 0.2
   },
-  "expect": 30.0,
-  "token": "30"
+  "expect": 40.0,
+  "token": "40"
  },
  "PHY-BX3-198-A-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 2,
-   "R": 4
+   "U": 18,
+   "I": 1.5,
+   "R": 6
   },
-  "expect": 56,
-  "token": "56"
+  "expect": 13.5,
+  "token": "13.5"
  },
  "PHY-BX3-198-B-01": {
   "kind": "formula",
@@ -5809,12 +5809,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 1,
+   "U": 60,
+   "I": 3,
    "R": 2
   },
-  "expect": 22,
-  "token": "22"
+  "expect": 162,
+  "token": "162"
  },
  "PHY-BX3-198-B-04": {
   "kind": "fixed",
@@ -5824,45 +5824,45 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 3,
-   "I": 10
+   "U": 6,
+   "I": 0.25
   },
-  "expect": 30,
-  "token": "30"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-198-B-06": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 2,
-   "R": 5,
-   "t": 120
+   "I": 6,
+   "R": 20,
+   "t": 90
   },
-  "expect": 2400,
-  "token": "2400"
+  "expect": 64800,
+  "token": "64800"
  },
  "PHY-BX3-198-B-07": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
+   "E": 10.0,
    "R": 2,
-   "r": 1
+   "r": 2
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-198-B-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 10,
-   "U2": 8,
+   "U1": 6,
+   "U2": 2,
    "I1": 2,
    "I2": 4
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 2,
+  "token": "2"
  },
  "PHY-BX3-198-C-01": {
   "kind": "fixed",
@@ -5872,11 +5872,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 9.999999999999999e-06,
-   "U": 10
+   "C": 4e-06,
+   "U": 5.0
   },
-  "expect": 9.999999999999999e-05,
-  "token": "1\\times 10^{-4}"
+  "expect": 1.9999999999999998e-05,
+  "token": "2\\times 10^{-5}"
  },
  "PHY-BX3-198-C-03": {
   "kind": "fixed",
@@ -5923,11 +5923,11 @@ CHECKS = {
   "formula": "closed_i",
   "params": {
    "E": 12,
-   "R": 7,
+   "R": 11,
    "r": 1
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-199-A-01": {
   "kind": "formula",
@@ -5968,11 +5968,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 6,
-   "I": 2
+   "U": 4,
+   "I": 4
   },
-  "expect": 12,
-  "token": "12"
+  "expect": 16,
+  "token": "16"
  },
  "PHY-BX3-199-A-06": {
   "kind": "formula",
@@ -6000,13 +6000,13 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 22.5,
+   "U2": 18.0,
+   "I1": 0.5,
+   "I2": 2.0
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 3,
+  "token": "3"
  },
  "PHY-BX3-199-B-01": {
   "kind": "fixed",
@@ -6045,12 +6045,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 24,
-   "I": 2,
+   "E": 7.5,
+   "I": 2.5,
    "r": 2
   },
-  "expect": 20,
-  "token": "20"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-199-B-07": {
   "kind": "formula",
@@ -6066,12 +6066,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 4,
+   "E": 6,
+   "R": 3,
    "r": 1
   },
-  "expect": 2.4,
-  "token": "2.4"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-199-C-01": {
   "kind": "fixed",
@@ -6126,22 +6126,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
+   "a": 10,
    "b": 0.4
   },
-  "expect": 10.0,
-  "token": "10"
+  "expect": 25.0,
+  "token": "25"
  },
  "PHY-BX3-199-C-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 1,
-   "R": 1
+   "U": 240,
+   "I": 6,
+   "R": 6
   },
-  "expect": 219,
-  "token": "219"
+  "expect": 1224,
+  "token": "1224"
  },
  "PHY-BX3-200-A-01": {
   "kind": "fixed",
@@ -6151,11 +6151,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 9.999999999999999e-06,
-   "U": 6
+   "C": 1.9999999999999998e-05,
+   "U": 7.5
   },
-  "expect": 5.9999999999999995e-05,
-  "token": "6\\times 10^{-5}"
+  "expect": 0.00015,
+  "token": "1.5\\times 10^{-4}"
  },
  "PHY-BX3-200-A-03": {
   "kind": "fixed",
@@ -6169,23 +6169,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 22,
-   "r": 1
+   "E": 15,
+   "R": 1.5,
+   "r": 1.5
   },
-  "expect": 0.2608695652173913,
-  "token": "0.261"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-200-A-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 1,
-   "r": 1
+   "E": 9,
+   "I": 1.5,
+   "r": 2
   },
-  "expect": 11,
-  "token": "11"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-200-A-07": {
   "kind": "formula",
@@ -6202,11 +6202,11 @@ CHECKS = {
   "formula": "closed_i",
   "params": {
    "E": 6,
-   "R": 6,
+   "R": 9,
    "r": 1
   },
-  "expect": 0.8571428571428571,
-  "token": "0.857"
+  "expect": 0.6,
+  "token": "0.6"
  },
  "PHY-BX3-200-B-01": {
   "kind": "fixed",
@@ -6216,22 +6216,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 6,
-   "I": 10
+   "U": 10,
+   "I": 1.5
   },
-  "expect": 60,
-  "token": "60"
+  "expect": 15.0,
+  "token": "15"
  },
  "PHY-BX3-200-B-03": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 5,
-   "R": 3,
-   "t": 60
+   "I": 4,
+   "R": 8,
+   "t": 120
   },
-  "expect": 4500,
-  "token": "4500"
+  "expect": 15360,
+  "token": "15360"
  },
  "PHY-BX3-200-B-04": {
   "kind": "fixed",
@@ -6241,42 +6241,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 1
+   "E": 18,
+   "r": 5
   },
-  "expect": 144.0,
-  "token": "144"
+  "expect": 16.2,
+  "token": "16.2"
  },
  "PHY-BX3-200-B-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4e-06,
-   "dU": 5
+   "C": 1.2e-05,
+   "dU": 2
   },
-  "expect": 1.9999999999999998e-05,
-  "token": "2\\times 10^{-5}"
+  "expect": 2.4e-05,
+  "token": "2.4\\times 10^{-5}"
  },
  "PHY-BX3-200-B-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.4
+   "a": 12,
+   "b": 3
   },
-  "expect": 10.0,
-  "token": "10"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-200-B-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 3,
-   "R": 4
+   "U": 48,
+   "I": 4,
+   "R": 1.5
   },
-  "expect": 624,
-  "token": "624"
+  "expect": 168.0,
+  "token": "168"
  },
  "PHY-BX3-200-C-01": {
   "kind": "formula",
@@ -6294,21 +6294,21 @@ CHECKS = {
   "formula": "terminal_u",
   "params": {
    "E": 9,
-   "I": 2,
-   "r": 1
+   "I": 2.5,
+   "r": 3
   },
-  "expect": 7,
-  "token": "7"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-200-C-03": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 3
+   "E": 20,
+   "r": 4
   },
-  "expect": 48.0,
-  "token": "48"
+  "expect": 25.0,
+  "token": "25"
  },
  "PHY-BX3-200-C-04": {
   "kind": "fixed",
@@ -6318,11 +6318,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 36,
-   "I": 1
+   "U": 30,
+   "I": 4
   },
-  "expect": 36,
-  "token": "36"
+  "expect": 120,
+  "token": "120"
  },
  "PHY-BX3-200-C-06": {
   "kind": "formula",
@@ -6339,24 +6339,24 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 10,
-   "r": 1
+   "E": 90,
+   "R": 13,
+   "r": 2
   },
-  "expect": 2.1818181818181817,
-  "token": "2.182"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-200-C-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 10,
+   "U2": 6,
+   "I1": 2,
+   "I2": 3
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 4,
+  "token": "4"
  },
  "PHY-BX3-201-A-01": {
   "kind": "fixed",
@@ -6392,73 +6392,73 @@ CHECKS = {
   "formula": "pmax",
   "params": {
    "E": 24,
-   "r": 3
+   "r": 10
   },
-  "expect": 48.0,
-  "token": "48"
+  "expect": 14.4,
+  "token": "14.4"
  },
  "PHY-BX3-201-A-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 2e-06,
-   "dU": 20
+   "C": 4.9999999999999996e-06,
+   "dU": 100
   },
-  "expect": 3.9999999999999996e-05,
-  "token": "4\\times 10^{-5}"
+  "expect": 0.0005,
+  "token": "5\\times 10^{-4}"
  },
  "PHY-BX3-201-A-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.5
+   "a": 8,
+   "b": 2.5
   },
-  "expect": 8.0,
-  "token": "8"
+  "expect": 3.2,
+  "token": "3.2"
  },
  "PHY-BX3-201-A-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 3,
-   "R": 1
+   "U": 60,
+   "I": 1,
+   "R": 3
   },
-  "expect": 651,
-  "token": "651"
+  "expect": 57,
+  "token": "57"
  },
  "PHY-BX3-201-B-01": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 8,
-   "r": 2
+   "E": 12,
+   "R": 3.5,
+   "r": 0.5
   },
-  "expect": 2.4,
-  "token": "2.4"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-201-B-02": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
+   "E": 3,
    "I": 2,
-   "r": 2
+   "r": 0.5
   },
-  "expect": 8,
-  "token": "8"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-201-B-03": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 2
+   "E": 18,
+   "r": 1
   },
-  "expect": 72.0,
-  "token": "72"
+  "expect": 81.0,
+  "token": "81"
  },
  "PHY-BX3-201-B-04": {
   "kind": "fixed",
@@ -6468,11 +6468,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 3,
-   "I": 3
+   "U": 48,
+   "I": 2.5
   },
-  "expect": 9,
-  "token": "9"
+  "expect": 120.0,
+  "token": "120"
  },
  "PHY-BX3-201-B-06": {
   "kind": "formula",
@@ -6500,10 +6500,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 14,
+   "U2": 8,
+   "I1": 2,
+   "I2": 5
   },
   "expect": 2,
   "token": "2"
@@ -6512,22 +6512,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 9,
-   "r": 1
+   "R": 16,
+   "r": 9
   },
-  "expect": 0.9,
-  "token": "90"
+  "expect": 0.64,
+  "token": "64"
  },
  "PHY-BX3-201-C-02": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 1,
-   "R": 2
+   "U": 48,
+   "I": 3,
+   "R": 1
   },
-  "expect": 218,
-  "token": "218"
+  "expect": 135,
+  "token": "135"
  },
  "PHY-BX3-201-C-03": {
   "kind": "fixed",
@@ -6541,23 +6541,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 3,
-   "R": 2,
-   "r": 2
+   "E": 30,
+   "R": 9.5,
+   "r": 0.5
   },
-  "expect": 0.75,
-  "token": "0.75"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-201-C-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 2,
-   "r": 1
+   "E": 18,
+   "I": 2.5,
+   "r": 3
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 10.5,
+  "token": "10.5"
  },
  "PHY-BX3-201-C-07": {
   "kind": "formula",
@@ -6584,33 +6584,33 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 8,
-   "r": 2
+   "E": 32,
+   "R": 6.5,
+   "r": 1.5
   },
-  "expect": 0.9,
-  "token": "0.9"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-202-A-02": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 2,
-   "r": 1
+   "E": 36,
+   "I": 3,
+   "r": 2
   },
-  "expect": 10,
-  "token": "10"
+  "expect": 30,
+  "token": "30"
  },
  "PHY-BX3-202-A-03": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 4
+   "E": 36,
+   "r": 10
   },
-  "expect": 36.0,
-  "token": "36"
+  "expect": 32.4,
+  "token": "32.4"
  },
  "PHY-BX3-202-A-04": {
   "kind": "fixed",
@@ -6641,21 +6641,21 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 5,
-   "r": 2
+   "E": 50,
+   "R": 9,
+   "r": 1
   },
-  "expect": 1.2857142857142858,
-  "token": "1.286"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-202-A-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
+   "U1": 10,
+   "U2": 9.0,
    "I1": 1,
-   "I2": 2
+   "I2": 1.5
   },
   "expect": 2,
   "token": "2"
@@ -6664,22 +6664,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 6,
-   "r": 3
+   "R": 14,
+   "r": 2
   },
-  "expect": 0.6666666666666666,
-  "token": "66.667"
+  "expect": 0.875,
+  "token": "87.5"
  },
  "PHY-BX3-202-B-02": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 2,
-   "R": 1
+   "U": 240,
+   "I": 1,
+   "R": 6
   },
-  "expect": 436,
-  "token": "436"
+  "expect": 234,
+  "token": "234"
  },
  "PHY-BX3-202-B-03": {
   "kind": "fixed",
@@ -6704,12 +6704,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 24,
-   "I": 2,
-   "r": 2
+   "E": 18,
+   "I": 3,
+   "r": 1.5
   },
-  "expect": 20,
-  "token": "20"
+  "expect": 13.5,
+  "token": "13.5"
  },
  "PHY-BX3-202-B-07": {
   "kind": "formula",
@@ -6725,12 +6725,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 6,
+   "E": 9,
+   "R": 9,
    "r": 1
   },
-  "expect": 0.8571428571428571,
-  "token": "0.857"
+  "expect": 0.9,
+  "token": "0.9"
  },
  "PHY-BX3-202-C-01": {
   "kind": "formula",
@@ -6758,31 +6758,31 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 4
+   "E": 30,
+   "r": 10
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 22.5,
+  "token": "22.5"
  },
  "PHY-BX3-202-C-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "dU": 50
+   "C": 8e-06,
+   "dU": 60
   },
-  "expect": 0.00025,
-  "token": "2.5\\times 10^{-4}"
+  "expect": 0.00047999999999999996,
+  "token": "4.8\\times 10^{-4}"
  },
  "PHY-BX3-202-C-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 3,
+   "a": 2,
    "b": 0.5
   },
-  "expect": 6.0,
-  "token": "6"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-202-C-08": {
   "kind": "formula",
@@ -6809,12 +6809,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 1,
-   "R": 1
+   "U": 60,
+   "I": 6,
+   "R": 5
   },
-  "expect": 219,
-  "token": "219"
+  "expect": 180,
+  "token": "180"
  },
  "PHY-BX3-203-A-03": {
   "kind": "fixed",
@@ -6828,23 +6828,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 10,
+   "E": 75,
+   "R": 13,
    "r": 2
   },
-  "expect": 0.5,
-  "token": "0.5"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-203-A-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 24,
-   "I": 1,
-   "r": 1
+   "E": 36,
+   "I": 4,
+   "r": 0.5
   },
-  "expect": 23,
-  "token": "23"
+  "expect": 34.0,
+  "token": "34"
  },
  "PHY-BX3-203-A-07": {
   "kind": "formula",
@@ -6860,22 +6860,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 6,
+   "E": 15,
+   "R": 4,
    "r": 1
   },
-  "expect": 1.7142857142857142,
-  "token": "1.714"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-203-B-01": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 4e-06,
-   "U": 4
+   "C": 3e-06,
+   "U": 2
   },
-  "expect": 1.6e-05,
-  "token": "1.6\\times 10^{-5}"
+  "expect": 6e-06,
+  "token": "6\\times 10^{-6}"
  },
  "PHY-BX3-203-B-02": {
   "kind": "fixed",
@@ -6893,42 +6893,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 4
+   "E": 18,
+   "r": 2
   },
-  "expect": 36.0,
-  "token": "36"
+  "expect": 40.5,
+  "token": "40.5"
  },
  "PHY-BX3-203-B-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 2e-06,
-   "dU": 10
+   "C": 1.2e-05,
+   "dU": 8
   },
-  "expect": 1.9999999999999998e-05,
-  "token": "2\\times 10^{-5}"
+  "expect": 9.6e-05,
+  "token": "9.6\\times 10^{-5}"
  },
  "PHY-BX3-203-B-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
+   "a": 2,
    "b": 0.4
   },
-  "expect": 10.0,
-  "token": "10"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-203-B-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 1,
+   "U": 12,
+   "I": 3,
    "R": 2
   },
-  "expect": 218,
-  "token": "218"
+  "expect": 18,
+  "token": "18"
  },
  "PHY-BX3-203-C-01": {
   "kind": "formula",
@@ -6955,12 +6955,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 3,
-   "R": 10,
-   "r": 2
+   "E": 20,
+   "R": 3.5,
+   "r": 0.5
   },
-  "expect": 0.25,
-  "token": "0.25"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-203-C-04": {
   "kind": "fixed",
@@ -6970,33 +6970,33 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 24,
-   "I": 1
+   "U": 5,
+   "I": 8
   },
-  "expect": 24,
-  "token": "24"
+  "expect": 40,
+  "token": "40"
  },
  "PHY-BX3-203-C-06": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 1,
-   "R": 2,
-   "t": 60
+   "I": 5,
+   "R": 6,
+   "t": 20
   },
-  "expect": 120,
-  "token": "120"
+  "expect": 3000,
+  "token": "3000"
  },
  "PHY-BX3-203-C-07": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 2,
-   "r": 1
+   "E": 10,
+   "R": 9.5,
+   "r": 0.5
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-203-C-08": {
   "kind": "formula",
@@ -7014,11 +7014,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 9.999999999999999e-06,
-   "U": 2
+   "C": 8e-06,
+   "U": 6
   },
-  "expect": 1.9999999999999998e-05,
-  "token": "2\\times 10^{-5}"
+  "expect": 4.8e-05,
+  "token": "4.8\\times 10^{-5}"
  },
  "PHY-BX3-204-A-02": {
   "kind": "fixed",
@@ -7036,52 +7036,52 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 1
+   "E": 48,
+   "r": 2
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 288.0,
+  "token": "288"
  },
  "PHY-BX3-204-A-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 1.9999999999999998e-05,
-   "dU": 5
+   "C": 8e-06,
+   "dU": 15
   },
-  "expect": 9.999999999999999e-05,
-  "token": "1\\times 10^{-4}"
+  "expect": 0.00011999999999999999,
+  "token": "1.2\\times 10^{-4}"
  },
  "PHY-BX3-204-A-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.3
+   "a": 15,
+   "b": 2
   },
-  "expect": 13.333333333333334,
-  "token": "13.333"
+  "expect": 7.5,
+  "token": "7.5"
  },
  "PHY-BX3-204-A-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 2,
-   "R": 2
+   "U": 24,
+   "I": 1,
+   "R": 6
   },
-  "expect": 432,
-  "token": "432"
+  "expect": 18,
+  "token": "18"
  },
  "PHY-BX3-204-B-01": {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 3,
+   "U": 18,
    "I": 1
   },
-  "expect": 3,
-  "token": "3"
+  "expect": 18,
+  "token": "18"
  },
  "PHY-BX3-204-B-02": {
   "kind": "formula",
@@ -7098,12 +7098,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 22,
-   "r": 2
+   "E": 8,
+   "R": 1,
+   "r": 3
   },
-  "expect": 0.25,
-  "token": "0.25"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-204-B-04": {
   "kind": "fixed",
@@ -7113,11 +7113,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 36,
-   "I": 1
+   "U": 48,
+   "I": 0.25
   },
-  "expect": 36,
-  "token": "36"
+  "expect": 12.0,
+  "token": "12"
  },
  "PHY-BX3-204-B-06": {
   "kind": "formula",
@@ -7134,12 +7134,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
+   "E": 20,
    "R": 2,
-   "r": 1
+   "r": 3
   },
-  "expect": 2.0,
-  "token": "2"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-204-B-08": {
   "kind": "formula",
@@ -7157,22 +7157,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 24,
-   "I": 2,
-   "r": 2
+   "E": 9,
+   "I": 3,
+   "r": 0.5
   },
-  "expect": 20,
-  "token": "20"
+  "expect": 7.5,
+  "token": "7.5"
  },
  "PHY-BX3-204-C-02": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 2
+   "E": 30,
+   "r": 5
   },
-  "expect": 4.5,
-  "token": "4.5"
+  "expect": 45.0,
+  "token": "45"
  },
  "PHY-BX3-204-C-03": {
   "kind": "formula",
@@ -7203,12 +7203,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 9,
+   "E": 3,
    "I": 1,
-   "r": 1
+   "r": 2
   },
-  "expect": 8,
-  "token": "8"
+  "expect": 1,
+  "token": "1"
  },
  "PHY-BX3-204-C-07": {
   "kind": "formula",
@@ -7224,22 +7224,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 7,
+   "E": 30,
+   "R": 3,
    "r": 1
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 7.5,
+  "token": "7.5"
  },
  "PHY-BX3-205-A-01": {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 12,
-   "I": 5
+   "U": 30,
+   "I": 4
   },
-  "expect": 60,
-  "token": "60"
+  "expect": 120,
+  "token": "120"
  },
  "PHY-BX3-205-A-02": {
   "kind": "formula",
@@ -7256,12 +7256,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 3,
-   "R": 5,
-   "r": 2
+   "E": 15.0,
+   "R": 3,
+   "r": 3
   },
-  "expect": 0.42857142857142855,
-  "token": "0.429"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-205-A-04": {
   "kind": "fixed",
@@ -7292,24 +7292,24 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 10,
-   "r": 1
+   "E": 18,
+   "R": 4.5,
+   "r": 1.5
   },
-  "expect": 2.1818181818181817,
-  "token": "2.182"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-205-A-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 11,
-   "U2": 9,
-   "I1": 1,
-   "I2": 3
+   "U1": 14.0,
+   "U2": 12.5,
+   "I1": 2,
+   "I2": 5
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-205-B-01": {
   "kind": "formula",
@@ -7327,10 +7327,10 @@ CHECKS = {
   "formula": "pmax",
   "params": {
    "E": 6,
-   "r": 3
+   "r": 0.5
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 18.0,
+  "token": "18"
  },
  "PHY-BX3-205-B-03": {
   "kind": "formula",
@@ -7361,12 +7361,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
+   "E": 12,
    "I": 1,
-   "r": 2
+   "r": 4
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 8,
+  "token": "8"
  },
  "PHY-BX3-205-B-07": {
   "kind": "formula",
@@ -7383,22 +7383,22 @@ CHECKS = {
   "formula": "closed_i",
   "params": {
    "E": 6,
-   "R": 4,
+   "R": 11,
    "r": 1
   },
-  "expect": 1.2,
-  "token": "1.2"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-205-C-01": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
    "U": 220,
-   "I": 3,
-   "R": 4
+   "I": 10,
+   "R": 6
   },
-  "expect": 624,
-  "token": "624"
+  "expect": 1600,
+  "token": "1600"
  },
  "PHY-BX3-205-C-02": {
   "kind": "fixed",
@@ -7422,31 +7422,31 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 1
+   "E": 40,
+   "r": 2
   },
-  "expect": 36.0,
-  "token": "36"
+  "expect": 200.0,
+  "token": "200"
  },
  "PHY-BX3-205-C-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4e-06,
-   "dU": 5
+   "C": 8e-06,
+   "dU": 4
   },
-  "expect": 1.9999999999999998e-05,
-  "token": "2\\times 10^{-5}"
+  "expect": 3.2e-05,
+  "token": "3.2\\times 10^{-5}"
  },
  "PHY-BX3-205-C-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 3,
-   "b": 0.3
+   "a": 7.5,
+   "b": 0.2
   },
-  "expect": 10.0,
-  "token": "10"
+  "expect": 37.5,
+  "token": "37.5"
  },
  "PHY-BX3-205-C-08": {
   "kind": "formula",
@@ -7463,32 +7463,32 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 9,
-   "I": 1,
-   "r": 2
+   "E": 3,
+   "I": 0.5,
+   "r": 4
   },
-  "expect": 7,
-  "token": "7"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-206-A-02": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 3
+   "E": 30,
+   "r": 2
   },
-  "expect": 12.0,
-  "token": "12"
+  "expect": 112.5,
+  "token": "112.5"
  },
  "PHY-BX3-206-A-03": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 4,
-   "r": 1
+   "R": 27,
+   "r": 18
   },
-  "expect": 0.8,
-  "token": "80"
+  "expect": 0.6,
+  "token": "60"
  },
  "PHY-BX3-206-A-04": {
   "kind": "fixed",
@@ -7498,23 +7498,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 10,
-   "r": 2
+   "E": 54,
+   "R": 7.5,
+   "r": 1.5
   },
-  "expect": 0.75,
-  "token": "0.75"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-206-A-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
+   "E": 9,
    "I": 1,
-   "r": 2
+   "r": 2.5
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 6.5,
+  "token": "6.5"
  },
  "PHY-BX3-206-A-07": {
   "kind": "formula",
@@ -7530,23 +7530,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 6,
+   "E": 18,
+   "R": 5,
    "r": 1
   },
-  "expect": 1.7142857142857142,
-  "token": "1.714"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-206-B-01": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 3,
-   "R": 2
+   "U": 12,
+   "I": 2,
+   "R": 0.5
   },
-  "expect": 642,
-  "token": "642"
+  "expect": 22.0,
+  "token": "22"
  },
  "PHY-BX3-206-B-02": {
   "kind": "fixed",
@@ -7570,42 +7570,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 1
+   "E": 4,
+   "r": 4
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-206-B-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4e-06,
-   "dU": 50
+   "C": 3e-06,
+   "dU": 20
   },
-  "expect": 0.00019999999999999998,
-  "token": "2\\times 10^{-4}"
+  "expect": 6e-05,
+  "token": "6\\times 10^{-5}"
  },
  "PHY-BX3-206-B-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 3,
-   "b": 0.4
+   "a": 9,
+   "b": 0.2
   },
-  "expect": 7.5,
-  "token": "7.5"
+  "expect": 45.0,
+  "token": "45"
  },
  "PHY-BX3-206-B-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 3,
-   "R": 1
+   "U": 48,
+   "I": 4,
+   "R": 6
   },
-  "expect": 99,
-  "token": "99"
+  "expect": 96,
+  "token": "96"
  },
  "PHY-BX3-206-C-01": {
   "kind": "fixed",
@@ -7619,11 +7619,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 220,
-   "I": 1
+   "U": 9,
+   "I": 8
   },
-  "expect": 220,
-  "token": "220"
+  "expect": 72,
+  "token": "72"
  },
  "PHY-BX3-206-C-04": {
   "kind": "fixed",
@@ -7654,21 +7654,21 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 8,
+   "E": 18,
+   "R": 1,
    "r": 2
   },
-  "expect": 0.9,
-  "token": "0.9"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-206-C-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 5.0,
+   "U2": 1.0,
+   "I1": 1.5,
+   "I2": 3.5
   },
   "expect": 2,
   "token": "2"
@@ -7677,12 +7677,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 3,
-   "R": 1
+   "U": 220,
+   "I": 4,
+   "R": 6
   },
-  "expect": 99,
-  "token": "99"
+  "expect": 784,
+  "token": "784"
  },
  "PHY-BX3-207-A-02": {
   "kind": "fixed",
@@ -7692,11 +7692,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 2e-06,
-   "U": 10
+   "C": 6e-06,
+   "U": 7.5
   },
-  "expect": 1.9999999999999998e-05,
-  "token": "2\\times 10^{-5}"
+  "expect": 4.5e-05,
+  "token": "4.5\\times 10^{-5}"
  },
  "PHY-BX3-207-A-04": {
   "kind": "fixed",
@@ -7706,31 +7706,31 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
+   "E": 30,
    "r": 1
   },
-  "expect": 144.0,
-  "token": "144"
+  "expect": 225.0,
+  "token": "225"
  },
  "PHY-BX3-207-A-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 2e-06,
-   "dU": 50
+   "C": 1.4999999999999999e-05,
+   "dU": 25
   },
-  "expect": 9.999999999999999e-05,
-  "token": "1\\times 10^{-4}"
+  "expect": 0.00037499999999999995,
+  "token": "3.75\\times 10^{-4}"
  },
  "PHY-BX3-207-A-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.3
+   "a": 9,
+   "b": 1
   },
-  "expect": 13.333333333333334,
-  "token": "13.333"
+  "expect": 9.0,
+  "token": "9"
  },
  "PHY-BX3-207-A-08": {
   "kind": "formula",
@@ -7769,11 +7769,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 36,
-   "I": 2
+   "U": 15,
+   "I": 10
   },
-  "expect": 72,
-  "token": "72"
+  "expect": 150,
+  "token": "150"
  },
  "PHY-BX3-207-B-06": {
   "kind": "formula",
@@ -7801,10 +7801,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 5,
-   "U2": 3,
-   "I1": 1,
-   "I2": 3
+   "U1": 13.5,
+   "U2": 12.0,
+   "I1": 1.5,
+   "I2": 3.0
   },
   "expect": 1,
   "token": "1"
@@ -7813,12 +7813,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 1,
+   "I": 2.5,
    "R": 5,
-   "t": 60
+   "t": 300
   },
-  "expect": 300,
-  "token": "300"
+  "expect": 9375.0,
+  "token": "9375"
  },
  "PHY-BX3-207-C-02": {
   "kind": "formula",
@@ -7835,12 +7835,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 24,
-   "I": 1,
+   "E": 3,
+   "I": 0.5,
    "r": 2
   },
-  "expect": 22,
-  "token": "22"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-207-C-04": {
   "kind": "fixed",
@@ -7861,33 +7861,33 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 1,
-   "r": 1
+   "E": 24,
+   "I": 5,
+   "r": 2.5
   },
-  "expect": 11,
-  "token": "11"
+  "expect": 11.5,
+  "token": "11.5"
  },
  "PHY-BX3-207-C-07": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 2e-06,
-   "U": 6.857142857142857
+   "C": 4.9999999999999996e-06,
+   "U": 16.0
   },
-  "expect": 1.3714285714285712e-05,
-  "token": "1.37\\times 10^{-5}"
+  "expect": 7.999999999999999e-05,
+  "token": "8\\times 10^{-5}"
  },
  "PHY-BX3-207-C-08": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 5,
+   "E": 24,
+   "R": 9,
    "r": 1
   },
-  "expect": 2.0,
-  "token": "2"
+  "expect": 2.4,
+  "token": "2.4"
  },
  "PHY-BX3-208-A-01": {
   "kind": "fixed",
@@ -7901,11 +7901,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 12,
-   "I": 3
+   "U": 36,
+   "I": 8
   },
-  "expect": 36,
-  "token": "36"
+  "expect": 288,
+  "token": "288"
  },
  "PHY-BX3-208-A-04": {
   "kind": "fixed",
@@ -7916,10 +7916,10 @@ CHECKS = {
   "formula": "power_ui",
   "params": {
    "U": 3,
-   "I": 10
+   "I": 8
   },
-  "expect": 30,
-  "token": "30"
+  "expect": 24,
+  "token": "24"
  },
  "PHY-BX3-208-A-06": {
   "kind": "formula",
@@ -7947,13 +7947,13 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 7.5,
+   "U2": 5.0,
+   "I1": 3,
+   "I2": 4
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-208-B-01": {
   "kind": "formula",
@@ -7981,12 +7981,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 2,
-   "r": 1
+   "E": 15,
+   "I": 5,
+   "r": 2.5
   },
-  "expect": 10,
-  "token": "10"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-208-B-04": {
   "kind": "fixed",
@@ -7996,23 +7996,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 3,
-   "R": 2,
+   "E": 15,
+   "R": 3,
    "r": 2
   },
-  "expect": 0.75,
-  "token": "0.75"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-208-B-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 24,
-   "I": 1,
-   "r": 2
+   "E": 4.5,
+   "I": 2,
+   "r": 1.5
   },
-  "expect": 22,
-  "token": "22"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-208-B-07": {
   "kind": "formula",
@@ -8039,32 +8039,32 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 3
+   "E": 18,
+   "r": 6
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 13.5,
+  "token": "13.5"
  },
  "PHY-BX3-208-C-02": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 3,
-   "r": 1
+   "R": 36,
+   "r": 4
   },
-  "expect": 0.75,
-  "token": "75"
+  "expect": 0.9,
+  "token": "90"
  },
  "PHY-BX3-208-C-03": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 3,
-   "R": 1
+   "U": 24,
+   "I": 2.5,
+   "R": 6
   },
-  "expect": 99,
-  "token": "99"
+  "expect": 22.5,
+  "token": "22.5"
  },
  "PHY-BX3-208-C-04": {
   "kind": "fixed",
@@ -8074,42 +8074,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 1
+   "E": 6,
+   "r": 2.5
   },
-  "expect": 144.0,
-  "token": "144"
+  "expect": 3.6,
+  "token": "3.6"
  },
  "PHY-BX3-208-C-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 2e-06,
-   "dU": 20
+   "C": 1.9999999999999998e-05,
+   "dU": 15
   },
-  "expect": 3.9999999999999996e-05,
-  "token": "4\\times 10^{-5}"
+  "expect": 0.0003,
+  "token": "3\\times 10^{-4}"
  },
  "PHY-BX3-208-C-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 3,
-   "b": 0.3
+   "a": 1.5,
+   "b": 1
   },
-  "expect": 10.0,
-  "token": "10"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-208-C-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 2,
-   "R": 2
+   "U": 60,
+   "I": 6,
+   "R": 3
   },
-  "expect": 432,
-  "token": "432"
+  "expect": 252,
+  "token": "252"
  },
  "PHY-BX3-209-A-01": {
   "kind": "formula",
@@ -8126,12 +8126,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 8,
-   "r": 2
+   "E": 9.0,
+   "R": 4.5,
+   "r": 1.5
   },
-  "expect": 0.6,
-  "token": "0.6"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-209-A-03": {
   "kind": "formula",
@@ -8163,53 +8163,53 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 1,
+   "E": 4.5,
+   "I": 4,
    "r": 1
   },
-  "expect": 5,
-  "token": "5"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-209-A-07": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "U": 4.8
+   "C": 4e-06,
+   "U": 20.0
   },
-  "expect": 2.3999999999999997e-05,
-  "token": "2.4\\times 10^{-5}"
+  "expect": 7.999999999999999e-05,
+  "token": "8\\times 10^{-5}"
  },
  "PHY-BX3-209-A-08": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 5,
+   "E": 24,
+   "R": 9,
    "r": 1
   },
-  "expect": 2.0,
-  "token": "2"
+  "expect": 2.4,
+  "token": "2.4"
  },
  "PHY-BX3-209-B-01": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 1
+   "E": 30,
+   "r": 0.5
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 450.0,
+  "token": "450"
  },
  "PHY-BX3-209-B-02": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 9,
-   "r": 3
+   "R": 20,
+   "r": 20
   },
-  "expect": 0.75,
-  "token": "75"
+  "expect": 0.5,
+  "token": "50"
  },
  "PHY-BX3-209-B-03": {
   "kind": "formula",
@@ -8230,42 +8230,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 1
+   "E": 36,
+   "r": 6
   },
-  "expect": 36.0,
-  "token": "36"
+  "expect": 54.0,
+  "token": "54"
  },
  "PHY-BX3-209-B-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "dU": 10
+   "C": 2.4999999999999998e-05,
+   "dU": 20
   },
-  "expect": 4.9999999999999996e-05,
-  "token": "5\\times 10^{-5}"
+  "expect": 0.0005,
+  "token": "5\\times 10^{-4}"
  },
  "PHY-BX3-209-B-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 3,
-   "b": 0.5
+   "a": 12,
+   "b": 1.25
   },
-  "expect": 6.0,
-  "token": "6"
+  "expect": 9.6,
+  "token": "9.6"
  },
  "PHY-BX3-209-B-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 3,
+   "U": 60,
+   "I": 1.5,
    "R": 4
   },
-  "expect": 72,
-  "token": "72"
+  "expect": 81.0,
+  "token": "81"
  },
  "PHY-BX3-209-C-01": {
   "kind": "fixed",
@@ -8275,11 +8275,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 2e-06,
-   "U": 4
+   "C": 4.9999999999999996e-06,
+   "U": 10.0
   },
-  "expect": 8e-06,
-  "token": "8\\times 10^{-6}"
+  "expect": 4.9999999999999996e-05,
+  "token": "5\\times 10^{-5}"
  },
  "PHY-BX3-209-C-03": {
   "kind": "fixed",
@@ -8293,11 +8293,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 36,
-   "I": 5
+   "U": 6,
+   "I": 0.5
   },
-  "expect": 180,
-  "token": "180"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-209-C-06": {
   "kind": "formula",
@@ -8314,55 +8314,55 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 4,
-   "r": 2
+   "E": 24,
+   "R": 9,
+   "r": 3
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-209-C-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 10,
-   "U2": 6,
-   "I1": 1,
-   "I2": 3
+   "U1": 10.5,
+   "U2": 6.0,
+   "I1": 3,
+   "I2": 6
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-210-A-01": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
+   "E": 36,
    "r": 1
   },
-  "expect": 144.0,
-  "token": "144"
+  "expect": 324.0,
+  "token": "324"
  },
  "PHY-BX3-210-A-02": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 4,
-   "r": 2
+   "R": 27,
+   "r": 13
   },
-  "expect": 0.6666666666666666,
-  "token": "66.667"
+  "expect": 0.675,
+  "token": "67.5"
  },
  "PHY-BX3-210-A-03": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 1,
-   "R": 1
+   "U": 60,
+   "I": 2,
+   "R": 3
   },
-  "expect": 23,
-  "token": "23"
+  "expect": 108,
+  "token": "108"
  },
  "PHY-BX3-210-A-04": {
   "kind": "fixed",
@@ -8372,31 +8372,31 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 2
+   "E": 24,
+   "r": 2.5
   },
-  "expect": 18.0,
-  "token": "18"
+  "expect": 57.6,
+  "token": "57.6"
  },
  "PHY-BX3-210-A-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "dU": 10
+   "C": 2.4999999999999998e-05,
+   "dU": 40
   },
-  "expect": 4.9999999999999996e-05,
-  "token": "5\\times 10^{-5}"
+  "expect": 0.001,
+  "token": "1\\times 10^{-3}"
  },
  "PHY-BX3-210-A-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 6,
-   "b": 0.3
+   "a": 12,
+   "b": 0.75
   },
-  "expect": 20.0,
-  "token": "20"
+  "expect": 16.0,
+  "token": "16"
  },
  "PHY-BX3-210-A-08": {
   "kind": "formula",
@@ -8417,11 +8417,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 2e-06,
-   "U": 6
+   "C": 4.9999999999999996e-06,
+   "U": 1.5
   },
-  "expect": 1.2e-05,
-  "token": "1.2\\times 10^{-5}"
+  "expect": 7.499999999999999e-06,
+  "token": "7.5\\times 10^{-6}"
  },
  "PHY-BX3-210-B-03": {
   "kind": "fixed",
@@ -8435,22 +8435,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 6,
-   "I": 1
+   "U": 30,
+   "I": 6
   },
-  "expect": 6,
-  "token": "6"
+  "expect": 180,
+  "token": "180"
  },
  "PHY-BX3-210-B-06": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 5,
-   "R": 4,
-   "t": 60
+   "I": 2,
+   "R": 12,
+   "t": 45
   },
-  "expect": 6000,
-  "token": "6000"
+  "expect": 2160,
+  "token": "2160"
  },
  "PHY-BX3-210-B-07": {
   "kind": "formula",
@@ -8467,13 +8467,13 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 3,
+   "U2": 1,
+   "I1": 3,
+   "I2": 5
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 1,
+  "token": "1"
  },
  "PHY-BX3-210-C-01": {
   "kind": "fixed",
@@ -8483,11 +8483,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 3,
+   "U": 9,
    "I": 0.5
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 4.5,
+  "token": "4.5"
  },
  "PHY-BX3-210-C-03": {
   "kind": "formula",
@@ -8520,32 +8520,32 @@ CHECKS = {
   "formula": "terminal_u",
   "params": {
    "E": 12,
-   "I": 2,
-   "r": 1
+   "I": 2.5,
+   "r": 3
   },
-  "expect": 10,
-  "token": "10"
+  "expect": 4.5,
+  "token": "4.5"
  },
  "PHY-BX3-210-C-07": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 9.999999999999999e-06,
-   "U": 4.8
+   "C": 1.2e-05,
+   "U": 8.0
   },
-  "expect": 4.7999999999999994e-05,
-  "token": "4.8\\times 10^{-5}"
+  "expect": 9.6e-05,
+  "token": "9.6\\times 10^{-5}"
  },
  "PHY-BX3-210-C-08": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 8,
+   "E": 9,
+   "R": 4,
    "r": 1
   },
-  "expect": 1.3333333333333333,
-  "token": "1.333"
+  "expect": 1.8,
+  "token": "1.8"
  },
  "PHY-BX3-211-A-01": {
   "kind": "fixed",
@@ -8555,11 +8555,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 9.999999999999999e-06,
-   "U": 6
+   "C": 1.9999999999999998e-05,
+   "U": 2
   },
-  "expect": 5.9999999999999995e-05,
-  "token": "6\\times 10^{-5}"
+  "expect": 3.9999999999999996e-05,
+  "token": "4\\times 10^{-5}"
  },
  "PHY-BX3-211-A-03": {
   "kind": "fixed",
@@ -8573,11 +8573,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 36,
-   "I": 1
+   "U": 6,
+   "I": 0.8
   },
-  "expect": 36,
-  "token": "36"
+  "expect": 4.800000000000001,
+  "token": "4.8"
  },
  "PHY-BX3-211-A-06": {
   "kind": "formula",
@@ -8594,24 +8594,24 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 8,
-   "r": 2
+   "E": 10,
+   "R": 8.5,
+   "r": 1.5
   },
-  "expect": 0.9,
-  "token": "0.9"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-211-A-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 4.5,
+   "U2": 3.0,
+   "I1": 3,
+   "I2": 4
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-211-B-01": {
   "kind": "fixed",
@@ -8646,23 +8646,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 4,
-   "r": 1
+   "E": 7.5,
+   "R": 1.5,
+   "r": 1.5
   },
-  "expect": 4.8,
-  "token": "4.8"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-211-B-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 9,
-   "I": 2,
+   "E": 18,
+   "I": 5,
    "r": 2
   },
-  "expect": 5,
-  "token": "5"
+  "expect": 8,
+  "token": "8"
  },
  "PHY-BX3-211-B-07": {
   "kind": "formula",
@@ -8679,11 +8679,11 @@ CHECKS = {
   "formula": "closed_i",
   "params": {
    "E": 12,
-   "R": 8,
+   "R": 5,
    "r": 1
   },
-  "expect": 1.3333333333333333,
-  "token": "1.333"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-211-C-01": {
   "kind": "formula",
@@ -8700,22 +8700,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 2,
-   "r": 1
+   "E": 36,
+   "I": 4,
+   "r": 3
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 24,
+  "token": "24"
  },
  "PHY-BX3-211-C-03": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 3
+   "E": 8,
+   "r": 10
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 1.6,
+  "token": "1.6"
  },
  "PHY-BX3-211-C-04": {
   "kind": "fixed",
@@ -8725,42 +8725,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 3
+   "E": 36,
+   "r": 5
   },
-  "expect": 48.0,
-  "token": "48"
+  "expect": 64.8,
+  "token": "64.8"
  },
  "PHY-BX3-211-C-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4e-06,
-   "dU": 5
+   "C": 2.4999999999999998e-05,
+   "dU": 60
   },
-  "expect": 1.9999999999999998e-05,
-  "token": "2\\times 10^{-5}"
+  "expect": 0.0014999999999999998,
+  "token": "1.5\\times 10^{-3}"
  },
  "PHY-BX3-211-C-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 3,
-   "b": 0.2
+   "a": 18,
+   "b": 2.5
   },
-  "expect": 15.0,
-  "token": "15"
+  "expect": 7.2,
+  "token": "7.2"
  },
  "PHY-BX3-211-C-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 2,
-   "R": 1
+   "U": 240,
+   "I": 3,
+   "R": 8
   },
-  "expect": 436,
-  "token": "436"
+  "expect": 648,
+  "token": "648"
  },
  "PHY-BX3-212-A-01": {
   "kind": "fixed",
@@ -8770,11 +8770,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 3,
-   "I": 5
+   "U": 8,
+   "I": 3
   },
-  "expect": 15,
-  "token": "15"
+  "expect": 24,
+  "token": "24"
  },
  "PHY-BX3-212-A-03": {
   "kind": "formula",
@@ -8806,12 +8806,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 2,
-   "r": 1
+   "E": 30,
+   "I": 0.5,
+   "r": 4
   },
-  "expect": 10,
-  "token": "10"
+  "expect": 28.0,
+  "token": "28"
  },
  "PHY-BX3-212-A-07": {
   "kind": "formula",
@@ -8849,22 +8849,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 24,
-   "I": 1,
-   "r": 1
+   "E": 36,
+   "I": 4,
+   "r": 0.5
   },
-  "expect": 23,
-  "token": "23"
+  "expect": 34.0,
+  "token": "34"
  },
  "PHY-BX3-212-B-03": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 1
+   "E": 4,
+   "r": 2.5
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 1.6,
+  "token": "1.6"
  },
  "PHY-BX3-212-B-04": {
   "kind": "fixed",
@@ -8874,63 +8874,63 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 4
+   "E": 60,
+   "r": 2.5
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 360.0,
+  "token": "360"
  },
  "PHY-BX3-212-B-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4e-06,
-   "dU": 20
+   "C": 3e-06,
+   "dU": 8
   },
-  "expect": 7.999999999999999e-05,
-  "token": "8\\times 10^{-5}"
+  "expect": 2.4e-05,
+  "token": "2.4\\times 10^{-5}"
  },
  "PHY-BX3-212-B-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.2
+   "a": 6,
+   "b": 2
   },
-  "expect": 20.0,
-  "token": "20"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-212-B-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 1,
-   "R": 1
+   "U": 60,
+   "I": 3,
+   "R": 4
   },
-  "expect": 219,
-  "token": "219"
+  "expect": 144,
+  "token": "144"
  },
  "PHY-BX3-212-C-01": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 4,
-   "r": 2
+   "R": 17,
+   "r": 3
   },
-  "expect": 0.6666666666666666,
-  "token": "66.667"
+  "expect": 0.85,
+  "token": "85"
  },
  "PHY-BX3-212-C-02": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
    "U": 36,
-   "I": 2,
-   "R": 1
+   "I": 0.5,
+   "R": 2
   },
-  "expect": 68,
-  "token": "68"
+  "expect": 17.5,
+  "token": "17.5"
  },
  "PHY-BX3-212-C-03": {
   "kind": "fixed",
@@ -8976,20 +8976,20 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 8,
-   "U2": 6,
-   "I1": 2,
-   "I2": 3
+   "U1": 6.5,
+   "U2": 2.0,
+   "I1": 0.5,
+   "I2": 2.0
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 3,
+  "token": "3"
  },
  "PHY-BX3-213-A-01": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 2,
+   "E": 18,
+   "R": 4,
    "r": 2
   },
   "expect": 3.0,
@@ -8999,22 +8999,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 1,
-   "r": 2
+   "E": 12,
+   "I": 1.5,
+   "r": 3
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 7.5,
+  "token": "7.5"
  },
  "PHY-BX3-213-A-03": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
    "E": 12,
-   "r": 2
+   "r": 10
   },
-  "expect": 18.0,
-  "token": "18"
+  "expect": 3.6,
+  "token": "3.6"
  },
  "PHY-BX3-213-A-04": {
   "kind": "fixed",
@@ -9024,52 +9024,52 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 4
+   "E": 10,
+   "r": 2.5
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 10.0,
+  "token": "10"
  },
  "PHY-BX3-213-A-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "dU": 5
+   "C": 6e-06,
+   "dU": 100
   },
-  "expect": 2.4999999999999998e-05,
-  "token": "2.5\\times 10^{-5}"
+  "expect": 0.0006000000000000001,
+  "token": "6\\times 10^{-4}"
  },
  "PHY-BX3-213-A-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 6,
-   "b": 0.3
+   "a": 18,
+   "b": 1.5
   },
-  "expect": 20.0,
-  "token": "20"
+  "expect": 12.0,
+  "token": "12"
  },
  "PHY-BX3-213-A-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 3,
-   "R": 1
+   "U": 12,
+   "I": 6,
+   "R": 0.5
   },
-  "expect": 99,
-  "token": "99"
+  "expect": 54.0,
+  "token": "54"
  },
  "PHY-BX3-213-B-01": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 2,
-   "r": 1
+   "R": 14,
+   "r": 14
   },
-  "expect": 0.6666666666666666,
-  "token": "66.667"
+  "expect": 0.5,
+  "token": "50"
  },
  "PHY-BX3-213-B-02": {
   "kind": "fixed",
@@ -9119,23 +9119,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 8,
-   "U2": 6,
+   "U1": 13.0,
+   "U2": 5.5,
    "I1": 2,
-   "I2": 3
+   "I2": 5
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-213-C-01": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 2e-06,
-   "U": 10
+   "C": 3e-06,
+   "U": 3.0
   },
-  "expect": 1.9999999999999998e-05,
-  "token": "2\\times 10^{-5}"
+  "expect": 9e-06,
+  "token": "9\\times 10^{-6}"
  },
  "PHY-BX3-213-C-02": {
   "kind": "fixed",
@@ -9164,54 +9164,54 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 2,
-   "r": 2
+   "E": 15,
+   "I": 1,
+   "r": 3
   },
-  "expect": 8,
-  "token": "8"
+  "expect": 12,
+  "token": "12"
  },
  "PHY-BX3-213-C-07": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 9.999999999999999e-06,
-   "U": 12.0
+   "C": 8e-06,
+   "U": 18.0
   },
-  "expect": 0.00011999999999999999,
-  "token": "1.2\\times 10^{-4}"
+  "expect": 0.000144,
+  "token": "1.44\\times 10^{-4}"
  },
  "PHY-BX3-213-C-08": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 7,
+   "E": 18,
+   "R": 3,
    "r": 1
   },
-  "expect": 0.75,
-  "token": "0.75"
+  "expect": 4.5,
+  "token": "4.5"
  },
  "PHY-BX3-214-A-01": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 6,
-   "r": 3
+   "R": 19,
+   "r": 6
   },
-  "expect": 0.6666666666666666,
-  "token": "66.667"
+  "expect": 0.76,
+  "token": "76"
  },
  "PHY-BX3-214-A-02": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 1,
+   "U": 240,
+   "I": 6,
    "R": 2
   },
-  "expect": 34,
-  "token": "34"
+  "expect": 1368,
+  "token": "1368"
  },
  "PHY-BX3-214-A-03": {
   "kind": "fixed",
@@ -9225,11 +9225,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 3,
-   "I": 10
+   "U": 8,
+   "I": 0.5
   },
-  "expect": 30,
-  "token": "30"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-214-A-06": {
   "kind": "formula",
@@ -9246,34 +9246,34 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 4,
-   "r": 2
+   "E": 10,
+   "R": 3.5,
+   "r": 1.5
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-214-A-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 16,
+   "U2": 15,
+   "I1": 2,
+   "I2": 3
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 1,
+  "token": "1"
  },
  "PHY-BX3-214-B-01": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "U": 10
+   "C": 2e-06,
+   "U": 3.0
   },
-  "expect": 4.9999999999999996e-05,
-  "token": "5\\times 10^{-5}"
+  "expect": 6e-06,
+  "token": "6\\times 10^{-6}"
  },
  "PHY-BX3-214-B-02": {
   "kind": "fixed",
@@ -9304,52 +9304,52 @@ CHECKS = {
   "params": {
    "E": 9,
    "I": 1,
-   "r": 2
+   "r": 3
   },
-  "expect": 7,
-  "token": "7"
+  "expect": 6,
+  "token": "6"
  },
  "PHY-BX3-214-B-07": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 9.999999999999999e-06,
-   "U": 8.0
+   "C": 6e-06,
+   "U": 3.0
   },
-  "expect": 7.999999999999999e-05,
-  "token": "8\\times 10^{-5}"
+  "expect": 1.8e-05,
+  "token": "1.8\\times 10^{-5}"
  },
  "PHY-BX3-214-B-08": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 5,
+   "E": 4,
+   "R": 4,
    "r": 1
   },
-  "expect": 1.0,
-  "token": "1"
+  "expect": 0.8,
+  "token": "0.8"
  },
  "PHY-BX3-214-C-01": {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 3,
-   "I": 0.5
+   "U": 10,
+   "I": 2
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 20,
+  "token": "20"
  },
  "PHY-BX3-214-C-02": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 4,
-   "R": 5,
-   "t": 10
+   "I": 2.5,
+   "R": 15,
+   "t": 30
   },
-  "expect": 800,
-  "token": "800"
+  "expect": 2812.5,
+  "token": "2812.5"
  },
  "PHY-BX3-214-C-03": {
   "kind": "formula",
@@ -9380,21 +9380,21 @@ CHECKS = {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "dU": 20
+   "C": 9.999999999999999e-06,
+   "dU": 2
   },
-  "expect": 9.999999999999999e-05,
-  "token": "1\\times 10^{-4}"
+  "expect": 1.9999999999999998e-05,
+  "token": "2\\times 10^{-5}"
  },
  "PHY-BX3-214-C-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.5
+   "a": 9,
+   "b": 3
   },
-  "expect": 8.0,
-  "token": "8"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-214-C-08": {
   "kind": "formula",
@@ -9412,10 +9412,10 @@ CHECKS = {
   "formula": "cap_q",
   "params": {
    "C": 2e-06,
-   "U": 5
+   "U": 2.5
   },
-  "expect": 9.999999999999999e-06,
-  "token": "1\\times 10^{-5}"
+  "expect": 4.9999999999999996e-06,
+  "token": "5\\times 10^{-6}"
  },
  "PHY-BX3-215-A-02": {
   "kind": "fixed",
@@ -9433,23 +9433,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 3,
-   "R": 5,
-   "r": 2
+   "E": 12,
+   "R": 11.5,
+   "r": 0.5
   },
-  "expect": 0.42857142857142855,
-  "token": "0.429"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-215-A-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 1,
-   "r": 2
+   "E": 36,
+   "I": 5,
+   "r": 2.5
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 23.5,
+  "token": "23.5"
  },
  "PHY-BX3-215-A-07": {
   "kind": "formula",
@@ -9466,21 +9466,21 @@ CHECKS = {
   "formula": "closed_i",
   "params": {
    "E": 12,
-   "R": 6,
+   "R": 9,
    "r": 1
   },
-  "expect": 1.7142857142857142,
-  "token": "1.714"
+  "expect": 1.2,
+  "token": "1.2"
  },
  "PHY-BX3-215-B-01": {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 12,
-   "I": 5
+   "U": 5,
+   "I": 1.5
   },
-  "expect": 60,
-  "token": "60"
+  "expect": 7.5,
+  "token": "7.5"
  },
  "PHY-BX3-215-B-02": {
   "kind": "formula",
@@ -9512,73 +9512,73 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 4
+   "E": 30,
+   "r": 3
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 75.0,
+  "token": "75"
  },
  "PHY-BX3-215-B-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4e-06,
-   "dU": 50
+   "C": 1.4999999999999999e-05,
+   "dU": 2
   },
-  "expect": 0.00019999999999999998,
-  "token": "2\\times 10^{-4}"
+  "expect": 2.9999999999999997e-05,
+  "token": "3\\times 10^{-5}"
  },
  "PHY-BX3-215-B-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
    "a": 6,
-   "b": 0.4
+   "b": 0.75
   },
-  "expect": 15.0,
-  "token": "15"
+  "expect": 8.0,
+  "token": "8"
  },
  "PHY-BX3-215-B-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 1,
-   "R": 4
+   "U": 12,
+   "I": 2,
+   "R": 3
   },
-  "expect": 20,
-  "token": "20"
+  "expect": 12,
+  "token": "12"
  },
  "PHY-BX3-215-C-01": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 2,
-   "r": 2
+   "E": 24,
+   "I": 2.5,
+   "r": 3
   },
-  "expect": 8,
-  "token": "8"
+  "expect": 16.5,
+  "token": "16.5"
  },
  "PHY-BX3-215-C-02": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 4
+   "E": 40,
+   "r": 0.5
   },
-  "expect": 36.0,
-  "token": "36"
+  "expect": 800.0,
+  "token": "800"
  },
  "PHY-BX3-215-C-03": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 4,
-   "r": 1
+   "R": 3,
+   "r": 9
   },
-  "expect": 0.8,
-  "token": "80"
+  "expect": 0.25,
+  "token": "25"
  },
  "PHY-BX3-215-C-04": {
   "kind": "fixed",
@@ -9598,67 +9598,67 @@ CHECKS = {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 4,
-   "R": 2,
-   "t": 30
+   "I": 1,
+   "R": 12,
+   "t": 90
   },
-  "expect": 960,
-  "token": "960"
+  "expect": 1080,
+  "token": "1080"
  },
  "PHY-BX3-215-C-07": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 5,
-   "r": 2
+   "E": 48,
+   "R": 11,
+   "r": 1
   },
-  "expect": 0.8571428571428571,
-  "token": "0.857"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-215-C-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 8,
-   "U2": 6,
-   "I1": 2,
-   "I2": 3
+   "U1": 16.5,
+   "U2": 15.5,
+   "I1": 3,
+   "I2": 5
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-216-A-01": {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
    "U": 220,
-   "I": 1
+   "I": 4
   },
-  "expect": 220,
-  "token": "220"
+  "expect": 880,
+  "token": "880"
  },
  "PHY-BX3-216-A-02": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 5,
-   "R": 10,
-   "t": 10
+   "I": 1.5,
+   "R": 8,
+   "t": 240
   },
-  "expect": 2500,
-  "token": "2500"
+  "expect": 4320.0,
+  "token": "4320"
  },
  "PHY-BX3-216-A-03": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 8,
-   "r": 2
+   "E": 12.5,
+   "R": 4,
+   "r": 1
   },
-  "expect": 0.9,
-  "token": "0.9"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-216-A-04": {
   "kind": "fixed",
@@ -9668,42 +9668,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 3
+   "E": 20,
+   "r": 1
   },
-  "expect": 12.0,
-  "token": "12"
+  "expect": 100.0,
+  "token": "100"
  },
  "PHY-BX3-216-A-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 2e-06,
-   "dU": 20
+   "C": 4.9999999999999996e-06,
+   "dU": 15
   },
-  "expect": 3.9999999999999996e-05,
-  "token": "4\\times 10^{-5}"
+  "expect": 7.5e-05,
+  "token": "7.5\\times 10^{-5}"
  },
  "PHY-BX3-216-A-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 3,
+   "a": 9,
    "b": 0.3
   },
-  "expect": 10.0,
-  "token": "10"
+  "expect": 30.0,
+  "token": "30"
  },
  "PHY-BX3-216-A-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 2,
-   "R": 2
+   "U": 240,
+   "I": 8,
+   "R": 6
   },
-  "expect": 432,
-  "token": "432"
+  "expect": 1536,
+  "token": "1536"
  },
  "PHY-BX3-216-B-01": {
   "kind": "formula",
@@ -9711,30 +9711,30 @@ CHECKS = {
   "params": {
    "E": 6,
    "I": 2,
-   "r": 2
+   "r": 1.5
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-216-B-02": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 2
+   "E": 60,
+   "r": 1.5
   },
-  "expect": 18.0,
-  "token": "18"
+  "expect": 600.0,
+  "token": "600"
  },
  "PHY-BX3-216-B-03": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 2,
-   "r": 1
+   "R": 48,
+   "r": 12
   },
-  "expect": 0.6666666666666666,
-  "token": "66.667"
+  "expect": 0.8,
+  "token": "80"
  },
  "PHY-BX3-216-B-04": {
   "kind": "fixed",
@@ -9744,11 +9744,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 36,
-   "I": 1
+   "U": 5,
+   "I": 4
   },
-  "expect": 36,
-  "token": "36"
+  "expect": 20,
+  "token": "20"
  },
  "PHY-BX3-216-B-06": {
   "kind": "formula",
@@ -9776,24 +9776,24 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 8,
-   "U2": 6,
-   "I1": 2,
-   "I2": 3
+   "U1": 15,
+   "U2": 10.5,
+   "I1": 3,
+   "I2": 4.5
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 3,
+  "token": "3"
  },
  "PHY-BX3-216-C-01": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 2,
-   "R": 1
+   "U": 110,
+   "I": 8,
+   "R": 1.5
   },
-  "expect": 68,
-  "token": "68"
+  "expect": 784.0,
+  "token": "784"
  },
  "PHY-BX3-216-C-02": {
   "kind": "fixed",
@@ -9828,64 +9828,64 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 1,
-   "r": 1
+   "E": 24,
+   "I": 2.5,
+   "r": 2
   },
-  "expect": 11,
-  "token": "11"
+  "expect": 19.0,
+  "token": "19"
  },
  "PHY-BX3-216-C-07": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 9.999999999999999e-06,
-   "U": 4.8
+   "C": 1.2e-05,
+   "U": 3.0
   },
-  "expect": 4.7999999999999994e-05,
-  "token": "4.8\\times 10^{-5}"
+  "expect": 3.6e-05,
+  "token": "3.6\\times 10^{-5}"
  },
  "PHY-BX3-216-C-08": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 5,
+   "E": 30,
+   "R": 3,
    "r": 1
   },
-  "expect": 2.0,
-  "token": "2"
+  "expect": 7.5,
+  "token": "7.5"
  },
  "PHY-BX3-217-A-01": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 24,
+   "E": 6,
    "I": 1,
-   "r": 1
+   "r": 0.5
   },
-  "expect": 23,
-  "token": "23"
+  "expect": 5.5,
+  "token": "5.5"
  },
  "PHY-BX3-217-A-02": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 2
+   "E": 6,
+   "r": 2.5
   },
-  "expect": 72.0,
-  "token": "72"
+  "expect": 3.6,
+  "token": "3.6"
  },
  "PHY-BX3-217-A-03": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 4,
-   "r": 1
+   "R": 16,
+   "r": 24
   },
-  "expect": 0.8,
-  "token": "80"
+  "expect": 0.4,
+  "token": "40"
  },
  "PHY-BX3-217-A-04": {
   "kind": "fixed",
@@ -9895,11 +9895,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 12,
-   "I": 10
+   "U": 18,
+   "I": 5
   },
-  "expect": 120,
-  "token": "120"
+  "expect": 90,
+  "token": "90"
  },
  "PHY-BX3-217-A-06": {
   "kind": "formula",
@@ -9916,24 +9916,24 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 4,
+   "E": 8,
+   "R": 7,
    "r": 1
   },
-  "expect": 1.2,
-  "token": "1.2"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-217-A-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 6.5,
+   "U2": 5.0,
+   "I1": 3,
+   "I2": 6
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-217-B-01": {
   "kind": "formula",
@@ -9954,11 +9954,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "U": 2
+   "C": 2e-06,
+   "U": 15.0
   },
-  "expect": 9.999999999999999e-06,
-  "token": "1\\times 10^{-5}"
+  "expect": 2.9999999999999997e-05,
+  "token": "3\\times 10^{-5}"
  },
  "PHY-BX3-217-B-04": {
   "kind": "fixed",
@@ -9979,12 +9979,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 1,
+   "E": 30,
+   "I": 4,
    "r": 1
   },
-  "expect": 11,
-  "token": "11"
+  "expect": 26,
+  "token": "26"
  },
  "PHY-BX3-217-B-07": {
   "kind": "formula",
@@ -10000,12 +10000,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 5,
+   "E": 18,
+   "R": 9,
    "r": 1
   },
-  "expect": 1.0,
-  "token": "1"
+  "expect": 1.8,
+  "token": "1.8"
  },
  "PHY-BX3-217-C-01": {
   "kind": "fixed",
@@ -10019,11 +10019,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 6,
-   "I": 10
+   "U": 10,
+   "I": 0.2
   },
-  "expect": 60,
-  "token": "60"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-217-C-04": {
   "kind": "fixed",
@@ -10033,11 +10033,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 3
+   "E": 4,
+   "r": 10
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 0.4,
+  "token": "0.4"
  },
  "PHY-BX3-217-C-06": {
   "kind": "formula",
@@ -10053,22 +10053,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 3,
-   "b": 0.3
+   "a": 15,
+   "b": 0.5
   },
-  "expect": 10.0,
-  "token": "10"
+  "expect": 30.0,
+  "token": "30"
  },
  "PHY-BX3-217-C-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 1,
-   "R": 2
+   "U": 18,
+   "I": 3,
+   "R": 1.5
   },
-  "expect": 218,
-  "token": "218"
+  "expect": 40.5,
+  "token": "40.5"
  },
  "PHY-BX3-218-A-01": {
   "kind": "formula",
@@ -10090,10 +10090,10 @@ CHECKS = {
   "formula": "cap_q",
   "params": {
    "C": 2e-06,
-   "U": 10
+   "U": 6.0
   },
-  "expect": 1.9999999999999998e-05,
-  "token": "2\\times 10^{-5}"
+  "expect": 1.2e-05,
+  "token": "1.2\\times 10^{-5}"
  },
  "PHY-BX3-218-A-04": {
   "kind": "fixed",
@@ -10114,12 +10114,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 1,
+   "E": 18,
+   "I": 3,
    "r": 1
   },
-  "expect": 11,
-  "token": "11"
+  "expect": 15,
+  "token": "15"
  },
  "PHY-BX3-218-A-07": {
   "kind": "formula",
@@ -10135,12 +10135,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 6,
+   "E": 24,
+   "R": 15,
    "r": 1
   },
-  "expect": 1.7142857142857142,
-  "token": "1.714"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-218-B-01": {
   "kind": "fixed",
@@ -10168,42 +10168,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 1
+   "E": 9,
+   "r": 1.5
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 13.5,
+  "token": "13.5"
  },
  "PHY-BX3-218-B-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4e-06,
-   "dU": 20
+   "C": 1.9999999999999998e-05,
+   "dU": 100
   },
-  "expect": 7.999999999999999e-05,
-  "token": "8\\times 10^{-5}"
+  "expect": 0.002,
+  "token": "2\\times 10^{-3}"
  },
  "PHY-BX3-218-B-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.4
+   "a": 15,
+   "b": 2.5
   },
-  "expect": 10.0,
-  "token": "10"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-218-B-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 3,
-   "R": 2
+   "U": 240,
+   "I": 5,
+   "R": 6
   },
-  "expect": 54,
-  "token": "54"
+  "expect": 1050,
+  "token": "1050"
  },
  "PHY-BX3-218-C-01": {
   "kind": "formula",
@@ -10231,12 +10231,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 1,
-   "r": 2
+   "E": 24,
+   "I": 3,
+   "r": 1.5
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 19.5,
+  "token": "19.5"
  },
  "PHY-BX3-218-C-04": {
   "kind": "fixed",
@@ -10256,12 +10256,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 5,
-   "R": 4,
-   "t": 60
+   "I": 1,
+   "R": 8,
+   "t": 45
   },
-  "expect": 6000,
-  "token": "6000"
+  "expect": 360,
+  "token": "360"
  },
  "PHY-BX3-218-C-07": {
   "kind": "formula",
@@ -10278,13 +10278,13 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 3.5,
+   "U2": 2.0,
+   "I1": 0.5,
+   "I2": 1.0
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 3,
+  "token": "3"
  },
  "PHY-BX3-219-A-01": {
   "kind": "fixed",
@@ -10298,11 +10298,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 220,
+   "U": 60,
    "I": 5
   },
-  "expect": 1100,
-  "token": "1100"
+  "expect": 300,
+  "token": "300"
  },
  "PHY-BX3-219-A-04": {
   "kind": "fixed",
@@ -10312,42 +10312,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 2
+   "E": 4,
+   "r": 8
   },
-  "expect": 72.0,
-  "token": "72"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-219-A-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 2e-06,
+   "C": 4.9999999999999996e-05,
    "dU": 20
   },
-  "expect": 3.9999999999999996e-05,
-  "token": "4\\times 10^{-5}"
+  "expect": 0.001,
+  "token": "1\\times 10^{-3}"
  },
  "PHY-BX3-219-A-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.3
+   "a": 7.5,
+   "b": 0.6
   },
-  "expect": 13.333333333333334,
-  "token": "13.333"
+  "expect": 12.5,
+  "token": "12.5"
  },
  "PHY-BX3-219-A-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 2,
-   "R": 1
+   "U": 48,
+   "I": 6,
+   "R": 5
   },
-  "expect": 44,
-  "token": "44"
+  "expect": 108,
+  "token": "108"
  },
  "PHY-BX3-219-B-01": {
   "kind": "formula",
@@ -10375,12 +10375,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 24,
+   "E": 9,
    "I": 1,
-   "r": 1
+   "r": 4
   },
-  "expect": 23,
-  "token": "23"
+  "expect": 5,
+  "token": "5"
  },
  "PHY-BX3-219-B-04": {
   "kind": "fixed",
@@ -10390,65 +10390,65 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 36,
-   "I": 5
+   "U": 220,
+   "I": 6
   },
-  "expect": 180,
-  "token": "180"
+  "expect": 1320,
+  "token": "1320"
  },
  "PHY-BX3-219-B-06": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 1,
-   "R": 2,
-   "t": 30
+   "I": 2.5,
+   "R": 5,
+   "t": 60
   },
-  "expect": 60,
-  "token": "60"
+  "expect": 1875.0,
+  "token": "1875"
  },
  "PHY-BX3-219-B-07": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 8,
-   "r": 1
+   "E": 5,
+   "R": 4.5,
+   "r": 0.5
   },
-  "expect": 1.3333333333333333,
-  "token": "1.333"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-219-B-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 3,
-   "I1": 2,
-   "I2": 3
+   "U1": 7,
+   "U2": 4.0,
+   "I1": 1,
+   "I2": 2.5
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 2,
+  "token": "2"
  },
  "PHY-BX3-219-C-01": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 4
+   "E": 18,
+   "r": 3
   },
-  "expect": 2.25,
-  "token": "2.25"
+  "expect": 27.0,
+  "token": "27"
  },
  "PHY-BX3-219-C-02": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 6,
-   "r": 3
+   "R": 5,
+   "r": 5
   },
-  "expect": 0.6666666666666666,
-  "token": "66.667"
+  "expect": 0.5,
+  "token": "50"
  },
  "PHY-BX3-219-C-03": {
   "kind": "formula",
@@ -10480,12 +10480,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 1,
-   "r": 1
+   "E": 4.5,
+   "I": 1.5,
+   "r": 2
   },
-  "expect": 5,
-  "token": "5"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-219-C-07": {
   "kind": "formula",
@@ -10501,45 +10501,45 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 6,
+   "E": 9,
+   "R": 5,
    "r": 1
   },
-  "expect": 1.7142857142857142,
-  "token": "1.714"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-220-A-01": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 4,
-   "R": 3,
-   "t": 60
+   "I": 3,
+   "R": 2,
+   "t": 90
   },
-  "expect": 2880,
-  "token": "2880"
+  "expect": 1620,
+  "token": "1620"
  },
  "PHY-BX3-220-A-02": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 2,
-   "r": 2
+   "E": 40,
+   "R": 8.5,
+   "r": 1.5
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-220-A-03": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 1,
+   "E": 4.5,
+   "I": 2,
    "r": 2
   },
-  "expect": 10,
-  "token": "10"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-220-A-04": {
   "kind": "fixed",
@@ -10549,22 +10549,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 36,
-   "I": 1
+   "U": 9,
+   "I": 0.2
   },
-  "expect": 36,
-  "token": "36"
+  "expect": 1.8,
+  "token": "1.8"
  },
  "PHY-BX3-220-A-06": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 4,
-   "R": 10,
-   "t": 60
+   "I": 1,
+   "R": 12,
+   "t": 15
   },
-  "expect": 9600,
-  "token": "9600"
+  "expect": 180,
+  "token": "180"
  },
  "PHY-BX3-220-A-07": {
   "kind": "formula",
@@ -10581,10 +10581,10 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 5,
-   "U2": 3,
-   "I1": 1,
-   "I2": 3
+   "U1": 13.5,
+   "U2": 10.5,
+   "I1": 1.5,
+   "I2": 4.5
   },
   "expect": 1,
   "token": "1"
@@ -10593,32 +10593,32 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 2
+   "E": 8,
+   "r": 5
   },
-  "expect": 72.0,
-  "token": "72"
+  "expect": 3.2,
+  "token": "3.2"
  },
  "PHY-BX3-220-B-02": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 4,
-   "r": 2
+   "R": 22,
+   "r": 3
   },
-  "expect": 0.6666666666666666,
-  "token": "66.667"
+  "expect": 0.88,
+  "token": "88"
  },
  "PHY-BX3-220-B-03": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 3,
-   "R": 4
+   "U": 60,
+   "I": 2.5,
+   "R": 2
   },
-  "expect": 36,
-  "token": "36"
+  "expect": 137.5,
+  "token": "137.5"
  },
  "PHY-BX3-220-B-04": {
   "kind": "fixed",
@@ -10639,12 +10639,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 2,
+   "E": 9,
+   "I": 3,
    "r": 1
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 6,
+  "token": "6"
  },
  "PHY-BX3-220-B-07": {
   "kind": "formula",
@@ -10660,12 +10660,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 7,
+   "E": 18,
+   "R": 2,
    "r": 1
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-220-C-01": {
   "kind": "fixed",
@@ -10675,11 +10675,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 2e-06,
-   "U": 6
+   "C": 8e-06,
+   "U": 3
   },
-  "expect": 1.2e-05,
-  "token": "1.2\\times 10^{-5}"
+  "expect": 2.4e-05,
+  "token": "2.4\\times 10^{-5}"
  },
  "PHY-BX3-220-C-03": {
   "kind": "fixed",
@@ -10693,31 +10693,31 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 2
+   "E": 16,
+   "r": 0.5
   },
-  "expect": 72.0,
-  "token": "72"
+  "expect": 128.0,
+  "token": "128"
  },
  "PHY-BX3-220-C-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "dU": 20
+   "C": 1.2e-05,
+   "dU": 4
   },
-  "expect": 9.999999999999999e-05,
-  "token": "1\\times 10^{-4}"
+  "expect": 4.8e-05,
+  "token": "4.8\\times 10^{-5}"
  },
  "PHY-BX3-220-C-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 3,
-   "b": 0.4
+   "a": 2,
+   "b": 1
   },
-  "expect": 7.5,
-  "token": "7.5"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-220-C-08": {
   "kind": "formula",
@@ -10734,32 +10734,32 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 1
+   "E": 8,
+   "r": 4
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-221-A-02": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 2,
-   "r": 3
+   "R": 15,
+   "r": 5
   },
-  "expect": 0.4,
-  "token": "40"
+  "expect": 0.75,
+  "token": "75"
  },
  "PHY-BX3-221-A-03": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 1,
-   "R": 4
+   "U": 60,
+   "I": 1.5,
+   "R": 2
   },
-  "expect": 216,
-  "token": "216"
+  "expect": 85.5,
+  "token": "85.5"
  },
  "PHY-BX3-221-A-04": {
   "kind": "fixed",
@@ -10769,44 +10769,44 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 5,
-   "r": 2
+   "E": 30,
+   "R": 5.5,
+   "r": 0.5
   },
-  "expect": 1.2857142857142858,
-  "token": "1.286"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-221-A-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 1,
-   "r": 2
+   "E": 18,
+   "I": 0.5,
+   "r": 3
   },
-  "expect": 10,
-  "token": "10"
+  "expect": 16.5,
+  "token": "16.5"
  },
  "PHY-BX3-221-A-07": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 2e-06,
-   "U": 16.0
+   "C": 6e-06,
+   "U": 1.0
   },
-  "expect": 3.2e-05,
-  "token": "3.2\\times 10^{-5}"
+  "expect": 6e-06,
+  "token": "6\\times 10^{-6}"
  },
  "PHY-BX3-221-A-08": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 8,
+   "E": 9,
+   "R": 9,
    "r": 1
   },
-  "expect": 0.6666666666666666,
-  "token": "0.667"
+  "expect": 0.9,
+  "token": "0.9"
  },
  "PHY-BX3-221-B-01": {
   "kind": "fixed",
@@ -10834,42 +10834,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 2
+   "E": 6,
+   "r": 10
   },
-  "expect": 72.0,
-  "token": "72"
+  "expect": 0.9,
+  "token": "0.9"
  },
  "PHY-BX3-221-B-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "dU": 50
+   "C": 6e-06,
+   "dU": 30
   },
-  "expect": 0.00025,
-  "token": "2.5\\times 10^{-4}"
+  "expect": 0.00018,
+  "token": "1.8\\times 10^{-4}"
  },
  "PHY-BX3-221-B-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 6,
-   "b": 0.5
+   "a": 18,
+   "b": 3
   },
-  "expect": 12.0,
-  "token": "12"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-221-B-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 3,
-   "R": 4
+   "U": 48,
+   "I": 6,
+   "R": 2
   },
-  "expect": 72,
-  "token": "72"
+  "expect": 216,
+  "token": "216"
  },
  "PHY-BX3-221-C-01": {
   "kind": "fixed",
@@ -10879,11 +10879,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 36,
-   "I": 2
+   "U": 110,
+   "I": 1.5
   },
-  "expect": 72,
-  "token": "72"
+  "expect": 165.0,
+  "token": "165"
  },
  "PHY-BX3-221-C-03": {
   "kind": "formula",
@@ -10914,12 +10914,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 3,
-   "R": 3,
-   "t": 30
+   "I": 5,
+   "R": 2,
+   "t": 90
   },
-  "expect": 810,
-  "token": "810"
+  "expect": 4500,
+  "token": "4500"
  },
  "PHY-BX3-221-C-07": {
   "kind": "formula",
@@ -10936,13 +10936,13 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
+   "U1": 9.0,
+   "U2": 8.0,
    "I1": 2,
    "I2": 4
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-222-A-01": {
   "kind": "fixed",
@@ -10952,11 +10952,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "U": 6
+   "C": 3e-06,
+   "U": 3
   },
-  "expect": 2.9999999999999997e-05,
-  "token": "3\\times 10^{-5}"
+  "expect": 9e-06,
+  "token": "9\\times 10^{-6}"
  },
  "PHY-BX3-222-A-03": {
   "kind": "fixed",
@@ -10970,28 +10970,28 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 1
+   "E": 20,
+   "r": 2.5
   },
-  "expect": 144.0,
-  "token": "144"
+  "expect": 40.0,
+  "token": "40"
  },
  "PHY-BX3-222-A-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 9.999999999999999e-06,
-   "dU": 50
+   "C": 8e-06,
+   "dU": 40
   },
-  "expect": 0.0005,
-  "token": "5\\times 10^{-4}"
+  "expect": 0.00031999999999999997,
+  "token": "3.2\\times 10^{-4}"
  },
  "PHY-BX3-222-A-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 3,
-   "b": 0.4
+   "a": 7.5,
+   "b": 1
   },
   "expect": 7.5,
   "token": "7.5"
@@ -11000,12 +11000,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 2,
-   "R": 1
+   "U": 48,
+   "I": 1.5,
+   "R": 8
   },
-  "expect": 44,
-  "token": "44"
+  "expect": 54.0,
+  "token": "54"
  },
  "PHY-BX3-222-B-01": {
   "kind": "fixed",
@@ -11015,11 +11015,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 24,
-   "I": 2
+   "U": 9,
+   "I": 3
   },
-  "expect": 48,
-  "token": "48"
+  "expect": 27,
+  "token": "27"
  },
  "PHY-BX3-222-B-03": {
   "kind": "formula",
@@ -11040,11 +11040,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 36,
-   "I": 0.5
+   "U": 15,
+   "I": 1
   },
-  "expect": 18.0,
-  "token": "18"
+  "expect": 15,
+  "token": "15"
  },
  "PHY-BX3-222-B-06": {
   "kind": "formula",
@@ -11061,24 +11061,24 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 5,
-   "r": 1
+   "E": 15.0,
+   "R": 4,
+   "r": 2
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-222-B-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 10,
-   "U2": 8,
-   "I1": 2,
-   "I2": 4
+   "U1": 9,
+   "U2": 3,
+   "I1": 3,
+   "I2": 5
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 3,
+  "token": "3"
  },
  "PHY-BX3-222-C-01": {
   "kind": "formula",
@@ -11095,22 +11095,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 2,
+   "E": 24,
+   "I": 4,
    "r": 1
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 20,
+  "token": "20"
  },
  "PHY-BX3-222-C-03": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 2
+   "E": 48,
+   "r": 1.5
   },
-  "expect": 4.5,
-  "token": "4.5"
+  "expect": 384.0,
+  "token": "384"
  },
  "PHY-BX3-222-C-04": {
   "kind": "fixed",
@@ -11131,12 +11131,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 9,
-   "I": 2,
-   "r": 2
+   "E": 4.5,
+   "I": 1,
+   "r": 4
   },
-  "expect": 5,
-  "token": "5"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-222-C-07": {
   "kind": "formula",
@@ -11152,12 +11152,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 5,
+   "E": 24,
+   "R": 7,
    "r": 1
   },
-  "expect": 2.0,
-  "token": "2"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-223-A-01": {
   "kind": "fixed",
@@ -11192,11 +11192,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 36,
-   "I": 5
+   "U": 18,
+   "I": 0.2
   },
-  "expect": 180,
-  "token": "180"
+  "expect": 3.6,
+  "token": "3.6"
  },
  "PHY-BX3-223-A-06": {
   "kind": "formula",
@@ -11224,45 +11224,45 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 10,
-   "U2": 6,
+   "U1": 4.5,
+   "U2": 3.0,
    "I1": 1,
-   "I2": 3
+   "I2": 4
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-223-B-01": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 11,
-   "r": 1
+   "E": 10,
+   "R": 4.5,
+   "r": 0.5
   },
-  "expect": 0.75,
-  "token": "0.75"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-223-B-02": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 9,
-   "I": 2,
-   "r": 2
+   "E": 18,
+   "I": 1,
+   "r": 3
   },
-  "expect": 5,
-  "token": "5"
+  "expect": 15,
+  "token": "15"
  },
  "PHY-BX3-223-B-03": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 3
+   "E": 9,
+   "r": 0.5
   },
-  "expect": 12.0,
-  "token": "12"
+  "expect": 40.5,
+  "token": "40.5"
  },
  "PHY-BX3-223-B-04": {
   "kind": "fixed",
@@ -11283,12 +11283,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 9,
-   "I": 1,
+   "E": 6,
+   "I": 1.5,
    "r": 2
   },
-  "expect": 7,
-  "token": "7"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-223-B-07": {
   "kind": "formula",
@@ -11304,19 +11304,19 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 5,
+   "E": 24,
+   "R": 4,
    "r": 1
   },
-  "expect": 1.0,
-  "token": "1"
+  "expect": 4.8,
+  "token": "4.8"
  },
  "PHY-BX3-223-C-01": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 2,
-   "r": 2
+   "R": 1,
+   "r": 1
   },
   "expect": 0.5,
   "token": "50"
@@ -11325,12 +11325,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 2,
-   "R": 1
+   "U": 240,
+   "I": 1,
+   "R": 0.5
   },
-  "expect": 68,
-  "token": "68"
+  "expect": 239.5,
+  "token": "239.5"
  },
  "PHY-BX3-223-C-03": {
   "kind": "fixed",
@@ -11344,42 +11344,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 4
+   "E": 4,
+   "r": 0.5
   },
-  "expect": 2.25,
-  "token": "2.25"
+  "expect": 8.0,
+  "token": "8"
  },
  "PHY-BX3-223-C-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 1.9999999999999998e-05,
-   "dU": 5
+   "C": 2e-06,
+   "dU": 60
   },
-  "expect": 9.999999999999999e-05,
-  "token": "1\\times 10^{-4}"
+  "expect": 0.00011999999999999999,
+  "token": "1.2\\times 10^{-4}"
  },
  "PHY-BX3-223-C-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 3,
-   "b": 0.2
+   "a": 10,
+   "b": 1
   },
-  "expect": 15.0,
-  "token": "15"
+  "expect": 10.0,
+  "token": "10"
  },
  "PHY-BX3-223-C-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 1,
+   "U": 12,
+   "I": 1.5,
    "R": 4
   },
-  "expect": 20,
-  "token": "20"
+  "expect": 9.0,
+  "token": "9"
  },
  "PHY-BX3-224-A-01": {
   "kind": "formula",
@@ -11398,20 +11398,20 @@ CHECKS = {
   "params": {
    "E": 6,
    "I": 1,
-   "r": 1
+   "r": 2.5
   },
-  "expect": 5,
-  "token": "5"
+  "expect": 3.5,
+  "token": "3.5"
  },
  "PHY-BX3-224-A-03": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
    "E": 24,
-   "r": 4
+   "r": 1.5
   },
-  "expect": 36.0,
-  "token": "36"
+  "expect": 96.0,
+  "token": "96"
  },
  "PHY-BX3-224-A-04": {
   "kind": "fixed",
@@ -11421,9 +11421,9 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 5,
-   "r": 1
+   "E": 20,
+   "R": 7,
+   "r": 3
   },
   "expect": 2.0,
   "token": "2"
@@ -11432,12 +11432,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 2,
-   "r": 1
+   "E": 4.5,
+   "I": 1,
+   "r": 1.5
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-224-A-07": {
   "kind": "formula",
@@ -11453,12 +11453,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 6,
+   "E": 30,
+   "R": 11,
    "r": 1
   },
-  "expect": 1.7142857142857142,
-  "token": "1.714"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-224-B-01": {
   "kind": "formula",
@@ -11474,12 +11474,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
+   "U": 240,
    "I": 2,
    "R": 2
   },
-  "expect": 40,
-  "token": "40"
+  "expect": 472,
+  "token": "472"
  },
  "PHY-BX3-224-B-03": {
   "kind": "fixed",
@@ -11493,42 +11493,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 4
+   "E": 60,
+   "r": 1.5
   },
-  "expect": 36.0,
-  "token": "36"
+  "expect": 600.0,
+  "token": "600"
  },
  "PHY-BX3-224-B-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4e-06,
-   "dU": 5
+   "C": 1.4999999999999999e-05,
+   "dU": 10
   },
-  "expect": 1.9999999999999998e-05,
-  "token": "2\\times 10^{-5}"
+  "expect": 0.00015,
+  "token": "1.5\\times 10^{-4}"
  },
  "PHY-BX3-224-B-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 6,
+   "a": 18,
    "b": 0.5
   },
-  "expect": 12.0,
-  "token": "12"
+  "expect": 36.0,
+  "token": "36"
  },
  "PHY-BX3-224-B-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
    "U": 36,
-   "I": 2,
-   "R": 4
+   "I": 6,
+   "R": 1.5
   },
-  "expect": 56,
-  "token": "56"
+  "expect": 162.0,
+  "token": "162"
  },
  "PHY-BX3-224-C-01": {
   "kind": "formula",
@@ -11556,66 +11556,66 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 220,
-   "I": 1
+   "U": 3,
+   "I": 1.5
   },
-  "expect": 220,
-  "token": "220"
+  "expect": 4.5,
+  "token": "4.5"
  },
  "PHY-BX3-224-C-06": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 1,
-   "R": 10,
-   "t": 10
+   "I": 5,
+   "R": 20,
+   "t": 45
   },
-  "expect": 100,
-  "token": "100"
+  "expect": 22500,
+  "token": "22500"
  },
  "PHY-BX3-224-C-07": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 8,
-   "r": 2
+   "E": 20,
+   "R": 1,
+   "r": 3
   },
-  "expect": 0.9,
-  "token": "0.9"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-224-C-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 11,
-   "U2": 10,
-   "I1": 1,
-   "I2": 2
+   "U1": 13.5,
+   "U2": 10.5,
+   "I1": 0.5,
+   "I2": 1.5
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 3,
+  "token": "3"
  },
  "PHY-BX3-225-A-01": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 9,
-   "r": 3
+   "R": 21,
+   "r": 4
   },
-  "expect": 0.75,
-  "token": "75"
+  "expect": 0.84,
+  "token": "84"
  },
  "PHY-BX3-225-A-02": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 3,
-   "R": 4
+   "U": 60,
+   "I": 5,
+   "R": 3
   },
-  "expect": 36,
-  "token": "36"
+  "expect": 225,
+  "token": "225"
  },
  "PHY-BX3-225-A-03": {
   "kind": "fixed",
@@ -11629,52 +11629,52 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 1
+   "E": 36,
+   "r": 0.5
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 648.0,
+  "token": "648"
  },
  "PHY-BX3-225-A-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4e-06,
-   "dU": 50
+   "C": 3e-06,
+   "dU": 60
   },
-  "expect": 0.00019999999999999998,
-  "token": "2\\times 10^{-4}"
+  "expect": 0.00018,
+  "token": "1.8\\times 10^{-4}"
  },
  "PHY-BX3-225-A-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 6,
-   "b": 0.3
+   "a": 8,
+   "b": 2
   },
-  "expect": 20.0,
-  "token": "20"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-225-A-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 3,
-   "R": 2
+   "U": 60,
+   "I": 4,
+   "R": 1.5
   },
-  "expect": 642,
-  "token": "642"
+  "expect": 216.0,
+  "token": "216"
  },
  "PHY-BX3-225-B-01": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 2e-06,
-   "U": 5
+   "C": 6e-06,
+   "U": 2.5
   },
-  "expect": 9.999999999999999e-06,
-  "token": "1\\times 10^{-5}"
+  "expect": 1.5e-05,
+  "token": "1.5\\times 10^{-5}"
  },
  "PHY-BX3-225-B-02": {
   "kind": "fixed",
@@ -11692,33 +11692,33 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 220,
-   "I": 0.5
+   "U": 60,
+   "I": 0.2
   },
-  "expect": 110.0,
-  "token": "110"
+  "expect": 12.0,
+  "token": "12"
  },
  "PHY-BX3-225-B-06": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 2,
-   "R": 6,
-   "t": 60
+   "I": 1.5,
+   "R": 10,
+   "t": 5
   },
-  "expect": 1440,
-  "token": "1440"
+  "expect": 112.5,
+  "token": "112.5"
  },
  "PHY-BX3-225-B-07": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
+   "E": 30.0,
    "R": 10,
    "r": 2
   },
-  "expect": 1.0,
-  "token": "1"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-225-B-08": {
   "kind": "formula",
@@ -11757,12 +11757,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 22,
-   "r": 2
+   "E": 54,
+   "R": 8,
+   "r": 1
   },
-  "expect": 0.375,
-  "token": "0.375"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-225-C-04": {
   "kind": "fixed",
@@ -11783,12 +11783,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 2,
-   "r": 1
+   "E": 30,
+   "I": 1,
+   "r": 2
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 28,
+  "token": "28"
  },
  "PHY-BX3-225-C-07": {
   "kind": "formula",
@@ -11804,12 +11804,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 4,
+   "E": 24,
+   "R": 11,
    "r": 1
   },
-  "expect": 1.2,
-  "token": "1.2"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-226-A-01": {
   "kind": "formula",
@@ -11837,11 +11837,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 24,
-   "I": 1
+   "U": 18,
+   "I": 6
   },
-  "expect": 24,
-  "token": "24"
+  "expect": 108,
+  "token": "108"
  },
  "PHY-BX3-226-A-06": {
   "kind": "formula",
@@ -11858,12 +11858,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 2,
-   "r": 2
+   "E": 36,
+   "R": 6,
+   "r": 3
   },
-  "expect": 6.0,
-  "token": "6"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-226-A-08": {
   "kind": "formula",
@@ -11881,22 +11881,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 36,
-   "I": 0.5
+   "U": 9,
+   "I": 0.25
   },
-  "expect": 18.0,
-  "token": "18"
+  "expect": 2.25,
+  "token": "2.25"
  },
  "PHY-BX3-226-B-02": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 5,
-   "R": 4,
-   "t": 120
+   "I": 4,
+   "R": 6,
+   "t": 5
   },
-  "expect": 12000,
-  "token": "12000"
+  "expect": 480,
+  "token": "480"
  },
  "PHY-BX3-226-B-03": {
   "kind": "formula",
@@ -11928,12 +11928,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 9,
-   "I": 1,
-   "r": 2
+   "E": 12,
+   "I": 2.5,
+   "r": 4
   },
-  "expect": 7,
-  "token": "7"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-226-B-07": {
   "kind": "formula",
@@ -11949,43 +11949,43 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 5,
+   "E": 30,
+   "R": 2,
    "r": 1
   },
-  "expect": 1.0,
-  "token": "1"
+  "expect": 10.0,
+  "token": "10"
  },
  "PHY-BX3-226-C-01": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
    "E": 24,
-   "I": 1,
-   "r": 1
+   "I": 4,
+   "r": 4
   },
-  "expect": 23,
-  "token": "23"
+  "expect": 8,
+  "token": "8"
  },
  "PHY-BX3-226-C-02": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 4
+   "E": 4,
+   "r": 1
   },
-  "expect": 2.25,
-  "token": "2.25"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-226-C-03": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 9,
-   "r": 2
+   "R": 7,
+   "r": 1
   },
-  "expect": 0.8181818181818182,
-  "token": "81.818"
+  "expect": 0.875,
+  "token": "87.5"
  },
  "PHY-BX3-226-C-04": {
   "kind": "fixed",
@@ -11995,31 +11995,31 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 1
+   "E": 30,
+   "r": 5
   },
-  "expect": 36.0,
-  "token": "36"
+  "expect": 45.0,
+  "token": "45"
  },
  "PHY-BX3-226-C-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4e-06,
-   "dU": 50
+   "C": 1.4999999999999999e-05,
+   "dU": 5
   },
-  "expect": 0.00019999999999999998,
-  "token": "2\\times 10^{-4}"
+  "expect": 7.5e-05,
+  "token": "7.5\\times 10^{-5}"
  },
  "PHY-BX3-226-C-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 6,
-   "b": 0.3
+   "a": 2,
+   "b": 0.8
   },
-  "expect": 20.0,
-  "token": "20"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-226-C-08": {
   "kind": "formula",
@@ -12036,33 +12036,33 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 12,
-   "I": 5
+   "U": 48,
+   "I": 0.5
   },
-  "expect": 60,
-  "token": "60"
+  "expect": 24.0,
+  "token": "24"
  },
  "PHY-BX3-227-A-02": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 2,
-   "R": 3,
-   "t": 30
+   "I": 1.5,
+   "R": 20,
+   "t": 240
   },
-  "expect": 360,
-  "token": "360"
+  "expect": 10800.0,
+  "token": "1.08\\times 10^{4}"
  },
  "PHY-BX3-227-A-03": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 11,
-   "r": 1
+   "E": 30,
+   "R": 3,
+   "r": 2
   },
-  "expect": 0.5,
-  "token": "0.5"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-227-A-04": {
   "kind": "fixed",
@@ -12083,12 +12083,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 2,
+   "E": 15,
+   "I": 3,
    "r": 1
   },
-  "expect": 10,
-  "token": "10"
+  "expect": 12,
+  "token": "12"
  },
  "PHY-BX3-227-A-07": {
   "kind": "formula",
@@ -12104,43 +12104,43 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 5,
+   "E": 30,
+   "R": 4,
    "r": 1
   },
-  "expect": 1.0,
-  "token": "1"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-227-B-01": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
+   "E": 4.5,
    "I": 2,
-   "r": 2
+   "r": 1
   },
-  "expect": 8,
-  "token": "8"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-227-B-02": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
+   "E": 20,
    "r": 2
   },
-  "expect": 4.5,
-  "token": "4.5"
+  "expect": 50.0,
+  "token": "50"
  },
  "PHY-BX3-227-B-03": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 4,
-   "r": 2
+   "R": 16,
+   "r": 4
   },
-  "expect": 0.6666666666666666,
-  "token": "66.667"
+  "expect": 0.8,
+  "token": "80"
  },
  "PHY-BX3-227-B-04": {
   "kind": "fixed",
@@ -12150,53 +12150,53 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 4
+   "E": 48,
+   "r": 5
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 115.2,
+  "token": "115.2"
  },
  "PHY-BX3-227-B-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "dU": 20
+   "C": 1.4999999999999999e-05,
+   "dU": 30
   },
-  "expect": 9.999999999999999e-05,
-  "token": "1\\times 10^{-4}"
+  "expect": 0.00045,
+  "token": "4.5\\times 10^{-4}"
  },
  "PHY-BX3-227-B-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.4
+   "a": 12,
+   "b": 0.5
   },
-  "expect": 10.0,
-  "token": "10"
+  "expect": 24.0,
+  "token": "24"
  },
  "PHY-BX3-227-B-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 2,
-   "R": 4
+   "U": 48,
+   "I": 8,
+   "R": 1.5
   },
-  "expect": 32,
-  "token": "32"
+  "expect": 288.0,
+  "token": "288"
  },
  "PHY-BX3-227-C-01": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 1,
-   "R": 2
+   "U": 110,
+   "I": 3,
+   "R": 1
   },
-  "expect": 218,
-  "token": "218"
+  "expect": 321,
+  "token": "321"
  },
  "PHY-BX3-227-C-02": {
   "kind": "fixed",
@@ -12220,11 +12220,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 3,
-   "I": 1
+   "U": 24,
+   "I": 0.2
   },
-  "expect": 3,
-  "token": "3"
+  "expect": 4.800000000000001,
+  "token": "4.8"
  },
  "PHY-BX3-227-C-06": {
   "kind": "formula",
@@ -12252,44 +12252,44 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 2,
-   "I2": 4
+   "U1": 7.0,
+   "U2": 1.0,
+   "I1": 0.5,
+   "I2": 3.5
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 2,
+  "token": "2"
  },
  "PHY-BX3-228-A-01": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
    "E": 24,
-   "I": 1,
-   "r": 1
+   "I": 2,
+   "r": 1.5
   },
-  "expect": 23,
-  "token": "23"
+  "expect": 21.0,
+  "token": "21"
  },
  "PHY-BX3-228-A-02": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 4
+   "E": 4,
+   "r": 10
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 0.4,
+  "token": "0.4"
  },
  "PHY-BX3-228-A-03": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 3,
-   "r": 3
+   "R": 29,
+   "r": 11
   },
-  "expect": 0.5,
-  "token": "50"
+  "expect": 0.725,
+  "token": "72.5"
  },
  "PHY-BX3-228-A-04": {
   "kind": "fixed",
@@ -12299,53 +12299,53 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 1
+   "E": 36,
+   "r": 2.5
   },
-  "expect": 144.0,
-  "token": "144"
+  "expect": 129.6,
+  "token": "129.6"
  },
  "PHY-BX3-228-A-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 9.999999999999999e-06,
-   "dU": 5
+   "C": 2.9999999999999997e-05,
+   "dU": 30
   },
-  "expect": 4.9999999999999996e-05,
-  "token": "5\\times 10^{-5}"
+  "expect": 0.0009,
+  "token": "9\\times 10^{-4}"
  },
  "PHY-BX3-228-A-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.5
+   "a": 3,
+   "b": 3
   },
-  "expect": 8.0,
-  "token": "8"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-228-A-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 2,
-   "R": 1
+   "U": 60,
+   "I": 10,
+   "R": 1.5
   },
-  "expect": 44,
-  "token": "44"
+  "expect": 450.0,
+  "token": "450"
  },
  "PHY-BX3-228-B-01": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
    "U": 220,
-   "I": 3,
+   "I": 5,
    "R": 1
   },
-  "expect": 651,
-  "token": "651"
+  "expect": 1075,
+  "token": "1075"
  },
  "PHY-BX3-228-B-02": {
   "kind": "fixed",
@@ -12355,11 +12355,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 9.999999999999999e-06,
-   "U": 10
+   "C": 4.9999999999999996e-06,
+   "U": 6
   },
-  "expect": 9.999999999999999e-05,
-  "token": "1\\times 10^{-4}"
+  "expect": 2.9999999999999997e-05,
+  "token": "3\\times 10^{-5}"
  },
  "PHY-BX3-228-B-04": {
   "kind": "fixed",
@@ -12369,11 +12369,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 24,
-   "I": 3
+   "U": 18,
+   "I": 1.5
   },
-  "expect": 72,
-  "token": "72"
+  "expect": 27.0,
+  "token": "27"
  },
  "PHY-BX3-228-B-06": {
   "kind": "formula",
@@ -12390,24 +12390,24 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 10,
-   "r": 1
+   "E": 50,
+   "R": 8.5,
+   "r": 1.5
   },
-  "expect": 0.8181818181818182,
-  "token": "0.818"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-228-B-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 2,
+   "U1": 8.5,
+   "U2": 4.0,
+   "I1": 1,
    "I2": 4
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-228-C-01": {
   "kind": "fixed",
@@ -12435,23 +12435,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 5,
-   "r": 2
+   "E": 60,
+   "R": 7,
+   "r": 3
   },
-  "expect": 1.2857142857142858,
-  "token": "1.286"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-228-C-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
    "E": 12,
-   "I": 1,
-   "r": 2
+   "I": 2,
+   "r": 1.5
   },
-  "expect": 10,
-  "token": "10"
+  "expect": 9.0,
+  "token": "9"
  },
  "PHY-BX3-228-C-07": {
   "kind": "formula",
@@ -12467,23 +12467,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 8,
+   "E": 30,
+   "R": 5,
    "r": 1
   },
-  "expect": 0.6666666666666666,
-  "token": "0.667"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-229-A-01": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 1,
-   "R": 4
+   "U": 48,
+   "I": 6,
+   "R": 6
   },
-  "expect": 32,
-  "token": "32"
+  "expect": 72,
+  "token": "72"
  },
  "PHY-BX3-229-A-02": {
   "kind": "fixed",
@@ -12493,11 +12493,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 2e-06,
-   "U": 10
+   "C": 6e-06,
+   "U": 1.5
   },
-  "expect": 1.9999999999999998e-05,
-  "token": "2\\times 10^{-5}"
+  "expect": 9e-06,
+  "token": "9\\times 10^{-6}"
  },
  "PHY-BX3-229-A-04": {
   "kind": "fixed",
@@ -12507,42 +12507,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 24,
-   "I": 0.5
+   "U": 15,
+   "I": 3
   },
-  "expect": 12.0,
-  "token": "12"
+  "expect": 45,
+  "token": "45"
  },
  "PHY-BX3-229-A-06": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 5,
-   "R": 6,
-   "t": 10
+   "I": 2.5,
+   "R": 20,
+   "t": 30
   },
-  "expect": 1500,
-  "token": "1500"
+  "expect": 3750.0,
+  "token": "3750"
  },
  "PHY-BX3-229-A-07": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 2,
-   "r": 2
+   "E": 32,
+   "R": 7.5,
+   "r": 0.5
   },
-  "expect": 6.0,
-  "token": "6"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-229-A-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 2,
-   "I2": 4
+   "U1": 3,
+   "U2": 2.5,
+   "I1": 3,
+   "I2": 3.5
   },
   "expect": 1,
   "token": "1"
@@ -12584,12 +12584,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 2,
-   "r": 2
+   "E": 30,
+   "I": 3,
+   "r": 3
   },
-  "expect": 8,
-  "token": "8"
+  "expect": 21,
+  "token": "21"
  },
  "PHY-BX3-229-B-07": {
   "kind": "formula",
@@ -12605,12 +12605,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 5,
+   "E": 24,
+   "R": 2,
    "r": 1
   },
-  "expect": 2.0,
-  "token": "2"
+  "expect": 8.0,
+  "token": "8"
  },
  "PHY-BX3-229-C-01": {
   "kind": "formula",
@@ -12627,12 +12627,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 10,
-   "r": 2
+   "E": 40,
+   "R": 7,
+   "r": 1
   },
-  "expect": 2.0,
-  "token": "2"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-229-C-03": {
   "kind": "formula",
@@ -12653,42 +12653,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 3
+   "E": 20,
+   "r": 0.5
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 200.0,
+  "token": "200"
  },
  "PHY-BX3-229-C-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "dU": 10
+   "C": 4e-06,
+   "dU": 2
   },
-  "expect": 4.9999999999999996e-05,
-  "token": "5\\times 10^{-5}"
+  "expect": 8e-06,
+  "token": "8\\times 10^{-6}"
  },
  "PHY-BX3-229-C-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.4
+   "a": 18,
+   "b": 0.1
   },
-  "expect": 10.0,
-  "token": "10"
+  "expect": 180.0,
+  "token": "180"
  },
  "PHY-BX3-229-C-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 2,
-   "R": 4
+   "U": 240,
+   "I": 1,
+   "R": 6
   },
-  "expect": 56,
-  "token": "56"
+  "expect": 234,
+  "token": "234"
  },
  "PHY-BX3-230-A-01": {
   "kind": "fixed",
@@ -12702,11 +12702,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 220,
-   "I": 1
+   "U": 36,
+   "I": 0.25
   },
-  "expect": 220,
-  "token": "220"
+  "expect": 9.0,
+  "token": "9"
  },
  "PHY-BX3-230-A-04": {
   "kind": "fixed",
@@ -12716,23 +12716,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 4,
-   "r": 2
+   "E": 7.5,
+   "R": 14.5,
+   "r": 0.5
   },
-  "expect": 4.0,
-  "token": "4"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-230-A-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 1,
-   "r": 1
+   "E": 18,
+   "I": 4,
+   "r": 3
   },
-  "expect": 5,
-  "token": "5"
+  "expect": 6,
+  "token": "6"
  },
  "PHY-BX3-230-A-07": {
   "kind": "formula",
@@ -12748,23 +12748,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
+   "E": 4,
    "R": 7,
    "r": 1
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-230-B-01": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 2,
+   "I": 1.5,
    "R": 3,
-   "t": 30
+   "t": 90
   },
-  "expect": 360,
-  "token": "360"
+  "expect": 607.5,
+  "token": "607.5"
  },
  "PHY-BX3-230-B-02": {
   "kind": "formula",
@@ -12781,12 +12781,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 2,
+   "E": 15,
+   "I": 2.5,
    "r": 1
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 12.5,
+  "token": "12.5"
  },
  "PHY-BX3-230-B-04": {
   "kind": "fixed",
@@ -12796,73 +12796,73 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 2
+   "E": 30,
+   "r": 0.5
   },
-  "expect": 72.0,
-  "token": "72"
+  "expect": 450.0,
+  "token": "450"
  },
  "PHY-BX3-230-B-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 9.999999999999999e-06,
-   "dU": 20
+   "C": 4e-06,
+   "dU": 25
   },
-  "expect": 0.00019999999999999998,
-  "token": "2\\times 10^{-4}"
+  "expect": 9.999999999999999e-05,
+  "token": "1\\times 10^{-4}"
  },
  "PHY-BX3-230-B-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.2
+   "a": 9,
+   "b": 2
   },
-  "expect": 20.0,
-  "token": "20"
+  "expect": 4.5,
+  "token": "4.5"
  },
  "PHY-BX3-230-B-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 2,
-   "R": 1
+   "U": 36,
+   "I": 1.5,
+   "R": 6
   },
-  "expect": 436,
-  "token": "436"
+  "expect": 40.5,
+  "token": "40.5"
  },
  "PHY-BX3-230-C-01": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 2
+   "E": 3,
+   "r": 1.5
   },
-  "expect": 4.5,
-  "token": "4.5"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-230-C-02": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 3,
-   "r": 1
+   "R": 25,
+   "r": 15
   },
-  "expect": 0.75,
-  "token": "75"
+  "expect": 0.625,
+  "token": "62.5"
  },
  "PHY-BX3-230-C-03": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 2,
-   "R": 4
+   "U": 240,
+   "I": 4,
+   "R": 1.5
   },
-  "expect": 424,
-  "token": "424"
+  "expect": 936.0,
+  "token": "936"
  },
  "PHY-BX3-230-C-04": {
   "kind": "fixed",
@@ -12872,11 +12872,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 24,
-   "I": 0.5
+   "U": 5,
+   "I": 0.8
   },
-  "expect": 12.0,
-  "token": "12"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-230-C-06": {
   "kind": "formula",
@@ -12893,35 +12893,35 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 9,
-   "R": 8,
-   "r": 1
+   "E": 24,
+   "R": 11.5,
+   "r": 0.5
   },
-  "expect": 1.0,
-  "token": "1"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-230-C-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 5,
-   "U2": 3,
-   "I1": 1,
-   "I2": 3
+   "U1": 6,
+   "U2": 4,
+   "I1": 3,
+   "I2": 4
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 2,
+  "token": "2"
  },
  "PHY-BX3-231-A-01": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 2,
-   "R": 10,
-   "t": 30
+   "I": 0.5,
+   "R": 12,
+   "t": 300
   },
-  "expect": 1200,
-  "token": "1200"
+  "expect": 900.0,
+  "token": "900"
  },
  "PHY-BX3-231-A-02": {
   "kind": "formula",
@@ -12938,12 +12938,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 9,
+   "E": 4.5,
    "I": 1,
-   "r": 2
+   "r": 1.5
   },
-  "expect": 7,
-  "token": "7"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-231-A-04": {
   "kind": "fixed",
@@ -12953,31 +12953,31 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 4
+   "E": 36,
+   "r": 1
   },
-  "expect": 2.25,
-  "token": "2.25"
+  "expect": 324.0,
+  "token": "324"
  },
  "PHY-BX3-231-A-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4e-06,
-   "dU": 20
+   "C": 2e-06,
+   "dU": 25
   },
-  "expect": 7.999999999999999e-05,
-  "token": "8\\times 10^{-5}"
+  "expect": 4.9999999999999996e-05,
+  "token": "5\\times 10^{-5}"
  },
  "PHY-BX3-231-A-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.4
+   "a": 10,
+   "b": 2.5
   },
-  "expect": 10.0,
-  "token": "10"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-231-A-08": {
   "kind": "formula",
@@ -12994,21 +12994,21 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 1
+   "E": 18,
+   "r": 5
   },
-  "expect": 144.0,
-  "token": "144"
+  "expect": 16.2,
+  "token": "16.2"
  },
  "PHY-BX3-231-B-02": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 6,
-   "r": 2
+   "R": 4,
+   "r": 6
   },
-  "expect": 0.75,
-  "token": "75"
+  "expect": 0.4,
+  "token": "40"
  },
  "PHY-BX3-231-B-03": {
   "kind": "formula",
@@ -13029,11 +13029,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 24,
-   "I": 5
+   "U": 110,
+   "I": 4
   },
-  "expect": 120,
-  "token": "120"
+  "expect": 440,
+  "token": "440"
  },
  "PHY-BX3-231-B-06": {
   "kind": "formula",
@@ -13050,24 +13050,24 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 4,
+   "E": 24,
+   "R": 3,
    "r": 1
   },
-  "expect": 1.2,
-  "token": "1.2"
+  "expect": 6.0,
+  "token": "6"
  },
  "PHY-BX3-231-B-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 13.5,
+   "U2": 13.0,
+   "I1": 3,
+   "I2": 4
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-231-C-01": {
   "kind": "fixed",
@@ -13095,23 +13095,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 22,
-   "r": 2
+   "E": 50,
+   "R": 9,
+   "r": 1
   },
-  "expect": 1.0,
-  "token": "1"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-231-C-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 9,
-   "I": 1,
-   "r": 2
+   "E": 36,
+   "I": 4,
+   "r": 3
   },
-  "expect": 7,
-  "token": "7"
+  "expect": 24,
+  "token": "24"
  },
  "PHY-BX3-231-C-07": {
   "kind": "formula",
@@ -13127,43 +13127,43 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 8,
+   "E": 12,
+   "R": 3,
    "r": 1
   },
-  "expect": 0.6666666666666666,
-  "token": "0.667"
+  "expect": 3.0,
+  "token": "3"
  },
  "PHY-BX3-232-A-01": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 1
+   "E": 48,
+   "r": 0.5
   },
-  "expect": 9.0,
-  "token": "9"
+  "expect": 1152.0,
+  "token": "1152"
  },
  "PHY-BX3-232-A-02": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 4,
-   "r": 2
+   "R": 13,
+   "r": 7
   },
-  "expect": 0.6666666666666666,
-  "token": "66.667"
+  "expect": 0.65,
+  "token": "65"
  },
  "PHY-BX3-232-A-03": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 3,
-   "R": 1
+   "U": 12,
+   "I": 2,
+   "R": 3
   },
-  "expect": 99,
-  "token": "99"
+  "expect": 12,
+  "token": "12"
  },
  "PHY-BX3-232-A-04": {
   "kind": "fixed",
@@ -13205,13 +13205,13 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 11,
-   "U2": 10,
-   "I1": 1,
-   "I2": 2
+   "U1": 16.0,
+   "U2": 14.0,
+   "I1": 0.5,
+   "I2": 1.0
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 4,
+  "token": "4"
  },
  "PHY-BX3-232-B-01": {
   "kind": "fixed",
@@ -13222,10 +13222,10 @@ CHECKS = {
   "formula": "cap_q",
   "params": {
    "C": 9.999999999999999e-06,
-   "U": 4
+   "U": 2.5
   },
-  "expect": 3.9999999999999996e-05,
-  "token": "4\\times 10^{-5}"
+  "expect": 2.4999999999999998e-05,
+  "token": "2.5\\times 10^{-5}"
  },
  "PHY-BX3-232-B-03": {
   "kind": "fixed",
@@ -13239,23 +13239,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 10,
-   "r": 1
+   "E": 4.5,
+   "R": 1.5,
+   "r": 1.5
   },
-  "expect": 0.5454545454545454,
-  "token": "0.545"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-232-B-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 1,
-   "r": 1
+   "E": 36,
+   "I": 3,
+   "r": 4
   },
-  "expect": 5,
-  "token": "5"
+  "expect": 24,
+  "token": "24"
  },
  "PHY-BX3-232-B-07": {
   "kind": "formula",
@@ -13272,11 +13272,11 @@ CHECKS = {
   "formula": "closed_i",
   "params": {
    "E": 6,
-   "R": 6,
+   "R": 9,
    "r": 1
   },
-  "expect": 0.8571428571428571,
-  "token": "0.857"
+  "expect": 0.6,
+  "token": "0.6"
  },
  "PHY-BX3-232-C-01": {
   "kind": "fixed",
@@ -13311,42 +13311,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 1
+   "E": 10,
+   "r": 0.5
   },
-  "expect": 36.0,
-  "token": "36"
+  "expect": 50.0,
+  "token": "50"
  },
  "PHY-BX3-232-C-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "dU": 20
+   "C": 8e-06,
+   "dU": 2
   },
-  "expect": 9.999999999999999e-05,
-  "token": "1\\times 10^{-4}"
+  "expect": 1.6e-05,
+  "token": "1.6\\times 10^{-5}"
  },
  "PHY-BX3-232-C-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.4
+   "a": 2.5,
+   "b": 1
   },
-  "expect": 10.0,
-  "token": "10"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-232-C-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 3,
-   "R": 1
+   "U": 60,
+   "I": 1.5,
+   "R": 8
   },
-  "expect": 651,
-  "token": "651"
+  "expect": 72.0,
+  "token": "72"
  },
  "PHY-BX3-233-A-01": {
   "kind": "fixed",
@@ -13356,11 +13356,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 2e-06,
+   "C": 8e-06,
    "U": 4
   },
-  "expect": 8e-06,
-  "token": "8\\times 10^{-6}"
+  "expect": 3.2e-05,
+  "token": "3.2\\times 10^{-5}"
  },
  "PHY-BX3-233-A-03": {
   "kind": "fixed",
@@ -13374,23 +13374,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 3,
-   "R": 22,
-   "r": 1
+   "E": 8,
+   "R": 6.5,
+   "r": 1.5
   },
-  "expect": 0.13043478260869565,
-  "token": "0.13"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-233-A-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
    "E": 24,
-   "I": 1,
-   "r": 2
+   "I": 2,
+   "r": 4
   },
-  "expect": 22,
-  "token": "22"
+  "expect": 16,
+  "token": "16"
  },
  "PHY-BX3-233-A-07": {
   "kind": "formula",
@@ -13407,11 +13407,11 @@ CHECKS = {
   "formula": "closed_i",
   "params": {
    "E": 6,
-   "R": 7,
+   "R": 3,
    "r": 1
   },
-  "expect": 0.75,
-  "token": "0.75"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-233-B-01": {
   "kind": "fixed",
@@ -13421,22 +13421,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 12,
-   "I": 5
+   "U": 48,
+   "I": 0.25
   },
-  "expect": 60,
-  "token": "60"
+  "expect": 12.0,
+  "token": "12"
  },
  "PHY-BX3-233-B-03": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 4,
-   "R": 6,
-   "t": 10
+   "I": 3,
+   "R": 1,
+   "t": 90
   },
-  "expect": 960,
-  "token": "960"
+  "expect": 810,
+  "token": "810"
  },
  "PHY-BX3-233-B-04": {
   "kind": "fixed",
@@ -13446,74 +13446,74 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 2
+   "E": 48,
+   "r": 0.5
   },
-  "expect": 18.0,
-  "token": "18"
+  "expect": 1152.0,
+  "token": "1152"
  },
  "PHY-BX3-233-B-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4e-06,
-   "dU": 20
+   "C": 2.9999999999999997e-05,
+   "dU": 15
   },
-  "expect": 7.999999999999999e-05,
-  "token": "8\\times 10^{-5}"
+  "expect": 0.00045,
+  "token": "4.5\\times 10^{-4}"
  },
  "PHY-BX3-233-B-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 3,
+   "a": 12,
    "b": 0.2
   },
-  "expect": 15.0,
-  "token": "15"
+  "expect": 60.0,
+  "token": "60"
  },
  "PHY-BX3-233-B-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 2,
-   "R": 2
+   "U": 240,
+   "I": 8,
+   "R": 1.5
   },
-  "expect": 40,
-  "token": "40"
+  "expect": 1824.0,
+  "token": "1824"
  },
  "PHY-BX3-233-C-01": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 8,
-   "r": 1
+   "E": 20,
+   "R": 1,
+   "r": 3
   },
-  "expect": 0.6666666666666666,
-  "token": "0.667"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-233-C-02": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 24,
-   "I": 2,
-   "r": 1
+   "E": 15,
+   "I": 3,
+   "r": 0.5
   },
-  "expect": 22,
-  "token": "22"
+  "expect": 13.5,
+  "token": "13.5"
  },
  "PHY-BX3-233-C-03": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
    "E": 24,
-   "r": 3
+   "r": 10
   },
-  "expect": 48.0,
-  "token": "48"
+  "expect": 14.4,
+  "token": "14.4"
  },
  "PHY-BX3-233-C-04": {
   "kind": "fixed",
@@ -13523,45 +13523,45 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 24,
-   "I": 5
+   "U": 60,
+   "I": 4
   },
-  "expect": 120,
-  "token": "120"
+  "expect": 240,
+  "token": "240"
  },
  "PHY-BX3-233-C-06": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 3,
+   "I": 2,
    "R": 4,
    "t": 60
   },
-  "expect": 2160,
-  "token": "2160"
+  "expect": 960,
+  "token": "960"
  },
  "PHY-BX3-233-C-07": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 10,
-   "r": 1
+   "E": 36,
+   "R": 7,
+   "r": 2
   },
-  "expect": 0.5454545454545454,
-  "token": "0.545"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-233-C-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 5.0,
+   "U2": 3.5,
+   "I1": 2,
+   "I2": 5
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-234-A-01": {
   "kind": "fixed",
@@ -13571,11 +13571,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 36,
-   "I": 2
+   "U": 48,
+   "I": 3
   },
-  "expect": 72,
-  "token": "72"
+  "expect": 144,
+  "token": "144"
  },
  "PHY-BX3-234-A-03": {
   "kind": "formula",
@@ -13596,42 +13596,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 3
+   "E": 60,
+   "r": 4
   },
-  "expect": 48.0,
-  "token": "48"
+  "expect": 225.0,
+  "token": "225"
  },
  "PHY-BX3-234-A-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 1.9999999999999998e-05,
-   "dU": 50
+   "C": 1.4999999999999999e-05,
+   "dU": 8
   },
-  "expect": 0.001,
-  "token": "1\\times 10^{-3}"
+  "expect": 0.00011999999999999999,
+  "token": "1.2\\times 10^{-4}"
  },
  "PHY-BX3-234-A-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.3
+   "a": 2,
+   "b": 2
   },
-  "expect": 13.333333333333334,
-  "token": "13.333"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-234-A-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 1,
-   "R": 4
+   "U": 60,
+   "I": 8,
+   "R": 6
   },
-  "expect": 216,
-  "token": "216"
+  "expect": 96,
+  "token": "96"
  },
  "PHY-BX3-234-B-01": {
   "kind": "formula",
@@ -13648,22 +13648,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 2,
-   "r": 2
+   "E": 30,
+   "I": 2.5,
+   "r": 4
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 20.0,
+  "token": "20"
  },
  "PHY-BX3-234-B-03": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
-   "r": 3
+   "E": 40,
+   "r": 5
   },
-  "expect": 3.0,
-  "token": "3"
+  "expect": 80.0,
+  "token": "80"
  },
  "PHY-BX3-234-B-04": {
   "kind": "fixed",
@@ -13673,11 +13673,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 220,
-   "I": 1
+   "U": 9,
+   "I": 6
   },
-  "expect": 220,
-  "token": "220"
+  "expect": 54,
+  "token": "54"
  },
  "PHY-BX3-234-B-06": {
   "kind": "formula",
@@ -13694,45 +13694,45 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 4,
-   "r": 1
+   "E": 30,
+   "R": 13.5,
+   "r": 1.5
   },
-  "expect": 2.4,
-  "token": "2.4"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-234-B-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 10,
-   "U2": 8,
-   "I1": 2,
-   "I2": 4
+   "U1": 17.0,
+   "U2": 14.0,
+   "I1": 0.5,
+   "I2": 2.0
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 2,
+  "token": "2"
  },
  "PHY-BX3-234-C-01": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 4,
+   "R": 18,
    "r": 2
   },
-  "expect": 0.6666666666666666,
-  "token": "66.667"
+  "expect": 0.9,
+  "token": "90"
  },
  "PHY-BX3-234-C-02": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 1,
-   "R": 2
+   "U": 24,
+   "I": 10,
+   "R": 1.5
   },
-  "expect": 34,
-  "token": "34"
+  "expect": 90.0,
+  "token": "90"
  },
  "PHY-BX3-234-C-03": {
   "kind": "fixed",
@@ -13746,44 +13746,44 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 8,
-   "r": 1
+   "E": 22.5,
+   "R": 7.5,
+   "r": 1.5
   },
-  "expect": 2.6666666666666665,
-  "token": "2.667"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-234-C-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
    "E": 12,
-   "I": 2,
+   "I": 0.5,
    "r": 1
   },
-  "expect": 10,
-  "token": "10"
+  "expect": 11.5,
+  "token": "11.5"
  },
  "PHY-BX3-234-C-07": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
    "C": 9.999999999999999e-06,
-   "U": 6.0
+   "U": 2.5
   },
-  "expect": 5.9999999999999995e-05,
-  "token": "6\\times 10^{-5}"
+  "expect": 2.4999999999999998e-05,
+  "token": "2.5\\times 10^{-5}"
  },
  "PHY-BX3-234-C-08": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 6,
+   "E": 8,
+   "R": 9,
    "r": 1
   },
-  "expect": 0.8571428571428571,
-  "token": "0.857"
+  "expect": 0.8,
+  "token": "0.8"
  },
  "PHY-BX3-235-A-01": {
   "kind": "formula",
@@ -13800,22 +13800,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 1,
-   "r": 2
+   "E": 24,
+   "I": 4,
+   "r": 1.5
   },
-  "expect": 10,
-  "token": "10"
+  "expect": 18.0,
+  "token": "18"
  },
  "PHY-BX3-235-A-03": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 3
+   "E": 48,
+   "r": 1
   },
-  "expect": 48.0,
-  "token": "48"
+  "expect": 576.0,
+  "token": "576"
  },
  "PHY-BX3-235-A-04": {
   "kind": "fixed",
@@ -13825,11 +13825,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 220,
-   "I": 3
+   "U": 10,
+   "I": 1
   },
-  "expect": 660,
-  "token": "660"
+  "expect": 10,
+  "token": "10"
  },
  "PHY-BX3-235-A-06": {
   "kind": "formula",
@@ -13846,45 +13846,45 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 8,
+   "E": 12.0,
+   "R": 6,
    "r": 2
   },
-  "expect": 2.4,
-  "token": "2.4"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-235-A-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 5,
-   "U2": 4,
-   "I1": 1,
-   "I2": 2
+   "U1": 14.0,
+   "U2": 13.0,
+   "I1": 2,
+   "I2": 4
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-235-B-01": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 9,
-   "r": 1
+   "R": 6,
+   "r": 4
   },
-  "expect": 0.9,
-  "token": "90"
+  "expect": 0.6,
+  "token": "60"
  },
  "PHY-BX3-235-B-02": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
+   "U": 24,
    "I": 3,
-   "R": 1
+   "R": 5
   },
-  "expect": 651,
-  "token": "651"
+  "expect": 27,
+  "token": "27"
  },
  "PHY-BX3-235-B-03": {
   "kind": "fixed",
@@ -13898,54 +13898,54 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 3,
-   "R": 5,
-   "r": 1
+   "E": 12,
+   "R": 10,
+   "r": 2
   },
-  "expect": 0.5,
-  "token": "0.5"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-235-B-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 2,
-   "r": 1
+   "E": 15,
+   "I": 5,
+   "r": 1.5
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 7.5,
+  "token": "7.5"
  },
  "PHY-BX3-235-B-07": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 2e-06,
-   "U": 2.0
+   "C": 8e-06,
+   "U": 1.5
   },
-  "expect": 4e-06,
-  "token": "4\\times 10^{-6}"
+  "expect": 1.2e-05,
+  "token": "1.2\\times 10^{-5}"
  },
  "PHY-BX3-235-B-08": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 8,
+   "E": 15,
+   "R": 5,
    "r": 1
   },
-  "expect": 1.3333333333333333,
-  "token": "1.333"
+  "expect": 2.5,
+  "token": "2.5"
  },
  "PHY-BX3-235-C-01": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 9.999999999999999e-06,
-   "U": 10
+   "C": 2e-06,
+   "U": 20
   },
-  "expect": 9.999999999999999e-05,
-  "token": "1\\times 10^{-4}"
+  "expect": 3.9999999999999996e-05,
+  "token": "4\\times 10^{-5}"
  },
  "PHY-BX3-235-C-02": {
   "kind": "fixed",
@@ -13963,52 +13963,52 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 1
+   "E": 20,
+   "r": 2
   },
-  "expect": 36.0,
-  "token": "36"
+  "expect": 50.0,
+  "token": "50"
  },
  "PHY-BX3-235-C-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 1.9999999999999998e-05,
-   "dU": 5
+   "C": 2e-06,
+   "dU": 100
   },
-  "expect": 9.999999999999999e-05,
-  "token": "1\\times 10^{-4}"
+  "expect": 0.00019999999999999998,
+  "token": "2\\times 10^{-4}"
  },
  "PHY-BX3-235-C-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.5
+   "a": 8,
+   "b": 1.25
   },
-  "expect": 8.0,
-  "token": "8"
+  "expect": 6.4,
+  "token": "6.4"
  },
  "PHY-BX3-235-C-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 3,
-   "R": 4
+   "U": 60,
+   "I": 10,
+   "R": 3
   },
-  "expect": 624,
-  "token": "624"
+  "expect": 300,
+  "token": "300"
  },
  "PHY-BX3-236-A-01": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 4,
-   "r": 2
+   "R": 7,
+   "r": 7
   },
-  "expect": 0.6666666666666666,
-  "token": "66.667"
+  "expect": 0.5,
+  "token": "50"
  },
  "PHY-BX3-236-A-02": {
   "kind": "formula",
@@ -14044,12 +14044,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 9,
-   "I": 2,
-   "r": 1
+   "E": 15,
+   "I": 5,
+   "r": 2
   },
-  "expect": 7,
-  "token": "7"
+  "expect": 5,
+  "token": "5"
  },
  "PHY-BX3-236-A-07": {
   "kind": "formula",
@@ -14065,22 +14065,22 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 4,
+   "E": 9,
+   "R": 8,
    "r": 1
   },
-  "expect": 1.2,
-  "token": "1.2"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-236-B-01": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 9.999999999999999e-06,
-   "U": 3
+   "C": 8e-06,
+   "U": 4.0
   },
-  "expect": 2.9999999999999997e-05,
-  "token": "3\\times 10^{-5}"
+  "expect": 3.2e-05,
+  "token": "3.2\\times 10^{-5}"
  },
  "PHY-BX3-236-B-02": {
   "kind": "fixed",
@@ -14098,11 +14098,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 3
+   "E": 18,
+   "r": 1.5
   },
-  "expect": 12.0,
-  "token": "12"
+  "expect": 54.0,
+  "token": "54"
  },
  "PHY-BX3-236-B-06": {
   "kind": "formula",
@@ -14118,32 +14118,32 @@ CHECKS = {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 6,
-   "b": 0.2
+   "a": 4.5,
+   "b": 0.6
   },
-  "expect": 30.0,
-  "token": "30"
+  "expect": 7.5,
+  "token": "7.5"
  },
  "PHY-BX3-236-B-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 1,
-   "R": 1
+   "U": 60,
+   "I": 5,
+   "R": 1.5
   },
-  "expect": 219,
-  "token": "219"
+  "expect": 262.5,
+  "token": "262.5"
  },
  "PHY-BX3-236-C-01": {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 3,
-   "I": 0.5
+   "U": 110,
+   "I": 0.8
   },
-  "expect": 1.5,
-  "token": "1.5"
+  "expect": 88.0,
+  "token": "88"
  },
  "PHY-BX3-236-C-02": {
   "kind": "formula",
@@ -14160,12 +14160,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 11,
+   "E": 1.5,
+   "R": 2,
    "r": 1
   },
-  "expect": 1.0,
-  "token": "1"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-236-C-04": {
   "kind": "fixed",
@@ -14175,11 +14175,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 36,
-   "I": 3
+   "U": 30,
+   "I": 10
   },
-  "expect": 108,
-  "token": "108"
+  "expect": 300,
+  "token": "300"
  },
  "PHY-BX3-236-C-06": {
   "kind": "formula",
@@ -14207,23 +14207,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 4,
-   "U2": 2,
-   "I1": 1,
-   "I2": 2
+   "U1": 10,
+   "U2": 8.5,
+   "I1": 2,
+   "I2": 3.5
   },
-  "expect": 2,
-  "token": "2"
+  "expect": 1,
+  "token": "1"
  },
  "PHY-BX3-237-A-01": {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 2e-06,
-   "U": 5
+   "C": 1.2e-05,
+   "U": 10
   },
-  "expect": 9.999999999999999e-06,
-  "token": "1\\times 10^{-5}"
+  "expect": 0.00012,
+  "token": "1.2\\times 10^{-4}"
  },
  "PHY-BX3-237-A-02": {
   "kind": "fixed",
@@ -14241,52 +14241,52 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 3
+   "E": 36,
+   "r": 10
   },
-  "expect": 12.0,
-  "token": "12"
+  "expect": 32.4,
+  "token": "32.4"
  },
  "PHY-BX3-237-A-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 4.9999999999999996e-06,
-   "dU": 20
+   "C": 2.9999999999999997e-05,
+   "dU": 25
   },
-  "expect": 9.999999999999999e-05,
-  "token": "1\\times 10^{-4}"
+  "expect": 0.0007499999999999999,
+  "token": "7.5\\times 10^{-4}"
  },
  "PHY-BX3-237-A-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
    "a": 6,
-   "b": 0.2
+   "b": 0.6
   },
-  "expect": 30.0,
-  "token": "30"
+  "expect": 10.0,
+  "token": "10"
  },
  "PHY-BX3-237-A-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 36,
-   "I": 2,
-   "R": 4
+   "U": 24,
+   "I": 8,
+   "R": 1.5
   },
-  "expect": 56,
-  "token": "56"
+  "expect": 96.0,
+  "token": "96"
  },
  "PHY-BX3-237-B-01": {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 6,
-   "I": 10
+   "U": 5,
+   "I": 0.8
   },
-  "expect": 60,
-  "token": "60"
+  "expect": 4.0,
+  "token": "4"
  },
  "PHY-BX3-237-B-02": {
   "kind": "formula",
@@ -14303,12 +14303,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 24,
-   "R": 5,
+   "E": 25,
+   "R": 4,
    "r": 1
   },
-  "expect": 4.0,
-  "token": "4"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-237-B-04": {
   "kind": "fixed",
@@ -14318,11 +14318,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 220,
-   "I": 3
+   "U": 60,
+   "I": 6
   },
-  "expect": 660,
-  "token": "660"
+  "expect": 360,
+  "token": "360"
  },
  "PHY-BX3-237-B-06": {
   "kind": "formula",
@@ -14350,44 +14350,44 @@ CHECKS = {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 5,
-   "U2": 4,
+   "U1": 13,
+   "U2": 9,
    "I1": 1,
-   "I2": 2
+   "I2": 3
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 2,
+  "token": "2"
  },
  "PHY-BX3-237-C-01": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
    "E": 9,
-   "I": 1,
-   "r": 2
+   "I": 2,
+   "r": 0.5
   },
-  "expect": 7,
-  "token": "7"
+  "expect": 8.0,
+  "token": "8"
  },
  "PHY-BX3-237-C-02": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 6,
+   "E": 4,
    "r": 4
   },
-  "expect": 2.25,
-  "token": "2.25"
+  "expect": 1.0,
+  "token": "1"
  },
  "PHY-BX3-237-C-03": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 4,
-   "r": 3
+   "R": 1,
+   "r": 4
   },
-  "expect": 0.5714285714285714,
-  "token": "57.143"
+  "expect": 0.2,
+  "token": "20"
  },
  "PHY-BX3-237-C-04": {
   "kind": "fixed",
@@ -14408,12 +14408,12 @@ CHECKS = {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 24,
-   "I": 2,
-   "r": 1
+   "E": 4.5,
+   "I": 1,
+   "r": 3
   },
-  "expect": 22,
-  "token": "22"
+  "expect": 1.5,
+  "token": "1.5"
  },
  "PHY-BX3-237-C-07": {
   "kind": "formula",
@@ -14429,33 +14429,33 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 12,
-   "R": 6,
+   "E": 18,
+   "R": 8,
    "r": 1
   },
-  "expect": 1.7142857142857142,
-  "token": "1.714"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-238-A-01": {
   "kind": "formula",
   "formula": "power_ui",
   "params": {
-   "U": 220,
-   "I": 10
+   "U": 4,
+   "I": 0.5
   },
-  "expect": 2200,
-  "token": "2200"
+  "expect": 2.0,
+  "token": "2"
  },
  "PHY-BX3-238-A-02": {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 4,
-   "R": 5,
-   "t": 30
+   "I": 3,
+   "R": 8,
+   "t": 10
   },
-  "expect": 2400,
-  "token": "2400"
+  "expect": 720,
+  "token": "720"
  },
  "PHY-BX3-238-A-03": {
   "kind": "formula",
@@ -14486,66 +14486,66 @@ CHECKS = {
   "kind": "formula",
   "formula": "joule",
   "params": {
-   "I": 5,
+   "I": 3,
    "R": 5,
-   "t": 10
+   "t": 90
   },
-  "expect": 1250,
-  "token": "1250"
+  "expect": 4050,
+  "token": "4050"
  },
  "PHY-BX3-238-A-07": {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 10,
-   "r": 1
+   "E": 25,
+   "R": 3,
+   "r": 2
   },
-  "expect": 0.5454545454545454,
-  "token": "0.545"
+  "expect": 5.0,
+  "token": "5"
  },
  "PHY-BX3-238-A-08": {
   "kind": "formula",
   "formula": "ui_r",
   "params": {
-   "U1": 11,
-   "U2": 10,
-   "I1": 1,
-   "I2": 2
+   "U1": 18,
+   "U2": 17.0,
+   "I1": 3,
+   "I2": 3.5
   },
-  "expect": 1,
-  "token": "1"
+  "expect": 2,
+  "token": "2"
  },
  "PHY-BX3-238-B-01": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 12,
-   "I": 2,
-   "r": 2
+   "E": 36,
+   "I": 1.5,
+   "r": 1
   },
-  "expect": 8,
-  "token": "8"
+  "expect": 34.5,
+  "token": "34.5"
  },
  "PHY-BX3-238-B-02": {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 24,
-   "r": 1
+   "E": 60,
+   "r": 3
   },
-  "expect": 144.0,
-  "token": "144"
+  "expect": 300.0,
+  "token": "300"
  },
  "PHY-BX3-238-B-03": {
   "kind": "formula",
   "formula": "eff",
   "params": {
-   "R": 3,
-   "r": 2
+   "R": 30,
+   "r": 10
   },
-  "expect": 0.6,
-  "token": "60"
+  "expect": 0.75,
+  "token": "75"
  },
  "PHY-BX3-238-B-04": {
   "kind": "fixed",
@@ -14555,23 +14555,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 3,
-   "R": 2,
-   "r": 2
+   "E": 1.5,
+   "R": 1.5,
+   "r": 1.5
   },
-  "expect": 0.75,
-  "token": "0.75"
+  "expect": 0.5,
+  "token": "0.5"
  },
  "PHY-BX3-238-B-06": {
   "kind": "formula",
   "formula": "terminal_u",
   "params": {
-   "E": 6,
-   "I": 1,
-   "r": 2
+   "E": 24,
+   "I": 3,
+   "r": 1
   },
-  "expect": 4,
-  "token": "4"
+  "expect": 21,
+  "token": "21"
  },
  "PHY-BX3-238-B-07": {
   "kind": "formula",
@@ -14587,23 +14587,23 @@ CHECKS = {
   "kind": "formula",
   "formula": "closed_i",
   "params": {
-   "E": 6,
-   "R": 7,
+   "E": 18,
+   "R": 3,
    "r": 1
   },
-  "expect": 0.75,
-  "token": "0.75"
+  "expect": 4.5,
+  "token": "4.5"
  },
  "PHY-BX3-238-C-01": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 24,
-   "I": 3,
-   "R": 2
+   "U": 240,
+   "I": 8,
+   "R": 3
   },
-  "expect": 54,
-  "token": "54"
+  "expect": 1728,
+  "token": "1728"
  },
  "PHY-BX3-238-C-02": {
   "kind": "fixed",
@@ -14613,11 +14613,11 @@ CHECKS = {
   "kind": "formula",
   "formula": "cap_q",
   "params": {
-   "C": 2e-06,
-   "U": 10
+   "C": 8e-06,
+   "U": 6
   },
-  "expect": 1.9999999999999998e-05,
-  "token": "2\\times 10^{-5}"
+  "expect": 4.8e-05,
+  "token": "4.8\\times 10^{-5}"
  },
  "PHY-BX3-238-C-04": {
   "kind": "fixed",
@@ -14627,42 +14627,42 @@ CHECKS = {
   "kind": "formula",
   "formula": "pmax",
   "params": {
-   "E": 12,
-   "r": 2
+   "E": 18,
+   "r": 1
   },
-  "expect": 18.0,
-  "token": "18"
+  "expect": 81.0,
+  "token": "81"
  },
  "PHY-BX3-238-C-06": {
   "kind": "formula",
   "formula": "dq",
   "params": {
-   "C": 2e-06,
-   "dU": 10
+   "C": 2.9999999999999997e-05,
+   "dU": 40
   },
-  "expect": 1.9999999999999998e-05,
-  "token": "2\\times 10^{-5}"
+  "expect": 0.0012,
+  "token": "1.2\\times 10^{-3}"
  },
  "PHY-BX3-238-C-07": {
   "kind": "formula",
   "formula": "quotient",
   "params": {
-   "a": 4,
-   "b": 0.3
+   "a": 3,
+   "b": 2.5
   },
-  "expect": 13.333333333333334,
-  "token": "13.333"
+  "expect": 1.2,
+  "token": "1.2"
  },
  "PHY-BX3-238-C-08": {
   "kind": "formula",
   "formula": "motor_out",
   "params": {
-   "U": 220,
-   "I": 2,
-   "R": 2
+   "U": 60,
+   "I": 8,
+   "R": 1.5
   },
-  "expect": 432,
-  "token": "432"
+  "expect": 384.0,
+  "token": "384"
  }
 }
 EXPECT_TOTAL = 1608

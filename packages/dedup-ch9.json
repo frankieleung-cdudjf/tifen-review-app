@@ -1,0 +1,6039 @@
+{
+ "chapter": "ch9",
+ "pack": "packages/phys-bx3-ch9.json",
+ "gen": "packages/gen_phys_bx3_ch9.py",
+ "verify": "packages/verify_phys-bx3-ch9.py",
+ "total": 1248,
+ "to_replace_count": 417,
+ "replacements": [
+  {
+   "qid": "PHY-BX3-005-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：导体与绝缘体（及半导体、超导简述）",
+   "set": "PHY-BX3-005-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-009-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电力常量 k 的意义",
+   "set": "PHY-BX3-009-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-013-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：多个点电荷对某电荷库仑力的叠加",
+   "set": "PHY-BX3-013-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-017-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：试探电荷（检验电荷）的要求",
+   "set": "PHY-BX3-017-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-021-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强与电场力、电荷量的关系辨析（E 由场源决定）",
+   "set": "PHY-BX3-021-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-025-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：等量异种电荷连线与中垂线上的场强",
+   "set": "PHY-BX3-025-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-029-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：多电荷场强合成的计算题",
+   "set": "PHY-BX3-029-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-033-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线与带电粒子运动轨迹的区别",
+   "set": "PHY-BX3-033-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-037-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷平衡的电荷量关系计算",
+   "set": "PHY-BX3-037-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-041-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：平衡问题中的临界状态",
+   "set": "PHY-BX3-041-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-045-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：弹簧与库仑力综合问题",
+   "set": "PHY-BX3-045-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-049-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：尖端放电与避雷针",
+   "set": "PHY-BX3-049-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-046-A-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下的变加速运动定性判断",
+   "set": "PHY-BX3-046-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $6\\mu\\mathrm{C}$，距它 $0.25\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-023-C-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强叠加原理",
+   "set": "PHY-BX3-023-C",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_two_charges_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中 A、B 两点固定有电荷量分别为 $Q_1=5\\mu\\mathrm{C}$、$Q_2=3\\mu\\mathrm{C}$ 的正点电荷，A、B 相距 $0.5\\ \\mathrm{m}$。求：（1）A 点左侧、距 A $0.167\\ \\mathrm{m}$ 处 P 点的电场强度大小；（2）若在 P 点放入电荷量 $q=2\\mu\\mathrm{C}$ 的正电荷，它受到的电场力大小。"
+  },
+  {
+   "qid": "PHY-BX3-019-B-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：点电荷的场强公式 E=kQ/r²",
+   "set": "PHY-BX3-019-B",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于电荷守恒定律的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-049-B-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：尖端放电与避雷针",
+   "set": "PHY-BX3-049-B",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于电荷守恒定律的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-016-B-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场强度的定义式 E=F/q 与比值定义法",
+   "set": "PHY-BX3-016-B",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于电场线与带电粒子运动轨迹的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-031-B-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：常见电场的电场线分布",
+   "set": "PHY-BX3-031-B",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于电场线与带电粒子运动轨迹的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-005-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：导体与绝缘体（及半导体、超导简述）",
+   "set": "PHY-BX3-005-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于电场与电场强度的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-009-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电力常量 k 的意义",
+   "set": "PHY-BX3-009-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于电场与电场强度的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-013-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：多个点电荷对某电荷库仑力的叠加",
+   "set": "PHY-BX3-013-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于电场与电场强度的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-017-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：试探电荷（检验电荷）的要求",
+   "set": "PHY-BX3-017-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于电场与电场强度的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-021-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强与电场力、电荷量的关系辨析（E 由场源决定）",
+   "set": "PHY-BX3-021-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于电场与电场强度的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-025-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：等量异种电荷连线与中垂线上的场强",
+   "set": "PHY-BX3-025-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于电场与电场强度的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-029-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：多电荷场强合成的计算题",
+   "set": "PHY-BX3-029-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于电场与电场强度的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-033-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线与带电粒子运动轨迹的区别",
+   "set": "PHY-BX3-033-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于电场与电场强度的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-037-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷平衡的电荷量关系计算",
+   "set": "PHY-BX3-037-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于电场与电场强度的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-041-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：平衡问题中的临界状态",
+   "set": "PHY-BX3-041-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于电场与电场强度的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-045-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：弹簧与库仑力综合问题",
+   "set": "PHY-BX3-045-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于电场与电场强度的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-049-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：尖端放电与避雷针",
+   "set": "PHY-BX3-049-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于电场与电场强度的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-021-C-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强与电场力、电荷量的关系辨析（E 由场源决定）",
+   "set": "PHY-BX3-021-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_electron_num",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "一物体带电荷量 $7.8\\mu\\mathrm{C}$，元电荷 $e=1.6\\times 10^{-19}\\ \\mathrm{C}$，则它多余（或缺少）电子的数目约为 ____个。"
+  },
+  {
+   "qid": "PHY-BX3-028-B-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：补偿法（挖补法）求场强",
+   "set": "PHY-BX3-028-B",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，左端固定电荷量为 $4\\mu\\mathrm{C}$ 的正电荷，右端固定电荷量为 $4\\mu\\mathrm{C}$ 的负电荷，两者相距 $0.3\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-037-B-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷平衡的电荷量关系计算",
+   "set": "PHY-BX3-037-B",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，左端固定电荷量为 $4\\mu\\mathrm{C}$ 的正电荷，右端固定电荷量为 $4\\mu\\mathrm{C}$ 的负电荷，两者相距 $0.3\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-034-C-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：由电场线判断场强、电场力与加速度",
+   "set": "PHY-BX3-034-C",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_coulomb_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均增大到原来的 $3$ 倍，同时它们之间的距离增大到原来的 $3$ 倍，则它们之间的库仑力变为原来的（ ）"
+  },
+  {
+   "qid": "PHY-BX3-034-C-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：由电场线判断场强、电场力与加速度",
+   "set": "PHY-BX3-034-C",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_midpoint_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量同种点电荷，电荷量均为 $6\\mu\\mathrm{C}$，相距 $0.2\\ \\mathrm{m}$，则它们连线中点处的电场强度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-045-C-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：弹簧与库仑力综合问题",
+   "set": "PHY-BX3-045-C",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_midpoint_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量同种点电荷，电荷量均为 $6\\mu\\mathrm{C}$，相距 $0.2\\ \\mathrm{m}$，则它们连线中点处的电场强度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-005-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：导体与绝缘体（及半导体、超导简述）",
+   "set": "PHY-BX3-005-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-009-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电力常量 k 的意义",
+   "set": "PHY-BX3-009-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-013-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：多个点电荷对某电荷库仑力的叠加",
+   "set": "PHY-BX3-013-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-017-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：试探电荷（检验电荷）的要求",
+   "set": "PHY-BX3-017-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-021-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强与电场力、电荷量的关系辨析（E 由场源决定）",
+   "set": "PHY-BX3-021-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-025-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：等量异种电荷连线与中垂线上的场强",
+   "set": "PHY-BX3-025-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-029-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：多电荷场强合成的计算题",
+   "set": "PHY-BX3-029-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-033-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线与带电粒子运动轨迹的区别",
+   "set": "PHY-BX3-033-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-037-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷平衡的电荷量关系计算",
+   "set": "PHY-BX3-037-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-041-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：平衡问题中的临界状态",
+   "set": "PHY-BX3-041-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-045-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：弹簧与库仑力综合问题",
+   "set": "PHY-BX3-045-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-049-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：尖端放电与避雷针",
+   "set": "PHY-BX3-049-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-016-C-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场强度的定义式 E=F/q 与比值定义法",
+   "set": "PHY-BX3-016-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷，一个电荷的电荷量变为原来的 $8$ 倍，另一个不变，距离变为原来的 $2$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-033-A-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线与带电粒子运动轨迹的区别",
+   "set": "PHY-BX3-033-A",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷，一个电荷的电荷量变为原来的 $8$ 倍，另一个不变，距离变为原来的 $2$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-029-B-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：多电荷场强合成的计算题",
+   "set": "PHY-BX3-029-B",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_coulomb_energy",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "较难"
+   },
+   "has_figure": false,
+   "old_stem": "真空中固定一点电荷 $Q=2\\mu\\mathrm{C}$，另一质量 $2\\ \\mathrm{g}$、电荷量 $3\\mu\\mathrm{C}$ 的点电荷从距 $Q$ 为 $0.1\\ \\mathrm{m}$ 处由静止释放（不计重力）。求它运动到距 $Q$ 为 $0.2\\ \\mathrm{m}$ 处时的速度大小。"
+  },
+  {
+   "qid": "PHY-BX3-020-A-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场力与场强的综合计算",
+   "set": "PHY-BX3-020-A",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电荷守恒定律，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-050-A-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电屏蔽（腔内/腔外屏蔽）",
+   "set": "PHY-BX3-050-A",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电荷守恒定律，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-017-A-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：试探电荷（检验电荷）的要求",
+   "set": "PHY-BX3-017-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线与带电粒子运动轨迹，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-032-A-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线疏密与切线方向的读图",
+   "set": "PHY-BX3-032-A",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线与带电粒子运动轨迹，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-006-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：起电过程中的电荷转移计算（转移电子数）",
+   "set": "PHY-BX3-006-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-010-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：两点电荷库仑力计算",
+   "set": "PHY-BX3-010-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-014-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：接触起电的电荷量分配（相同导体平分）",
+   "set": "PHY-BX3-014-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-018-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强的方向与单位",
+   "set": "PHY-BX3-018-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-022-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：匀强电场",
+   "set": "PHY-BX3-022-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-026-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强为零点的位置判断",
+   "set": "PHY-BX3-026-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-030-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线的定义与基本特点（不相交、不闭合、起于正止于负）",
+   "set": "PHY-BX3-030-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-034-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：由电场线判断场强、电场力与加速度",
+   "set": "PHY-BX3-034-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-038-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：悬挂带电小球的共点力平衡",
+   "set": "PHY-BX3-038-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-042-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下两电荷的加速运动分析",
+   "set": "PHY-BX3-042-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-046-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下的变加速运动定性判断",
+   "set": "PHY-BX3-046-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-050-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电屏蔽（腔内/腔外屏蔽）",
+   "set": "PHY-BX3-050-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-034-B-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：由电场线判断场强、电场力与加速度",
+   "set": "PHY-BX3-034-B",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $1\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $3\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-006-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：起电过程中的电荷转移计算（转移电子数）",
+   "set": "PHY-BX3-006-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $4\\mu\\mathrm{C}$ 的正电荷，相距 $0.4\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-015-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场的物质性与基本性质",
+   "set": "PHY-BX3-015-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $4\\mu\\mathrm{C}$ 的正电荷，相距 $0.4\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-032-A-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线疏密与切线方向的读图",
+   "set": "PHY-BX3-032-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $4\\mu\\mathrm{C}$ 的正电荷，相距 $0.4\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-038-A-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：悬挂带电小球的共点力平衡",
+   "set": "PHY-BX3-038-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $4\\mu\\mathrm{C}$ 的正电荷，相距 $0.4\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-006-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：起电过程中的电荷转移计算（转移电子数）",
+   "set": "PHY-BX3-006-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于电场线的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-010-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：两点电荷库仑力计算",
+   "set": "PHY-BX3-010-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于电场线的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-014-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：接触起电的电荷量分配（相同导体平分）",
+   "set": "PHY-BX3-014-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于电场线的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-018-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强的方向与单位",
+   "set": "PHY-BX3-018-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于电场线的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-022-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：匀强电场",
+   "set": "PHY-BX3-022-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于电场线的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-026-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强为零点的位置判断",
+   "set": "PHY-BX3-026-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于电场线的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-030-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线的定义与基本特点（不相交、不闭合、起于正止于负）",
+   "set": "PHY-BX3-030-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于电场线的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-034-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：由电场线判断场强、电场力与加速度",
+   "set": "PHY-BX3-034-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于电场线的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-038-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：悬挂带电小球的共点力平衡",
+   "set": "PHY-BX3-038-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于电场线的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-042-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下两电荷的加速运动分析",
+   "set": "PHY-BX3-042-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于电场线的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-046-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下的变加速运动定性判断",
+   "set": "PHY-BX3-046-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于电场线的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-050-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电屏蔽（腔内/腔外屏蔽）",
+   "set": "PHY-BX3-050-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于电场线的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-029-B-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：多电荷场强合成的计算题",
+   "set": "PHY-BX3-029-B",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均变为原来的 $6$ 倍，同时距离变为原来的 $3$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-048-A-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电平衡状态与导体的电荷分布",
+   "set": "PHY-BX3-048-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $2.5\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=5\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $30^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 30^\\circ=0.577$）"
+  },
+  {
+   "qid": "PHY-BX3-041-B-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：平衡问题中的临界状态",
+   "set": "PHY-BX3-041-B",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_coulomb_energy",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "较难"
+   },
+   "has_figure": false,
+   "old_stem": "真空中固定一点电荷 $Q=2\\mu\\mathrm{C}$，另一质量 $4\\ \\mathrm{g}$、电荷量 $5\\mu\\mathrm{C}$ 的点电荷从距 $Q$ 为 $0.1\\ \\mathrm{m}$ 处由静止释放（不计重力）。求它运动到距 $Q$ 为 $0.2\\ \\mathrm{m}$ 处时的速度大小。"
+  },
+  {
+   "qid": "PHY-BX3-041-B-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：平衡问题中的临界状态",
+   "set": "PHY-BX3-041-B",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_superposition_calc",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量异种点电荷，电荷量大小均为 $6\\mu\\mathrm{C}$，相距 $0.2\\ \\mathrm{m}$。求：（1）连线中点处电场强度的大小与方向；（2）连线中垂线上距中点 $0.15\\ \\mathrm{m}$ 处场强的定性判断（比中点处大还是小）。"
+  },
+  {
+   "qid": "PHY-BX3-020-C-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场力与场强的综合计算",
+   "set": "PHY-BX3-020-C",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于尖端放电，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-050-C-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电屏蔽（腔内/腔外屏蔽）",
+   "set": "PHY-BX3-050-C",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于尖端放电，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-006-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：起电过程中的电荷转移计算（转移电子数）",
+   "set": "PHY-BX3-006-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-010-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：两点电荷库仑力计算",
+   "set": "PHY-BX3-010-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-014-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：接触起电的电荷量分配（相同导体平分）",
+   "set": "PHY-BX3-014-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-018-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强的方向与单位",
+   "set": "PHY-BX3-018-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-022-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：匀强电场",
+   "set": "PHY-BX3-022-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-026-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强为零点的位置判断",
+   "set": "PHY-BX3-026-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-030-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线的定义与基本特点（不相交、不闭合、起于正止于负）",
+   "set": "PHY-BX3-030-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-034-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：由电场线判断场强、电场力与加速度",
+   "set": "PHY-BX3-034-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-038-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：悬挂带电小球的共点力平衡",
+   "set": "PHY-BX3-038-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-042-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下两电荷的加速运动分析",
+   "set": "PHY-BX3-042-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-046-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下的变加速运动定性判断",
+   "set": "PHY-BX3-046-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-050-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电屏蔽（腔内/腔外屏蔽）",
+   "set": "PHY-BX3-050-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-039-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与弹力、重力的综合平衡",
+   "set": "PHY-BX3-039-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $3\\mu\\mathrm{C}$，距它 $0.15\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-011-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与万有引力的对比",
+   "set": "PHY-BX3-011-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_balance_ball",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "用长为 $0.5\\ \\mathrm{m}$ 的绝缘细线悬挂一质量 $2.5\\ \\mathrm{g}$、电荷量 $4\\mu\\mathrm{C}$ 的带电小球，置于水平向右的匀强电场 $E=4\\times 10^4\\ \\mathrm{N/C}$ 中。求小球平衡时：（1）细线与竖直方向的夹角 $\\theta$ 的正切值；（2）细线的拉力大小。（$g$ 取 $10\\ \\mathrm{m/s^2}$）"
+  },
+  {
+   "qid": "PHY-BX3-052-A-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的危害与防止措施",
+   "set": "PHY-BX3-052-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_balance_ball",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "用长为 $0.5\\ \\mathrm{m}$ 的绝缘细线悬挂一质量 $2.5\\ \\mathrm{g}$、电荷量 $4\\mu\\mathrm{C}$ 的带电小球，置于水平向右的匀强电场 $E=4\\times 10^4\\ \\mathrm{N/C}$ 中。求小球平衡时：（1）细线与竖直方向的夹角 $\\theta$ 的正切值；（2）细线的拉力大小。（$g$ 取 $10\\ \\mathrm{m/s^2}$）"
+  },
+  {
+   "qid": "PHY-BX3-007-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑定律的内容与表达式",
+   "set": "PHY-BX3-007-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-011-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与万有引力的对比",
+   "set": "PHY-BX3-011-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-015-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场的物质性与基本性质",
+   "set": "PHY-BX3-015-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-019-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：点电荷的场强公式 E=kQ/r²",
+   "set": "PHY-BX3-019-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-023-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强叠加原理",
+   "set": "PHY-BX3-023-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-027-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：对称法求场强",
+   "set": "PHY-BX3-027-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-031-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：常见电场的电场线分布",
+   "set": "PHY-BX3-031-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-035-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：根据电场线判断电荷正负与场源",
+   "set": "PHY-BX3-035-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-039-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与弹力、重力的综合平衡",
+   "set": "PHY-BX3-039-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-043-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：两带电小球释放后的运动与能量（动量/能量守恒定性与计算）",
+   "set": "PHY-BX3-043-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-047-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电感应现象",
+   "set": "PHY-BX3-047-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-051-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的利用（静电除尘、喷涂、复印原理）",
+   "set": "PHY-BX3-051-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_fieldline",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-048-A-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电平衡状态与导体的电荷分布",
+   "set": "PHY-BX3-048-A",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均变为原来的 $6$ 倍，同时距离变为原来的 $2$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-021-B-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强与电场力、电荷量的关系辨析（E 由场源决定）",
+   "set": "PHY-BX3-021-B",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于尖端放电的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-051-B-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的利用（静电除尘、喷涂、复印原理）",
+   "set": "PHY-BX3-051-B",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于尖端放电的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-007-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑定律的内容与表达式",
+   "set": "PHY-BX3-007-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于静电现象的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-011-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与万有引力的对比",
+   "set": "PHY-BX3-011-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于静电现象的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-015-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场的物质性与基本性质",
+   "set": "PHY-BX3-015-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于静电现象的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-019-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：点电荷的场强公式 E=kQ/r²",
+   "set": "PHY-BX3-019-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于静电现象的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-023-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强叠加原理",
+   "set": "PHY-BX3-023-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于静电现象的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-027-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：对称法求场强",
+   "set": "PHY-BX3-027-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于静电现象的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-031-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：常见电场的电场线分布",
+   "set": "PHY-BX3-031-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于静电现象的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-035-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：根据电场线判断电荷正负与场源",
+   "set": "PHY-BX3-035-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于静电现象的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-039-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与弹力、重力的综合平衡",
+   "set": "PHY-BX3-039-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于静电现象的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-043-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：两带电小球释放后的运动与能量（动量/能量守恒定性与计算）",
+   "set": "PHY-BX3-043-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于静电现象的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-047-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电感应现象",
+   "set": "PHY-BX3-047-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于静电现象的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-051-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的利用（静电除尘、喷涂、复印原理）",
+   "set": "PHY-BX3-051-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于静电现象的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-012-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑扭秤实验的思想",
+   "set": "PHY-BX3-012-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $4\\mu\\mathrm{C}$，距它 $0.1\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-040-A-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：接触后电荷重新分配再平衡",
+   "set": "PHY-BX3-040-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $4\\mu\\mathrm{C}$，距它 $0.1\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-051-C-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的利用（静电除尘、喷涂、复印原理）",
+   "set": "PHY-BX3-051-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_electron_num",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "某小球带电荷量为 $6.5\\mu\\mathrm{C}$（元电荷 $e=1.6\\times 10^{-19}\\ \\mathrm{C}$），则该物体缺少（或多余）电子的数目约为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-007-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑定律的内容与表达式",
+   "set": "PHY-BX3-007-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-011-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与万有引力的对比",
+   "set": "PHY-BX3-011-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-015-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场的物质性与基本性质",
+   "set": "PHY-BX3-015-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-019-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：点电荷的场强公式 E=kQ/r²",
+   "set": "PHY-BX3-019-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-023-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强叠加原理",
+   "set": "PHY-BX3-023-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-027-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：对称法求场强",
+   "set": "PHY-BX3-027-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-031-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：常见电场的电场线分布",
+   "set": "PHY-BX3-031-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-035-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：根据电场线判断电荷正负与场源",
+   "set": "PHY-BX3-035-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-039-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与弹力、重力的综合平衡",
+   "set": "PHY-BX3-039-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-043-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：两带电小球释放后的运动与能量（动量/能量守恒定性与计算）",
+   "set": "PHY-BX3-043-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-047-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电感应现象",
+   "set": "PHY-BX3-047-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-051-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的利用（静电除尘、喷涂、复印原理）",
+   "set": "PHY-BX3-051-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于库仑定律和点电荷，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-027-C-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：对称法求场强",
+   "set": "PHY-BX3-027-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $4\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $3\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-040-B-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：接触后电荷重新分配再平衡",
+   "set": "PHY-BX3-040-B",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $4\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $3\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-052-B-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的危害与防止措施",
+   "set": "PHY-BX3-052-B",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $4\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $3\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-012-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑扭秤实验的思想",
+   "set": "PHY-BX3-012-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $6\\mu\\mathrm{C}$ 的正电荷，相距 $0.3\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-041-A-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：平衡问题中的临界状态",
+   "set": "PHY-BX3-041-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $6\\mu\\mathrm{C}$ 的正电荷，相距 $0.3\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-022-A-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：匀强电场",
+   "set": "PHY-BX3-022-A",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于尖端放电，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-052-A-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的危害与防止措施",
+   "set": "PHY-BX3-052-A",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于尖端放电，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-008-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：点电荷模型与适用条件",
+   "set": "PHY-BX3-008-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-012-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑扭秤实验的思想",
+   "set": "PHY-BX3-012-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-016-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场强度的定义式 E=F/q 与比值定义法",
+   "set": "PHY-BX3-016-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-020-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场力与场强的综合计算",
+   "set": "PHY-BX3-020-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-024-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：等量同种电荷连线与中垂线上的场强",
+   "set": "PHY-BX3-024-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-028-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：补偿法（挖补法）求场强",
+   "set": "PHY-BX3-028-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-032-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线疏密与切线方向的读图",
+   "set": "PHY-BX3-032-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-036-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷直线平衡规律（两同夹异、两大夹小、近小远大）",
+   "set": "PHY-BX3-036-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-040-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：接触后电荷重新分配再平衡",
+   "set": "PHY-BX3-040-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-044-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力做功与速度变化",
+   "set": "PHY-BX3-044-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-048-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电平衡状态与导体的电荷分布",
+   "set": "PHY-BX3-048-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-052-A-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的危害与防止措施",
+   "set": "PHY-BX3-052-A",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_static",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电现象，下列说法正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-006-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：起电过程中的电荷转移计算（转移电子数）",
+   "set": "PHY-BX3-006-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $4\\mu\\mathrm{C}$，距它 $0.2\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-014-C-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：接触起电的电荷量分配（相同导体平分）",
+   "set": "PHY-BX3-014-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $4\\mu\\mathrm{C}$，距它 $0.2\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-017-C-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：试探电荷（检验电荷）的要求",
+   "set": "PHY-BX3-017-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $4\\mu\\mathrm{C}$，距它 $0.2\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-026-C-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强为零点的位置判断",
+   "set": "PHY-BX3-026-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $4\\mu\\mathrm{C}$，距它 $0.2\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-048-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电平衡状态与导体的电荷分布",
+   "set": "PHY-BX3-048-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $4\\mu\\mathrm{C}$，距它 $0.2\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-037-A-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷平衡的电荷量关系计算",
+   "set": "PHY-BX3-037-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_balance_ball",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "用长为 $0.5\\ \\mathrm{m}$ 的绝缘细线悬挂一质量 $2\\ \\mathrm{g}$、电荷量 $2\\mu\\mathrm{C}$ 的带电小球，置于水平向右的匀强电场 $E=3\\times 10^4\\ \\mathrm{N/C}$ 中。求小球平衡时：（1）细线与竖直方向的夹角 $\\theta$ 的正切值；（2）细线的拉力大小。（$g$ 取 $10\\ \\mathrm{m/s^2}$）"
+  },
+  {
+   "qid": "PHY-BX3-008-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：点电荷模型与适用条件",
+   "set": "PHY-BX3-008-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于库仑定律和点电荷的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-012-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑扭秤实验的思想",
+   "set": "PHY-BX3-012-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于库仑定律和点电荷的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-016-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场强度的定义式 E=F/q 与比值定义法",
+   "set": "PHY-BX3-016-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于库仑定律和点电荷的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-020-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场力与场强的综合计算",
+   "set": "PHY-BX3-020-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于库仑定律和点电荷的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-024-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：等量同种电荷连线与中垂线上的场强",
+   "set": "PHY-BX3-024-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于库仑定律和点电荷的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-028-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：补偿法（挖补法）求场强",
+   "set": "PHY-BX3-028-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于库仑定律和点电荷的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-032-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线疏密与切线方向的读图",
+   "set": "PHY-BX3-032-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于库仑定律和点电荷的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-036-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷直线平衡规律（两同夹异、两大夹小、近小远大）",
+   "set": "PHY-BX3-036-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于库仑定律和点电荷的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-040-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：接触后电荷重新分配再平衡",
+   "set": "PHY-BX3-040-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于库仑定律和点电荷的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-044-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力做功与速度变化",
+   "set": "PHY-BX3-044-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于库仑定律和点电荷的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-048-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电平衡状态与导体的电荷分布",
+   "set": "PHY-BX3-048-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于库仑定律和点电荷的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-052-B-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的危害与防止措施",
+   "set": "PHY-BX3-052-B",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于库仑定律和点电荷的说法，正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-035-A-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：根据电场线判断电荷正负与场源",
+   "set": "PHY-BX3-035-A",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $5\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $3\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-010-B-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：两点电荷库仑力计算",
+   "set": "PHY-BX3-010-B",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，左端固定电荷量为 $3\\mu\\mathrm{C}$ 的正电荷，右端固定电荷量为 $3\\mu\\mathrm{C}$ 的负电荷，两者相距 $0.3\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-040-B-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：接触后电荷重新分配再平衡",
+   "set": "PHY-BX3-040-B",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，左端固定电荷量为 $3\\mu\\mathrm{C}$ 的正电荷，右端固定电荷量为 $3\\mu\\mathrm{C}$ 的负电荷，两者相距 $0.3\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-022-C-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：匀强电场",
+   "set": "PHY-BX3-022-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于元电荷，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-040-C-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：接触后电荷重新分配再平衡",
+   "set": "PHY-BX3-040-C",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于元电荷，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-005-B-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：导体与绝缘体（及半导体、超导简述）",
+   "set": "PHY-BX3-005-B",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "如图所示，电场线越密的地方，下列判断正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-006-A-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：起电过程中的电荷转移计算（转移电子数）",
+   "set": "PHY-BX3-006-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "如图所示，电场线越密的地方，下列判断正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-019-C-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：点电荷的场强公式 E=kQ/r²",
+   "set": "PHY-BX3-019-C",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "如图所示，电场线越密的地方，下列判断正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-020-B-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场力与场强的综合计算",
+   "set": "PHY-BX3-020-B",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "如图所示，电场线越密的地方，下列判断正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-021-A-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强与电场力、电荷量的关系辨析（E 由场源决定）",
+   "set": "PHY-BX3-021-A",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "如图所示，电场线越密的地方，下列判断正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-044-C-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力做功与速度变化",
+   "set": "PHY-BX3-044-C",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "如图所示，电场线越密的地方，下列判断正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-045-B-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：弹簧与库仑力综合问题",
+   "set": "PHY-BX3-045-B",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "如图所示，电场线越密的地方，下列判断正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-046-A-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下的变加速运动定性判断",
+   "set": "PHY-BX3-046-A",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "如图所示，电场线越密的地方，下列判断正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-021-A-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强与电场力、电荷量的关系辨析（E 由场源决定）",
+   "set": "PHY-BX3-021-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_coulomb_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均增大到原来的 $5$ 倍，同时它们之间的距离增大到原来的 $2$ 倍，则它们之间的库仑力变为原来的（ ）"
+  },
+  {
+   "qid": "PHY-BX3-037-C-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷平衡的电荷量关系计算",
+   "set": "PHY-BX3-037-C",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_coulomb_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均增大到原来的 $5$ 倍，同时它们之间的距离增大到原来的 $2$ 倍，则它们之间的库仑力变为原来的（ ）"
+  },
+  {
+   "qid": "PHY-BX3-008-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：点电荷模型与适用条件",
+   "set": "PHY-BX3-008-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-012-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑扭秤实验的思想",
+   "set": "PHY-BX3-012-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-016-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场强度的定义式 E=F/q 与比值定义法",
+   "set": "PHY-BX3-016-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-020-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场力与场强的综合计算",
+   "set": "PHY-BX3-020-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-024-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：等量同种电荷连线与中垂线上的场强",
+   "set": "PHY-BX3-024-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-028-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：补偿法（挖补法）求场强",
+   "set": "PHY-BX3-028-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-032-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线疏密与切线方向的读图",
+   "set": "PHY-BX3-032-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-036-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷直线平衡规律（两同夹异、两大夹小、近小远大）",
+   "set": "PHY-BX3-036-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-040-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：接触后电荷重新分配再平衡",
+   "set": "PHY-BX3-040-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-044-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力做功与速度变化",
+   "set": "PHY-BX3-044-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-048-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电平衡状态与导体的电荷分布",
+   "set": "PHY-BX3-048-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-052-C-04",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的危害与防止措施",
+   "set": "PHY-BX3-052-C",
+   "type": "多选",
+   "slot": 4,
+   "template": "mc_field",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电场与电场强度，下列说法中正确的有（ ）"
+  },
+  {
+   "qid": "PHY-BX3-013-C-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：多个点电荷对某电荷库仑力的叠加",
+   "set": "PHY-BX3-013-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷，一个电荷的电荷量变为原来的 $2$ 倍，另一个不变，距离变为原来的 $5$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-043-C-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：两带电小球释放后的运动与能量（动量/能量守恒定性与计算）",
+   "set": "PHY-BX3-043-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷，一个电荷的电荷量变为原来的 $2$ 倍，另一个不变，距离变为原来的 $5$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-050-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电屏蔽（腔内/腔外屏蔽）",
+   "set": "PHY-BX3-050-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $2\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=6\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $60^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 60^\\circ=1.732$）"
+  },
+  {
+   "qid": "PHY-BX3-023-A-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强叠加原理",
+   "set": "PHY-BX3-023-A",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_e_def",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点放入一试探电荷，电荷量为 $1\\mu\\mathrm{C}$，受到的电场力为 $12\\times 10^{-3}\\ \\mathrm{N}$，则该点的电场强度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-018-C-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强的方向与单位",
+   "set": "PHY-BX3-018-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_electron_num",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "一物体带电荷量 $5.6\\mu\\mathrm{C}$，元电荷 $e=1.6\\times 10^{-19}\\ \\mathrm{C}$，则它多余（或缺少）电子的数目约为 ____个。"
+  },
+  {
+   "qid": "PHY-BX3-018-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强的方向与单位",
+   "set": "PHY-BX3-018-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $5\\mu\\mathrm{C}$ 的正电荷，相距 $0.3\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-039-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与弹力、重力的综合平衡",
+   "set": "PHY-BX3-039-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $5\\mu\\mathrm{C}$ 的正电荷，相距 $0.3\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-047-A-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电感应现象",
+   "set": "PHY-BX3-047-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $5\\mu\\mathrm{C}$ 的正电荷，相距 $0.3\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-048-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电平衡状态与导体的电荷分布",
+   "set": "PHY-BX3-048-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $5\\mu\\mathrm{C}$ 的正电荷，相距 $0.3\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-023-B-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强叠加原理",
+   "set": "PHY-BX3-023-B",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于元电荷的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-041-B-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：平衡问题中的临界状态",
+   "set": "PHY-BX3-041-B",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于元电荷的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-047-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电感应现象",
+   "set": "PHY-BX3-047-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $2\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=2\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $30^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 30^\\circ=0.577$）"
+  },
+  {
+   "qid": "PHY-BX3-036-A-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷直线平衡规律（两同夹异、两大夹小、近小远大）",
+   "set": "PHY-BX3-036-A",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_coulomb_energy",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "较难"
+   },
+   "has_figure": false,
+   "old_stem": "真空中固定一点电荷 $Q=2.5\\mu\\mathrm{C}$，另一质量 $1\\ \\mathrm{g}$、电荷量 $5\\mu\\mathrm{C}$ 的点电荷从距 $Q$ 为 $0.2\\ \\mathrm{m}$ 处由静止释放（不计重力）。求它运动到距 $Q$ 为 $0.4\\ \\mathrm{m}$ 处时的速度大小。"
+  },
+  {
+   "qid": "PHY-BX3-038-C-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：悬挂带电小球的共点力平衡",
+   "set": "PHY-BX3-038-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_midpoint_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量同种点电荷，电荷量均为 $6\\mu\\mathrm{C}$，相距 $0.5\\ \\mathrm{m}$，则它们连线中点处的电场强度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-049-C-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：尖端放电与避雷针",
+   "set": "PHY-BX3-049-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_midpoint_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量同种点电荷，电荷量均为 $6\\mu\\mathrm{C}$，相距 $0.5\\ \\mathrm{m}$，则它们连线中点处的电场强度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-011-C-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与万有引力的对比",
+   "set": "PHY-BX3-011-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $6\\mu\\mathrm{C}$，距它 $0.12\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-012-B-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑扭秤实验的思想",
+   "set": "PHY-BX3-012-B",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_balance_ball",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "用长为 $0.5\\ \\mathrm{m}$ 的绝缘细线悬挂一质量 $8\\ \\mathrm{g}$、电荷量 $2.5\\mu\\mathrm{C}$ 的带电小球，置于水平向右的匀强电场 $E=6\\times 10^4\\ \\mathrm{N/C}$ 中。求小球平衡时：（1）细线与竖直方向的夹角 $\\theta$ 的正切值；（2）细线的拉力大小。（$g$ 取 $10\\ \\mathrm{m/s^2}$）"
+  },
+  {
+   "qid": "PHY-BX3-024-A-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：等量同种电荷连线与中垂线上的场强",
+   "set": "PHY-BX3-024-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于元电荷，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-042-A-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下两电荷的加速运动分析",
+   "set": "PHY-BX3-042-A",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于元电荷，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-033-A-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线与带电粒子运动轨迹的区别",
+   "set": "PHY-BX3-033-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $2\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=6\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $45^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 45^\\circ=1$）"
+  },
+  {
+   "qid": "PHY-BX3-043-C-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：两带电小球释放后的运动与能量（动量/能量守恒定性与计算）",
+   "set": "PHY-BX3-043-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $2\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=6\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $45^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 45^\\circ=1$）"
+  },
+  {
+   "qid": "PHY-BX3-039-B-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与弹力、重力的综合平衡",
+   "set": "PHY-BX3-039-B",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_balance_ball",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "用长为 $0.5\\ \\mathrm{m}$ 的绝缘细线悬挂一质量 $8\\ \\mathrm{g}$、电荷量 $3\\mu\\mathrm{C}$ 的带电小球，置于水平向右的匀强电场 $E=5\\times 10^4\\ \\mathrm{N/C}$ 中。求小球平衡时：（1）细线与竖直方向的夹角 $\\theta$ 的正切值；（2）细线的拉力大小。（$g$ 取 $10\\ \\mathrm{m/s^2}$）"
+  },
+  {
+   "qid": "PHY-BX3-024-C-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：等量同种电荷连线与中垂线上的场强",
+   "set": "PHY-BX3-024-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于避雷针，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-042-C-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下两电荷的加速运动分析",
+   "set": "PHY-BX3-042-C",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于避雷针，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-025-B-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：等量异种电荷连线与中垂线上的场强",
+   "set": "PHY-BX3-025-B",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于避雷针的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-043-B-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：两带电小球释放后的运动与能量（动量/能量守恒定性与计算）",
+   "set": "PHY-BX3-043-B",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于避雷针的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-041-A-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：平衡问题中的临界状态",
+   "set": "PHY-BX3-041-A",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $2\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $6\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-052-B-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的危害与防止措施",
+   "set": "PHY-BX3-052-B",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，左端固定电荷量为 $2\\mu\\mathrm{C}$ 的正电荷，右端固定电荷量为 $2\\mu\\mathrm{C}$ 的负电荷，两者相距 $0.4\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-037-C-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷平衡的电荷量关系计算",
+   "set": "PHY-BX3-037-C",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于验电器，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-009-A-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电力常量 k 的意义",
+   "set": "PHY-BX3-009-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_superposition_calc",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量异种点电荷，电荷量大小均为 $3\\mu\\mathrm{C}$，相距 $0.5\\ \\mathrm{m}$。求：（1）连线中点处电场强度的大小与方向；（2）连线中垂线上距中点 $0.25\\ \\mathrm{m}$ 处场强的定性判断（比中点处大还是小）。"
+  },
+  {
+   "qid": "PHY-BX3-026-A-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强为零点的位置判断",
+   "set": "PHY-BX3-026-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于避雷针，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-044-A-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力做功与速度变化",
+   "set": "PHY-BX3-044-A",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于避雷针，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-011-A-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与万有引力的对比",
+   "set": "PHY-BX3-011-A",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $4\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $9\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-014-A-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：接触起电的电荷量分配（相同导体平分）",
+   "set": "PHY-BX3-014-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $6\\mu\\mathrm{C}$ 的正电荷，相距 $0.2\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-021-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强与电场力、电荷量的关系辨析（E 由场源决定）",
+   "set": "PHY-BX3-021-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $6\\mu\\mathrm{C}$ 的正电荷，相距 $0.2\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-038-B-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：悬挂带电小球的共点力平衡",
+   "set": "PHY-BX3-038-B",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于验电器的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-020-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场力与场强的综合计算",
+   "set": "PHY-BX3-020-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $1.5\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=6\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $60^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 60^\\circ=1.732$）"
+  },
+  {
+   "qid": "PHY-BX3-039-A-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与弹力、重力的综合平衡",
+   "set": "PHY-BX3-039-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $1.5\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=6\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $60^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 60^\\circ=1.732$）"
+  },
+  {
+   "qid": "PHY-BX3-009-B-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电力常量 k 的意义",
+   "set": "PHY-BX3-009-B",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "如图所示为某电场的电场线分布，关于电场线的说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-010-A-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：两点电荷库仑力计算",
+   "set": "PHY-BX3-010-A",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "如图所示为某电场的电场线分布，关于电场线的说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-033-C-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线与带电粒子运动轨迹的区别",
+   "set": "PHY-BX3-033-C",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "如图所示为某电场的电场线分布，关于电场线的说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-034-B-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：由电场线判断场强、电场力与加速度",
+   "set": "PHY-BX3-034-B",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "如图所示为某电场的电场线分布，关于电场线的说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-035-A-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：根据电场线判断电荷正负与场源",
+   "set": "PHY-BX3-035-A",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "如图所示为某电场的电场线分布，关于电场线的说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-048-C-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电平衡状态与导体的电荷分布",
+   "set": "PHY-BX3-048-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "如图所示为某电场的电场线分布，关于电场线的说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-049-B-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：尖端放电与避雷针",
+   "set": "PHY-BX3-049-B",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "如图所示为某电场的电场线分布，关于电场线的说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-050-A-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电屏蔽（腔内/腔外屏蔽）",
+   "set": "PHY-BX3-050-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "如图所示为某电场的电场线分布，关于电场线的说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-015-B-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场的物质性与基本性质",
+   "set": "PHY-BX3-015-B",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_balance_ball",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "用长为 $0.5\\ \\mathrm{m}$ 的绝缘细线悬挂一质量 $2.5\\ \\mathrm{g}$、电荷量 $6\\mu\\mathrm{C}$ 的带电小球，置于水平向右的匀强电场 $E=2\\times 10^4\\ \\mathrm{N/C}$ 中。求小球平衡时：（1）细线与竖直方向的夹角 $\\theta$ 的正切值；（2）细线的拉力大小。（$g$ 取 $10\\ \\mathrm{m/s^2}$）"
+  },
+  {
+   "qid": "PHY-BX3-039-A-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与弹力、重力的综合平衡",
+   "set": "PHY-BX3-039-A",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于验电器，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-040-C-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：接触后电荷重新分配再平衡",
+   "set": "PHY-BX3-040-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $1.5\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=4\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $60^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 60^\\circ=1.732$）"
+  },
+  {
+   "qid": "PHY-BX3-049-C-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：尖端放电与避雷针",
+   "set": "PHY-BX3-049-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $1.5\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=4\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $60^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 60^\\circ=1.732$）"
+  },
+  {
+   "qid": "PHY-BX3-016-B-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场强度的定义式 E=F/q 与比值定义法",
+   "set": "PHY-BX3-016-B",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_coulomb_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷，其中一个电荷的电荷量变为原来的 $9$ 倍，另一个不变，距离变为原来的 $5$ 倍，则它们之间的库仑力变为原来的（ ）"
+  },
+  {
+   "qid": "PHY-BX3-016-A-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场强度的定义式 E=F/q 与比值定义法",
+   "set": "PHY-BX3-016-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $3\\mu\\mathrm{C}$，距它 $0.25\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-023-C-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强叠加原理",
+   "set": "PHY-BX3-023-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $3\\mu\\mathrm{C}$，距它 $0.25\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-027-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：对称法求场强",
+   "set": "PHY-BX3-027-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $3\\mu\\mathrm{C}$，距它 $0.25\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-026-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强为零点的位置判断",
+   "set": "PHY-BX3-026-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_balance_ball",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "用长为 $0.5\\ \\mathrm{m}$ 的绝缘细线悬挂一质量 $2\\ \\mathrm{g}$、电荷量 $6\\mu\\mathrm{C}$ 的带电小球，置于水平向右的匀强电场 $E=5\\times 10^4\\ \\mathrm{N/C}$ 中。求小球平衡时：（1）细线与竖直方向的夹角 $\\theta$ 的正切值；（2）细线的拉力大小。（$g$ 取 $10\\ \\mathrm{m/s^2}$）"
+  },
+  {
+   "qid": "PHY-BX3-039-C-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与弹力、重力的综合平衡",
+   "set": "PHY-BX3-039-C",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电的防止，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-014-A-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：接触起电的电荷量分配（相同导体平分）",
+   "set": "PHY-BX3-014-A",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $1.5\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $4\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-036-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷直线平衡规律（两同夹异、两大夹小、近小远大）",
+   "set": "PHY-BX3-036-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $3\\mu\\mathrm{C}$ 的正电荷，相距 $0.2\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-051-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的利用（静电除尘、喷涂、复印原理）",
+   "set": "PHY-BX3-051-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $3\\mu\\mathrm{C}$ 的正电荷，相距 $0.2\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-047-A-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电感应现象",
+   "set": "PHY-BX3-047-A",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_coulomb_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均增大到原来的 $2$ 倍，同时它们之间的距离增大到原来的 $4$ 倍，则它们之间的库仑力变为原来的（ ）"
+  },
+  {
+   "qid": "PHY-BX3-049-A-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：尖端放电与避雷针",
+   "set": "PHY-BX3-049-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $6\\mu\\mathrm{C}$，距它 $0.2\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-024-B-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：等量同种电荷连线与中垂线上的场强",
+   "set": "PHY-BX3-024-B",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_midpoint_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量异种点电荷，电荷量大小均为 $2\\mu\\mathrm{C}$，相距 $0.4\\ \\mathrm{m}$，则它们连线中点处的电场强度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-040-B-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：接触后电荷重新分配再平衡",
+   "set": "PHY-BX3-040-B",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于静电的防止的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-029-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：多电荷场强合成的计算题",
+   "set": "PHY-BX3-029-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $2\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=5\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $60^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 60^\\circ=1.732$）"
+  },
+  {
+   "qid": "PHY-BX3-022-A-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：匀强电场",
+   "set": "PHY-BX3-022-A",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_midpoint_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量同种点电荷，电荷量均为 $2\\mu\\mathrm{C}$，相距 $0.5\\ \\mathrm{m}$，则它们连线中点处的电场强度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-029-A-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：多电荷场强合成的计算题",
+   "set": "PHY-BX3-029-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_midpoint_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量同种点电荷，电荷量均为 $2\\mu\\mathrm{C}$，相距 $0.5\\ \\mathrm{m}$，则它们连线中点处的电场强度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-041-A-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：平衡问题中的临界状态",
+   "set": "PHY-BX3-041-A",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电的防止，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-024-A-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：等量同种电荷连线与中垂线上的场强",
+   "set": "PHY-BX3-024-A",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均变为原来的 $4$ 倍，同时距离变为原来的 $5$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-031-C-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：常见电场的电场线分布",
+   "set": "PHY-BX3-031-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均变为原来的 $4$ 倍，同时距离变为原来的 $5$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-036-A-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷直线平衡规律（两同夹异、两大夹小、近小远大）",
+   "set": "PHY-BX3-036-A",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均变为原来的 $4$ 倍，同时距离变为原来的 $5$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-016-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场强度的定义式 E=F/q 与比值定义法",
+   "set": "PHY-BX3-016-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_superposition_calc",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量异种点电荷，电荷量大小均为 $3\\mu\\mathrm{C}$，相距 $0.5\\ \\mathrm{m}$。求：（1）连线中点处电场强度的大小与方向；（2）连线中垂线上距中点 $0.125\\ \\mathrm{m}$ 处场强的定性判断（比中点处大还是小）。"
+  },
+  {
+   "qid": "PHY-BX3-027-A-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：对称法求场强",
+   "set": "PHY-BX3-027-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_superposition_calc",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量异种点电荷，电荷量大小均为 $3\\mu\\mathrm{C}$，相距 $0.5\\ \\mathrm{m}$。求：（1）连线中点处电场强度的大小与方向；（2）连线中垂线上距中点 $0.125\\ \\mathrm{m}$ 处场强的定性判断（比中点处大还是小）。"
+  },
+  {
+   "qid": "PHY-BX3-029-C-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：多电荷场强合成的计算题",
+   "set": "PHY-BX3-029-C",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于摩擦起电，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-026-C-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强为零点的位置判断",
+   "set": "PHY-BX3-026-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于点电荷电场线分布，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-041-C-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：平衡问题中的临界状态",
+   "set": "PHY-BX3-041-C",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于点电荷电场线分布，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-025-C-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：等量异种电荷连线与中垂线上的场强",
+   "set": "PHY-BX3-025-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均变为原来的 $8$ 倍，同时距离变为原来的 $2$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-024-A-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：等量同种电荷连线与中垂线上的场强",
+   "set": "PHY-BX3-024-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $1\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=5\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $60^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 60^\\circ=1.732$）"
+  },
+  {
+   "qid": "PHY-BX3-030-B-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线的定义与基本特点（不相交、不闭合、起于正止于负）",
+   "set": "PHY-BX3-030-B",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于摩擦起电的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-027-B-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：对称法求场强",
+   "set": "PHY-BX3-027-B",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于点电荷电场线分布的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-042-B-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下两电荷的加速运动分析",
+   "set": "PHY-BX3-042-B",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于点电荷电场线分布的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-050-C-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电屏蔽（腔内/腔外屏蔽）",
+   "set": "PHY-BX3-050-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷电荷量分别为 $2\\mu\\mathrm{C}$、$8\\mu\\mathrm{C}$，相距 $0.1\\ \\mathrm{m}$，它们之间的库仑力大小为 ____$\\ \\mathrm{N}$。"
+  },
+  {
+   "qid": "PHY-BX3-020-C-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场力与场强的综合计算",
+   "set": "PHY-BX3-020-C",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_midpoint_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量同种点电荷，电荷量均为 $5\\mu\\mathrm{C}$，相距 $0.3\\ \\mathrm{m}$，则它们连线中点处的电场强度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-031-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：常见电场的电场线分布",
+   "set": "PHY-BX3-031-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_electron_num",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "一物体带电荷量 $9.5\\mu\\mathrm{C}$，元电荷 $e=1.6\\times 10^{-19}\\ \\mathrm{C}$，则它多余（或缺少）电子的数目约为 ____个。"
+  },
+  {
+   "qid": "PHY-BX3-032-A-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线疏密与切线方向的读图",
+   "set": "PHY-BX3-032-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_electron_num",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "一物体带电荷量 $9.5\\mu\\mathrm{C}$，元电荷 $e=1.6\\times 10^{-19}\\ \\mathrm{C}$，则它多余（或缺少）电子的数目约为 ____个。"
+  },
+  {
+   "qid": "PHY-BX3-031-A-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：常见电场的电场线分布",
+   "set": "PHY-BX3-031-A",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于摩擦起电，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-028-A-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：补偿法（挖补法）求场强",
+   "set": "PHY-BX3-028-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于点电荷电场线分布，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-043-A-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：两带电小球释放后的运动与能量（动量/能量守恒定性与计算）",
+   "set": "PHY-BX3-043-A",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于点电荷电场线分布，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-037-A-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷平衡的电荷量关系计算",
+   "set": "PHY-BX3-037-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $1.5\\mu\\mathrm{C}$，距它 $0.12\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-046-B-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下的变加速运动定性判断",
+   "set": "PHY-BX3-046-B",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $2\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $12\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-031-C-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：常见电场的电场线分布",
+   "set": "PHY-BX3-031-C",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电屏蔽，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-027-A-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：对称法求场强",
+   "set": "PHY-BX3-027-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $2\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=2\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $45^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 45^\\circ=1$）"
+  },
+  {
+   "qid": "PHY-BX3-026-B-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强为零点的位置判断",
+   "set": "PHY-BX3-026-B",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_superposition_calc",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量异种点电荷，电荷量大小均为 $8\\mu\\mathrm{C}$，相距 $0.4\\ \\mathrm{m}$。求：（1）连线中点处电场强度的大小与方向；（2）连线中垂线上距中点 $0.2\\ \\mathrm{m}$ 处场强的定性判断（比中点处大还是小）。"
+  },
+  {
+   "qid": "PHY-BX3-030-C-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线的定义与基本特点（不相交、不闭合、起于正止于负）",
+   "set": "PHY-BX3-030-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_coulomb_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均增大到原来的 $4$ 倍，同时它们之间的距离增大到原来的 $3$ 倍，则它们之间的库仑力变为原来的（ ）"
+  },
+  {
+   "qid": "PHY-BX3-039-A-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与弹力、重力的综合平衡",
+   "set": "PHY-BX3-039-A",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_coulomb_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均增大到原来的 $4$ 倍，同时它们之间的距离增大到原来的 $3$ 倍，则它们之间的库仑力变为原来的（ ）"
+  },
+  {
+   "qid": "PHY-BX3-048-C-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电平衡状态与导体的电荷分布",
+   "set": "PHY-BX3-048-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_electron_num",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "一物体带电荷量 $9.1\\mu\\mathrm{C}$，元电荷 $e=1.6\\times 10^{-19}\\ \\mathrm{C}$，则它多余（或缺少）电子的数目约为 ____个。"
+  },
+  {
+   "qid": "PHY-BX3-032-B-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线疏密与切线方向的读图",
+   "set": "PHY-BX3-032-B",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于静电屏蔽的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-029-C-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：多电荷场强合成的计算题",
+   "set": "PHY-BX3-029-C",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_e_def",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中 A 点放一检验电荷，电荷量为 $3\\mu\\mathrm{C}$，受到的电场力为 $3\\times 10^{-3}\\ \\mathrm{N}$，则该点的电场强度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-020-C-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场力与场强的综合计算",
+   "set": "PHY-BX3-020-C",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_two_charges_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中 A、B 两点固定有电荷量分别为 $Q_1=6\\mu\\mathrm{C}$、$Q_2=6\\mu\\mathrm{C}$ 的正点电荷，A、B 相距 $0.3\\ \\mathrm{m}$。求：（1）A 点左侧、距 A $0.1\\ \\mathrm{m}$ 处 P 点的电场强度大小；（2）若在 P 点放入电荷量 $q=2\\mu\\mathrm{C}$ 的正电荷，它受到的电场力大小。"
+  },
+  {
+   "qid": "PHY-BX3-048-B-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电平衡状态与导体的电荷分布",
+   "set": "PHY-BX3-048-B",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_balance_ball",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "用长为 $0.5\\ \\mathrm{m}$ 的绝缘细线悬挂一质量 $8\\ \\mathrm{g}$、电荷量 $6\\mu\\mathrm{C}$ 的带电小球，置于水平向右的匀强电场 $E=5\\times 10^4\\ \\mathrm{N/C}$ 中。求小球平衡时：（1）细线与竖直方向的夹角 $\\theta$ 的正切值；（2）细线的拉力大小。（$g$ 取 $10\\ \\mathrm{m/s^2}$）"
+  },
+  {
+   "qid": "PHY-BX3-033-A-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线与带电粒子运动轨迹的区别",
+   "set": "PHY-BX3-033-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_dynamics_a",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "一质量为 $m$ 的带电粒子，质量 $1.5\\ \\mathrm{g}$、电荷量 $4\\mu\\mathrm{C}$，在场强 $E=4\\times 10^4\\ \\mathrm{N/C}$ 的匀强电场中由静止释放（不计重力），则它的加速度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-033-A-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线与带电粒子运动轨迹的区别",
+   "set": "PHY-BX3-033-A",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电屏蔽，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-028-C-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：补偿法（挖补法）求场强",
+   "set": "PHY-BX3-028-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $1.5\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=2\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $45^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 45^\\circ=1$）"
+  },
+  {
+   "qid": "PHY-BX3-042-A-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下两电荷的加速运动分析",
+   "set": "PHY-BX3-042-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $1.5\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=2\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $45^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 45^\\circ=1$）"
+  },
+  {
+   "qid": "PHY-BX3-052-C-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的危害与防止措施",
+   "set": "PHY-BX3-052-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $1.5\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=2\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $45^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 45^\\circ=1$）"
+  },
+  {
+   "qid": "PHY-BX3-018-A-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强的方向与单位",
+   "set": "PHY-BX3-018-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_superposition_calc",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量异种点电荷，电荷量大小均为 $5\\mu\\mathrm{C}$，相距 $0.2\\ \\mathrm{m}$。求：（1）连线中点处电场强度的大小与方向；（2）连线中垂线上距中点 $0.05\\ \\mathrm{m}$ 处场强的定性判断（比中点处大还是小）。"
+  },
+  {
+   "qid": "PHY-BX3-037-A-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷平衡的电荷量关系计算",
+   "set": "PHY-BX3-037-A",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_two_charges_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中 A、B 两点固定有电荷量分别为 $Q_1=3\\mu\\mathrm{C}$、$Q_2=6\\mu\\mathrm{C}$ 的正点电荷，A、B 相距 $0.4\\ \\mathrm{m}$。求：（1）A 点左侧、距 A $0.133\\ \\mathrm{m}$ 处 P 点的电场强度大小；（2）若在 P 点放入电荷量 $q=2\\mu\\mathrm{C}$ 的正电荷，它受到的电场力大小。"
+  },
+  {
+   "qid": "PHY-BX3-033-C-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线与带电粒子运动轨迹的区别",
+   "set": "PHY-BX3-033-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于接触起电，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-051-C-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的利用（静电除尘、喷涂、复印原理）",
+   "set": "PHY-BX3-051-C",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于接触起电，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-030-C-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线的定义与基本特点（不相交、不闭合、起于正止于负）",
+   "set": "PHY-BX3-030-C",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于电场线与带电粒子运动轨迹，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-026-C-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强为零点的位置判断",
+   "set": "PHY-BX3-026-C",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_coulomb_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均增大到原来的 $2$ 倍，同时它们之间的距离增大到原来的 $3$ 倍，则它们之间的库仑力变为原来的（ ）"
+  },
+  {
+   "qid": "PHY-BX3-036-C-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷直线平衡规律（两同夹异、两大夹小、近小远大）",
+   "set": "PHY-BX3-036-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $1\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $10\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-046-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下的变加速运动定性判断",
+   "set": "PHY-BX3-046-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_electron_num",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "一物体带电荷量 $3.6\\mu\\mathrm{C}$，元电荷 $e=1.6\\times 10^{-19}\\ \\mathrm{C}$，则它多余（或缺少）电子的数目约为 ____个。"
+  },
+  {
+   "qid": "PHY-BX3-052-A-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的危害与防止措施",
+   "set": "PHY-BX3-052-A",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷的电荷量为 $9\\mu\\mathrm{C}$，则距它 $0.4\\ \\mathrm{m}$ 处一点的电场强度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-021-B-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强与电场力、电荷量的关系辨析（E 由场源决定）",
+   "set": "PHY-BX3-021-B",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_two_charges_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中 A、B 两点固定有电荷量分别为 $Q_1=5\\mu\\mathrm{C}$、$Q_2=6\\mu\\mathrm{C}$ 的正点电荷，A、B 相距 $0.5\\ \\mathrm{m}$。求：（1）A 点左侧、距 A $0.167\\ \\mathrm{m}$ 处 P 点的电场强度大小；（2）若在 P 点放入电荷量 $q=2\\mu\\mathrm{C}$ 的正电荷，它受到的电场力大小。"
+  },
+  {
+   "qid": "PHY-BX3-034-B-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：由电场线判断场强、电场力与加速度",
+   "set": "PHY-BX3-034-B",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于接触起电的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-052-B-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的危害与防止措施",
+   "set": "PHY-BX3-052-B",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于接触起电的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-032-A-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线疏密与切线方向的读图",
+   "set": "PHY-BX3-032-A",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $1\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $7\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-019-B-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：点电荷的场强公式 E=kQ/r²",
+   "set": "PHY-BX3-019-B",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，左端固定电荷量为 $5\\mu\\mathrm{C}$ 的正电荷，右端固定电荷量为 $5\\mu\\mathrm{C}$ 的负电荷，两者相距 $0.4\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-037-C-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷平衡的电荷量关系计算",
+   "set": "PHY-BX3-037-C",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_coulomb_energy",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "较难"
+   },
+   "has_figure": false,
+   "old_stem": "真空中固定一点电荷 $Q=2\\mu\\mathrm{C}$，另一质量 $2\\ \\mathrm{g}$、电荷量 $2.5\\mu\\mathrm{C}$ 的点电荷从距 $Q$ 为 $0.2\\ \\mathrm{m}$ 处由静止释放（不计重力）。求它运动到距 $Q$ 为 $0.4\\ \\mathrm{m}$ 处时的速度大小。"
+  },
+  {
+   "qid": "PHY-BX3-035-A-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：根据电场线判断电荷正负与场源",
+   "set": "PHY-BX3-035-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于接触起电，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-047-A-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电感应现象",
+   "set": "PHY-BX3-047-A",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $2.5\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $6\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-041-A-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：平衡问题中的临界状态",
+   "set": "PHY-BX3-041-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_electron_num",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "一物体带电荷量 $6\\mu\\mathrm{C}$，元电荷 $e=1.6\\times 10^{-19}\\ \\mathrm{C}$，则它多余（或缺少）电子的数目约为 ____个。"
+  },
+  {
+   "qid": "PHY-BX3-026-A-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强为零点的位置判断",
+   "set": "PHY-BX3-026-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $2\\mu\\mathrm{C}$ 的正电荷，相距 $0.3\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-050-A-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电屏蔽（腔内/腔外屏蔽）",
+   "set": "PHY-BX3-050-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $2\\mu\\mathrm{C}$ 的正电荷，相距 $0.3\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-026-B-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强为零点的位置判断",
+   "set": "PHY-BX3-026-B",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均变为原来的 $9$ 倍，同时距离变为原来的 $3$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-037-C-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷平衡的电荷量关系计算",
+   "set": "PHY-BX3-037-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均变为原来的 $9$ 倍，同时距离变为原来的 $3$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-035-C-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：根据电场线判断电荷正负与场源",
+   "set": "PHY-BX3-035-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电平衡，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-044-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力做功与速度变化",
+   "set": "PHY-BX3-044-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_balance_ball",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "用长为 $0.5\\ \\mathrm{m}$ 的绝缘细线悬挂一质量 $5\\ \\mathrm{g}$、电荷量 $2.5\\mu\\mathrm{C}$ 的带电小球，置于水平向右的匀强电场 $E=5\\times 10^4\\ \\mathrm{N/C}$ 中。求小球平衡时：（1）细线与竖直方向的夹角 $\\theta$ 的正切值；（2）细线的拉力大小。（$g$ 取 $10\\ \\mathrm{m/s^2}$）"
+  },
+  {
+   "qid": "PHY-BX3-034-C-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：由电场线判断场强、电场力与加速度",
+   "set": "PHY-BX3-034-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均变为原来的 $6$ 倍，同时距离变为原来的 $4$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-046-C-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下的变加速运动定性判断",
+   "set": "PHY-BX3-046-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均变为原来的 $6$ 倍，同时距离变为原来的 $4$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-052-C-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的危害与防止措施",
+   "set": "PHY-BX3-052-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均变为原来的 $6$ 倍，同时距离变为原来的 $4$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-026-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强为零点的位置判断",
+   "set": "PHY-BX3-026-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $1\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=5\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $45^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 45^\\circ=1$）"
+  },
+  {
+   "qid": "PHY-BX3-034-C-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：由电场线判断场强、电场力与加速度",
+   "set": "PHY-BX3-034-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $1\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=5\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $45^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 45^\\circ=1$）"
+  },
+  {
+   "qid": "PHY-BX3-036-B-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷直线平衡规律（两同夹异、两大夹小、近小远大）",
+   "set": "PHY-BX3-036-B",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于静电平衡的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-044-C-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力做功与速度变化",
+   "set": "PHY-BX3-044-C",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_two_charges_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中 A、B 两点固定有电荷量分别为 $Q_1=4\\mu\\mathrm{C}$、$Q_2=6\\mu\\mathrm{C}$ 的正点电荷，A、B 相距 $0.6\\ \\mathrm{m}$。求：（1）A 点左侧、距 A $0.2\\ \\mathrm{m}$ 处 P 点的电场强度大小；（2）若在 P 点放入电荷量 $q=2\\mu\\mathrm{C}$ 的正电荷，它受到的电场力大小。"
+  },
+  {
+   "qid": "PHY-BX3-048-C-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电平衡状态与导体的电荷分布",
+   "set": "PHY-BX3-048-C",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于电荷守恒定律，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-045-C-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：弹簧与库仑力综合问题",
+   "set": "PHY-BX3-045-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $1.5\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $12\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-037-A-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷平衡的电荷量关系计算",
+   "set": "PHY-BX3-037-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电平衡，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-031-A-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：常见电场的电场线分布",
+   "set": "PHY-BX3-031-A",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_two_charges_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中 A、B 两点固定有电荷量分别为 $Q_1=3\\mu\\mathrm{C}$、$Q_2=4\\mu\\mathrm{C}$ 的正点电荷，A、B 相距 $0.3\\ \\mathrm{m}$。求：（1）A 点左侧、距 A $0.1\\ \\mathrm{m}$ 处 P 点的电场强度大小；（2）若在 P 点放入电荷量 $q=2\\mu\\mathrm{C}$ 的正电荷，它受到的电场力大小。"
+  },
+  {
+   "qid": "PHY-BX3-048-C-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电平衡状态与导体的电荷分布",
+   "set": "PHY-BX3-048-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $2\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $4\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-025-A-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：等量异种电荷连线与中垂线上的场强",
+   "set": "PHY-BX3-025-A",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_coulomb_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均增大到原来的 $4$ 倍，同时它们之间的距离增大到原来的 $4$ 倍，则它们之间的库仑力变为原来的（ ）"
+  },
+  {
+   "qid": "PHY-BX3-050-A-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电屏蔽（腔内/腔外屏蔽）",
+   "set": "PHY-BX3-050-A",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_coulomb_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均增大到原来的 $4$ 倍，同时它们之间的距离增大到原来的 $4$ 倍，则它们之间的库仑力变为原来的（ ）"
+  },
+  {
+   "qid": "PHY-BX3-045-A-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：弹簧与库仑力综合问题",
+   "set": "PHY-BX3-045-A",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均变为原来的 $2$ 倍，同时距离变为原来的 $3$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-031-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：常见电场的电场线分布",
+   "set": "PHY-BX3-031-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_superposition_calc",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量异种点电荷，电荷量大小均为 $4\\mu\\mathrm{C}$，相距 $0.5\\ \\mathrm{m}$。求：（1）连线中点处电场强度的大小与方向；（2）连线中垂线上距中点 $0.125\\ \\mathrm{m}$ 处场强的定性判断（比中点处大还是小）。"
+  },
+  {
+   "qid": "PHY-BX3-038-A-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：悬挂带电小球的共点力平衡",
+   "set": "PHY-BX3-038-A",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $1\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $8\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-024-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：等量同种电荷连线与中垂线上的场强",
+   "set": "PHY-BX3-024-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $2\\mu\\mathrm{C}$ 的正电荷，相距 $0.5\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-039-B-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与弹力、重力的综合平衡",
+   "set": "PHY-BX3-039-B",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_balance_tan",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量为 $m$ 的带电小球用绝缘线悬挂，小球质量 $2\\ \\mathrm{g}$、电荷量 $3\\mu\\mathrm{C}$，置于水平向右的匀强电场 $E=1\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向的夹角 $\\theta$ 满足 $\\tan\\theta$ 约为（ ）（$g$ 取 $10\\ \\mathrm{m/s^2}$）"
+  },
+  {
+   "qid": "PHY-BX3-028-B-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：补偿法（挖补法）求场强",
+   "set": "PHY-BX3-028-B",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_midpoint_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量异种点电荷，电荷量大小均为 $2\\mu\\mathrm{C}$，相距 $0.5\\ \\mathrm{m}$，则它们连线中点处的电场强度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-022-A-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：匀强电场",
+   "set": "PHY-BX3-022-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_balance_ball",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "用长为 $0.5\\ \\mathrm{m}$ 的绝缘细线悬挂一质量 $2\\ \\mathrm{g}$、电荷量 $4\\mu\\mathrm{C}$ 的带电小球，置于水平向右的匀强电场 $E=4\\times 10^4\\ \\mathrm{N/C}$ 中。求小球平衡时：（1）细线与竖直方向的夹角 $\\theta$ 的正切值；（2）细线的拉力大小。（$g$ 取 $10\\ \\mathrm{m/s^2}$）"
+  },
+  {
+   "qid": "PHY-BX3-023-A-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：场强叠加原理",
+   "set": "PHY-BX3-023-A",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $1\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $4\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-043-B-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：两带电小球释放后的运动与能量（动量/能量守恒定性与计算）",
+   "set": "PHY-BX3-043-B",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，左端固定电荷量为 $3\\mu\\mathrm{C}$ 的正电荷，右端固定电荷量为 $3\\mu\\mathrm{C}$ 的负电荷，两者相距 $0.5\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-037-C-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷平衡的电荷量关系计算",
+   "set": "PHY-BX3-037-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于匀强电场的电场线，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-052-C-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的危害与防止措施",
+   "set": "PHY-BX3-052-C",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于匀强电场的电场线，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-039-A-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与弹力、重力的综合平衡",
+   "set": "PHY-BX3-039-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_superposition_calc",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量异种点电荷，电荷量大小均为 $4\\mu\\mathrm{C}$，相距 $0.3\\ \\mathrm{m}$。求：（1）连线中点处电场强度的大小与方向；（2）连线中垂线上距中点 $0.225\\ \\mathrm{m}$ 处场强的定性判断（比中点处大还是小）。"
+  },
+  {
+   "qid": "PHY-BX3-038-B-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：悬挂带电小球的共点力平衡",
+   "set": "PHY-BX3-038-B",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "下列关于匀强电场的电场线的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-030-B-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线的定义与基本特点（不相交、不闭合、起于正止于负）",
+   "set": "PHY-BX3-030-B",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷电荷量分别为 $3\\mu\\mathrm{C}$、$3\\mu\\mathrm{C}$，相距 $0.25\\ \\mathrm{m}$，它们之间的库仑力大小为 ____$\\ \\mathrm{N}$。"
+  },
+  {
+   "qid": "PHY-BX3-039-A-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与弹力、重力的综合平衡",
+   "set": "PHY-BX3-039-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_fieldline_read",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "关于匀强电场的电场线，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-047-C-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电感应现象",
+   "set": "PHY-BX3-047-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $3\\mu\\mathrm{C}$，距它 $0.3\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-025-A-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：等量异种电荷连线与中垂线上的场强",
+   "set": "PHY-BX3-025-A",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_two_charges_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中 A、B 两点固定有电荷量分别为 $Q_1=4\\mu\\mathrm{C}$、$Q_2=2\\mu\\mathrm{C}$ 的正点电荷，A、B 相距 $0.3\\ \\mathrm{m}$。求：（1）A 点左侧、距 A $0.1\\ \\mathrm{m}$ 处 P 点的电场强度大小；（2）若在 P 点放入电荷量 $q=2\\mu\\mathrm{C}$ 的正电荷，它受到的电场力大小。"
+  },
+  {
+   "qid": "PHY-BX3-037-B-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷平衡的电荷量关系计算",
+   "set": "PHY-BX3-037-B",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $2\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $5\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-042-C-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下两电荷的加速运动分析",
+   "set": "PHY-BX3-042-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $2\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $5\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-042-C-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下两电荷的加速运动分析",
+   "set": "PHY-BX3-042-C",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_midpoint_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量同种点电荷，电荷量均为 $6\\mu\\mathrm{C}$，相距 $0.6\\ \\mathrm{m}$，则它们连线中点处的电场强度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-029-C-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：多电荷场强合成的计算题",
+   "set": "PHY-BX3-029-C",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $8\\mu\\mathrm{C}$，距它 $0.1\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-031-A-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：常见电场的电场线分布",
+   "set": "PHY-BX3-031-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $8\\mu\\mathrm{C}$，距它 $0.1\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-031-B-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：常见电场的电场线分布",
+   "set": "PHY-BX3-031-B",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $1.5\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $9\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-032-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线疏密与切线方向的读图",
+   "set": "PHY-BX3-032-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $5\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=2\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $60^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 60^\\circ=1.732$）"
+  },
+  {
+   "qid": "PHY-BX3-052-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的危害与防止措施",
+   "set": "PHY-BX3-052-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_superposition_calc",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量异种点电荷，电荷量大小均为 $8\\mu\\mathrm{C}$，相距 $0.3\\ \\mathrm{m}$。求：（1）连线中点处电场强度的大小与方向；（2）连线中垂线上距中点 $0.225\\ \\mathrm{m}$ 处场强的定性判断（比中点处大还是小）。"
+  },
+  {
+   "qid": "PHY-BX3-051-C-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的利用（静电除尘、喷涂、复印原理）",
+   "set": "PHY-BX3-051-C",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $1.5\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $3\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-044-C-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力做功与速度变化",
+   "set": "PHY-BX3-044-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于导体与绝缘体，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-045-B-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：弹簧与库仑力综合问题",
+   "set": "PHY-BX3-045-B",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于导体与绝缘体的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-033-B-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：电场线与带电粒子运动轨迹的区别",
+   "set": "PHY-BX3-033-B",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_coulomb",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷电荷量分别为 $4\\mu\\mathrm{C}$、$6\\mu\\mathrm{C}$，相距 $0.3\\ \\mathrm{m}$，它们之间的库仑力大小为 ____$\\ \\mathrm{N}$。"
+  },
+  {
+   "qid": "PHY-BX3-036-A-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷直线平衡规律（两同夹异、两大夹小、近小远大）",
+   "set": "PHY-BX3-036-A",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_midpoint_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量同种点电荷，电荷量均为 $8\\mu\\mathrm{C}$，相距 $0.5\\ \\mathrm{m}$，则它们连线中点处的电场强度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-044-A-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力做功与速度变化",
+   "set": "PHY-BX3-044-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $5\\mu\\mathrm{C}$ 的正电荷，相距 $0.5\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-046-A-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下的变加速运动定性判断",
+   "set": "PHY-BX3-046-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_concept_charge",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于导体与绝缘体，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-046-C-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下的变加速运动定性判断",
+   "set": "PHY-BX3-046-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电感应，下列说法中正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-031-C-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：常见电场的电场线分布",
+   "set": "PHY-BX3-031-C",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_coulomb_energy",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "较难"
+   },
+   "has_figure": false,
+   "old_stem": "真空中固定一点电荷 $Q=3\\mu\\mathrm{C}$，另一质量 $2.5\\ \\mathrm{g}$、电荷量 $4\\mu\\mathrm{C}$ 的点电荷从距 $Q$ 为 $0.2\\ \\mathrm{m}$ 处由静止释放（不计重力）。求它运动到距 $Q$ 为 $0.4\\ \\mathrm{m}$ 处时的速度大小。"
+  },
+  {
+   "qid": "PHY-BX3-051-A-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的利用（静电除尘、喷涂、复印原理）",
+   "set": "PHY-BX3-051-A",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_superposition_calc",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量异种点电荷，电荷量大小均为 $6\\mu\\mathrm{C}$，相距 $0.6\\ \\mathrm{m}$。求：（1）连线中点处电场强度的大小与方向；（2）连线中垂线上距中点 $0.3\\ \\mathrm{m}$ 处场强的定性判断（比中点处大还是小）。"
+  },
+  {
+   "qid": "PHY-BX3-043-A-03",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：两带电小球释放后的运动与能量（动量/能量守恒定性与计算）",
+   "set": "PHY-BX3-043-A",
+   "type": "单选",
+   "slot": 3,
+   "template": "sc_balance_tan",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "用绝缘细线悬挂一带电小球，小球质量 $2\\ \\mathrm{g}$、电荷量 $5\\mu\\mathrm{C}$，置于水平向右的匀强电场 $E=1\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向的夹角 $\\theta$ 满足 $\\tan\\theta$ 约为（ ）（$g$ 取 $10\\ \\mathrm{m/s^2}$）"
+  },
+  {
+   "qid": "PHY-BX3-047-B-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电感应现象",
+   "set": "PHY-BX3-047-B",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "下列关于静电感应的说法，正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-049-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：尖端放电与避雷针",
+   "set": "PHY-BX3-049-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_superposition_calc",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量异种点电荷，电荷量大小均为 $8\\mu\\mathrm{C}$，相距 $0.5\\ \\mathrm{m}$。求：（1）连线中点处电场强度的大小与方向；（2）连线中垂线上距中点 $0.25\\ \\mathrm{m}$ 处场强的定性判断（比中点处大还是小）。"
+  },
+  {
+   "qid": "PHY-BX3-048-A-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电平衡状态与导体的电荷分布",
+   "set": "PHY-BX3-048-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_induction",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "关于静电感应，下列说法正确的是（ ）"
+  },
+  {
+   "qid": "PHY-BX3-038-B-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：悬挂带电小球的共点力平衡",
+   "set": "PHY-BX3-038-B",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷的电荷量均变为原来的 $2$ 倍，同时距离变为原来的 $4$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-036-A-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：三电荷直线平衡规律（两同夹异、两大夹小、近小远大）",
+   "set": "PHY-BX3-036-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $2\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=2.5\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $30^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 30^\\circ=0.577$）"
+  },
+  {
+   "qid": "PHY-BX3-041-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：平衡问题中的临界状态",
+   "set": "PHY-BX3-041-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_balance_q",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一质量 $2\\ \\mathrm{g}$ 的带电小球用绝缘线悬挂在水平匀强电场 $E=2.5\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向成 $30^\\circ$ 角，则小球的电荷量为 ____$\\ \\mathrm{C}$。（$g$ 取 $10\\ \\mathrm{m/s^2}$，$\\tan 30^\\circ=0.577$）"
+  },
+  {
+   "qid": "PHY-BX3-052-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的危害与防止措施",
+   "set": "PHY-BX3-052-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_electron_num",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "一物体带电荷量 $6.2\\mu\\mathrm{C}$，元电荷 $e=1.6\\times 10^{-19}\\ \\mathrm{C}$，则它多余（或缺少）电子的数目约为 ____个。"
+  },
+  {
+   "qid": "PHY-BX3-045-C-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：弹簧与库仑力综合问题",
+   "set": "PHY-BX3-045-C",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，两端固定两个电荷量均为 $3\\mu\\mathrm{C}$ 的正电荷，相距 $0.4\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-052-B-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的危害与防止措施",
+   "set": "PHY-BX3-052-B",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_dynamics",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "一质量 $4\\ \\mathrm{g}$、电荷量 $4\\mu\\mathrm{C}$ 的带电粒子，在场强 $E=2\\times 10^4\\ \\mathrm{N/C}$ 的匀强电场中由静止开始运动（不计重力）。求：（1）粒子的加速度大小；（2）经过 $2\\times 10^{-2}\\ \\mathrm{s}$ 后粒子的速度大小和位移大小。"
+  },
+  {
+   "qid": "PHY-BX3-051-A-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的利用（静电除尘、喷涂、复印原理）",
+   "set": "PHY-BX3-051-A",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_balance_tan",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "用绝缘细线悬挂一带电小球，小球质量 $4\\ \\mathrm{g}$、电荷量 $3\\mu\\mathrm{C}$，置于水平向右的匀强电场 $E=2\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向的夹角 $\\theta$ 满足 $\\tan\\theta$ 约为（ ）（$g$ 取 $10\\ \\mathrm{m/s^2}$）"
+  },
+  {
+   "qid": "PHY-BX3-042-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下两电荷的加速运动分析",
+   "set": "PHY-BX3-042-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $1.5\\mu\\mathrm{C}$，距它 $0.15\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-040-A-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：接触后电荷重新分配再平衡",
+   "set": "PHY-BX3-040-A",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_two_charges_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中 A、B 两点固定有电荷量分别为 $Q_1=2\\mu\\mathrm{C}$、$Q_2=5\\mu\\mathrm{C}$ 的正点电荷，A、B 相距 $0.6\\ \\mathrm{m}$。求：（1）A 点左侧、距 A $0.2\\ \\mathrm{m}$ 处 P 点的电场强度大小；（2）若在 P 点放入电荷量 $q=2\\mu\\mathrm{C}$ 的正电荷，它受到的电场力大小。"
+  },
+  {
+   "qid": "PHY-BX3-042-B-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力作用下两电荷的加速运动分析",
+   "set": "PHY-BX3-042-B",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_two_charges_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中 A、B 两点固定有电荷量分别为 $Q_1=2\\mu\\mathrm{C}$、$Q_2=5\\mu\\mathrm{C}$ 的正点电荷，A、B 相距 $0.6\\ \\mathrm{m}$。求：（1）A 点左侧、距 A $0.2\\ \\mathrm{m}$ 处 P 点的电场强度大小；（2）若在 P 点放入电荷量 $q=2\\mu\\mathrm{C}$ 的正电荷，它受到的电场力大小。"
+  },
+  {
+   "qid": "PHY-BX3-043-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：两带电小球释放后的运动与能量（动量/能量守恒定性与计算）",
+   "set": "PHY-BX3-043-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_electron_num",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "一物体带电荷量 $5.3\\mu\\mathrm{C}$，元电荷 $e=1.6\\times 10^{-19}\\ \\mathrm{C}$，则它多余（或缺少）电子的数目约为 ____个。"
+  },
+  {
+   "qid": "PHY-BX3-049-B-08",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：尖端放电与避雷针",
+   "set": "PHY-BX3-049-B",
+   "type": "解答",
+   "slot": 8,
+   "template": "p_three_charges",
+   "difficulty": {
+    "gaokao": "较难",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中有三个点电荷排在一条直线上，左端固定电荷量为 $4\\mu\\mathrm{C}$ 的正电荷，右端固定电荷量为 $4\\mu\\mathrm{C}$ 的负电荷，两者相距 $0.4\\ \\mathrm{m}$。现要在它们连线中点放入第三个点电荷，使三个电荷都处于平衡状态。求第三个点电荷的电性与电荷量。"
+  },
+  {
+   "qid": "PHY-BX3-045-C-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：弹簧与库仑力综合问题",
+   "set": "PHY-BX3-045-C",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_dynamics",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "一质量 $1\\ \\mathrm{g}$、电荷量 $1.5\\mu\\mathrm{C}$ 的带电粒子，在场强 $E=1\\times 10^4\\ \\mathrm{N/C}$ 的匀强电场中由静止开始运动（不计重力）。求：（1）粒子的加速度大小；（2）经过 $1\\times 10^{-2}\\ \\mathrm{s}$ 后粒子的速度大小和位移大小。"
+  },
+  {
+   "qid": "PHY-BX3-039-A-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力与弹力、重力的综合平衡",
+   "set": "PHY-BX3-039-A",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷，一个电荷的电荷量变为原来的 $9$ 倍，另一个不变，距离变为原来的 $2$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-038-C-07",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：悬挂带电小球的共点力平衡",
+   "set": "PHY-BX3-038-C",
+   "type": "解答",
+   "slot": 7,
+   "template": "p_two_charges_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "真空中 A、B 两点固定有电荷量分别为 $Q_1=4\\mu\\mathrm{C}$、$Q_2=4\\mu\\mathrm{C}$ 的正点电荷，A、B 相距 $0.4\\ \\mathrm{m}$。求：（1）A 点左侧、距 A $0.133\\ \\mathrm{m}$ 处 P 点的电场强度大小；（2）若在 P 点放入电荷量 $q=2\\mu\\mathrm{C}$ 的正电荷，它受到的电场力大小。"
+  },
+  {
+   "qid": "PHY-BX3-050-A-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电屏蔽（腔内/腔外屏蔽）",
+   "set": "PHY-BX3-050-A",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_electron_num",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "一物体带电荷量 $2\\mu\\mathrm{C}$，元电荷 $e=1.6\\times 10^{-19}\\ \\mathrm{C}$，则它多余（或缺少）电子的数目约为 ____个。"
+  },
+  {
+   "qid": "PHY-BX3-052-A-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的危害与防止措施",
+   "set": "PHY-BX3-052-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_coulomb_F",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两个点电荷，电荷量分别为 $3\\mu\\mathrm{C}$ 和 $2.5\\mu\\mathrm{C}$，相距 $0.3\\ \\mathrm{m}$。它们之间的库仑力大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-049-B-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：尖端放电与避雷针",
+   "set": "PHY-BX3-049-B",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_q_from_FE",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中某点电场强度为 $4\\times 10^3\\ \\mathrm{N/C}$，一电荷在该点受到的电场力为 $2\\times 10^{-3}\\ \\mathrm{N}$，则该电荷的电荷量为 ____$\\ \\mathrm{C}$。"
+  },
+  {
+   "qid": "PHY-BX3-044-B-05",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：库仑力做功与速度变化",
+   "set": "PHY-BX3-044-B",
+   "type": "填空",
+   "slot": 5,
+   "template": "f_force_ratio",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中两点电荷，一个电荷的电荷量变为原来的 $6$ 倍，另一个不变，距离变为原来的 $2$ 倍，则它们之间的库仑力变为原来的 ____倍。"
+  },
+  {
+   "qid": "PHY-BX3-045-C-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：弹簧与库仑力综合问题",
+   "set": "PHY-BX3-045-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_balance_tan",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一带电小球悬挂在匀强电场中，小球质量 $5\\ \\mathrm{g}$、电荷量 $5\\mu\\mathrm{C}$，置于水平向右的匀强电场 $E=5\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向的夹角 $\\theta$ 满足 $\\tan\\theta$ 约为（ ）（$g$ 取 $10\\ \\mathrm{m/s^2}$）"
+  },
+  {
+   "qid": "PHY-BX3-049-C-01",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：尖端放电与避雷针",
+   "set": "PHY-BX3-049-C",
+   "type": "单选",
+   "slot": 1,
+   "template": "sc_balance_tan",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "中档"
+   },
+   "has_figure": true,
+   "old_stem": "一带电小球悬挂在匀强电场中，小球质量 $5\\ \\mathrm{g}$、电荷量 $5\\mu\\mathrm{C}$，置于水平向右的匀强电场 $E=5\\times 10^4\\ \\mathrm{N/C}$ 中，平衡时细线与竖直方向的夹角 $\\theta$ 满足 $\\tan\\theta$ 约为（ ）（$g$ 取 $10\\ \\mathrm{m/s^2}$）"
+  },
+  {
+   "qid": "PHY-BX3-050-B-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电屏蔽（腔内/腔外屏蔽）",
+   "set": "PHY-BX3-050-B",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_midpoint_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量异种点电荷，电荷量大小均为 $4\\mu\\mathrm{C}$，相距 $0.3\\ \\mathrm{m}$，则它们连线中点处的电场强度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-047-C-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电感应现象",
+   "set": "PHY-BX3-047-C",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_e_def",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "电场中 A 点放一检验电荷，电荷量为 $2\\mu\\mathrm{C}$，受到的电场力为 $5\\times 10^{-3}\\ \\mathrm{N}$，则该点的电场强度大小为（ ）"
+  },
+  {
+   "qid": "PHY-BX3-051-B-06",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的利用（静电除尘、喷涂、复印原理）",
+   "set": "PHY-BX3-051-B",
+   "type": "填空",
+   "slot": 6,
+   "template": "f_e_point",
+   "difficulty": {
+    "gaokao": "基础",
+    "school": "基础"
+   },
+   "has_figure": false,
+   "old_stem": "真空中一点电荷电荷量为 $4\\mu\\mathrm{C}$，距它 $0.3\\ \\mathrm{m}$ 处的电场强度大小为 ____$\\ \\mathrm{N/C}$。"
+  },
+  {
+   "qid": "PHY-BX3-051-A-02",
+   "checkpoint": "高中物理必修第三册 · 第九章 静电场及其应用 · 考点：静电的利用（静电除尘、喷涂、复印原理）",
+   "set": "PHY-BX3-051-A",
+   "type": "单选",
+   "slot": 2,
+   "template": "sc_midpoint_field",
+   "difficulty": {
+    "gaokao": "中档",
+    "school": "基础"
+   },
+   "has_figure": true,
+   "old_stem": "真空中两个等量同种点电荷，电荷量均为 $6\\mu\\mathrm{C}$，相距 $0.4\\ \\mathrm{m}$，则它们连线中点处的电场强度大小为（ ）"
+  }
+ ],
+ "template_stats": {
+  "sc_coulomb_F": {
+   "occurrences": 43,
+   "distinct_stems": 42,
+   "to_replace": 1,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "sc_e_point": {
+   "occurrences": 43,
+   "distinct_stems": 42,
+   "to_replace": 1,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "sc_e_def": {
+   "occurrences": 42,
+   "distinct_stems": 39,
+   "to_replace": 3,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "mc_coulomb": {
+   "occurrences": 39,
+   "distinct_stems": 3,
+   "to_replace": 36,
+   "is_concept": true,
+   "has_figure": false
+  },
+  "f_coulomb": {
+   "occurrences": 52,
+   "distinct_stems": 49,
+   "to_replace": 3,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "f_e_point": {
+   "occurrences": 52,
+   "distinct_stems": 32,
+   "to_replace": 20,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "p_two_charges_field": {
+   "occurrences": 52,
+   "distinct_stems": 42,
+   "to_replace": 10,
+   "is_concept": false,
+   "has_figure": true
+  },
+  "p_balance_ball": {
+   "occurrences": 52,
+   "distinct_stems": 42,
+   "to_replace": 10,
+   "is_concept": false,
+   "has_figure": true
+  },
+  "sc_electron_num": {
+   "occurrences": 43,
+   "distinct_stems": 42,
+   "to_replace": 1,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "sc_concept_charge": {
+   "occurrences": 43,
+   "distinct_stems": 18,
+   "to_replace": 25,
+   "is_concept": true,
+   "has_figure": false
+  },
+  "sc_fieldline_read": {
+   "occurrences": 42,
+   "distinct_stems": 11,
+   "to_replace": 31,
+   "is_concept": true,
+   "has_figure": true
+  },
+  "mc_field": {
+   "occurrences": 39,
+   "distinct_stems": 3,
+   "to_replace": 36,
+   "is_concept": true,
+   "has_figure": false
+  },
+  "f_q_from_FE": {
+   "occurrences": 52,
+   "distinct_stems": 31,
+   "to_replace": 21,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "f_electron_num": {
+   "occurrences": 52,
+   "distinct_stems": 42,
+   "to_replace": 10,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "p_dynamics": {
+   "occurrences": 52,
+   "distinct_stems": 50,
+   "to_replace": 2,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "p_three_charges": {
+   "occurrences": 52,
+   "distinct_stems": 25,
+   "to_replace": 27,
+   "is_concept": false,
+   "has_figure": true
+  },
+  "sc_coulomb_ratio": {
+   "occurrences": 43,
+   "distinct_stems": 33,
+   "to_replace": 10,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "sc_balance_tan": {
+   "occurrences": 43,
+   "distinct_stems": 38,
+   "to_replace": 5,
+   "is_concept": false,
+   "has_figure": true
+  },
+  "sc_midpoint_field": {
+   "occurrences": 42,
+   "distinct_stems": 29,
+   "to_replace": 13,
+   "is_concept": false,
+   "has_figure": true
+  },
+  "mc_fieldline": {
+   "occurrences": 39,
+   "distinct_stems": 3,
+   "to_replace": 36,
+   "is_concept": true,
+   "has_figure": true
+  },
+  "f_force_ratio": {
+   "occurrences": 52,
+   "distinct_stems": 33,
+   "to_replace": 19,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "f_balance_q": {
+   "occurrences": 52,
+   "distinct_stems": 32,
+   "to_replace": 20,
+   "is_concept": false,
+   "has_figure": true
+  },
+  "p_coulomb_energy": {
+   "occurrences": 52,
+   "distinct_stems": 47,
+   "to_replace": 5,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "p_superposition_calc": {
+   "occurrences": 52,
+   "distinct_stems": 41,
+   "to_replace": 11,
+   "is_concept": false,
+   "has_figure": true
+  },
+  "sc_dynamics_a": {
+   "occurrences": 42,
+   "distinct_stems": 41,
+   "to_replace": 1,
+   "is_concept": false,
+   "has_figure": false
+  },
+  "sc_induction": {
+   "occurrences": 42,
+   "distinct_stems": 18,
+   "to_replace": 24,
+   "is_concept": true,
+   "has_figure": false
+  },
+  "mc_static": {
+   "occurrences": 39,
+   "distinct_stems": 3,
+   "to_replace": 36,
+   "is_concept": true,
+   "has_figure": false
+  }
+ }
+}
