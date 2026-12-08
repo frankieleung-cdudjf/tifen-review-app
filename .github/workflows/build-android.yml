@@ -35,13 +35,15 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: 安装 SDK 组件（API 37）
+      - name: 安装 SDK 组件（API 36）
         run: |
           # ubuntu runner 自带 Android SDK（含 cmdline-tools），不再用 setup-android
           # action——它会调用已废弃的 `sdkmanager tools` 而失败。
+          # 注意：Google 仓库目前没有 platforms;android-37（只有 build-tools 37），
+          # 最高可用平台是 API 36，故工程 compile/targetSdk 均为 36。
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
           yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: 安装依赖
         run: npm ci
