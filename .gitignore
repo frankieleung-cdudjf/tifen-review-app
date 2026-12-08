@@ -1,0 +1,13 @@
+# 依赖与构建产物（不进仓库）
+node_modules/
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/app/debug.keystore
+android/app/*.jks
+ios/App/build/
+ios/DerivedData/
+build/
+*.log
+.DS_Store

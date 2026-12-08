@@ -1,0 +1,77 @@
+# 构建 Android release APK（GitHub Actions 云端备用路线）
+#
+# 用途：与本地编译互为备用。在 Ubuntu runner 上装 JDK 17 与 Android SDK，
+# 编出 release APK（用自动生成的 debug keystore 签名，可直接安装）。
+# 全程不使用任何密钥、Token 或发布密钥，纯公开构建。
+#
+# 触发：手动（Actions 页面点 Run workflow），或推送到 main 分支时自动跑。
+
+name: Build Android (release APK)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出工程
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: 安装 JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: 安装 Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: 安装 SDK 组件（API 37）
+        run: |
+          sdkmanager "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+          yes | sdkmanager --licenses
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 同步 Capacitor Android 工程
+        run: npx cap sync android
+
+      - name: 生成 debug keystore 并编译 release APK
+        run: |
+          # debug keystore（默认口令 android），仅用于签名本包，不含任何发布密钥
+          keytool -genkeypair -v -keystore ~/.android/debug.keystore \
+            -storepass android -alias androiddebugkey -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US" || true
+          cd android
+          ./gradlew assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$HOME/.android/debug.keystore" \
+            -Pandroid.injected.signing.store.password=android \
+            -Pandroid.injected.signing.key.alias=androiddebugkey \
+            -Pandroid.injected.signing.key.password=android
+          ls -lh app/build/outputs/apk/release/
+
+      - name: 生成 SHA-256 校验文件
+        run: |
+          sha256sum android/app/build/outputs/apk/release/app-release.apk | tee SHA256SUMS.txt
+          echo "--- 校验值（同时见构建日志）---"
+          cat SHA256SUMS.txt
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-release-apk
+          path: |
+            android/app/build/outputs/apk/release/app-release.apk
+            SHA256SUMS.txt
+          retention-days: 30

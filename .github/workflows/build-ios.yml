@@ -1,0 +1,71 @@
+# 构建 iOS 未签名 IPA（GitHub Actions 云端 Mac）
+#
+# 用途：本工程在 Linux 上无法编译 iOS，此工作流在 GitHub 的 macOS runner 上
+# 编出未签名的 .app，再打包成未签名 .ipa，供用户用 SideStore 自行签名安装。
+# 全程不使用任何密钥、Token、证书或 Apple 账号，纯公开构建。
+#
+# 触发：手动（Actions 页面点 Run workflow），或推送到 main 分支时自动跑。
+
+name: Build iOS (unsigned IPA)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: 检出工程
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 同步 Capacitor iOS 工程
+        run: npx cap sync ios
+
+      - name: Xcode 编译未签名 .app
+        run: |
+          xcodebuild \
+            -project ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/ios-derived \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build
+
+      - name: 打包未签名 .ipa
+        run: |
+          APP_PATH="build/ios-derived/Build/Products/Release-iphoneos/App.app"
+          ls -la "$APP_PATH"
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          ditto -c -k --keepParent Payload "提分复习系统-unsigned.ipa"
+          ls -lh "提分复习系统-unsigned.ipa"
+
+      - name: 生成 SHA-256 校验文件
+        run: |
+          shasum -a 256 "提分复习系统-unsigned.ipa" | tee SHA256SUMS.txt
+          echo "--- 校验值（同时见构建日志）---"
+          cat SHA256SUMS.txt
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-unsigned-ipa
+          path: |
+            提分复习系统-unsigned.ipa
+            SHA256SUMS.txt
+          retention-days: 30
