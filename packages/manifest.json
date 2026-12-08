@@ -9,7 +9,7 @@
    "structured": 119,
    "pdfPacks": 0,
    "file": "questions/vector-bank.json",
-   "bytes": 126681,
+   "bytes": 219303,
    "downloadUrl": null
   }
  ],
@@ -23,7 +23,7 @@
    "structured": 702,
    "pdfPacks": 0,
    "file": "packages/math-xuanbi1.json",
-   "bytes": 1356294,
+   "bytes": 2438459,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/math-xuanbi1.json"
   },
   {
@@ -35,7 +35,7 @@
    "structured": 5,
    "pdfPacks": 0,
    "file": "packages/distance-5.json",
-   "bytes": 4366,
+   "bytes": 9232,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/distance-5.json"
   },
   {
@@ -47,7 +47,7 @@
    "structured": 53,
    "pdfPacks": 0,
    "file": "packages/liti-geometry-26.json",
-   "bytes": 158794,
+   "bytes": 207532,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/liti-geometry-26.json"
   },
   {
@@ -59,7 +59,7 @@
    "structured": 176,
    "pdfPacks": 0,
    "file": "packages/chem-xb1-ch3.json",
-   "bytes": 183922,
+   "bytes": 379872,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/chem-xb1-ch3.json"
   },
   {
@@ -71,7 +71,7 @@
    "structured": 20,
    "pdfPacks": 0,
    "file": "packages/sim-sets.json",
-   "bytes": 18881,
+   "bytes": 30025,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/sim-sets.json"
   },
   {
@@ -95,7 +95,7 @@
    "structured": 312,
    "pdfPacks": 0,
    "file": "packages/math-xb2-batch1.json",
-   "bytes": 330253,
+   "bytes": 650177,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/math-xb2-batch1.json"
   },
   {
@@ -107,7 +107,7 @@
    "structured": 312,
    "pdfPacks": 0,
    "file": "packages/math-xb2-batch2.json",
-   "bytes": 581149,
+   "bytes": 932745,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/math-xb2-batch2.json"
   },
   {
@@ -119,7 +119,7 @@
    "structured": 312,
    "pdfPacks": 0,
    "file": "packages/math-xb2-batch3.json",
-   "bytes": 520697,
+   "bytes": 971656,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/math-xb2-batch3.json"
   },
   {
@@ -131,7 +131,7 @@
    "structured": 312,
    "pdfPacks": 0,
    "file": "packages/math-xb2-batch4.json",
-   "bytes": 801638,
+   "bytes": 1348178,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/math-xb2-batch4.json"
   },
   {
@@ -143,7 +143,7 @@
    "structured": 1248,
    "pdfPacks": 0,
    "file": "packages/phys-bx3-ch9.json",
-   "bytes": 1956018,
+   "bytes": 3662176,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/phys-bx3-ch9.json"
   },
   {
@@ -155,7 +155,7 @@
    "structured": 1512,
    "pdfPacks": 0,
    "file": "packages/phys-bx3-ch10.json",
-   "bytes": 3391269,
+   "bytes": 5998068,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/phys-bx3-ch10.json"
   },
   {
@@ -167,7 +167,7 @@
    "structured": 1344,
    "pdfPacks": 0,
    "file": "packages/phys-bx3-ch11.json",
-   "bytes": 2145152,
+   "bytes": 4028835,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/phys-bx3-ch11.json"
   },
   {
@@ -179,7 +179,7 @@
    "structured": 1608,
    "pdfPacks": 0,
    "file": "packages/phys-bx3-ch12.json",
-   "bytes": 2436296,
+   "bytes": 4467519,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/phys-bx3-ch12.json"
   },
   {
@@ -191,7 +191,7 @@
    "structured": 936,
    "pdfPacks": 0,
    "file": "packages/phys-bx3-ch13.json",
-   "bytes": 1157289,
+   "bytes": 2408597,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/phys-bx3-ch13.json"
   },
   {
@@ -203,7 +203,7 @@
    "structured": 144,
    "pdfPacks": 0,
    "file": "packages/phys-bx3-cross.json",
-   "bytes": 174080,
+   "bytes": 370034,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/phys-bx3-cross.json"
   }
  ],
