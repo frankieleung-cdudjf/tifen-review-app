@@ -1,8 +1,8 @@
 {
-  "apkUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/app-release.apk",
-  "build": 202612081400,
-  "ipaUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/tifen-review-unsigned.ipa",
-  "notes": "v4：更新开关（默认关）、首页“+”菜单+AI 解题（DeepSeek/豆包视觉模型）、下载管理、习题模块接线（内置 119 + 按需下载包）、27 道叉乘答案按课标重写",
-  "releaseUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/tag/latest",
-  "version": "1.0.0"
+ "apkUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/app-release.apk",
+ "build": 202612081713,
+ "ipaUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/tifen-review-unsigned.ipa",
+ "notes": "v5 StudyBot：相机三项权限描述补齐+相册兜底、全局液态玻璃、习题配图与可作答交互+全局搜索、数学选必二向量题库 1248 道（52 考点×3 套×8 道，按需下载）",
+ "releaseUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/tag/latest",
+ "version": "1.0.0"
 }

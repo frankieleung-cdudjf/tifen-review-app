@@ -70,3 +70,4 @@ gh repo create tifen-review-app --public --source=. --remote=origin --push
 - **工作流失败怎么办？** 点进那次运行的失败步骤看日志；最常见原因是 `npm ci` 与 `package-lock.json` 不一致（改依赖后务必同步提交 `package-lock.json`），或 Xcode 版本变化导致参数调整。
 - **IPA 装不上？** 先核对 SHA-256 与 `SHA256SUMS.txt` 是否一致；再确认 SideStore 证书未过期、3 个自签名额未占满。
 - **更新内容后如何重新打包？** 替换 `www/index.html`（须与源文件 MD5 一致）→ `npx cap sync` → 重新推送触发构建。
+- **拍照解题报 “missing NSPhotoLibraryAddUsageDescription”？** v5 已在 `ios/App/App/Info.plist` 补齐三项（`NSCameraUsageDescription`／`NSPhotoLibraryUsageDescription`／`NSPhotoLibraryAddUsageDescription`，中文描述），`npx cap sync ios` 已验证不会覆盖（含文件内注释说明）。注意：只有重新执行 `npx cap add ios`（删了重建 iOS 工程）才会丢掉这三项，重建后须重新补上；`www/index.html` 里另有相机失败→相册/file-picker 兜底与相机诊断（localStorage 键 `tifen-camera-diag-v1`）。

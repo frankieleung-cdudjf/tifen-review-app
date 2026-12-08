@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">提分复习系统</string>
+    <string name="app_name">StudyBot</string>
     <string name="title_activity_main">提分复习系统</string>
     <string name="package_name">com.tifen.review</string>
     <string name="custom_url_scheme">com.tifen.review</string>

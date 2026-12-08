@@ -9,7 +9,7 @@
    "structured": 119,
    "pdfPacks": 0,
    "file": "questions/vector-bank.json",
-   "bytes": 102829,
+   "bytes": 126681,
    "downloadUrl": null
   }
  ],
@@ -23,7 +23,7 @@
    "structured": 702,
    "pdfPacks": 0,
    "file": "packages/math-xuanbi1.json",
-   "bytes": 564643,
+   "bytes": 1356294,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/math-xuanbi1.json"
   },
   {
@@ -47,7 +47,7 @@
    "structured": 53,
    "pdfPacks": 0,
    "file": "packages/liti-geometry-26.json",
-   "bytes": 47656,
+   "bytes": 158794,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/liti-geometry-26.json"
   },
   {
@@ -59,7 +59,7 @@
    "structured": 176,
    "pdfPacks": 0,
    "file": "packages/chem-xb1-ch3.json",
-   "bytes": 135297,
+   "bytes": 183922,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/chem-xb1-ch3.json"
   },
   {
@@ -85,6 +85,54 @@
    "file": "packages/chitoh.json",
    "bytes": 2,
    "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/chitoh.json"
+  },
+  {
+   "id": "math-xb2-batch1",
+   "title": "数学选必二向量题库·第1批（数列概念/等差/等比前半）",
+   "subject": "数学",
+   "chapter": "选择性必修第二册 · 第一章 数列",
+   "count": 312,
+   "structured": 312,
+   "pdfPacks": 0,
+   "file": "packages/math-xb2-batch1.json",
+   "bytes": 330253,
+   "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/math-xb2-batch1.json"
+  },
+  {
+   "id": "math-xb2-batch2",
+   "title": "数学选必二向量题库·第2批（等比后半/求和/综合）",
+   "subject": "数学",
+   "chapter": "选择性必修第二册 · 第一章 数列",
+   "count": 312,
+   "structured": 312,
+   "pdfPacks": 0,
+   "file": "packages/math-xb2-batch2.json",
+   "bytes": 581149,
+   "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/math-xb2-batch2.json"
+  },
+  {
+   "id": "math-xb2-batch3",
+   "title": "数学选必二向量题库·第3批（导数概念/运算/单调性前半）",
+   "subject": "数学",
+   "chapter": "选择性必修第二册 · 第二章 一元函数的导数及其应用",
+   "count": 312,
+   "structured": 312,
+   "pdfPacks": 0,
+   "file": "packages/math-xb2-batch3.json",
+   "bytes": 520697,
+   "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/math-xb2-batch3.json"
+  },
+  {
+   "id": "math-xb2-batch4",
+   "title": "数学选必二向量题库·第4批（单调性后半/极值最值/综合压轴）",
+   "subject": "数学",
+   "chapter": "选择性必修第二册 · 第二章 一元函数的导数及其应用",
+   "count": 312,
+   "structured": 312,
+   "pdfPacks": 0,
+   "file": "packages/math-xb2-batch4.json",
+   "bytes": 801638,
+   "downloadUrl": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/math-xb2-batch4.json"
   }
  ],
  "pdfPacks": [
@@ -107,7 +155,7 @@
    "note": "套卷PDF，需走阅读器打开（PDF 尚未拷入 App 包内，当前仅记来源路径）"
   }
  ],
- "totalStructured": 1075,
+ "totalStructured": 2323,
  "totalPdfPacks": 2,
- "builtAt": "2026-12-08 06:03:00"
+ "builtAt": "2026-12-08 09:13"
 }
