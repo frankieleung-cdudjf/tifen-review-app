@@ -66,6 +66,9 @@ jobs:
             echo "ready=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # gh release 上传会丢弃中文文件名前缀（实测传成 -unsigned.ipa），
+          # 改为 ASCII 文件名再上传，version.json 的 ipaUrl 与之对应
+          mv "rel/ios/提分复习系统-unsigned.ipa" rel/ios/tifen-review-unsigned.ipa
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - name: 发布 latest Release 并更新 version.json
@@ -79,7 +82,7 @@ jobs:
           gh release delete latest --cleanup-tag -y || true
           gh release create latest \
             rel/android/app-release.apk \
-            "rel/ios/提分复习系统-unsigned.ipa" \
+            rel/ios/tifen-review-unsigned.ipa \
             --title "最新版（构建 $BUILD）" \
             --notes "提分复习系统最新构建。APK 已签名可直接安装；IPA 未签名，需用 SideStore 自签后安装。"
           python3 -c "import json; v=json.load(open('version.json')); v['build']=int('$BUILD'); json.dump(v, open('version.json','w'), ensure_ascii=False, indent=2); print(open('version.json').read())"
