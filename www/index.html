@@ -302,9 +302,11 @@ html[data-theme="dark"] body{background:linear-gradient(180deg,#000000 0%,#0B0B0
   color:var(--label);
   box-shadow:0 2px 10px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.7);
 }
-/* 底部 Tab 与底部操作表：共享 class 本体（与下方 #g-tabbar / #g-sheet 覆盖同规则） */
+/* 底部 Tab 与底部操作表：共享 class 本体（与下方 #g-tabbar / #g-sheet 覆盖同规则）
+   v5 修复：安全区只在 bottom 里算一次——旧版 bottom 与 padding-bottom 各加一次
+   env(safe-area-inset-bottom)，胶囊被撑到 103px、图标贴顶、下方 40px 死区。 */
 .glass-tabbar{
-  position:fixed !important; left:12px !important; right:12px !important;
+  position:fixed !important; left:16px !important; right:16px !important;
   bottom:calc(10px + env(safe-area-inset-bottom)) !important; z-index:100 !important;
   border-radius:28px !important; overflow:hidden;
   background:rgba(255,255,255,.55) !important;
@@ -312,7 +314,7 @@ html[data-theme="dark"] body{background:linear-gradient(180deg,#000000 0%,#0B0B0
   backdrop-filter:blur(24px) saturate(180%) !important;
   border:1px solid rgba(255,255,255,.45) !important; border-top:0 !important;
   box-shadow:0 8px 30px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.55) !important;
-  padding:6px 4px calc(6px + env(safe-area-inset-bottom)) !important;
+  padding:6px 4px !important;
 }
 .glass-sheet{
   background:rgba(252,252,252,.72) !important;
@@ -323,9 +325,11 @@ html[data-theme="dark"] body{background:linear-gradient(180deg,#000000 0%,#0B0B0
   box-shadow:0 12px 40px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.6) !important;
 }
 
-/* ---- 4. 底部 Tab 栏：悬浮毛玻璃胶囊（脱离内容区、左右留边距） ---- */
+/* ---- 4. 底部 Tab 栏：悬浮毛玻璃胶囊（脱离内容区、左右留边距） ----
+   v5 修复：安全区只在 bottom 里算一次；按钮收紧后胶囊总高约 66px（不含安全区），
+   图标与文字在胶囊内垂直居中、无死区。 */
 #g-tabbar{
-  position:fixed !important; left:12px !important; right:12px !important;
+  position:fixed !important; left:16px !important; right:16px !important;
   bottom:calc(10px + env(safe-area-inset-bottom)) !important; z-index:100 !important;
   border-radius:28px !important; overflow:hidden;
   background:rgba(255,255,255,.55) !important;
@@ -333,12 +337,13 @@ html[data-theme="dark"] body{background:linear-gradient(180deg,#000000 0%,#0B0B0
   backdrop-filter:blur(24px) saturate(180%) !important;
   border:1px solid rgba(255,255,255,.45) !important; border-top:0 !important;
   box-shadow:0 8px 30px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.55) !important;
-  padding:6px 4px calc(6px + env(safe-area-inset-bottom)) !important;
+  padding:6px 4px !important;
 }
 #g-tabbar .g-tabs{max-width:760px; margin:0 auto; display:flex;}
+#g-tabbar button{padding:7px 0 6px !important; line-height:1.25 !important;}
 #g-tabbar button.on{color:#2F6FED !important;}
-/* 悬浮胶囊不再贴底，页面底部留白相应加高，避免内容被遮住 */
-#glass-app .g-page{padding-bottom:calc(118px + env(safe-area-inset-bottom)) !important;}
+/* 悬浮胶囊不再贴底，页面底部留白 = 胶囊高 66 + 16 + 安全区，避免内容被遮住 */
+#glass-app .g-page{padding-bottom:calc(82px + env(safe-area-inset-bottom)) !important;}
 
 /* ---- 5. 全站卡片统一为液态玻璃（首页 / 二级页 / 详情 / 习题 / 书架 / 我的 / 设置 / 弹窗） ---- */
 #glass-app .g-card, #glass-app .card, .g-card, .card,
@@ -598,6 +603,42 @@ html[data-theme="dark"] #g-tabbar button.on{color:#0A84FF !important;}
   html:not([data-theme="light"]) .glass-seg button.on, html:not([data-theme="light"]) #glass-app .g-seg button.on{
     background:rgba(72,72,76,.75) !important;
   }
+}
+
+/* ---- 9. AI 解题页顶栏与图片区（v5 修复） ----
+   真因：#g-ai-view .g-rbar 从未拿到阅读器顶栏的规则——基础规则只写了 #g-reader .g-rbar，
+   glass-v5 第 6 节只给了它背景/毛玻璃，没有 display:flex、没有安全区 padding。
+   于是返回键贴在 y=0 处顶到状态栏（iOS 状态栏区域点按被系统截获，点不了），标题错位；
+   顶栏还是静态的，往下滚动看解答时返回键直接滚出屏幕。
+   修复：与阅读器顶栏同款——安全区 + 粘性置顶，返回键 44×44 热区、z-index 最高。 */
+#g-ai-view .g-rbar{
+  position:sticky !important; top:0 !important; z-index:130 !important;
+  display:flex !important; align-items:center !important; gap:8px !important;
+  padding:calc(8px + env(safe-area-inset-top)) 10px 8px !important;
+}
+#g-ai-view .g-rbar .g-rtitle{
+  flex:1 !important; min-width:0 !important; font-size:17px !important; font-weight:600 !important;
+  white-space:nowrap !important; overflow:hidden !important; text-overflow:ellipsis !important; text-align:center !important;
+}
+#g-ai-view .g-rbar .g-back{
+  position:relative !important; z-index:131 !important;
+  min-width:44px !important; min-height:44px !important;
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+}
+/* 解题页底部留白：避开 Home Indicator */
+#g-ai-view .g-wrap{padding-bottom:calc(24px + env(safe-area-inset-bottom)) !important;}
+/* 图片区：主题卡片（浅色近白 / 深色深灰，绝不纯黑）+ 合理最大高度，点图放大。
+   旧版 .g-ai-img 只有 max-width:100%，无最大高度、无容器，照片在深色渐变背景里
+   上下留出大片黑区，看着又小又空。 */
+.g-ai-imgwrap{
+  display:flex !important; align-items:center !important; justify-content:center !important;
+  background:var(--card) !important; border:1px solid var(--sep) !important; border-radius:16px !important;
+  padding:10px !important; cursor:zoom-in !important; overflow:hidden !important;
+  max-height:min(56vh,560px) !important; min-height:120px !important;
+}
+.g-ai-imgwrap .g-ai-img{
+  max-width:100% !important; max-height:min(52vh,520px) !important; width:auto !important; height:auto !important;
+  object-fit:contain !important; border-radius:8px !important; margin:0 !important;
 }
 </style>
 
@@ -19727,7 +19768,10 @@ html[data-theme="light"] .g-card{background:rgba(255,255,255,.68);}
 #g-sheet-backdrop{position:fixed; inset:0; z-index:300; background:rgba(0,0,0,.32); opacity:0; pointer-events:none; transition:opacity .25s ease;}
 #g-sheet-backdrop.open{opacity:1; pointer-events:auto;}
 #g-sheet{position:fixed; left:8px; right:8px; bottom:calc(8px + env(safe-area-inset-bottom)); z-index:301;
-  transform:translateY(120%); transition:transform .3s cubic-bezier(.32,.72,.35,1); max-width:560px; margin:0 auto;}
+  /* v5 修复：旧值 translateY(120%) 按自身高度算——操作表未打开过、卡片为空时自身只有约 60px，
+     只下移约 72px，取消按钮仍有 20~30px 露在屏幕底部，就是截图里胶囊下方那条白色横线。
+     改为自身高度 + 60px，任何内容高度下关闭态都完全滑出屏幕。 */
+  transform:translateY(calc(100% + 60px)); transition:transform .3s cubic-bezier(.32,.72,.35,1); max-width:560px; margin:0 auto;}
 #g-sheet.open{transform:none;}
 #g-sheet .g-sheet-card{background:rgba(252,252,252,.94); -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%);
   border-radius:22px; overflow:hidden; margin-bottom:8px;}
@@ -20554,7 +20598,9 @@ checkMasterAch();
     <span style="width:60px"></span>
   </div>
   <div class="g-wrap" style="padding-top:14px">
-    <img class="g-ai-img" id="g-ai-img" alt="待识别的图片" style="display:none">
+    <div class="g-ai-imgwrap" id="g-ai-imgwrap" style="display:none">
+      <img class="g-ai-img" id="g-ai-img" alt="待识别的图片">
+    </div>
     <p class="g-note" id="g-ai-mode-note" style="text-align:center"></p>
     <button class="g-btn glass-btn-primary" type="button" id="g-ai-run" style="width:100%">开始解题</button>
     <div class="g-card glass-card" style="margin-top:14px;padding:16px"><div class="g-ai-result" id="g-ai-result">点“开始解题”，AI 会分步给出中文解答。</div></div>
@@ -20571,6 +20617,14 @@ checkMasterAch();
     </div>
     <p class="g-note" style="text-align:center;margin-top:14px">图片只发往你所选渠道的视觉模型，不会保存到服务器；Key 只保存在本机。</p>
   </div>
+</div>
+<!-- AI 解题图片放大查看（点图放大 / 双指缩放 / 拖动平移 / 双击切换） -->
+<div id="g-ai-zoom" aria-label="图片放大查看" style="display:none;position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.92);overflow:hidden;touch-action:none">
+  <button type="button" id="g-ai-zoom-close" aria-label="关闭" style="position:absolute;top:calc(10px + env(safe-area-inset-top));right:14px;z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:1">✕</button>
+  <div id="g-ai-zoom-stage" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden">
+    <img id="g-ai-zoom-img" alt="放大的图片" style="max-width:100%;max-height:100%;object-fit:contain;will-change:transform">
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));text-align:center;color:rgba(255,255,255,.75);font-size:13px;pointer-events:none">双指缩放 · 拖动平移 · 点空白处关闭</div>
 </div>
 <div id="g-outline"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
   <b style="font-size:18px">目录</b>
@@ -22041,7 +22095,7 @@ var APP_VERSION = "1.0.0";
 /* 发版必须同步改 version.json 的 build，否则更新弹窗复发（2026-12-08 教训：
    APP_BUILD 2026120801 与 version.json 202612080519 不同步，导致每次启动都弹窗；
    另见 .github/workflows/release.yml：发布时取 APP_BUILD 写入 version.json，不再用发布时间戳）。 */
-var APP_BUILD = 202612081713;
+var APP_BUILD = 202612081936;
 var VERSION_URL = "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/version.json";
 var RELEASE_URL = "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/tag/latest";
 var lastRemote = null;
@@ -22402,8 +22456,9 @@ function aiPickImage(source, mode, _viaFallback){
 }
 function aiOpenView(){
   var v = $("g-ai-view"); if (!v) return;
-  var img = $("g-ai-img"), note = $("g-ai-mode-note"), run = $("g-ai-run"), title = $("g-ai-title"), res = $("g-ai-result");
-  if (img && AI_STATE.image){ img.src = "data:image/jpeg;base64," + AI_STATE.image; img.style.display = ""; }
+  var img = $("g-ai-img"), wrap = $("g-ai-imgwrap"), note = $("g-ai-mode-note"), run = $("g-ai-run"), title = $("g-ai-title"), res = $("g-ai-result");
+  if (img && AI_STATE.image){ img.src = "data:image/jpeg;base64," + AI_STATE.image; if (wrap) wrap.style.display = ""; }
+  else if (wrap){ wrap.style.display = "none"; }
   if (note) note.textContent = AI_STATE.mode === "translate" ? "拍照翻译：把图片里的文字译成中文，保留原文对照。" : "拍照解题：AI 会看图分步解答（中文，公式用 LaTeX 渲染）。";
   if (title) title.textContent = AI_STATE.mode === "translate" ? "拍照翻译" : "AI 解题";
   if (run) run.textContent = AI_STATE.mode === "translate" ? "开始翻译" : "开始解题";
@@ -22411,7 +22466,76 @@ function aiOpenView(){
   v.style.display = "";
   window.scrollTo(0, 0);
 }
-function aiCloseView(){ var v = $("g-ai-view"); if (v) v.style.display = "none"; }
+function aiCloseView(){ var v = $("g-ai-view"); if (v) v.style.display = "none"; aiZoomClose(); }
+
+/* ---------- AI 解题图片放大查看（点图放大 / 双指缩放 / 拖动平移 / 双击切换） ---------- */
+var AI_ZOOM = { scale: 1, tx: 0, ty: 0, pinchD0: 0, pinchS0: 1 };
+function aiZoomApply(){
+  var im = $("g-ai-zoom-img"); if (!im) return;
+  im.style.transform = "translate(" + AI_ZOOM.tx + "px," + AI_ZOOM.ty + "px) scale(" + AI_ZOOM.scale + ")";
+}
+function aiZoomOpen(){
+  var im = $("g-ai-img"), z = $("g-ai-zoom"), zim = $("g-ai-zoom-img");
+  if (!z || !zim || !im || !im.src) return; /* img.src 只在有图时才被 aiOpenView 赋值，是图片是否存在的唯一依据 */
+  zim.src = im.src;
+  AI_ZOOM.scale = 1; AI_ZOOM.tx = 0; AI_ZOOM.ty = 0; aiZoomApply();
+  z.style.display = "";
+}
+function aiZoomClose(){ var z = $("g-ai-zoom"); if (z) z.style.display = "none"; }
+function aiZoomInit(){
+  var wrap = $("g-ai-imgwrap"), z = $("g-ai-zoom"), stage = $("g-ai-zoom-stage"), zim = $("g-ai-zoom-img");
+  if (!z || !stage || !zim) return;
+  if (wrap) wrap.addEventListener("click", aiZoomOpen);
+  var closeBtn = $("g-ai-zoom-close");
+  if (closeBtn) closeBtn.addEventListener("click", function(ev){ ev.stopPropagation(); aiZoomClose(); });
+  stage.addEventListener("click", function(ev){ if (ev.target === stage) aiZoomClose(); });
+  /* 双击图片：1x / 2.5x 切换 */
+  var lastTap = 0;
+  zim.addEventListener("click", function(){
+    var now = Date.now();
+    if (now - lastTap < 300){
+      if (AI_ZOOM.scale > 1){ AI_ZOOM.scale = 1; AI_ZOOM.tx = 0; AI_ZOOM.ty = 0; }
+      else AI_ZOOM.scale = 2.5;
+      aiZoomApply();
+    }
+    lastTap = now;
+  });
+  /* Pointer Events：单指拖动 / 双指捏合缩放 */
+  var pts = {};
+  function ptsArr(){ var a = []; for (var k in pts) a.push(pts[k]); return a; }
+  stage.addEventListener("pointerdown", function(ev){
+    try { stage.setPointerCapture(ev.pointerId); } catch (e) {}
+    pts[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    var a = ptsArr();
+    if (a.length === 2){
+      AI_ZOOM.pinchD0 = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+      AI_ZOOM.pinchS0 = AI_ZOOM.scale;
+    }
+  });
+  stage.addEventListener("pointermove", function(ev){
+    if (!pts[ev.pointerId]) return;
+    var prev = pts[ev.pointerId];
+    pts[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    var a = ptsArr();
+    if (a.length === 1){
+      AI_ZOOM.tx += ev.clientX - prev.x;
+      AI_ZOOM.ty += ev.clientY - prev.y;
+      aiZoomApply();
+    } else if (a.length === 2 && AI_ZOOM.pinchD0 > 0){
+      var d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+      AI_ZOOM.scale = Math.max(1, Math.min(6, AI_ZOOM.pinchS0 * d / AI_ZOOM.pinchD0));
+      aiZoomApply();
+    }
+  });
+  function endPointer(ev){ delete pts[ev.pointerId]; }
+  stage.addEventListener("pointerup", endPointer);
+  stage.addEventListener("pointercancel", endPointer);
+  stage.addEventListener("wheel", function(ev){
+    ev.preventDefault();
+    AI_ZOOM.scale = Math.max(1, Math.min(6, AI_ZOOM.scale * (ev.deltaY < 0 ? 1.12 : 0.9)));
+    aiZoomApply();
+  }, { passive: false });
+}
 function aiRun(){
   var res = $("g-ai-result");
   if (!AI_STATE.image){ if (res) res.textContent = "请先从首页“＋”菜单拍照或选图。"; return; }
@@ -22482,6 +22606,7 @@ function renderAICard(){
 /* ---------- 下载管理（设置页；v4） ---------- */
 var DL_STATE = { manifest: null, manifestError: false, loading: false, metaById: {} };
 function dlRemoteManifest(){
+  if (typeof fetch !== "function") { DL_STATE.loading = false; return Promise.resolve(null); }
   if (DL_STATE.manifest) return Promise.resolve(DL_STATE.manifest);
   if (DL_STATE.loading) return Promise.resolve(null);
   DL_STATE.loading = true;
@@ -22772,6 +22897,7 @@ function wireEvents(){
   });
   var aiClose = $("g-ai-close");
   if (aiClose) aiClose.addEventListener("click", aiCloseView);
+  aiZoomInit();
   var aiRunBtn = $("g-ai-run");
   if (aiRunBtn) aiRunBtn.addEventListener("click", aiRun);
   var aiDiagBtn = $("g-ai-diag-btn");
