@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/app-release.apk",
-  "build": 202612082258,
+  "build": 202612101800,
   "ipaUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/tifen-review-unsigned.ipa",
-  "notes": "v7：习题改四级菜单（科目→册→章节→考点→套卷）；“我的”删除成就徽章/随机抽测/番茄钟/学习时长统计；Tab 滑动玻璃指示 pill+弹簧动效+轻触反馈；下载管理两级+断点续传；全部 9115 道解析按高考答题卡标准重写；选项 HTML 实体乱码修复；习题页标题与 Tab 栏遮挡修复",
+  "notes": "v8：底部新增“搜索”Tab（首页/习题/教材/搜索/我的）；真题搜索（本地索引 data/papers-index.json，离线模糊搜年份/省份/科目，年份+科目 chips，科目只做语数英物化生地 7 科）；真题下载进下载管理（流式+暂停+断点续传，独立登记 tifen-papers-v1）；在线预览（PDF.js 流式加载，不计入下载）；索引为占位，仅含 2025 年新高考II卷数学试卷+答案解析 2 条，最终构建前替换为真实合并索引",
   "releaseUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/tag/latest",
   "version": "1.0.0"
 }

@@ -19701,6 +19701,36 @@ html[data-theme="light"] .g-card{background:rgba(255,255,255,.68);}
 #g-tabbar button:active{opacity:.6;}
 #g-tabbar svg{width:24px; height:24px;}
 
+/* ===== PATCH-V8-v1: 真题搜索页 ===== */
+.paper-search-head{display:flex; gap:10px; align-items:center; max-width:760px; margin:0 auto; padding:0 20px;}
+.paper-search-head .g-input{flex:1; min-width:0; text-align:center;}
+.paper-dl-badge{flex:none; display:inline-flex; align-items:center; gap:4px; font-size:12.5px; font-weight:600; color:var(--g-blue); background:var(--g-blue-soft); border:1px solid rgba(47,111,237,.25); border-radius:999px; padding:8px 12px; white-space:nowrap;}
+.paper-dl-badge:active{transform:scale(.97); transition:transform .45s cubic-bezier(0.34, 1.56, 0.64, 1);}
+.paper-chips{max-width:760px; margin:12px auto 0; padding:0 20px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+.paper-chips .paper-chips-label{font-size:13px; color:var(--label2); font-weight:600; margin-right:2px;}
+.paper-chip{padding:7px 13px; border-radius:999px; font-size:13.5px; font-weight:600; color:var(--label2); background:var(--fill); border:.5px solid var(--sep);}
+.paper-chip.on{background:var(--g-blue); color:#fff; border-color:var(--g-blue);}
+.paper-chip:active{transform:scale(.96); transition:transform .45s cubic-bezier(0.34, 1.56, 0.64, 1);}
+.paper-list{max-width:760px; margin:14px auto 0; padding:0 16px; display:flex; flex-direction:column; gap:12px;}
+.paper-row{padding:14px 16px; cursor:pointer;}
+.paper-row .paper-name{font-size:16px; font-weight:700; line-height:1.4; word-break:break-all;}
+.paper-tags{font-size:13px; color:var(--label2); margin-top:4px; line-height:1.5;}
+.paper-note{font-size:12.5px; color:var(--label2); margin-top:6px; line-height:1.5;}
+.paper-kind{display:inline-block; font-size:11.5px; font-weight:700; color:var(--g-blue); background:var(--g-blue-soft); border-radius:6px; padding:1px 6px; margin-left:6px; vertical-align:1px;}
+.paper-kind.answer{color:#7C5CFF; background:rgba(124,92,255,.12);}
+.paper-prog{height:6px; border-radius:3px; background:rgba(128,128,128,.25); overflow:hidden; margin-top:10px;}
+.paper-prog i{display:block; height:100%; background:#0a84ff; border-radius:3px;}
+.paper-prog-meta{display:flex; justify-content:space-between; gap:10px; margin-top:6px; font-size:13px; color:var(--label2);}
+.paper-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center;}
+.paper-done{font-size:12.5px; font-weight:700; color:#0E9F6E;}
+/* 真题预览浮层顶栏/底栏（.g-rbar 玻璃规则只覆盖 #g-reader/#g-ai-view，这里自带一份） */
+#g-paper-viewer{display:none; flex-direction:column;}
+#g-paper-viewer .g-rbar{display:flex; align-items:center; gap:8px; padding:calc(8px + env(safe-area-inset-top)) 10px 8px; background:var(--nav-bg); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px); border-bottom:.5px solid var(--sep); position:sticky; top:0; z-index:2;}
+#g-paper-viewer .g-rbar .g-rtitle{flex:1; min-width:0; font-size:16px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center;}
+#g-paper-viewer .g-rfoot{display:flex; align-items:center; gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:var(--nav-bg); border-top:.5px solid var(--sep); position:sticky; bottom:0;}
+#g-paper-viewer .g-rfoot .g-pg{flex:1; text-align:center; font-size:14px; color:var(--label2);}
+#g-paper-viewer canvas{max-width:100%; height:auto; background:#fff; border-radius:8px; box-shadow:var(--g-shadow);}
+
 /* ===== 首页 ===== */
 .g-subj-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
 @media (min-width:768px){ .g-subj-grid{grid-template-columns:repeat(3,1fr);} }
@@ -20326,7 +20356,20 @@ if (todayNew() >= 1) doCheckin(true);
       <button class="g-btn g-import-fab" type="button" id="g-import-btn" aria-label="导入教材" style="border-radius:50%;width:56px;height:56px;padding:0;font-size:28px;box-shadow:0 8px 24px rgba(47,111,237,.4)">＋</button>
     </section>
 
-    <!-- Tab 4 我的 -->
+    <!-- Tab 4 搜索（真题） -->
+    <section class="g-page" id="g-tab-search">
+      <h1 class="g-largetitle">搜索真题</h1>
+      <p class="g-largesub">历年高考试卷 · 搜索、下载、在线预览</p>
+      <div class="paper-search-head">
+        <input class="g-input glass-input" id="g-paper-search" type="search" placeholder="搜真题：年份 / 省份 / 科目，如 2025、新疆、数学…" autocomplete="off">
+        <button type="button" class="paper-dl-badge" id="g-paper-dl-badge" data-dl-open aria-label="下载管理">⬇ 下载管理</button>
+      </div>
+      <div class="paper-chips" id="g-paper-chips"></div>
+      <div class="paper-list" id="g-paper-list"></div>
+      <p class="g-note" style="text-align:center;margin:18px 20px 6px">真题索引随 App 更新下发，搜索离线可用；在线预览与下载需要联网。当前索引为占位，仅含 2025 年新高考II卷数学 2 条。</p>
+    </section>
+
+    <!-- Tab 5 我的 -->
     <section class="g-page" id="g-tab-me">
       <div id="g-me-main">
         <div style="display:flex;align-items:flex-start;max-width:920px;margin:0 auto">
@@ -20406,6 +20449,9 @@ if (todayNew() >= 1) doCheckin(true);
     <button type="button" data-tab="books" aria-label="教材">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/><path d="M9 7h6"/></svg>
       教材</button>
+    <button type="button" data-tab="search" aria-label="搜索">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      搜索</button>
     <button type="button" data-tab="me" aria-label="我的">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
       我的</button>
@@ -20430,6 +20476,23 @@ if (todayNew() >= 1) doCheckin(true);
     <button class="g-btn ghost small" type="button" id="g-reader-prev">‹ 上一页</button>
     <span class="g-pg" id="g-reader-page">– / –</span>
     <button class="g-btn ghost small" type="button" id="g-reader-next">下一页 ›</button>
+  </div>
+</div>
+<!-- 真题在线预览（PDF.js 流式加载，不计入下载） -->
+<div id="g-paper-viewer" aria-label="真题预览" style="display:none;position:fixed;inset:0;z-index:130;background:var(--bg);overflow-y:auto">
+  <div class="g-rbar">
+    <button class="g-back" type="button" id="g-paper-viewer-close">&#8249; 搜索</button>
+    <span class="g-rtitle" id="g-paper-viewer-title">真题预览</span>
+    <span style="width:60px"></span>
+  </div>
+  <div class="g-wrap" style="padding-top:10px;text-align:center">
+    <p class="g-note" id="g-paper-viewer-note" style="margin:0 0 10px">在线预览 · 不计入已下载</p>
+    <div id="g-paper-viewer-body"></div>
+  </div>
+  <div class="g-rfoot" id="g-paper-viewer-foot">
+    <button class="g-btn ghost small" type="button" id="g-paper-viewer-prev">‹ 上一页</button>
+    <span class="g-pg" id="g-paper-viewer-page">– / –</span>
+    <button class="g-btn ghost small" type="button" id="g-paper-viewer-next">下一页 ›</button>
   </div>
 </div>
 <!-- AI 解题 -->
@@ -20577,7 +20640,7 @@ function tabPillInit(){
 var currentTab = "home";
 function switchTab(name){
   currentTab = name;
-  ["home","ex","books","me"].forEach(function(n){
+  ["home","ex","books","search","me"].forEach(function(n){
     var p = $("g-tab-" + n); if (p) p.classList.toggle("active", n === name);
   });
   Array.prototype.forEach.call(document.querySelectorAll("#g-tabbar button"), function(b){
@@ -20589,6 +20652,7 @@ function switchTab(name){
   if (name === "home") renderHomeQuick();
   if (name === "me") renderMe();
   if (name === "books") renderBooks();
+  if (name === "search") paperRender(); /* PATCH-V8-v1 */
   if (name === "ex") exRender();
 }
 
@@ -22311,7 +22375,7 @@ var APP_VERSION = "1.0.0";
 /* 发版必须同步改 version.json 的 build，否则更新弹窗复发（2026-12-08 教训：
    APP_BUILD 2026120801 与 version.json 202612080519 不同步，导致每次启动都弹窗；
    另见 .github/workflows/release.yml：发布时取 APP_BUILD 写入 version.json，不再用发布时间戳）。 */
-var APP_BUILD = 202612082258;
+var APP_BUILD = 202612101800; /* PATCH-V8-v1 */
 var VERSION_URL = "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/version.json";
 var RELEASE_URL = "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/tag/latest";
 var lastRemote = null;
@@ -22856,12 +22920,28 @@ function dlDownloadPack(meta){ /* PATCH-ITEM4-v1: 入口不变，内部走流式
   if (!meta || !meta.downloadUrl){ toast("该题库没有下载地址"); return Promise.resolve(false); }
   return dlStartDownload(meta, true);
 }
-function dlDeletePack(id, title){ /* PATCH-ITEM4-v1: 删除同时清 .part 与断点登记；下载中先中断 */
-  nativeConfirm("删除题库", "确定删除“" + title + "”吗？已下载的题目会从习题里移除，可随时重新下载。").then(function(ok){
+function dlDeletePack(id, title){ /* PATCH-ITEM4-v1: 删除同时清 .part 与断点登记；下载中先中断；PATCH-V8-v1: 真题共用入口，按 isPaper 分支 */
+  var isPaper = paperIsKnown(id);
+  nativeConfirm(isPaper ? "删除真题" : "删除题库", "确定删除“" + title + "”吗？" + (isPaper ? "已下载的试卷文件会一并删除，可随时重新下载。" : "已下载的题目会从习题里移除，可随时重新下载。")).then(function(ok){
     if (!ok) return;
     var st = DL_DL.active[id];
     if (st){ st.status = "deleted"; if (st.ctrl && st.ctrl.abort){ try { st.ctrl.abort(); } catch (e) {} } }
     var fs = capPlugin("Filesystem");
+    if (isPaper){
+      var pdone = function(){
+        paperSaveIndex(paperIndex().filter(function(p){ return p.id !== id; }));
+        dlSetPart(id, null);
+        renderDownloadManager(); renderDlDetail(); paperRender();
+        toast("已删除 " + title);
+      };
+      if (fs && isNative() && fs.deleteFile){
+        fs.deleteFile({ path: PAPER_DIR + "/" + id + ".pdf", directory: "DOCUMENTS" }).catch(function(){})
+          .then(function(){ return fs.deleteFile({ path: PAPER_DIR + "/" + id + ".pdf.part", directory: "DOCUMENTS" }).catch(function(){}); })
+          .then(pdone);
+      }
+      else pdone();
+      return;
+    }
     var done = function(){
       dlSaveIndex(dlIndex().filter(function(p){ return p.id !== id; }));
       dlSetPart(id, null);
@@ -22910,7 +22990,7 @@ function dlSetPart(id, rec){ var s = dlPartState(); if (rec) s[id] = rec; else d
 function dlPartRec(meta, st){ /* PATCH-ITEM4-v1 */
   return { id: meta.id, title: meta.title || meta.id, subject: meta.subject || "", count: meta.count || 0,
     bytes: st.total || meta.bytes || 0, downloaded: st.received, status: st.status, noResume: st.noResume ? true : false,
-    url: meta.downloadUrl || "", updatedAt: Date.now() };
+    url: meta.downloadUrl || "", dir: meta.dir || PACK_DIR, ext: meta.ext || ".json", isPaper: meta.isPaper ? true : false, updatedAt: Date.now() };
 }
 function dlB64FromBytes(u8){ /* PATCH-ITEM4-v1 */
   var bin = "", i, chunk = 0x8000;
@@ -22943,10 +23023,10 @@ function dlBytesToText(u8){ /* PATCH-ITEM4-v1 */
   for (i = 0; i < u8.length; i += chunk){ bin += String.fromCharCode.apply(null, u8.subarray(i, i + chunk)); }
   try { return decodeURIComponent(escape(bin)); } catch (e) { return bin; }
 }
-function dlLoadPart(id){ /* PATCH-ITEM4-v1: 读 .part 得已下载字节 */
+function dlLoadPart(meta){ /* PATCH-ITEM4-v1: 读 .part 得已下载字节；PATCH-V8-v1: 真题走 dir/ext */
   var fs = capPlugin("Filesystem");
   if (!fs || !isNative()) return Promise.resolve(new Uint8Array(0));
-  return fs.readFile({ path: PACK_DIR + "/" + id + ".json.part", directory: "DOCUMENTS" }).then(function(r){
+  return fs.readFile({ path: (meta.dir || PACK_DIR) + "/" + meta.id + (meta.ext || ".json") + ".part", directory: "DOCUMENTS" }).then(function(r){
     return dlBytesFromB64(r.data || "");
   }).catch(function(){ return new Uint8Array(0); });
 }
@@ -22955,7 +23035,7 @@ function dlFlushPart(st){ /* PATCH-ITEM4-v1: 把已收字节整写回 .part（Fi
   if (!fs || !isNative()) return Promise.resolve(false);
   if (st.received <= st.flushedBytes) return Promise.resolve(false);
   var b64 = dlB64FromBytes(dlConcatBytes(st.chunks));
-  return fs.writeFile({ path: PACK_DIR + "/" + st.meta.id + ".json.part", data: b64, directory: "DOCUMENTS", recursive: true }).then(function(){
+  return fs.writeFile({ path: (st.meta.dir || PACK_DIR) + "/" + st.meta.id + (st.meta.ext || ".json") + ".part", data: b64, directory: "DOCUMENTS", recursive: true }).then(function(){
     st.flushedBytes = st.received;
     return true;
   }).catch(function(){ return false; });
@@ -22998,6 +23078,7 @@ function dlRenderProgress(){ /* PATCH-ITEM4-v1: 就地更新进度条 / 大小 /
     if (sp) sp.textContent = dlFmtSpeed(st.speed);
     if (stEl) stEl.textContent = "下载中";
   }
+  paperUpdateBadge(); /* PATCH-V8-v1: 搜索页下载角标同步进行中任务数与总速度 */
   sum = $("dl-entry-summary");
   if (sum){
     idx = dlIndex(); bytes = 0;
@@ -23063,6 +23144,21 @@ function renderDlDetail(){ /* PATCH-ITEM4-v1: 下载详情页列表（内容与�
     h += '<div class="g-row"><div class="g-ic">✅</div><div class="g-t"><b>' + esc(p.title || p.id) + '</b><span>' + esc(p.subject || "") + ' · ' + (p.count || 0) + ' 道 · ' + fmtSize(p.bytes || 0) + ' · 已完成</span></div>'
       + '<button class="g-btn ghost small" type="button" data-dl-delete="' + esc(p.id) + '" data-dl-title="' + esc(p.title || p.id) + '">删除</button></div>';
   });
+  /* PATCH-V8-v1: 真题区（已下载 + 进行中/已暂停的真题，与题库区并列） */
+  var pidx = paperIndex();
+  pidx.forEach(function(p){
+    h += '<div class="g-row"><div class="g-ic">📄</div><div class="g-t"><b>' + esc(p.title || p.id) + '</b><span>' + esc(p.subject || "") + ' · 真题试卷 · ' + fmtSize(p.bytes || 0) + ' · 已完成</span></div>'
+      + '<button class="g-btn ghost small" type="button" data-paper-share="' + esc(p.id) + '">分享</button>'
+      + '<button class="g-btn ghost small" type="button" data-dl-delete="' + esc(p.id) + '" data-dl-title="' + esc(p.title || p.id) + '">删除</button></div>';
+  });
+  var ppid;
+  for (ppid in parts){
+    if (!parts.hasOwnProperty(ppid)) continue;
+    var prec = parts[ppid];
+    if (!prec || !prec.isPaper) continue;
+    if (pidx.some(function(x){ return x.id === ppid; })) continue;
+    h += paperDlRow({ id: ppid, title: prec.title || ppid, subject: prec.subject || "", bytes: prec.bytes || 0, downloadUrl: prec.url || null, partOnly: true }, prec);
+  }
   var man = DL_STATE.manifest;
   if (man && Array.isArray(man.downloadable)){
     DL_STATE.metaById = {};
@@ -23088,6 +23184,7 @@ function renderDlDetail(){ /* PATCH-ITEM4-v1: 下载详情页列表（内容与�
     if (byId[pid]) continue;
     if (man && DL_STATE.metaById[pid]) continue;
     var rec = parts[pid];
+    if (rec && rec.isPaper) continue; /* PATCH-V8-v1: 真题残留项已在上方真题区列出 */
     h += dlDetailRow({ id: pid, title: rec.title || pid, subject: rec.subject || "", count: rec.count || 0, bytes: rec.bytes || 0, downloadUrl: rec.url || null, partOnly: true }, rec);
   }
   h += '<div style="text-align:center;padding:2px 0 10px"><button class="g-btn ghost small" type="button" data-dl-refresh>刷新可下载列表</button></div></div>';
@@ -23103,7 +23200,7 @@ function dlFetchRange(st, from){ /* PATCH-ITEM4-v1: 带 Range 的一次请求；
     if (r.status === 416 && from > 0){
       st.chunks = []; st.received = 0; st.flushedBytes = 0; st.noResume = false;
       var fs = capPlugin("Filesystem");
-      var del = (fs && fs.deleteFile) ? fs.deleteFile({ path: PACK_DIR + "/" + meta.id + ".json.part", directory: "DOCUMENTS" }).catch(function(){}) : Promise.resolve();
+      var del = (fs && fs.deleteFile) ? fs.deleteFile({ path: (meta.dir || PACK_DIR) + "/" + meta.id + (meta.ext || ".json") + ".part", directory: "DOCUMENTS" }).catch(function(){}) : Promise.resolve();
       return del.then(function(){ return dlFetchRange(st, 0); });
     }
     if (!r.ok) throw new Error("HTTP " + r.status);
@@ -23160,12 +23257,28 @@ function dlStartDownload(meta, resume){ /* PATCH-ITEM4-v1: 流式下载 + 断点
   dlEnsureTick();
   toast("正在下载 " + (meta.title || meta.id) + "…");
   renderDownloadManager();
-  var loadPart = (resume === false) ? Promise.resolve(new Uint8Array(0)) : dlLoadPart(meta.id);
+  var loadPart = (resume === false) ? Promise.resolve(new Uint8Array(0)) : dlLoadPart(meta);
   return loadPart.then(function(existing){
     if (existing && existing.length > 0){ st.chunks = [existing]; st.received = existing.length; st.flushedBytes = existing.length; }
     return dlFetchRange(st, st.received);
   }).then(function(){
     var all = dlConcatBytes(st.chunks);
+    if (meta.isPaper){ /* PATCH-V8-v1: 真题直接写 PDF 字节，不做 JSON 解析、不触发 exReload */
+      var b64p = dlB64FromBytes(all);
+      var pdir = meta.dir || PAPER_DIR, pext = meta.ext || ".pdf";
+      return fs.writeFile({ path: pdir + "/" + meta.id + pext, data: b64p, directory: "DOCUMENTS", recursive: true }).then(function(){
+        if (fs.deleteFile) return fs.deleteFile({ path: pdir + "/" + meta.id + pext + ".part", directory: "DOCUMENTS" }).catch(function(){});
+      }).then(function(){
+        delete DL_DL.active[meta.id];
+        var pidx = paperIndex().filter(function(p){ return p.id !== meta.id; });
+        pidx.push({ id: meta.id, title: meta.title || meta.id, subject: meta.subject || "", bytes: meta.bytes || all.length, path: pdir + "/" + meta.id + pext, downloadedAt: Date.now() });
+        paperSaveIndex(pidx);
+        dlSetPart(meta.id, null);
+        renderDownloadManager(); renderDlDetail(); paperRender();
+        toast("已下载 " + (meta.title || meta.id) + "，可在搜索页预览或分享");
+        return true;
+      });
+    }
     var text = dlBytesToText(all), list;
     try { list = JSON.parse(text); } catch (e) { throw new Error("题库格式不对"); }
     if (!Array.isArray(list)) throw new Error("题库格式不对");
@@ -23215,6 +23328,247 @@ function dlPauseDownload(id){ /* PATCH-ITEM4-v1: 暂停（AbortController 中断
 }
 
 
+/* ========== PATCH-V8-v1: 真题搜索 Tab + 真题索引 / 下载 / 在线预览 ==========
+ * 索引：www/data/papers-index.json（本地打包，随 App 更新下发；搜索离线可用）。
+ * 规范来源：packages/papers-index.json（主代理最终构建前替换为真实合并索引时，
+ * 须同步更新 www/data 下的副本）。
+ * 科目范围：只做 7 科（语文/数学/英语/物理/化学/生物/地理），历史、政治不做；
+ * 科目 chips 写死 7 科，不随索引内容变化。
+ * 抽离卷（2017–2021 物化生自理综抽离、地理自文综抽离）：文件名含“（自理综抽离）”/
+ * “（自文综抽离）”，note 为“原卷为综合卷，已抽离”，duration 75；按普通条目处理，
+ * 无特殊逻辑，模糊检索同时覆盖 filename 与 note 字段即可命中。
+ * 下载：复用 v4 流式下载引擎（fetch + AbortController 暂停 + HTTP Range 断点续传 +
+ * .part 落盘 + DL_PART_KEY 登记）；真题用独立目录 papers/ 与独立已下载登记
+ * PAPER_INDEX_KEY（tifen-papers-v1），不混入题库登记 tifen-packs-v1（exLoad 只认
+ * 题库 JSON，混入会把它当题库解析），但共用 DL_DL.active 与下载管理两级 UI。
+ * 预览：PDF.js getDocument({url}) 流式加载，不写盘、不计入已下载、不产生下载记录。
+ */
+var PAPER_INDEX_URL = "data/papers-index.json";
+var PAPER_DIR = "papers";
+var PAPER_INDEX_KEY = "tifen-papers-v1";
+var PAPER_SUBJECTS = ["语文", "数学", "英语", "物理", "化学", "生物", "地理"]; /* PATCH-V8-v1: 只做 7 科 */
+var PAPER_STATE = { index: null, loading: false, error: false, query: "", year: "all", subject: "all", byId: {} };
+function paperIndex(){ var v = loadJSON(PAPER_INDEX_KEY, []); return Array.isArray(v) ? v : []; }
+function paperSaveIndex(v){ saveJSON(PAPER_INDEX_KEY, v); }
+function paperIsKnown(id){
+  if (PAPER_STATE.byId && PAPER_STATE.byId[id]) return true;
+  if (paperIndex().some(function(p){ return p.id === id; })) return true;
+  var rec = dlGetPart(id); return !!(rec && rec.isPaper);
+}
+function paperLoadIndex(){
+  if (PAPER_STATE.index) return Promise.resolve(PAPER_STATE.index);
+  if (PAPER_STATE.loading) return Promise.resolve(null);
+  PAPER_STATE.loading = true;
+  if (typeof fetch !== "function"){ PAPER_STATE.loading = false; PAPER_STATE.error = true; return Promise.resolve(null); }
+  return fetch(PAPER_INDEX_URL).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function(d){
+    var list = (d && Array.isArray(d.papers)) ? d.papers : [];
+    PAPER_STATE.index = list; PAPER_STATE.loading = false;
+    PAPER_STATE.byId = {};
+    list.forEach(function(p){ if (p && p.id) PAPER_STATE.byId[p.id] = p; });
+    return list;
+  }).catch(function(){ PAPER_STATE.loading = false; PAPER_STATE.error = true; return null; });
+}
+function paperNorm(s){
+  s = String(s == null ? "" : s).toLowerCase().replace(/\s+/g, "");
+  s = s.replace(/二卷/g, "ii卷").replace(/一卷/g, "i卷").replace(/ⅱ/g, "ii").replace(/ⅰ/g, "i");
+  return s;
+}
+function paperKindLabel(k){ return k === "answer" ? "答案解析" : "试卷"; }
+function paperMatches(p, q){
+  if (!q) return true;
+  var hay = paperNorm([p.year, p.province, p.subject, paperKindLabel(p.kind), p.filename, p.note || ""].join(" "));
+  return hay.indexOf(paperNorm(q)) >= 0;
+}
+function paperFiltered(){
+  var list = PAPER_STATE.index || [];
+  var q = PAPER_STATE.query, y = PAPER_STATE.year, s = PAPER_STATE.subject;
+  var out = list.filter(function(p){
+    if (y !== "all" && String(p.year) !== String(y)) return false;
+    if (s !== "all" && p.subject !== s) return false;
+    return paperMatches(p, q);
+  });
+  out.sort(function(a, b){
+    if (b.year !== a.year) return b.year - a.year;
+    if (a.kind !== b.kind) return a.kind === "paper" ? -1 : 1;
+    return String(a.subject).localeCompare(String(b.subject), "zh");
+  });
+  return out;
+}
+function paperStatus(p){
+  if (DL_DL.active[p.id]) return "downloading";
+  var part = dlGetPart(p.id);
+  if (part) return part.status === "failed" ? "failed" : "paused";
+  if (paperIndex().some(function(x){ return x.id === p.id; })) return "done";
+  return "idle";
+}
+function paperRowHTML(p){
+  var st = paperStatus(p);
+  var active = DL_DL.active[p.id], part = dlGetPart(p.id);
+  var total = p.size || 0, received = 0;
+  if (active){ received = active.received; total = active.total || total; }
+  else if (part){ received = part.downloaded || 0; total = part.bytes || total; }
+  var pct = total > 0 ? Math.min(100, Math.round(received * 100 / total)) : 0;
+  var h = '<div class="paper-row g-card glass-card" data-paper-preview="' + esc(p.id) + '">';
+  h += '<div class="paper-name">' + esc(p.filename) + '<span class="paper-kind' + (p.kind === "answer" ? " answer" : "") + '">' + paperKindLabel(p.kind) + '</span></div>';
+  h += '<div class="paper-tags">' + esc(p.year) + ' · ' + esc(p.province) + ' · ' + esc(p.subject) + ' · ' + fmtSize(total) + (p.duration ? ' · ' + p.duration + ' 分钟' : '') + (p.structure ? ' · 客观 ' + (p.structure.objective || 0) + ' / 主观 ' + (p.structure.subjective || 0) : '') + '</div>';
+  if (st === "downloading" || st === "paused" || st === "failed"){
+    h += '<div class="paper-prog"><i id="dl-bar-' + esc(p.id) + '" style="width:' + pct + '%"></i></div>';
+    h += '<div class="paper-prog-meta"><span id="dl-size-' + esc(p.id) + '">' + fmtSize(received) + ' / ' + fmtSize(total) + ' · ' + pct + '%</span><span id="dl-speed-' + esc(p.id) + '">' + (st === "downloading" && active ? dlFmtSpeed(active.speed) : "") + '</span><span id="dl-status-' + esc(p.id) + '">' + dlStatusText(st) + '</span></div>';
+  }
+  if (p.note) h += '<div class="paper-note">' + esc(p.note) + '</div>';
+  h += '<div class="paper-actions">';
+  if (st === "downloading"){
+    h += '<button class="g-btn ghost small" type="button" data-dl-pause="' + esc(p.id) + '">暂停</button>';
+    h += '<button class="g-btn ghost small" type="button" data-dl-delete="' + esc(p.id) + '" data-dl-title="' + esc(p.filename) + '">删除</button>';
+  } else if (st === "paused" || st === "failed"){
+    h += '<button class="g-btn ghost small" type="button" data-dl-resume-part="' + esc(p.id) + '">' + (st === "failed" ? "重试" : "继续") + '</button>';
+    h += '<button class="g-btn ghost small" type="button" data-dl-delete="' + esc(p.id) + '" data-dl-title="' + esc(p.filename) + '">删除</button>';
+  } else if (st === "done"){
+    h += '<span class="paper-done">✓ 已下载</span>';
+    h += '<button class="g-btn ghost small" type="button" data-paper-preview="' + esc(p.id) + '">预览</button>';
+    h += '<button class="g-btn ghost small" type="button" data-paper-share="' + esc(p.id) + '">分享</button>';
+    h += '<button class="g-btn ghost small" type="button" data-dl-delete="' + esc(p.id) + '" data-dl-title="' + esc(p.filename) + '">删除</button>';
+  } else {
+    h += '<button class="g-btn ghost small" type="button" data-paper-download="' + esc(p.id) + '">下载</button>';
+    h += '<button class="g-btn ghost small" type="button" data-paper-preview="' + esc(p.id) + '">在线预览</button>';
+  }
+  h += '</div></div>';
+  return h;
+}
+function paperRenderChips(){
+  var host = $("g-paper-chips"); if (!host) return;
+  var years = [];
+  (PAPER_STATE.index || []).forEach(function(p){ if (years.indexOf(p.year) < 0) years.push(p.year); });
+  years.sort(function(a, b){ return b - a; });
+  var h = '<span class="paper-chips-label">年份</span>';
+  h += '<button type="button" class="paper-chip' + (PAPER_STATE.year === "all" ? " on" : "") + '" data-paper-chip-year="all">全部</button>';
+  years.forEach(function(y){ h += '<button type="button" class="paper-chip' + (String(PAPER_STATE.year) === String(y) ? " on" : "") + '" data-paper-chip-year="' + y + '">' + y + '</button>'; });
+  h += '<span class="paper-chips-label" style="margin-left:8px">科目</span>';
+  h += '<button type="button" class="paper-chip' + (PAPER_STATE.subject === "all" ? " on" : "") + '" data-paper-chip-subject="all">全部</button>';
+  PAPER_SUBJECTS.forEach(function(s){ h += '<button type="button" class="paper-chip' + (PAPER_STATE.subject === s ? " on" : "") + '" data-paper-chip-subject="' + s + '">' + s + '</button>'; });
+  host.innerHTML = h;
+}
+function paperRender(){
+  var host = $("g-paper-list"); if (!host) return;
+  paperRenderChips();
+  paperUpdateBadge();
+  if (!PAPER_STATE.index && !PAPER_STATE.error){
+    host.innerHTML = '<div class="g-card g-empty glass-card"><div class="g-big">🔍</div><div style="font-size:16px;font-weight:600">正在加载真题索引…</div></div>';
+    paperLoadIndex().then(function(){ paperRender(); });
+    return;
+  }
+  if (PAPER_STATE.error || !PAPER_STATE.index){
+    host.innerHTML = '<div class="g-card g-empty glass-card"><div class="g-big">⚠️</div><div style="font-size:16px;font-weight:600">真题索引加载失败</div><p class="g-note" style="margin:8px 0 0">索引随 App 更新下发；请确认已更新到最新版后重试。</p></div>';
+    return;
+  }
+  var list = paperFiltered();
+  if (!list.length){
+    host.innerHTML = '<div class="g-card g-empty glass-card"><div class="g-big">🔍</div><div style="font-size:16px;font-weight:600">没有找到相关真题</div><p class="g-note" style="margin:8px 0 0">换个关键词试试，如年份、省份或科目。</p></div>';
+    return;
+  }
+  var h = "";
+  list.forEach(function(p){ h += paperRowHTML(p); });
+  host.innerHTML = h;
+}
+function paperUpdateBadge(){
+  var b = $("g-paper-dl-badge"); if (!b) return;
+  var n = 0, speed = 0, id;
+  for (id in DL_DL.active){
+    if (!DL_DL.active.hasOwnProperty(id)) continue;
+    n++; speed += (DL_DL.active[id].speed || 0);
+  }
+  b.textContent = n > 0 ? "⬇ 下载中 " + n + " · " + dlFmtSpeed(speed) : "⬇ 下载管理";
+}
+function paperStartDownload(p){
+  if (!p || !p.url){ toast("该真题没有下载地址"); return; }
+  dlStartDownload({ id: p.id, title: p.filename, subject: p.subject, bytes: p.size || 0, downloadUrl: p.url, dir: PAPER_DIR, ext: ".pdf", isPaper: true }, true);
+}
+function paperShare(id){
+  var rec = null;
+  paperIndex().forEach(function(p){ if (p.id === id) rec = p; });
+  if (!rec){ toast("请先下载后再分享"); return; }
+  var fs = capPlugin("Filesystem"), share = capPlugin("Share");
+  if (!fs || !share || !isNative()){ toast("当前环境不支持分享"); return; }
+  fs.getUri({ path: rec.path, directory: "DOCUMENTS" }).then(function(r){
+    return share.share({ title: rec.title, url: r.uri, dialogTitle: "分享" });
+  }).catch(function(e){
+    if (e && /cancel/i.test(String(e.message || ""))) return;
+    toast("分享失败：" + (e && e.message ? e.message : "未知错误"));
+  });
+}
+function paperDlRow(p, part){ /* PATCH-V8-v1: 下载管理详情页里的真题行（与 dlDetailRow 同结构，字段按真题） */
+  var st = DL_DL.active[p.id];
+  var total = p.bytes || 0, received = 0, status = "idle", noResume = false;
+  if (st){ received = st.received; total = st.total || total; status = st.status; noResume = st.noResume; }
+  else if (part){ received = part.downloaded || 0; total = part.bytes || total; status = (part.status === "downloading") ? "paused" : (part.status || "paused"); noResume = !!part.noResume; }
+  var pct = total > 0 ? Math.min(100, Math.round(received * 100 / total)) : 0;
+  var h = '<div style="padding:12px 16px;border-bottom:.5px solid var(--sep)">';
+  h += '<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div style="flex:1;min-width:0"><b>' + esc(p.title || p.id) + '</b>'
+    + '<div class="g-note" style="margin:2px 0 0">' + esc(p.subject || "") + ' · 真题试卷 · ' + fmtSize(total) + '</div></div>'
+    + '<span id="dl-status-' + esc(p.id) + '" style="font-size:13px;color:var(--label2);flex:none">' + dlStatusText(status) + '</span></div>';
+  if (status !== "idle"){
+    h += '<div style="height:6px;border-radius:3px;background:rgba(128,128,128,.25);overflow:hidden;margin-top:10px"><div id="dl-bar-' + esc(p.id) + '" style="height:100%;width:' + pct + '%;background:#0a84ff;border-radius:3px"></div></div>';
+    h += '<div style="display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:13px;color:var(--label2)"><span id="dl-size-' + esc(p.id) + '">' + fmtSize(received) + ' / ' + fmtSize(total) + ' · ' + pct + '%</span><span id="dl-speed-' + esc(p.id) + '">' + (status === "downloading" ? dlFmtSpeed(st ? st.speed : 0) : "") + '</span></div>';
+  }
+  if (noResume) h += '<p class="g-note" style="margin:8px 0 0">服务器不支持断点续传，已重新下载。</p>';
+  h += '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">';
+  if (status === "downloading"){
+    h += '<button class="g-btn ghost small" type="button" data-dl-pause="' + esc(p.id) + '">暂停</button>';
+    h += '<button class="g-btn ghost small" type="button" data-dl-delete="' + esc(p.id) + '" data-dl-title="' + esc(p.title || p.id) + '">删除</button>';
+  } else if (status === "paused" || status === "failed"){
+    if (p.partOnly) h += '<button class="g-btn ghost small" type="button" data-dl-resume-part="' + esc(p.id) + '">' + (status === "failed" ? "重试" : "继续") + '</button>';
+    else if (p.downloadUrl) h += '<button class="g-btn ghost small" type="button" data-paper-download="' + esc(p.id) + '">' + (status === "failed" ? "重试" : "继续") + '</button>';
+    h += '<button class="g-btn ghost small" type="button" data-dl-delete="' + esc(p.id) + '" data-dl-title="' + esc(p.title || p.id) + '">删除</button>';
+  } else {
+    h += '<button class="g-btn ghost small" type="button" data-paper-download="' + esc(p.id) + '">下载</button>';
+  }
+  h += '</div></div>';
+  return h;
+}
+/* ---- 真题在线预览（PDF.js 流式加载） ---- */
+var paperViewer = { pdf: null, page: 1, total: 0, id: null };
+function paperOpenPreview(id){
+  var p = PAPER_STATE.byId[id];
+  if (!p){ toast("找不到这份真题"); return; }
+  paperViewer.id = id; paperViewer.page = 1; paperViewer.total = 0; paperViewer.pdf = null;
+  $("g-paper-viewer-title").textContent = p.filename;
+  $("g-paper-viewer-body").innerHTML = '<p class="g-note" style="padding:40px 0">正在加载…</p>';
+  $("g-paper-viewer-page").textContent = "– / –";
+  $("g-paper-viewer").style.display = "flex";
+  loadPdfJs().then(function(pdfjs){
+    return pdfjs.getDocument({ url: encodeURI(p.url) }).promise;
+  }).then(function(pdf){
+    paperViewer.pdf = pdf; paperViewer.total = pdf.numPages;
+    paperRenderPage();
+  }).catch(function(e){
+    $("g-paper-viewer-body").innerHTML = '<div class="g-card g-empty"><div class="g-big">⚠️</div><div style="font-size:17px;font-weight:600">预览加载失败</div><p class="g-note" style="margin:8px 0 0">需要联网在线预览：' + esc(e && e.message ? e.message : "") + '</p></div>';
+  });
+}
+function paperRenderPage(){
+  var pdf = paperViewer.pdf; if (!pdf) return;
+  var body = $("g-paper-viewer-body");
+  body.innerHTML = '<p class="g-note" style="padding:40px 0">正在渲染第 ' + paperViewer.page + ' 页…</p>';
+  pdf.getPage(paperViewer.page).then(function(page){
+    var vp = page.getViewport({ scale: 1.5 });
+    var cv = document.createElement("canvas");
+    cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+    cv.style.width = "100%"; cv.style.height = "auto";
+    body.innerHTML = "";
+    body.appendChild(cv);
+    return page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+  }).then(function(){
+    $("g-paper-viewer-page").textContent = paperViewer.page + " / " + paperViewer.total;
+  }).catch(function(e){ body.innerHTML = '<p class="g-note" style="padding:40px 0">本页渲染失败：' + esc(e && e.message ? e.message : "") + '</p>'; });
+}
+function paperGoPage(n){
+  if (!paperViewer.pdf) return;
+  paperViewer.page = Math.max(1, Math.min(paperViewer.total, n));
+  paperRenderPage();
+}
+function paperClosePreview(){
+  $("g-paper-viewer").style.display = "none";
+  paperViewer.pdf = null;
+}
 /* ---------- 启动 ---------- */
 function initGlass(){
   applyTheme();
@@ -23229,6 +23583,7 @@ function initGlass(){
   renderFavList(); renderNotes(); renderRemindModule(); renderUpdateCard(); renderReadPrefs();
   renderAICard(); renderDownloadManager(); exLoad();
   renderBooks();
+  paperLoadIndex(); /* PATCH-V8-v1: 真题索引本地加载（离线搜索） */
   syncReminders();
   var about = $("g-about-ver");
   if (about) about.textContent = "版本 " + APP_VERSION + " · 构建 " + APP_BUILD + " · 高中理科核心提分复习系统";
@@ -23301,7 +23656,19 @@ function wireEvents(){
     var dlPause = t.closest ? t.closest("[data-dl-pause]") : null; /* PATCH-ITEM4-v1 */
     if (dlPause){ dlPauseDownload(dlPause.getAttribute("data-dl-pause")); return; }
     var dlRp = t.closest ? t.closest("[data-dl-resume-part]") : null; /* PATCH-ITEM4-v1 */
-    if (dlRp){ var rp = dlGetPart(dlRp.getAttribute("data-dl-resume-part")); if (rp && rp.url) dlStartDownload({ id: rp.id, title: rp.title, subject: rp.subject, count: rp.count, bytes: rp.bytes, downloadUrl: rp.url }, true); return; }
+    if (dlRp){ var rp = dlGetPart(dlRp.getAttribute("data-dl-resume-part")); if (rp && rp.url) dlStartDownload({ id: rp.id, title: rp.title, subject: rp.subject, count: rp.count, bytes: rp.bytes, downloadUrl: rp.url, dir: rp.dir, ext: rp.ext, isPaper: rp.isPaper }, true); return; }
+    var ppBadge = t.closest ? t.closest("#g-paper-dl-badge") : null; /* PATCH-V8-v1: 搜索页下载角标 → 下载管理（先切到“我的”页，下载详情页挂在该页下） */
+    if (ppBadge){ switchTab("me"); dlOpenDetail(); return; }
+    var ppDown = t.closest ? t.closest("[data-paper-download]") : null; /* PATCH-V8-v1 */
+    if (ppDown){ var pm = PAPER_STATE.byId[ppDown.getAttribute("data-paper-download")]; if (pm) paperStartDownload(pm); return; }
+    var ppShare = t.closest ? t.closest("[data-paper-share]") : null; /* PATCH-V8-v1 */
+    if (ppShare){ paperShare(ppShare.getAttribute("data-paper-share")); return; }
+    var ppChipY = t.closest ? t.closest("[data-paper-chip-year]") : null; /* PATCH-V8-v1 */
+    if (ppChipY){ PAPER_STATE.year = ppChipY.getAttribute("data-paper-chip-year"); paperRender(); return; }
+    var ppChipS = t.closest ? t.closest("[data-paper-chip-subject]") : null; /* PATCH-V8-v1 */
+    if (ppChipS){ PAPER_STATE.subject = ppChipS.getAttribute("data-paper-chip-subject"); paperRender(); return; }
+    var ppPrev = t.closest ? t.closest("[data-paper-preview]") : null; /* PATCH-V8-v1: 行点击 / 预览按钮 → 在线预览（放最后，行内按钮优先） */
+    if (ppPrev){ paperOpenPreview(ppPrev.getAttribute("data-paper-preview")); return; }
     var tabBtn = t.closest ? t.closest("#g-tabbar button[data-tab]") : null;
     if (tabBtn){ switchTab(tabBtn.getAttribute("data-tab")); return; }
     var subj = t.closest ? t.closest("[data-subj]") : null;
@@ -23455,6 +23822,8 @@ function wireEvents(){
   $("g-clear-cache").addEventListener("click", clearCache);
   var treeFilter = $("g-tree-filter");
   if (treeFilter) treeFilter.addEventListener("input", function(){ applyTreeFilter(treeFilter.value); });
+  var paperSearch = $("g-paper-search"); /* PATCH-V8-v1: 真题搜索框输入即筛 */
+  if (paperSearch) paperSearch.addEventListener("input", function(){ PAPER_STATE.query = paperSearch.value; paperRender(); });
   /* 笔记区按钮与提醒添加按钮（动态渲染，用委托） */
   document.addEventListener("click", function(ev){
     var add = ev.target.closest ? ev.target.closest("#g-note-add") : null;
@@ -23472,6 +23841,10 @@ function wireEvents(){
     }
   });
   /* 阅读器 */
+  /* 真题在线预览浮层 */ /* PATCH-V8-v1 */
+  $("g-paper-viewer-close").addEventListener("click", paperClosePreview);
+  $("g-paper-viewer-prev").addEventListener("click", function(){ paperGoPage(paperViewer.page - 1); });
+  $("g-paper-viewer-next").addEventListener("click", function(){ paperGoPage(paperViewer.page + 1); });
   $("g-reader-close").addEventListener("click", function(){
     $("g-reader").classList.remove("open");
     $("g-outline").classList.remove("open");
@@ -23531,7 +23904,7 @@ function wireEvents(){
   $("g-sheet-cancel").addEventListener("click", closeSheet);
 }
 /* 对外暴露少量调试/测试入口（不影响正常使用） */
-window.__glass = { switchTab:switchTab, openSubject:openSubject, renderTree:renderTree, loadBooks:loadBooks, importBooks:importBooks, importOneFile:importOneFile, showImportDiag:showImportDiag, copyImportDiag:copyImportDiag, loadImportDiags:loadImportDiags, openBook:openBook, checkUpdate:checkUpdate, loadFav:loadFav, loadNotes:loadNotes, loadRemind:loadRemind, funState:funState, exLoad:exLoad, exRender:exRender, exReload:exReload, exGroups:exGroups, aiBuildRequest:aiBuildRequest, aiRenderMarkdown:aiRenderMarkdown, aiPickImage:aiPickImage, aiRun:aiRun, autoUpdateEnabled:autoUpdateEnabled, renderDownloadManager:renderDownloadManager, dlIndex:dlIndex, dlDownloadPack:dlDownloadPack, dlOpenDetail:dlOpenDetail, dlCloseDetail:dlCloseDetail, dlStartDownload:dlStartDownload, dlPauseDownload:dlPauseDownload, dlDeletePack:dlDeletePack, renderDlDetail:renderDlDetail, EX:EX, AI_STATE:AI_STATE, exBuildTree:exBuildTree, exMountQuestion:exMountQuestion, exTreeHTML:exTreeHTML, exOpenSet:exOpenSet, exTreeToggle:exTreeToggle }; /* PATCH-ITEM1-v1: 导出习题树入口供测试 */
+window.__glass = { switchTab:switchTab, openSubject:openSubject, renderTree:renderTree, loadBooks:loadBooks, importBooks:importBooks, importOneFile:importOneFile, showImportDiag:showImportDiag, copyImportDiag:copyImportDiag, loadImportDiags:loadImportDiags, openBook:openBook, checkUpdate:checkUpdate, loadFav:loadFav, loadNotes:loadNotes, loadRemind:loadRemind, funState:funState, exLoad:exLoad, exRender:exRender, exReload:exReload, exGroups:exGroups, aiBuildRequest:aiBuildRequest, aiRenderMarkdown:aiRenderMarkdown, aiPickImage:aiPickImage, aiRun:aiRun, autoUpdateEnabled:autoUpdateEnabled, renderDownloadManager:renderDownloadManager, dlIndex:dlIndex, dlDownloadPack:dlDownloadPack, dlOpenDetail:dlOpenDetail, dlCloseDetail:dlCloseDetail, dlStartDownload:dlStartDownload, dlPauseDownload:dlPauseDownload, dlDeletePack:dlDeletePack, renderDlDetail:renderDlDetail, EX:EX, AI_STATE:AI_STATE, exBuildTree:exBuildTree, exMountQuestion:exMountQuestion, exTreeHTML:exTreeHTML, exOpenSet:exOpenSet, exTreeToggle:exTreeToggle, paperLoadIndex:paperLoadIndex, paperRender:paperRender, paperMatches:paperMatches, paperFiltered:paperFiltered, paperOpenPreview:paperOpenPreview, paperStartDownload:paperStartDownload, paperShare:paperShare, paperUpdateBadge:paperUpdateBadge, paperDlRow:paperDlRow, PAPER_STATE:PAPER_STATE, paperViewer:paperViewer }; /* PATCH-ITEM1-v1: 导出习题树入口供测试 */
 initGlass();
 })();
 
