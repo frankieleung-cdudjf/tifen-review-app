@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <style>/* PATCH-V8E-v1 启动闪屏修复：首帧只许是开屏（见 patches/patch_v8e_splash.py 注释） */
-html,body{background:#16386B}
+html,body{background:#16386B;overflow-x:clip}
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
+.fx-canvas-wrap,.fx-canvas-wrap canvas{touch-action:none} /* PATCH-V8-1: 3D 画布内手势由 JS 接管（旋转/捏合只缩放模型） */ /* PATCH-V8-1: 禁止整页横向平移——离屏 fixed 抽屉（translateX(-105%)）在 iOS 上会撑出横向滚动区，导致视频里整页左右错位；clip 不建滚动容器，不影响 sticky/fixed */
 .screen{display:none!important}
 #screen-cover{display:none!important}
 #g-splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(168deg,#1E4A8A 0%,#16386B 46%,#0C2547 100%)}
@@ -14,7 +16,7 @@ html,body{background:#16386B}
 #g-splash.g-splash-done{opacity:0;transition:opacity .45s ease;pointer-events:none}
 @keyframes gSplashIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
 </style>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>理科核心提分复习系统</title>
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <meta name="theme-color" content="#16386B">
@@ -20115,7 +20117,7 @@ html[data-theme="light"] .g-card{background:rgba(255,255,255,.68);}
 <div id="g-demo-tabs" style="margin:0 0 10px"></div>
 <div id="g-demo-list"></div>
 <div id="g-demo-detail" style="margin-top:4px"></div>
-<p class="g-note" style="text-align:center;margin:18px 0 6px">数学 8 个 · 物理 4 个 · 化学 8 个预制模型 · 全部离线可用</p>
+<p class="g-note" id="g-demo-count-line" style="text-align:center;margin:18px 0 6px">数学 8 个 · 物理 4 个 · 化学 8 个预制模型 · 全部离线可用</p>
 </div>
 </div>
 </section>
@@ -22203,7 +22205,7 @@ var APP_VERSION = "1.0.0";
 /* 发版必须同步改 version.json 的 build，否则更新弹窗复发（2026-12-08 教训：
    APP_BUILD 2026120801 与 version.json 202612080519 不同步，导致每次启动都弹窗；
    另见 .github/workflows/release.yml：发布时取 APP_BUILD 写入 version.json，不再用发布时间戳）。 */
-var APP_BUILD = 202612102100; /* PATCH-V8D-v1 */ /* PATCH-V8E-v1 */
+var APP_BUILD = 202612102134; /* PATCH-V8-1 */ /* PATCH-V8D-v1 */ /* PATCH-V8E-v1 */
 var VERSION_URL = "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/version.json";
 var RELEASE_URL = "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/tag/latest";
 var lastRemote = null;
@@ -23189,7 +23191,7 @@ function paperLoadIndex(){
   PAPER_STATE.loading = true;
   if (typeof fetch !== "function"){ PAPER_STATE.loading = false; PAPER_STATE.error = true; return Promise.resolve(null); }
   return fetch(PAPER_INDEX_URL).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function(d){
-    var list = (d && Array.isArray(d.papers)) ? d.papers : [];
+    var list = Array.isArray(d) ? d : ((d && Array.isArray(d.papers)) ? d.papers : []); /* PATCH-V8-1: 索引文件是裸数组（234 条），此前只读 d.papers 导致 list 恒为 []，搜索页永远显示“没有找到相关真题” */
     PAPER_STATE.index = list; PAPER_STATE.loading = false;
     PAPER_STATE.byId = {};
     list.forEach(function(p){ if (p && p.id) PAPER_STATE.byId[p.id] = p; });
@@ -24082,7 +24084,13 @@ if (dmTab){ DEMO_STATE.tab = dmTab.getAttribute("data-demo-tab"); demoRender(); 
 var dmOpen = t.closest? t.closest("[data-demo-open]"): null;
 if (dmOpen){ var kv = dmOpen.getAttribute("data-demo-open").split(":"); demoOpen(kv[0], kv[1]); return;}
 var dmBack = t.closest? t.closest("[data-demo-back]"): null;
-if (dmBack){ demoStopAll(); demoRender(); return;}
+if (dmBack){ demoStopAll(); var dd = $("g-demo-detail"); if (dd) dd.innerHTML = ""; demoRender(); window.scrollTo(0, 0); return;}
+var dmMatch = t.closest? t.closest("[data-demo-goto-match]"): null;
+if (dmMatch){ var mkw = dmMatch.getAttribute("data-demo-goto-match"); closeDemoView(); switchTab("search"); var mi = $("g-match-input"); if (mi){ mi.value = mkw; } matchSearch(); return;}
+var dmPdl = t.closest? t.closest("[data-demo-pack-dl]"): null;
+if (dmPdl){ demoPackDownload(dmPdl.getAttribute("data-demo-pack-dl")); return;}
+var dmPdel = t.closest? t.closest("[data-demo-pack-del]"): null;
+if (dmPdel){ demoPackDelete(dmPdel.getAttribute("data-demo-pack-del")); return;}
 var dmView3d = t.closest? t.closest("[data-demo-view3d]"): null;
 if (dmView3d){ if (DEMO_STATE.current && DEMO_STATE.current.kind === "math"){ DEMO_STATE.current.view3d =!DEMO_STATE.current.view3d; demoDrawMath();} return;}
 var dmApply = t.closest? t.closest("[data-demo-apply-expr]"): null;
@@ -24090,11 +24098,11 @@ if (dmApply){ var dinp = $("g-demo-expr"); if (dinp && DEMO_STATE.current){ DEMO
 var dmGoto = t.closest? t.closest("[data-demo-goto-search]"): null;
 if (dmGoto){ closeDemoView(); switchTab("search"); return;}
 var dmStart = t.closest? t.closest("[data-demo-sim-start]"): null;
-if (dmStart){ demoSimStart(); return;}
+if (dmStart){ if (DEMO_STATE.current && DEMO_STATE.current.kind === "phys2"){ demoPhys2Start(); } else { demoSimStart(); } return;}
 var dmPause = t.closest? t.closest("[data-demo-sim-pause]"): null;
 if (dmPause){ if (DEMO_STATE.sim) DEMO_STATE.sim.running = false; if (DEMO_STATE.raf){ try { cancelAnimationFrame(DEMO_STATE.raf);} catch (e) {} DEMO_STATE.raf = 0;} toast("已暂停"); return;}
 var dmReset = t.closest? t.closest("[data-demo-sim-reset]"): null;
-if (dmReset){ if (DEMO_STATE.sim){ DEMO_STATE.sim.running = false; DEMO_STATE.sim.t = 0;} if (DEMO_STATE.raf){ try { cancelAnimationFrame(DEMO_STATE.raf);} catch (e) {} DEMO_STATE.raf = 0;} demoDrawPhysStatic(); return;}
+if (dmReset){ if (DEMO_STATE.current && DEMO_STATE.current.kind === "phys2"){ demoPhys2Reset(); return;} if (DEMO_STATE.sim){ DEMO_STATE.sim.running = false; DEMO_STATE.sim.t = 0;} if (DEMO_STATE.raf){ try { cancelAnimationFrame(DEMO_STATE.raf);} catch (e) {} DEMO_STATE.raf = 0;} demoDrawPhysStatic(); return;}
 var exListFilter = t.closest? t.closest("[data-ex-list-filter]"): null; /* PATCH-V8E-v1: 收藏/错题按科目筛 */
 if (exListFilter){ EX.listFilter = exListFilter.getAttribute("data-ex-list-filter"); exOpenList(EX.listKind); return;}
 var exClear = t.closest? t.closest("[data-ex-clear-list]"): null;
@@ -24168,6 +24176,7 @@ if (exWrongT){ exToggleWrong(exWrongT.getAttribute("data-ex-wrong-toggle")); ret
     var syAns = t.closest ? t.closest("[data-synth-ans]") : null;
     var syAns = t.closest ? t.closest("[data-synth-ans]") : null;
     if (syAns){ var tg = $(syAns.getAttribute("data-synth-ans")); if (tg) tg.style.display = tg.style.display === "none" ? "" : "none"; return; }
+    var ppPrev = t.closest ? t.closest("[data-paper-preview]") : null; /* PATCH-V8-1: 修复缺失的声明——此前只有 if(ppPrev) 而无声明，ReferenceError 会中断整个委托 click 处理器，导致其后的 Tab/返回/科目等全部失灵 */
     if (ppPrev){ paperOpenPreview(ppPrev.getAttribute("data-paper-preview")); return; }
     var tabBtn = t.closest ? t.closest("#g-tabbar button[data-tab]") : null;
     if (tabBtn){ switchTab(tabBtn.getAttribute("data-tab")); return; }
@@ -24726,18 +24735,1224 @@ var DEMO_CHEM = [
   { id: "electrolysis", name: "电解水", grade: "高二", kw: "电解水 电解 氢气 氧气", eq: "2H₂O ═通电═ 2H₂↑ + O₂↑", note: "现象：两极均产生气泡，正极（氧气）与负极（氢气）体积比约 1∶2。" },
   { id: "neutralization", name: "酸碱中和反应", grade: "高二", kw: "酸碱中和 盐酸 氢氧化钠 中和反应", eq: "HCl + NaOH ═══ NaCl + H₂O", note: "现象：放热；实质是 H⁺ + OH⁻ ═══ H₂O。" }
 ];
-function demoChemNote(){ return "化学模拟本轮只做策展式预制模型（上表 8 个），未实现通用化学模拟，原因是每种反应需单独建模：任意输入物质与仪器就自动模拟反应本轮不做。"; }
+/* ================= PATCH-V8-1: 图形演示扩容注册表（核心包 52 个新模型） ================= */
+var DEMO_CONIC = [{"id": "math-conic-circle", "kind": "conic", "subject": "math", "grade": "高二", "name": "圆的标准方程", "kw": "圆 标准方程 半径 圆心", "desc": "x^2+y^2=r^2，圆心 (0,0)，半径 r，调 r 看圆的大小", "formula": "x^2+y^2 = r^2", "point": "考点：圆的标准方程（选择性必修一·直线与圆的方程）", "q": "圆的标准方程", "params": [{"k": "r", "label": "r", "min": 1, "max": 5, "step": 0.5, "def": 3}], "data": {"type": "circle"}}, {"id": "math-conic-ellipse", "kind": "conic", "subject": "math", "grade": "高二", "name": "椭圆的标准方程", "kw": "椭圆 标准方程 长轴 短轴", "desc": "x^2/a^2+y^2/b^2=1（a>b>0），长轴 2a，短轴 2b", "formula": "x^2/a^2+y^2/b^2 = 1", "point": "考点：椭圆的标准方程与几何性质（选择性必修一·圆锥曲线的方程）", "q": "椭圆标准方程", "params": [{"k": "a", "label": "a", "min": 4, "max": 8, "step": 0.5, "def": 5}, {"k": "b", "label": "b", "min": 1, "max": 3, "step": 0.5, "def": 3}], "data": {"type": "ellipse"}}, {"id": "math-conic-ellipse-ecc", "kind": "conic", "subject": "math", "grade": "高二", "name": "椭圆离心率", "kw": "椭圆 离心率 焦点 焦距", "desc": "a 固定，调离心率 e（0<e<1），e 越大椭圆越扁，c=ae", "formula": "e = c/a，0<e<1", "point": "考点：椭圆的离心率（选择性必修一·圆锥曲线的方程）", "q": "椭圆离心率", "params": [{"k": "a", "label": "a", "min": 4, "max": 6, "step": 0.5, "def": 5}, {"k": "e", "label": "e", "min": 0.1, "max": 0.9, "step": 0.1, "def": 0.6}], "data": {"type": "ellipse"}}, {"id": "math-conic-hyperbola", "kind": "conic", "subject": "math", "grade": "高二", "name": "双曲线的标准方程", "kw": "双曲线 标准方程 渐近线 实轴", "desc": "x^2/a^2-y^2/b^2=1，实轴 2a，渐近线 y=±(b/a)x", "formula": "x^2/a^2-y^2/b^2 = 1", "point": "考点：双曲线的标准方程与几何性质（选择性必修一·圆锥曲线的方程）", "q": "双曲线标准方程", "params": [{"k": "a", "label": "a", "min": 1, "max": 5, "step": 0.5, "def": 3}, {"k": "b", "label": "b", "min": 1, "max": 5, "step": 0.5, "def": 2}], "data": {"type": "hyperbola"}}, {"id": "math-conic-parabola-up", "kind": "conic", "subject": "math", "grade": "高二", "name": "抛物线（开口向上）", "kw": "抛物线 开口向上 焦点 准线", "desc": "x^2=2py（p>0），焦点 (0,p/2)，准线 y=-p/2", "formula": "x^2 = 2py", "point": "考点：抛物线的标准方程与几何性质（选择性必修一·圆锥曲线的方程）", "q": "抛物线标准方程", "params": [{"k": "p", "label": "p", "min": 0.5, "max": 5, "step": 0.5, "def": 2}], "data": {"type": "parabola"}}];
+var DEMO_SOLID = [{"id": "math-solid-cube", "kind": "solid", "subject": "math", "grade": "高一", "name": "正方体", "kw": "正方体 棱长 表面积 体积", "desc": "棱长 a，表面积 6a^2，体积 a^3，体对角线 √3·a", "formula": "S = 6a^2，V = a^3", "point": "考点：正方体的表面积与体积（必修二·立体几何初步）", "q": "正方体体积", "params": [{"k": "a", "label": "棱长 a", "min": 1, "max": 5, "step": 0.5, "def": 3}], "data": {"shape": "cube"}}, {"id": "math-solid-cuboid", "kind": "solid", "subject": "math", "grade": "高一", "name": "长方体", "kw": "长方体 长宽高 表面积 体积", "desc": "长 a 宽 b 高 c，表面积 2(ab+bc+ca)，体积 abc", "formula": "S = 2(ab+bc+ca)，V = abc", "point": "考点：长方体的表面积与体积（必修二·立体几何初步）", "q": "长方体体积", "params": [{"k": "a", "label": "长 a", "min": 1, "max": 5, "step": 0.5, "def": 4}, {"k": "b", "label": "宽 b", "min": 1, "max": 5, "step": 0.5, "def": 3}, {"k": "c", "label": "高 c", "min": 1, "max": 5, "step": 0.5, "def": 2}], "data": {"shape": "cuboid"}}, {"id": "math-solid-prism3", "kind": "solid", "subject": "math", "grade": "高一", "name": "三棱柱", "kw": "三棱柱 底面 侧棱 体积", "desc": "底面边长 a，高 h，体积为底面积乘高", "formula": "V = S底*h", "point": "考点：棱柱的表面积与体积（必修二·立体几何初步）", "q": "三棱柱体积", "params": [{"k": "a", "label": "底边 a", "min": 1, "max": 5, "step": 0.5, "def": 3}, {"k": "h", "label": "高 h", "min": 1, "max": 5, "step": 0.5, "def": 4}], "data": {"shape": "prism3"}}, {"id": "math-solid-pyramid4", "kind": "solid", "subject": "math", "grade": "高二", "name": "四棱锥", "kw": "四棱锥 底面 高 体积", "desc": "底面边长 a，高 h，体积 V=(1/3)S底·h", "formula": "V = (1/3)*S底*h", "point": "考点：棱锥的表面积与体积（必修二·立体几何初步）", "q": "四棱锥体积", "params": [{"k": "a", "label": "底边 a", "min": 1, "max": 5, "step": 0.5, "def": 3}, {"k": "h", "label": "高 h", "min": 1, "max": 5, "step": 0.5, "def": 4}], "data": {"shape": "pyramid4"}}, {"id": "math-solid-pyramid3", "kind": "solid", "subject": "math", "grade": "高二", "name": "三棱锥", "kw": "三棱锥 底面 高 体积", "desc": "底面边长 a，高 h，体积 V=(1/3)S底·h", "formula": "V = (1/3)*S底*h", "point": "考点：棱锥的表面积与体积（必修二·立体几何初步）", "q": "三棱锥体积", "params": [{"k": "a", "label": "底边 a", "min": 1, "max": 5, "step": 0.5, "def": 3}, {"k": "h", "label": "高 h", "min": 1, "max": 5, "step": 0.5, "def": 4}], "data": {"shape": "pyramid3"}}];
+var DEMO_VECTOR = [{"id": "math-vector-add", "kind": "vector", "subject": "math", "grade": "高一", "name": "向量加法", "kw": "向量加法 三角形法则 平行四边形法则", "desc": "三角形法则：首尾相接；平行四边形法则：共起点作平行四边形，对角线为和向量", "formula": "a+b：首尾相接或平行四边形法则", "point": "考点：向量的加法运算（必修二·平面向量及其应用）", "q": "向量加法", "params": [{"k": "ax", "label": "ax", "min": -3, "max": 3, "step": 0.5, "def": 2}, {"k": "ay", "label": "ay", "min": -3, "max": 3, "step": 0.5, "def": 1}, {"k": "bx", "label": "bx", "min": -3, "max": 3, "step": 0.5, "def": 1}, {"k": "by", "label": "by", "min": -3, "max": 3, "step": 0.5, "def": 2}], "data": {"type": "add"}}, {"id": "math-vector-sub", "kind": "vector", "subject": "math", "grade": "高一", "name": "向量减法", "kw": "向量减法 相反向量", "desc": "a-b=a+(-b)，共起点时差向量由减向量的终点指向被减向量的终点", "formula": "a-b = a+(-b)", "point": "考点：向量的减法运算（必修二·平面向量及其应用）", "q": "向量减法", "params": [{"k": "ax", "label": "ax", "min": -3, "max": 3, "step": 0.5, "def": 2}, {"k": "ay", "label": "ay", "min": -3, "max": 3, "step": 0.5, "def": 1}, {"k": "bx", "label": "bx", "min": -3, "max": 3, "step": 0.5, "def": 1}, {"k": "by", "label": "by", "min": -3, "max": 3, "step": 0.5, "def": 2}], "data": {"type": "sub"}}, {"id": "math-vector-dot", "kind": "vector", "subject": "math", "grade": "高一", "name": "平面向量的数量积", "kw": "向量 数量积 点乘 夹角", "desc": "a·b=|a||b|cosθ，坐标表示 a·b=x1x2+y1y2，a·b=0 时两向量垂直", "formula": "a·b = |a||b|cosθ = x1*x2+y1*y2", "point": "考点：平面向量数量积的定义与坐标表示（必修二·平面向量及其应用）", "q": "平面向量数量积", "params": [{"k": "ax", "label": "ax", "min": -3, "max": 3, "step": 0.5, "def": 2}, {"k": "ay", "label": "ay", "min": -3, "max": 3, "step": 0.5, "def": 0}, {"k": "bx", "label": "bx", "min": -3, "max": 3, "step": 0.5, "def": 1}, {"k": "by", "label": "by", "min": -3, "max": 3, "step": 0.5, "def": 1}], "data": {"type": "dot"}}];
+var DEMO_CHART = [{"id": "math-chart-arith", "kind": "chart", "subject": "math", "grade": "高二", "name": "等差数列通项", "kw": "等差数列 通项公式 公差", "desc": "an=a1+(n-1)d，调首项 a1 与公差 d 看数列走势", "formula": "an = a1+(n-1)*d", "point": "考点：等差数列的通项公式（选择性必修二·数列）", "q": "等差数列", "params": [{"k": "a1", "label": "首项 a1", "min": -5, "max": 5, "step": 1, "def": 1}, {"k": "d", "label": "公差 d", "min": -3, "max": 3, "step": 0.5, "def": 2}, {"k": "n", "label": "项数 n", "min": 1, "max": 20, "step": 1, "def": 10}], "data": {"type": "arith"}}, {"id": "math-chart-geo", "kind": "chart", "subject": "math", "grade": "高二", "name": "等比数列通项", "kw": "等比数列 通项公式 公比", "desc": "an=a1·q^(n-1)，调公比 q 看递增、递减或摆动", "formula": "an = a1*q^(n-1)", "point": "考点：等比数列的通项公式（选择性必修二·数列）", "q": "等比数列", "params": [{"k": "a1", "label": "首项 a1", "min": -5, "max": 5, "step": 1, "def": 1}, {"k": "q", "label": "公比 q", "min": -2, "max": 2, "step": 0.5, "def": 2}, {"k": "n", "label": "项数 n", "min": 1, "max": 20, "step": 1, "def": 10}], "data": {"type": "geo"}}, {"id": "math-chart-sum-arith", "kind": "chart", "subject": "math", "grade": "高二", "name": "等差数列前 n 项和", "kw": "等差数列 前n项和 求和公式", "desc": "Sn=n·a1+n(n-1)d/2，调 a1、d、n 看和的增长", "formula": "Sn = n*a1+n*(n-1)*d/2", "point": "考点：等差数列的前 n 项和公式（选择性必修二·数列）", "q": "等差数列前n项和", "params": [{"k": "a1", "label": "首项 a1", "min": -5, "max": 5, "step": 1, "def": 1}, {"k": "d", "label": "公差 d", "min": -3, "max": 3, "step": 0.5, "def": 2}, {"k": "n", "label": "项数 n", "min": 1, "max": 20, "step": 1, "def": 10}], "data": {"type": "sum"}}];
+var DEMO_PHYS2 = [{"data": {"sim": "freefall"}, "desc": "调下落高度与重力加速度，看速度与位移随时间变化", "formula": "v = gt，h = (1/2)gt²，v² = 2gh", "grade": "高一", "id": "phys-freefall", "kind": "phys", "kw": "自由落体 重力加速度 匀加速", "name": "自由落体运动", "params": [{"def": 20, "k": "h", "label": "下落高度 h (m)", "max": 100, "min": 5, "step": 5}, {"def": 9.8, "k": "g", "label": "重力加速度 g (m/s²)", "max": 10, "min": 9.8, "step": 0.2}], "point": "考点：自由落体运动（必修一·自由落体运动）", "q": "自由落体运动", "subject": "physics"}, {"data": {"sim": "vertical-throw"}, "desc": "调初速度，看上升时间、最大高度与落回速度", "formula": "v = v₀ - gt，h = v₀t - (1/2)gt²，H = v₀²/(2g)", "grade": "高一", "id": "phys-vertical-throw", "kind": "phys", "kw": "竖直上抛 最高点 往返", "name": "竖直上抛运动", "params": [{"def": 20, "k": "v0", "label": "初速度 v₀ (m/s)", "max": 30, "min": 5, "step": 5}, {"def": 9.8, "k": "g", "label": "重力加速度 g (m/s²)", "max": 10, "min": 9.8, "step": 0.2}], "point": "考点：竖直上抛运动（必修一·匀变速直线运动）", "q": "竖直上抛运动", "subject": "physics"}, {"data": {"sim": "incline"}, "desc": "调斜面倾角与动摩擦因数，看滑块下滑的加速度", "formula": "a = g(sinθ - μcosθ)，F = ma", "grade": "高一", "id": "phys-incline", "kind": "phys", "kw": "斜面 牛顿第二定律 加速度", "name": "斜面下滑", "params": [{"def": 30, "k": "theta", "label": "斜面倾角 θ (°)", "max": 60, "min": 10, "step": 5}, {"def": 0.1, "k": "mu", "label": "动摩擦因数 μ", "max": 0.5, "min": 0, "step": 0.05}], "point": "考点：牛顿运动定律的应用（必修一·牛顿运动定律）", "q": "斜面下滑", "subject": "physics"}, {"data": {"sim": "shm"}, "desc": "调劲度系数与振幅，看位移-时间正弦曲线与能量转化", "formula": "x = A sin(ωt + φ)，ω = √(k/m)，T = 2π√(m/k)", "grade": "高二", "id": "phys-shm-spring", "kind": "phys", "kw": "简谐运动 弹簧振子 振动", "name": "弹簧振子简谐运动", "params": [{"def": 20, "k": "k", "label": "劲度系数 k (N/m)", "max": 50, "min": 5, "step": 5}, {"def": 0.3, "k": "A", "label": "振幅 A (m)", "max": 0.5, "min": 0.1, "step": 0.1}], "point": "考点：简谐运动的描述（选择性必修一·机械振动）", "q": "简谐运动", "subject": "physics"}, {"data": {"sim": "pendulum"}, "desc": "调摆长与摆角（小角度），看周期只与摆长和重力加速度有关", "formula": "T = 2π√(l/g)", "grade": "高二", "id": "phys-pendulum", "kind": "phys", "kw": "单摆 周期 摆长", "name": "单摆", "params": [{"def": 1, "k": "l", "label": "摆长 l (m)", "max": 2, "min": 0.2, "step": 0.1}, {"def": 5, "k": "theta", "label": "摆角 θ (°)", "max": 10, "min": 2, "step": 1}], "point": "考点：单摆的周期（选择性必修一·单摆）", "q": "单摆", "subject": "physics"}, {"data": {"sim": "wave"}, "desc": "调波长与波速，看波形沿传播方向移动", "formula": "v = λf，T = 1/f，y = A sin[2π(t/T - x/λ)]", "grade": "高二", "id": "phys-wave", "kind": "phys", "kw": "横波 波长 波速 传播", "name": "横波传播", "params": [{"def": 4, "k": "lambda", "label": "波长 λ (m)", "max": 10, "min": 1, "step": 1}, {"def": 2, "k": "v", "label": "波速 v (m/s)", "max": 10, "min": 1, "step": 1}], "point": "考点：波的形成与传播（选择性必修一·机械波）", "q": "横波", "subject": "physics"}, {"data": {"sim": "wave-interference"}, "desc": "调两波源间距与波长，看干涉加强区与减弱区分布", "formula": "路程差 Δr = kλ 加强，Δr = (2k+1)λ/2 减弱", "grade": "高二", "id": "phys-wave-interference", "kind": "phys", "kw": "波的干涉 相干波源 加强减弱", "name": "波的干涉", "params": [{"def": 4, "k": "d", "label": "波源间距 d (m)", "max": 10, "min": 1, "step": 1}, {"def": 1, "k": "lambda", "label": "波长 λ (m)", "max": 2, "min": 0.5, "step": 0.5}], "point": "考点：波的干涉（选择性必修一·波的干涉）", "q": "波的干涉", "subject": "physics"}, {"data": {"sim": "doppler"}, "desc": "调波源速度，看观察者接收到的频率如何变化", "formula": "f′ = f·v/(v - vₛ)，波源靠近时频率变大", "grade": "高二", "id": "phys-doppler", "kind": "phys", "kw": "多普勒效应 波源 观察者 频率", "name": "多普勒效应", "params": [{"def": 500, "k": "f", "label": "波源频率 f (Hz)", "max": 1000, "min": 100, "step": 100}, {"def": 30, "k": "vs", "label": "波源速度 vₛ (m/s)", "max": 100, "min": 0, "step": 10}, {"k": "v", "label": "声速 v (m/s)", "min": 300, "max": 360, "step": 10, "def": 340}], "point": "考点：多普勒效应（选择性必修一·多普勒效应）", "q": "多普勒效应", "subject": "physics"}, {"data": {"sim": "momentum-conservation"}, "desc": "调两物体质量与初速度，看碰撞前后总动量不变", "formula": "m₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′", "grade": "高二", "id": "phys-momentum", "kind": "phys", "kw": "动量守恒 碰撞 系统", "name": "动量守恒", "params": [{"def": 2, "k": "m1", "label": "质量 m₁ (kg)", "max": 10, "min": 1, "step": 1}, {"def": 5, "k": "v1", "label": "初速度 v₁ (m/s)", "max": 10, "min": 1, "step": 1}], "point": "考点：动量守恒定律（选择性必修一·动量守恒定律）", "q": "动量守恒", "subject": "physics"}, {"data": {"sim": "work-energy"}, "desc": "调合外力与位移，看做功与动能变化量的关系", "formula": "W = F·s，W = (1/2)mv² - (1/2)mv₀²", "grade": "高一", "id": "phys-work-energy", "kind": "phys", "kw": "动能定理 合外力做功 动能变化", "name": "动能定理", "params": [{"def": 10, "k": "F", "label": "合外力 F (N)", "max": 20, "min": 1, "step": 1}, {"def": 5, "k": "s", "label": "位移 s (m)", "max": 20, "min": 1, "step": 1}], "point": "考点：动能定理（必修二·动能定理）", "q": "动能定理", "subject": "physics"}, {"data": {"sim": "spring-energy"}, "desc": "调劲度系数与形变量，看弹性势能随形变量平方增大", "formula": "Eₚ = (1/2)kx²", "grade": "高一", "id": "phys-spring-energy", "kind": "phys", "kw": "弹性势能 弹簧 形变量", "name": "弹性势能", "params": [{"def": 50, "k": "k", "label": "劲度系数 k (N/m)", "max": 100, "min": 10, "step": 10}, {"def": 0.2, "k": "x", "label": "形变量 x (m)", "max": 0.5, "min": 0.05, "step": 0.05}], "point": "考点：弹性势能（必修二·重力势能与弹性势能）", "q": "弹性势能", "subject": "physics"}, {"data": {"sim": "friction"}, "desc": "调动摩擦因数与正压力，看滑动摩擦力大小", "formula": "f = μN", "grade": "高一", "id": "phys-friction", "kind": "phys", "kw": "摩擦力 动摩擦因数 正压力", "name": "摩擦力", "params": [{"def": 0.2, "k": "mu", "label": "动摩擦因数 μ", "max": 0.8, "min": 0.05, "step": 0.05}, {"def": 50, "k": "N", "label": "正压力 N (N)", "max": 100, "min": 10, "step": 10}], "point": "考点：摩擦力（必修一·摩擦力）", "q": "摩擦力", "subject": "physics"}];
+var DEMO_MOL = [{"id": "chem-h2", "kind": "mol", "subject": "chem", "grade": "高一", "name": "氢气分子 H₂", "kw": "氢气 双原子分子 共价键", "desc": "双原子分子，氢氢单键，可拖动旋转查看", "formula": "H₂（H—H 单键）", "point": "考点：共价键与分子结构（必修一·化学键）", "q": "氢气分子结构", "params": [], "data": {"atoms": [["H", -0.6, 0, 0, 0.35], ["H", 0.6, 0, 0, 0.35]], "bonds": [[0, 1]]}}, {"id": "chem-o2", "kind": "mol", "subject": "chem", "grade": "高一", "name": "氧气分子 O₂", "kw": "氧气 双原子分子 共价键", "desc": "双原子分子，氧氧双键，可拖动旋转查看", "formula": "O₂（O=O 双键）", "point": "考点：共价键与分子结构（必修一·化学键）", "q": "氧气分子结构", "params": [], "data": {"atoms": [["O", -0.6, 0, 0, 0.55], ["O", 0.6, 0, 0, 0.55]], "bonds": [[0, 1]]}}, {"id": "chem-n2", "kind": "mol", "subject": "chem", "grade": "高一", "name": "氮气分子 N₂", "kw": "氮气 双原子分子 三键", "desc": "双原子分子，氮氮三键，键能大、性质稳定", "formula": "N₂（N≡N 三键）", "point": "考点：共价键与分子结构（必修一·化学键）", "q": "氮气分子结构", "params": [], "data": {"atoms": [["N", -0.6, 0, 0, 0.55], ["N", 0.6, 0, 0, 0.55]], "bonds": [[0, 1]]}}];
+var DEMO_REACTION = [{"id": "chem-mg-hcl", "kind": "reaction", "subject": "chem", "grade": "高一", "name": "镁与盐酸反应", "kw": "镁 盐酸 置换反应 氢气", "desc": "镁条与稀盐酸反应产生氢气，可调盐酸浓度看反应快慢", "formula": "Mg + 2HCl ═══ MgCl₂ + H₂↑", "point": "考点：金属与酸的反应（必修一·金属材料）", "q": "镁与盐酸反应", "params": [{"k": "c", "label": "盐酸浓度 (mol/L)", "min": 0.5, "max": 3, "step": 0.5, "def": 1}], "data": {"atoms": [["Mg", -2, 0.5, 0, 0.6], ["H", -0.5, 0.8, 0, 0.35], ["Cl", 0.5, 0.8, 0, 0.55], ["H", 1.4, -1.2, 0, 0.35], ["H", 2.3, -1.2, 0, 0.35]], "bonds": [[1, 2]], "phenomenon": "产生大量气泡，试管壁发热，镁条逐渐溶解"}}];
+var DEMO_DIAGRAM = [{"id": "bio-cell", "kind": "diagram", "subject": "bio", "grade": "高一", "name": "动植物细胞结构", "kw": "细胞 细胞核 线粒体 叶绿体", "desc": "拖动滑杆，逐个点亮细胞器，看各部分结构与功能", "formula": "细胞膜→细胞质→细胞核", "point": "考点：细胞的结构（必修一·走近细胞）", "q": "细胞结构", "params": [{"k": "phase", "label": "阶段", "min": 0, "max": 4, "step": 1, "def": 2}], "data": {"svg": "<svg viewBox='0 0 300 180' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='10' width='280' height='160' rx='12' fill='#eef4ff' stroke='#2F6FED'/><circle cx='150' cy='70' r='34' fill='#ffffff' stroke='#2F6FED' stroke-width='2'/><text x='150' y='76' text-anchor='middle' font-size='16' fill='#1A2333'>模型</text><text x='150' y='130' text-anchor='middle' font-size='15' fill='#1A2333'>{{phaseName}}</text></svg>", "phases": ["细胞膜：控制物质进出", "细胞质：细胞代谢的主要场所", "细胞核：遗传信息库，控制中心", "线粒体：有氧呼吸的主要场所", "叶绿体：光合作用的场所（植物细胞）"], "readout": "当前：{{phaseName}}"}}, {"id": "bio-membrane", "kind": "diagram", "subject": "bio", "grade": "高一", "name": "细胞膜流动镶嵌模型", "kw": "细胞膜 磷脂双分子层 蛋白质", "desc": "拖动滑杆，看磷脂分子与蛋白质的流动", "formula": "磷脂双分子层 + 蛋白质", "point": "考点：细胞膜的结构（必修一·细胞的分子组成）", "q": "细胞膜流动镶嵌模型", "params": [{"k": "phase", "label": "阶段", "min": 0, "max": 4, "step": 1, "def": 2}], "data": {"svg": "<svg viewBox='0 0 300 180' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='10' width='280' height='160' rx='12' fill='#eef4ff' stroke='#2F6FED'/><circle cx='150' cy='70' r='34' fill='#ffffff' stroke='#2F6FED' stroke-width='2'/><text x='150' y='76' text-anchor='middle' font-size='16' fill='#1A2333'>模型</text><text x='150' y='130' text-anchor='middle' font-size='15' fill='#1A2333'>{{phaseName}}</text></svg>", "phases": ["磷脂双分子层：基本支架", "蛋白质分子：镶嵌、贯穿或覆盖在磷脂层上", "糖蛋白：识别作用", "流动性：磷脂和蛋白质可以运动", "选择透过性：控制物质进出"], "readout": "当前：{{phaseName}}"}}, {"id": "bio-mitosis", "kind": "diagram", "subject": "bio", "grade": "高一", "name": "有丝分裂各时期", "kw": "有丝分裂 间期 前期 中期 后期 末期", "desc": "拖动时期滑杆，看染色体行为在各时期的变化", "formula": "间期→前期→中期→后期→末期", "point": "考点：细胞增殖·有丝分裂（必修一·细胞的生命历程）", "q": "有丝分裂", "params": [{"k": "phase", "label": "阶段", "min": 0, "max": 4, "step": 1, "def": 2}], "data": {"svg": "<svg viewBox='0 0 300 180' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='10' width='280' height='160' rx='12' fill='#eef4ff' stroke='#2F6FED'/><circle cx='150' cy='70' r='34' fill='#ffffff' stroke='#2F6FED' stroke-width='2'/><text x='150' y='76' text-anchor='middle' font-size='16' fill='#1A2333'>模型</text><text x='150' y='130' text-anchor='middle' font-size='15' fill='#1A2333'>{{phaseName}}</text></svg>", "phases": ["间期：DNA 复制", "前期：染色质螺旋化", "中期：染色体排在赤道板", "后期：姐妹染色单体分离", "末期：形成两个子细胞"], "readout": "当前：{{phaseName}}"}}, {"id": "bio-meiosis", "kind": "diagram", "subject": "bio", "grade": "高二", "name": "减数分裂过程", "kw": "减数分裂 同源染色体 联会 四分体", "desc": "拖动滑杆，看同源染色体联会、分离与自由组合", "formula": "减数分裂Ⅰ→减数分裂Ⅱ→配子", "point": "考点：减数分裂（必修二·遗传与进化）", "q": "减数分裂", "params": [{"k": "phase", "label": "阶段", "min": 0, "max": 4, "step": 1, "def": 2}], "data": {"svg": "<svg viewBox='0 0 300 180' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='10' width='280' height='160' rx='12' fill='#eef4ff' stroke='#2F6FED'/><circle cx='150' cy='70' r='34' fill='#ffffff' stroke='#2F6FED' stroke-width='2'/><text x='150' y='76' text-anchor='middle' font-size='16' fill='#1A2333'>模型</text><text x='150' y='130' text-anchor='middle' font-size='15' fill='#1A2333'>{{phaseName}}</text></svg>", "phases": ["间期：DNA 复制", "减数分裂Ⅰ前期：同源染色体联会", "减数分裂Ⅰ后期：同源染色体分离", "减数分裂Ⅱ后期：姐妹染色单体分离", "结果：形成 4 个染色体数目减半的配子"], "readout": "当前：{{phaseName}}"}}, {"id": "geo-rotation", "kind": "diagram", "subject": "geo", "grade": "高一", "name": "地球自转", "kw": "地球自转 昼夜交替 时区", "desc": "拖动滑杆，看地球自西向东自转与昼夜交替", "formula": "自西向东，周期约 24 小时", "point": "考点：地球自转（必修一·地球的运动）", "q": "地球自转", "params": [{"k": "phase", "label": "阶段", "min": 0, "max": 4, "step": 1, "def": 2}], "data": {"svg": "<svg viewBox='0 0 300 180' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='10' width='280' height='160' rx='12' fill='#eef4ff' stroke='#2F6FED'/><circle cx='150' cy='70' r='34' fill='#ffffff' stroke='#2F6FED' stroke-width='2'/><text x='150' y='76' text-anchor='middle' font-size='16' fill='#1A2333'>模型</text><text x='150' y='130' text-anchor='middle' font-size='15' fill='#1A2333'>{{phaseName}}</text></svg>", "phases": ["自转方向：自西向东", "自转周期：约 24 小时（一昼夜）", "昼夜交替：晨昏线移动", "地方时：经度每差 15°，时间差 1 小时", "地转偏向力：北半球向右偏，南半球向左偏"], "readout": "当前：{{phaseName}}"}}, {"id": "geo-revolution", "kind": "diagram", "subject": "geo", "grade": "高一", "name": "地球公转与四季", "kw": "地球公转 黄赤交角 四季", "desc": "拖动滑杆，看地球在公转轨道上的位置与四季变化", "formula": "春分→夏至→秋分→冬至", "point": "考点：地球公转（必修一·地球的运动）", "q": "地球公转与四季", "params": [{"k": "phase", "label": "阶段", "min": 0, "max": 4, "step": 1, "def": 2}], "data": {"svg": "<svg viewBox='0 0 300 180' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='10' width='280' height='160' rx='12' fill='#eef4ff' stroke='#2F6FED'/><circle cx='150' cy='70' r='34' fill='#ffffff' stroke='#2F6FED' stroke-width='2'/><text x='150' y='76' text-anchor='middle' font-size='16' fill='#1A2333'>模型</text><text x='150' y='130' text-anchor='middle' font-size='15' fill='#1A2333'>{{phaseName}}</text></svg>", "phases": ["公转方向：自西向东", "公转周期：约 365 天", "黄赤交角：约 23.5°", "春分、秋分：昼夜平分", "夏至、冬至：昼夜长短差异最大"], "readout": "当前：{{phaseName}}"}}, {"id": "geo-day-night", "kind": "diagram", "subject": "geo", "grade": "高一", "name": "昼夜交替与晨昏线", "kw": "昼夜 晨昏线 昼夜长短", "desc": "拖动滑杆，看晨昏线移动与昼夜长短变化", "formula": "昼半球→晨昏线→夜半球", "point": "考点：昼夜交替（必修一·地球的运动）", "q": "昼夜交替", "params": [{"k": "phase", "label": "阶段", "min": 0, "max": 4, "step": 1, "def": 2}], "data": {"svg": "<svg viewBox='0 0 300 180' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='10' width='280' height='160' rx='12' fill='#eef4ff' stroke='#2F6FED'/><circle cx='150' cy='70' r='34' fill='#ffffff' stroke='#2F6FED' stroke-width='2'/><text x='150' y='76' text-anchor='middle' font-size='16' fill='#1A2333'>模型</text><text x='150' y='130' text-anchor='middle' font-size='15' fill='#1A2333'>{{phaseName}}</text></svg>", "phases": ["昼半球：太阳照射到的半球", "夜半球：背对太阳的半球", "晨线：由夜转昼的分界线", "昏线：由昼转夜的分界线", "昼夜长短随纬度和季节变化"], "readout": "当前：{{phaseName}}"}}, {"id": "geo-solar-altitude", "kind": "diagram", "subject": "geo", "grade": "高一", "name": "正午太阳高度角", "kw": "太阳高度角 正午 纬度", "desc": "拖动滑杆，看不同纬度与季节的正午太阳高度", "formula": "正午太阳高度 = 90° − 纬度差", "point": "考点：正午太阳高度角（必修一·地球的运动）", "q": "正午太阳高度角", "params": [{"k": "phase", "label": "阶段", "min": 0, "max": 4, "step": 1, "def": 2}], "data": {"svg": "<svg viewBox='0 0 300 180' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='10' width='280' height='160' rx='12' fill='#eef4ff' stroke='#2F6FED'/><circle cx='150' cy='70' r='34' fill='#ffffff' stroke='#2F6FED' stroke-width='2'/><text x='150' y='76' text-anchor='middle' font-size='16' fill='#1A2333'>模型</text><text x='150' y='130' text-anchor='middle' font-size='15' fill='#1A2333'>{{phaseName}}</text></svg>", "phases": ["太阳直射点纬度决定正午太阳高度", "正午太阳高度 = 90° − 当地与直射点纬度差", "夏至日：北回归线正午太阳高度最大", "冬至日：南回归线正午太阳高度最大", "春秋分：赤道正午太阳高度最大"], "readout": "当前：{{phaseName}}"}}];
+var DEMO_MATH_NEW = [{"id": "math-func-cubic", "kind": "func", "subject": "math", "grade": "高一", "name": "三次函数", "kw": "三次函数 拐点 单调性", "desc": "y=ax^3+bx^2+cx+d，调系数看拐点与单调区间变化", "formula": "y = ax^3+bx^2+cx+d", "point": "考点：三次函数的图象与性质（必修一·函数）", "q": "三次函数", "params": [{"k": "a", "label": "a", "min": -3, "max": 3, "step": 0.5, "def": 1}, {"k": "b", "label": "b", "min": -3, "max": 3, "step": 0.5, "def": 0}, {"k": "c", "label": "c", "min": -3, "max": 3, "step": 0.5, "def": 0}, {"k": "d", "label": "d", "min": -3, "max": 3, "step": 0.5, "def": 0}], "data": {"expr": "a*x^3+b*x^2+c*x+d", "family": "custom"}}, {"id": "math-func-sqrt", "kind": "func", "subject": "math", "grade": "高一", "name": "平方根函数", "kw": "平方根函数 定义域 单调性", "desc": "y=a√x+b，定义域 x≥0，图象在第一象限单调递增", "formula": "y = a*sqrt(x)+b", "point": "考点：幂函数与根式（必修一·函数）", "q": "平方根函数", "params": [{"k": "a", "label": "a", "min": -3, "max": 3, "step": 0.5, "def": 1}, {"k": "b", "label": "b", "min": -3, "max": 3, "step": 0.5, "def": 0}], "data": {"expr": "a*sqrt(x)+b", "family": "custom"}}, {"id": "math-func-abs", "kind": "func", "subject": "math", "grade": "高一", "name": "绝对值函数", "kw": "绝对值函数 折点 对称", "desc": "y=a|x-b|+c，折点在 (b,c)，图象关于 x=b 对称", "formula": "y = a*abs(x-b)+c", "point": "考点：绝对值函数的图象与性质（必修一·函数）", "q": "绝对值函数", "params": [{"k": "a", "label": "a", "min": -3, "max": 3, "step": 0.5, "def": 1}, {"k": "b", "label": "b", "min": -3, "max": 3, "step": 0.5, "def": 0}, {"k": "c", "label": "c", "min": -3, "max": 3, "step": 0.5, "def": 0}], "data": {"expr": "a*abs(x-b)+c", "family": "custom"}}, {"id": "math-func-reciprocal", "kind": "func", "subject": "math", "grade": "高一", "name": "反比例函数", "kw": "反比例函数 双曲线 渐近线", "desc": "y=a/x+b，双曲线，两条渐近线为 x=0 与 y=b", "formula": "y = a/x+b", "point": "考点：反比例函数的图象与性质（必修一·函数）", "q": "反比例函数", "params": [{"k": "a", "label": "a", "min": -3, "max": 3, "step": 0.5, "def": 1}, {"k": "b", "label": "b", "min": -3, "max": 3, "step": 0.5, "def": 0}], "data": {"expr": "a/x+b", "family": "custom"}}, {"id": "math-func-power", "kind": "func", "subject": "math", "grade": "高一", "name": "幂函数", "kw": "幂函数 指数 奇偶性", "desc": "y=x^a，调指数 a 看图象过定点 (1,1) 与单调性", "formula": "y = x^a", "point": "考点：幂函数的图象与性质（必修一·函数）", "q": "幂函数", "params": [{"k": "a", "label": "a", "min": -2, "max": 3, "step": 0.5, "def": 2}], "data": {"expr": "x^a", "family": "custom"}}, {"id": "math-func-logbase", "kind": "func", "subject": "math", "grade": "高一", "name": "对数换底函数", "kw": "对数 换底公式 底数", "desc": "y=log_a x=ln x/ln a，调底数 a 看图象陡缓与单调性", "formula": "y = log_a(x) = ln(x)/ln(a)", "point": "考点：对数与换底公式（必修一·指数函数与对数函数）", "q": "对数换底公式", "params": [{"k": "a", "label": "a", "min": 2, "max": 10, "step": 1, "def": 2}], "data": {"expr": "ln(x)/ln(a)", "family": "custom"}}, {"id": "math-func-comp-sin", "kind": "func", "subject": "math", "grade": "高一", "name": "正弦型函数", "kw": "正弦型函数 周期 相位 振幅", "desc": "y=a sin(bx+c)，振幅 |a|，周期 2π/b，相位由 c 决定", "formula": "y = a*sin(b*x+c)", "point": "考点：正弦型函数 y=Asin(ωx+φ) 的图象与性质（必修一·三角函数）", "q": "正弦型函数", "params": [{"k": "a", "label": "a", "min": -3, "max": 3, "step": 0.5, "def": 1}, {"k": "b", "label": "b", "min": 0.5, "max": 3, "step": 0.5, "def": 1}, {"k": "c", "label": "c", "min": -3, "max": 3, "step": 0.5, "def": 0}], "data": {"expr": "a*sin(b*x+c)", "family": "custom"}}, {"id": "math-func-exp-log", "kind": "func", "subject": "math", "grade": "高一", "name": "指数与对数综合", "kw": "指数函数 对数函数 综合 比较", "desc": "y=a·e^x+b·ln x，指数增长与对数增长叠加比较，x>0", "formula": "y = a*exp(x)+b*ln(x)", "point": "考点：指数函数与对数函数的图象与性质（必修一·指数函数与对数函数）", "q": "指数函数 对数函数", "params": [{"k": "a", "label": "a", "min": -2, "max": 2, "step": 0.5, "def": 1}, {"k": "b", "label": "b", "min": -2, "max": 2, "step": 0.5, "def": 1}], "data": {"expr": "a*exp(x)+b*ln(x)", "family": "custom"}}, {"id": "math-func-fractional", "kind": "func", "subject": "math", "grade": "高一", "name": "分式函数", "kw": "分式函数 渐近线 定义域", "desc": "y=(ax+b)/(x+c)，渐近线 x=-c 与 y=a，定义域 x≠-c", "formula": "y = (a*x+b)/(x+c)", "point": "考点：分式函数的图象与性质（必修一·函数）", "q": "分式函数", "params": [{"k": "a", "label": "a", "min": -3, "max": 3, "step": 0.5, "def": 1}, {"k": "b", "label": "b", "min": -3, "max": 3, "step": 0.5, "def": 0}, {"k": "c", "label": "c", "min": -2, "max": 2, "step": 0.5, "def": 1}], "data": {"expr": "(a*x+b)/(x+c)", "family": "custom"}}, {"id": "math-func-abs-sum", "kind": "func", "subject": "math", "grade": "高一", "name": "绝对值求和函数", "kw": "绝对值 分段函数 折点", "desc": "y=a|x-b|+c|x-d|，折点在 x=b 与 x=d，分段讨论去绝对值", "formula": "y = a*abs(x-b)+c*abs(x-d)", "point": "考点：含绝对值函数的图象与性质（必修一·函数）", "q": "绝对值函数", "params": [{"k": "a", "label": "a", "min": -2, "max": 2, "step": 0.5, "def": 1}, {"k": "b", "label": "b", "min": -2, "max": 2, "step": 0.5, "def": 0}, {"k": "c", "label": "c", "min": -2, "max": 2, "step": 0.5, "def": 1}, {"k": "d", "label": "d", "min": -2, "max": 2, "step": 0.5, "def": 2}], "data": {"expr": "a*abs(x-b)+c*abs(x-d)", "family": "custom"}}, {"id": "math-func-vertex-quad", "kind": "func", "subject": "math", "grade": "高一", "name": "二次函数顶点式", "kw": "二次函数 顶点式 对称轴 最值", "desc": "y=a(x-b)^2+c，顶点 (b,c)，对称轴 x=b，a 决定开口方向", "formula": "y = a*(x-b)^2+c", "point": "考点：二次函数的图象与性质（必修一·函数）", "q": "二次函数顶点式", "params": [{"k": "a", "label": "a", "min": -3, "max": 3, "step": 0.5, "def": 1}, {"k": "b", "label": "b", "min": -3, "max": 3, "step": 0.5, "def": 0}, {"k": "c", "label": "c", "min": -3, "max": 3, "step": 0.5, "def": 0}], "data": {"expr": "a*(x-b)^2+c", "family": "custom"}}, {"id": "math-func-exp-decay", "kind": "func", "subject": "math", "grade": "高一", "name": "指数衰减函数", "kw": "指数衰减 指数函数 单调递减", "desc": "y=a·e^(-bx)+c，b>0 时单调递减，水平渐近线 y=c", "formula": "y = a*exp(-b*x)+c", "point": "考点：指数函数的图象与性质（必修一·指数函数与对数函数）", "q": "指数衰减", "params": [{"k": "a", "label": "a", "min": -3, "max": 3, "step": 0.5, "def": 1}, {"k": "b", "label": "b", "min": 0.5, "max": 3, "step": 0.5, "def": 1}, {"k": "c", "label": "c", "min": -3, "max": 3, "step": 0.5, "def": 0}], "data": {"expr": "a*exp(-b*x)+c", "family": "custom"}}];
+var DEMO_PACK_INDEX = [{"id": "math-func-log-shift", "kind": "func", "subject": "math", "grade": "高一", "name": "对数函数平移", "kw": "对数函数 平移 渐近线", "desc": "y=a·ln(x-b)+c，定义域 x>b，竖直渐近线 x=b", "pack": "demo-math"}, {"id": "math-func-tan-shift", "kind": "func", "subject": "math", "grade": "高一", "name": "正切函数平移", "kw": "正切函数 周期 渐近线", "desc": "y=a·tan(bx)+c，周期 π/b，渐近线为 x=kπ/(2b)", "pack": "demo-math"}, {"id": "math-func-sincos-sum", "kind": "func", "subject": "math", "grade": "高一", "name": "正弦余弦叠加", "kw": "三角函数 叠加 辅助角", "desc": "y=a sin x+b cos x，可化为 R sin(x+φ)，R=√(a^2+b^2)", "pack": "demo-math"}, {"id": "math-func-sqrt-shift", "kind": "func", "subject": "math", "grade": "高一", "name": "平方根函数平移", "kw": "平方根函数 平移 定义域", "desc": "y=a√(x+b)+c，定义域 x≥-b，起点 (-b,c)", "pack": "demo-math"}, {"id": "math-func-hook", "kind": "func", "subject": "math", "grade": "高一", "name": "对勾函数", "kw": "对勾函数 耐克函数 最值 渐近线", "desc": "y=ax+b/x（a,b>0），在 x=√(b/a) 处取最小值 2√(ab)", "pack": "demo-math"}, {"id": "math-func-comp-cos", "kind": "func", "subject": "math", "grade": "高一", "name": "余弦型函数", "kw": "余弦型函数 周期 相位 振幅", "desc": "y=a cos(bx+c)+d，振幅 |a|，周期 2π/b，图象上下平移 d", "pack": "demo-math"}, {"id": "math-func-quartic", "kind": "func", "subject": "math", "grade": "高一", "name": "四次函数", "kw": "四次函数 偶函数 对称", "desc": "y=ax^4+bx^2+c，偶函数，图象关于 y 轴对称", "pack": "demo-math"}, {"id": "math-func-exp-linear", "kind": "func", "subject": "math", "grade": "高一", "name": "指数与一次复合", "kw": "指数函数 一次函数 复合 单调性", "desc": "y=a·e^x+bx+c，指数项主导增长，一次项调节斜率", "pack": "demo-math"}, {"id": "math-conic-parabola-right", "kind": "conic", "subject": "math", "grade": "高二", "name": "抛物线（开口向右）", "kw": "抛物线 开口向右 焦点 准线", "desc": "y^2=2px（p>0），焦点 (p/2,0)，准线 x=-p/2", "pack": "demo-math"}, {"id": "math-conic-parabola-down", "kind": "conic", "subject": "math", "grade": "高二", "name": "抛物线（开口向下）", "kw": "抛物线 开口向下 焦点 准线", "desc": "x^2=-2py（p>0），焦点 (0,-p/2)，准线 y=p/2", "pack": "demo-math"}, {"id": "math-conic-parabola-left", "kind": "conic", "subject": "math", "grade": "高二", "name": "抛物线（开口向左）", "kw": "抛物线 开口向左 焦点 准线", "desc": "y^2=-2px（p>0），焦点 (-p/2,0)，准线 x=p/2", "pack": "demo-math"}, {"id": "math-conic-line-circle", "kind": "conic", "subject": "math", "grade": "高二", "name": "直线与圆的位置关系", "kw": "直线与圆 相交 相切 相离 圆心距", "desc": "圆 x^2+y^2=r^2，直线到圆心距离为 d：d<r 相交，d=r 相切，d>r 相离", "pack": "demo-math"}, {"id": "math-conic-chord", "kind": "conic", "subject": "math", "grade": "高二", "name": "圆的弦长", "kw": "弦长 弦心距 垂径定理", "desc": "圆半径 r，弦心距 d，弦长 l=2√(r^2-d^2)，须满足 d<r", "pack": "demo-math"}, {"id": "math-conic-tangent", "kind": "conic", "subject": "math", "grade": "高二", "name": "圆的切线", "kw": "圆 切线 切点 垂直", "desc": "圆 x^2+y^2=r^2，过圆上一点的切线与该点半径垂直", "pack": "demo-math"}, {"id": "math-solid-cone", "kind": "solid", "subject": "math", "grade": "高一", "name": "圆锥", "kw": "圆锥 底面半径 高 母线 体积", "desc": "底面半径 r，高 h，母线 l=√(r^2+h^2)，体积 (1/3)πr^2h", "pack": "demo-math"}, {"id": "math-solid-cylinder", "kind": "solid", "subject": "math", "grade": "高一", "name": "圆柱", "kw": "圆柱 底面半径 高 侧面积 体积", "desc": "底面半径 r，高 h，侧面积 2πrh，体积 πr^2h", "pack": "demo-math"}, {"id": "math-solid-sphere", "kind": "solid", "subject": "math", "grade": "高一", "name": "球", "kw": "球 半径 表面积 体积", "desc": "半径 r，表面积 4πr^2，体积 (4/3)πr^3", "pack": "demo-math"}, {"id": "math-solid-tetra", "kind": "solid", "subject": "math", "grade": "高二", "name": "正四面体", "kw": "正四面体 棱长 体积", "desc": "四个面都是正三角形，棱长 a，体积 V=√2/12·a^3", "pack": "demo-math"}, {"id": "math-solid-octa", "kind": "solid", "subject": "math", "grade": "高二", "name": "正八面体", "kw": "正八面体 棱长 体积", "desc": "八个面都是正三角形，棱长 a，体积 V=√2/3·a^3", "pack": "demo-math"}, {"id": "math-solid-frustum", "kind": "solid", "subject": "math", "grade": "高二", "name": "圆台", "kw": "圆台 上底 下底 高 体积", "desc": "上底半径 r，下底半径 R，高 h，体积 (1/3)πh(R^2+Rr+r^2)", "pack": "demo-math"}, {"id": "math-solid-cube-section", "kind": "solid", "subject": "math", "grade": "高二", "name": "正方体截面", "kw": "正方体 截面 截面图形", "desc": "用平面截正方体，截面可能是三角形、四边形、五边形、六边形，调截面位置看形状变化", "pack": "demo-math"}, {"id": "math-vector-proj", "kind": "vector", "subject": "math", "grade": "高一", "name": "向量的投影", "kw": "向量 投影 投影向量 夹角", "desc": "向量 a 在 b 方向上的投影数量为 |a|cosθ，投影向量与 b 同向或反向", "pack": "demo-math"}, {"id": "math-vector-decomp", "kind": "vector", "subject": "math", "grade": "高一", "name": "平面向量基本定理与分解", "kw": "向量分解 平面向量基本定理 基底", "desc": "平面内任一向量 a 可唯一分解为 a=x e1+y e2，其中 e1,e2 不共线", "pack": "demo-math"}, {"id": "math-vector-coord", "kind": "vector", "subject": "math", "grade": "高一", "name": "平面向量的坐标运算", "kw": "向量 坐标运算 加减 数乘 模", "desc": "a=(x1,y1)，b=(x2,y2)，则 a+b=(x1+x2,y1+y2)，|a|=√(x1^2+y1^2)", "pack": "demo-math"}, {"id": "math-chart-sum-geo", "kind": "chart", "subject": "math", "grade": "高二", "name": "等比数列前 n 项和", "kw": "等比数列 前n项和 求和公式", "desc": "Sn=a1+a1q+...+a1q^(n-1)，调 q 看和收敛或发散；q≠1 时可用闭式 a1(1-q^n)/(1-q)", "pack": "demo-math"}, {"id": "math-chart-binomial", "kind": "chart", "subject": "math", "grade": "高二", "name": "二项分布", "kw": "二项分布 独立重复试验 概率", "desc": "X~B(n,p)，P(X=k)=C(n,k)p^k(1-p)^(n-k)，调 n、p 看分布形状", "pack": "demo-math"}, {"id": "math-chart-normal", "kind": "chart", "subject": "math", "grade": "高二", "name": "正态分布", "kw": "正态分布 均值 标准差 钟形曲线", "desc": "X~N(μ,σ^2)，μ 决定位置，σ 决定胖瘦，调 σ 看曲线变化", "pack": "demo-math"}, {"id": "math-chart-freq", "kind": "chart", "subject": "math", "grade": "高一", "name": "频率分布直方图", "kw": "频率分布直方图 组距 频率", "desc": "纵轴为频率/组距，各小矩形面积之和为 1，调组距看分布形态", "pack": "demo-math"}, {"id": "math-chart-freq-line", "kind": "chart", "subject": "math", "grade": "高一", "name": "频率分布折线图", "kw": "频率分布折线图 组中值 频率", "desc": "取各组组中值、频率为纵坐标连线，折线图反映分布趋势", "pack": "demo-math"}, {"id": "phys-newton2", "kind": "phys", "subject": "physics", "grade": "高一", "name": "牛顿第二定律", "kw": "牛顿第二定律 加速度 合外力 质量", "desc": "调合外力与质量，看加速度与力成正比、与质量成反比", "pack": "demo-physics"}, {"id": "phys-centripetal", "kind": "phys", "subject": "physics", "grade": "高一", "name": "向心力", "kw": "向心力 圆周运动 半径 角速度", "desc": "调线速度与半径，看向心力随速度平方增大、随半径减小而增大", "pack": "demo-physics"}, {"id": "phys-kepler", "kind": "phys", "subject": "physics", "grade": "高一", "name": "开普勒定律", "kw": "开普勒定律 椭圆轨道 周期", "desc": "调轨道半长轴与偏心率，看行星绕转周期与轨道形状", "pack": "demo-physics"}, {"id": "phys-satellite", "kind": "phys", "subject": "physics", "grade": "高一", "name": "卫星运动", "kw": "卫星 第一宇宙速度 环绕速度", "desc": "调轨道高度与卫星质量，看环绕速度与周期随高度变化、与质量无关", "pack": "demo-physics"}, {"id": "phys-efield", "kind": "phys", "subject": "physics", "grade": "高二", "name": "点电荷电场", "kw": "点电荷 电场强度 库仑定律", "desc": "调电荷量与距离，看电场强度随距离平方减小", "pack": "demo-physics"}, {"id": "phys-efield-lines", "kind": "phys", "subject": "physics", "grade": "高二", "name": "电场线", "kw": "电场线 正电荷 负电荷 电场分布", "desc": "调电荷正负与电荷量，看电场线的疏密与走向", "pack": "demo-physics"}, {"id": "phys-capacitor", "kind": "phys", "subject": "physics", "grade": "高二", "name": "平行板电容器", "kw": "平行板电容器 电容 极板", "desc": "调极板面积与板间距离，看电容如何变化", "pack": "demo-physics"}, {"id": "phys-current", "kind": "phys", "subject": "physics", "grade": "高二", "name": "电流", "kw": "电流 电荷量 通电时间", "desc": "调通过的电荷量与时间，看电流大小", "pack": "demo-physics"}, {"id": "phys-ohm", "kind": "phys", "subject": "physics", "grade": "高二", "name": "欧姆定律", "kw": "欧姆定律 电压 电流 电阻", "desc": "调电压与电阻，看电流与电压成正比、与电阻成反比", "pack": "demo-physics"}, {"id": "phys-power", "kind": "phys", "subject": "physics", "grade": "高二", "name": "电功率", "kw": "电功率 焦耳定律 电能", "desc": "调电压与电流，看电功率与通电产生的热量", "pack": "demo-physics"}, {"id": "phys-bfield", "kind": "phys", "subject": "physics", "grade": "高二", "name": "通电导线磁场", "kw": "通电导线 磁场 磁感应强度", "desc": "调电流与距离，看通电直导线周围磁感应强度变化", "pack": "demo-physics"}, {"id": "phys-lorentz", "kind": "phys", "subject": "physics", "grade": "高二", "name": "洛伦兹力", "kw": "洛伦兹力 带电粒子 磁场", "desc": "调粒子速度与磁感应强度，看洛伦兹力大小与圆周运动半径", "pack": "demo-physics"}, {"id": "phys-em-induction", "kind": "phys", "subject": "physics", "grade": "高三", "name": "电磁感应", "kw": "电磁感应 感应电动势 磁通量", "desc": "调磁感应强度变化率与线圈面积，看感应电动势大小", "pack": "demo-physics"}, {"id": "phys-lens", "kind": "phys", "subject": "physics", "grade": "高二", "name": "凸透镜成像", "kw": "凸透镜成像 焦距 物距 像距", "desc": "调物距与焦距，看成像大小、正倒与虚实变化", "pack": "demo-physics"}, {"id": "phys-lens-concave", "kind": "phys", "subject": "physics", "grade": "高二", "name": "凹透镜成像", "kw": "凹透镜 虚像 发散", "desc": "调物距与焦距，看凹透镜始终成正立缩小的虚像", "pack": "demo-physics"}, {"id": "phys-reflection", "kind": "phys", "subject": "physics", "grade": "高二", "name": "平面镜反射", "kw": "平面镜 反射定律 像", "desc": "调入射角，看反射角与入射角相等、像与物对称", "pack": "demo-physics"}, {"id": "phys-refraction", "kind": "phys", "subject": "physics", "grade": "高二", "name": "折射定律", "kw": "折射定律 折射率 入射角", "desc": "调入射角与折射率，看折射角如何变化", "pack": "demo-physics"}, {"id": "phys-total-reflection", "kind": "phys", "subject": "physics", "grade": "高二", "name": "全反射", "kw": "全反射 临界角 光密介质", "desc": "调入射角，看超过临界角后光全部反射回原介质", "pack": "demo-physics"}, {"id": "phys-photoelectric", "kind": "phys", "subject": "physics", "grade": "高三", "name": "光电效应", "kw": "光电效应 光电子 逸出功 极限频率", "desc": "调入射光频率与逸出功，看光电子最大初动能", "pack": "demo-physics"}, {"id": "phys-pv", "kind": "phys", "subject": "physics", "grade": "高三", "name": "等温变化", "kw": "等温变化 玻意耳定律 压强体积", "desc": "调气体体积与 pV 乘积，看一定质量气体在温度不变时压强与体积成反比", "pack": "demo-physics"}, {"id": "phys-adiabatic", "kind": "phys", "subject": "physics", "grade": "高三", "name": "绝热过程", "kw": "绝热过程 热力学第一定律 内能", "desc": "调外界对气体做功，看绝热过程中内能只由做功决定", "pack": "demo-physics"}, {"id": "phys-carnot", "kind": "phys", "subject": "physics", "grade": "高三", "name": "卡诺循环", "kw": "卡诺循环 热机效率 高温热源 低温热源", "desc": "调高低温热源温度，看卡诺热机效率的上限", "pack": "demo-physics"}, {"id": "phys-sound", "kind": "phys", "subject": "physics", "grade": "高二", "name": "声波", "kw": "声波 频率 音调 响度", "desc": "调声波频率与振幅，看音调与响度的变化", "pack": "demo-physics"}, {"id": "phys-standing-wave", "kind": "phys", "subject": "physics", "grade": "高二", "name": "驻波", "kw": "驻波 波节 波腹 弦振动", "desc": "调弦长与频率，看驻波波节与波腹的位置与个数", "pack": "demo-physics"}, {"id": "phys-buoyancy", "kind": "phys", "subject": "physics", "grade": "高一", "name": "浮力", "kw": "浮力 阿基米德原理 排开液体", "desc": "调排开液体的体积与液体密度，看浮力大小", "pack": "demo-physics"}, {"id": "phys-pressure", "kind": "phys", "subject": "physics", "grade": "高一", "name": "压强", "kw": "压强 压力 受力面积", "desc": "调压力与受力面积，看压强随面积减小而增大", "pack": "demo-physics"}, {"id": "chem-co", "kind": "mol", "subject": "chem", "grade": "高一", "name": "一氧化碳分子 CO", "kw": "一氧化碳 三键 有毒", "desc": "异核双原子分子，碳氧三键，可拖动旋转查看", "pack": "demo-chem"}, {"id": "chem-hcl", "kind": "mol", "subject": "chem", "grade": "高一", "name": "氯化氢分子 HCl", "kw": "氯化氢 极性共价键", "desc": "极性共价键形成的双原子分子，溶于水得盐酸", "pack": "demo-chem"}, {"id": "chem-h2s", "kind": "mol", "subject": "chem", "grade": "高一", "name": "硫化氢分子 H₂S", "kw": "硫化氢 折线形 极性分子", "desc": "折线形分子，键角约 92°，有臭鸡蛋气味", "pack": "demo-chem"}, {"id": "chem-so2", "kind": "mol", "subject": "chem", "grade": "高一", "name": "二氧化硫分子 SO₂", "kw": "二氧化硫 折线形 酸性氧化物", "desc": "折线形分子，硫氧双键，是酸性氧化物", "pack": "demo-chem"}, {"id": "chem-pcl3", "kind": "mol", "subject": "chem", "grade": "高一", "name": "三氯化磷分子 PCl₃", "kw": "三氯化磷 三角锥形", "desc": "三角锥形分子，磷原子有一对孤电子对", "pack": "demo-chem"}, {"id": "chem-c2h4", "kind": "mol", "subject": "chem", "grade": "高二", "name": "乙烯分子 C₂H₄", "kw": "乙烯 碳碳双键 平面形", "desc": "平面形分子，碳碳双键，可发生加成反应", "pack": "demo-chem"}, {"id": "chem-c2h2", "kind": "mol", "subject": "chem", "grade": "高二", "name": "乙炔分子 C₂H₂", "kw": "乙炔 碳碳三键 直线形", "desc": "直线形分子，碳碳三键，可发生加成反应", "pack": "demo-chem"}, {"id": "chem-benzene", "kind": "mol", "subject": "chem", "grade": "高二", "name": "苯分子 C₆H₆", "kw": "苯 苯环 芳香烃", "desc": "平面正六边形环，六个碳碳键完全相同", "pack": "demo-chem"}, {"id": "chem-graphite", "kind": "mol", "subject": "chem", "grade": "高一", "name": "石墨层状结构", "kw": "石墨 层状结构 导电", "desc": "层状结构，层内碳原子以共价键成六边形网，层间为范德华力", "pack": "demo-chem"}, {"id": "chem-caco3", "kind": "mol", "subject": "chem", "grade": "高一", "name": "碳酸钙 CaCO₃", "kw": "碳酸钙 离子化合物", "desc": "离子化合物，含钙离子与碳酸根离子，难溶于水", "pack": "demo-chem"}, {"id": "chem-kcl", "kind": "mol", "subject": "chem", "grade": "高一", "name": "氯化钾 KCl", "kw": "氯化钾 离子键", "desc": "离子化合物，钾离子与氯离子以离子键结合", "pack": "demo-chem"}, {"id": "chem-cao", "kind": "mol", "subject": "chem", "grade": "高一", "name": "氧化钙 CaO", "kw": "氧化钙 生石灰 离子化合物", "desc": "离子化合物，钙离子与氧离子以离子键结合，俗称生石灰", "pack": "demo-chem"}, {"id": "chem-fe2o3", "kind": "mol", "subject": "chem", "grade": "高一", "name": "氧化铁 Fe₂O₃", "kw": "氧化铁 赤铁矿 红棕色", "desc": "红棕色粉末，铁锈的主要成分，含铁离子与氧离子", "pack": "demo-chem"}, {"id": "chem-mgo", "kind": "mol", "subject": "chem", "grade": "高一", "name": "氧化镁 MgO", "kw": "氧化镁 离子化合物", "desc": "离子化合物，镁离子与氧离子以离子键结合", "pack": "demo-chem"}, {"id": "chem-h2o2", "kind": "mol", "subject": "chem", "grade": "高一", "name": "过氧化氢分子 H₂O₂", "kw": "过氧化氢 过氧键", "desc": "含氧氧单键，氧为 -1 价，既有氧化性又有还原性", "pack": "demo-chem"}, {"id": "chem-zn-cuso4", "kind": "reaction", "subject": "chem", "grade": "高一", "name": "锌与硫酸铜溶液反应", "kw": "锌 硫酸铜 置换反应", "desc": "锌片放入硫酸铜溶液，蓝色变浅，锌片表面析出红色铜", "pack": "demo-chem"}, {"id": "chem-caco3-hcl", "kind": "reaction", "subject": "chem", "grade": "高一", "name": "碳酸钙与盐酸反应", "kw": "碳酸钙 盐酸 二氧化碳", "desc": "石灰石与稀盐酸反应产生二氧化碳，可调盐酸浓度看气泡快慢", "pack": "demo-chem"}, {"id": "chem-h2-burn", "kind": "reaction", "subject": "chem", "grade": "高一", "name": "氢气燃烧", "kw": "氢气 氧气 燃烧 水", "desc": "氢气在氧气中燃烧生成水，火焰淡蓝色，可调氢气流量", "pack": "demo-chem"}, {"id": "chem-photosynthesis", "kind": "reaction", "subject": "chem", "grade": "高一", "name": "光合作用", "kw": "光合作用 叶绿体 二氧化碳 氧气", "desc": "绿色植物在光下把二氧化碳和水合成有机物并放出氧气", "pack": "demo-chem"}, {"id": "chem-respiration", "kind": "reaction", "subject": "chem", "grade": "高一", "name": "有氧呼吸", "kw": "呼吸作用 葡萄糖 氧气 二氧化碳", "desc": "葡萄糖在氧气参与下彻底氧化分解，释放能量", "pack": "demo-chem"}, {"id": "chem-al-hcl", "kind": "reaction", "subject": "chem", "grade": "高一", "name": "铝与盐酸反应", "kw": "铝 盐酸 置换反应 氢气", "desc": "铝片与稀盐酸反应产生氢气，反应比镁温和", "pack": "demo-chem"}, {"id": "bio-dna", "kind": "diagram", "subject": "bio", "grade": "高二", "name": "DNA 双螺旋结构", "kw": "DNA 双螺旋 碱基互补配对", "desc": "拖动滑杆，逐层展开双螺旋与碱基配对", "pack": "demo-bio"}, {"id": "bio-gene-expression", "kind": "diagram", "subject": "bio", "grade": "高二", "name": "基因的表达", "kw": "转录 翻译 mRNA 核糖体", "desc": "拖动滑杆，看 DNA 转录出 mRNA 再翻译成蛋白质", "pack": "demo-bio"}, {"id": "bio-photosynthesis", "kind": "diagram", "subject": "bio", "grade": "高一", "name": "光合作用过程", "kw": "光合作用 光反应 暗反应 叶绿体", "desc": "拖动滑杆，看光反应与暗反应的物质变化", "pack": "demo-bio"}, {"id": "bio-respiration", "kind": "diagram", "subject": "bio", "grade": "高一", "name": "有氧呼吸过程", "kw": "有氧呼吸 线粒体 葡萄糖", "desc": "拖动滑杆，看葡萄糖在线粒体中逐步氧化分解", "pack": "demo-bio"}, {"id": "bio-population", "kind": "diagram", "subject": "bio", "grade": "高二", "name": "种群增长曲线", "kw": "种群增长 J形 S形 环境容纳量", "desc": "拖动滑杆，对比 J 形与 S 形增长，找 K 值", "pack": "demo-bio"}, {"id": "bio-energy-flow", "kind": "diagram", "subject": "bio", "grade": "高二", "name": "生态系统能量流动", "kw": "能量流动 食物链 营养级 能量金字塔", "desc": "拖动滑杆，看能量沿食物链逐级递减", "pack": "demo-bio"}, {"id": "bio-immunity", "kind": "diagram", "subject": "bio", "grade": "高二", "name": "人体免疫过程", "kw": "免疫 体液免疫 细胞免疫 抗体", "desc": "拖动滑杆，看抗原进入后体液免疫与细胞免疫的应答", "pack": "demo-bio"}, {"id": "bio-hormone", "kind": "diagram", "subject": "bio", "grade": "高二", "name": "血糖调节", "kw": "血糖 胰岛素 胰高血糖素 反馈调节", "desc": "拖动滑杆，看血糖升高与降低时的激素调节", "pack": "demo-bio"}, {"id": "bio-nerve", "kind": "diagram", "subject": "bio", "grade": "高二", "name": "神经冲动传导", "kw": "神经元 突触 动作电位", "desc": "拖动滑杆，看兴奋在神经纤维与突触间的传导", "pack": "demo-bio"}, {"id": "bio-blood-type", "kind": "diagram", "subject": "bio", "grade": "高二", "name": "血型遗传", "kw": "血型 ABO 遗传 复等位基因", "desc": "拖动滑杆，看父母血型组合与子女可能血型", "pack": "demo-bio"}, {"id": "bio-ecosystem", "kind": "diagram", "subject": "bio", "grade": "高二", "name": "生态系统的组成", "kw": "生态系统 生产者 消费者 分解者", "desc": "拖动滑杆，逐个点亮生态系统的组成成分", "pack": "demo-bio"}, {"id": "bio-genetic-code", "kind": "diagram", "subject": "bio", "grade": "高二", "name": "遗传密码与性状", "kw": "密码子 基因 突变 性状", "desc": "拖动滑杆，看基因突变如何影响蛋白质与性状", "pack": "demo-bio"}, {"id": "geo-atmos-circulation", "kind": "diagram", "subject": "geo", "grade": "高一", "name": "大气环流三圈环流", "kw": "三圈环流 信风带 西风带 极地东风带", "desc": "拖动滑杆，看低纬、中纬、高纬三圈环流", "pack": "demo-geo"}, {"id": "geo-water-cycle", "kind": "diagram", "subject": "geo", "grade": "高一", "name": "水循环", "kw": "水循环 蒸发 降水 径流", "desc": "拖动滑杆，看蒸发、降水、地表径流与地下径流", "pack": "demo-geo"}, {"id": "geo-monsoon", "kind": "diagram", "subject": "geo", "grade": "高一", "name": "季风成因", "kw": "季风 海陆热力性质差异 气压带风带", "desc": "拖动滑杆，看冬夏季风方向转换与成因", "pack": "demo-geo"}, {"id": "geo-plate", "kind": "diagram", "subject": "geo", "grade": "高一", "name": "板块运动", "kw": "板块 边界 地震 火山", "desc": "拖动滑杆，看板块张裂、碰撞与边界类型", "pack": "demo-geo"}, {"id": "geo-rock-cycle", "kind": "diagram", "subject": "geo", "grade": "高一", "name": "岩石圈物质循环", "kw": "岩石循环 岩浆岩 沉积岩 变质岩", "desc": "拖动滑杆，看三大类岩石的相互转化", "pack": "demo-geo"}, {"id": "geo-ocean-current", "kind": "diagram", "subject": "geo", "grade": "高一", "name": "世界洋流分布", "kw": "洋流 暖流 寒流 风海流", "desc": "拖动滑杆，看各大洋洋流的分布与流向", "pack": "demo-geo"}, {"id": "geo-pressure-wind", "kind": "diagram", "subject": "geo", "grade": "高一", "name": "等压线与风", "kw": "等压线 气压梯度力 风向", "desc": "拖动滑杆，看气压梯度力、地转偏向力与摩擦力对风向的影响", "pack": "demo-geo"}, {"id": "geo-front-cyclone", "kind": "diagram", "subject": "geo", "grade": "高一", "name": "锋面与气旋", "kw": "锋面 冷锋 暖锋 气旋", "desc": "拖动滑杆，看冷锋、暖锋过境与气旋的天气", "pack": "demo-geo"}, {"id": "geo-river-landform", "kind": "diagram", "subject": "geo", "grade": "高一", "name": "河流地貌", "kw": "河流 侵蚀 沉积 冲积平原", "desc": "拖动滑杆，看河流上中下游的侵蚀与沉积地貌", "pack": "demo-geo"}, {"id": "geo-seawater", "kind": "diagram", "subject": "geo", "grade": "高一", "name": "海水运动", "kw": "海浪 潮汐 洋流", "desc": "拖动滑杆，看海浪、潮汐与洋流三种海水运动形式", "pack": "demo-geo"}, {"id": "geo-soil", "kind": "diagram", "subject": "geo", "grade": "高一", "name": "土壤形成", "kw": "土壤 成土因素 土壤剖面", "desc": "拖动滑杆，看成土母质、气候、生物等因素形成土壤", "pack": "demo-geo"}, {"id": "geo-population", "kind": "diagram", "subject": "geo", "grade": "高二", "name": "人口增长模式", "kw": "人口增长 出生率 死亡率 自然增长率", "desc": "拖动滑杆，看原始型、传统型与现代型人口增长模式", "pack": "demo-geo"}];
+DEMO_MATH_NEW.forEach(function(m){
+  DEMO_MATH.push({ id: m.id, name: m.name, family: (m.data || {}).family || "custom", expr: (m.data || {}).expr || "x", desc: m.desc || "", grade: m.grade, kw: m.kw || "", params: m.params || [], formula: m.formula || "", point: m.point || "", q: m.q || m.name });
+});
+/* ================= PATCH-V8-1: 图形演示扩容引擎（150+ 模型） =================
+ * 新增 kind：conic（圆锥曲线）/ solid（立体几何 3D）/ vector（向量）/ chart（数列与分布图表）
+ *          phys2（物理通用仿真：参数驱动 + 分发表）/ mol（分子 3D 通用球棍）/
+ *          reaction（化学反应）/ diagram（生物·地理交互 SVG 图解）
+ * 复用既有助手：demoMakeOrbit（3D 拖拽）、demoChemAtom/demoChemBond/demoChemScene、
+ * demoParseExpr/demoEvalAt（表达式）、demoStopAll（清理）、esc/$（工具）。
+ * 所有新模型定义来自 DEMO_REG2（核心包，随 App 打包）与分包 JSON（按需下载）。
+ */
+
+/* ---------- 通用：详情页壳 + 相关题按钮 ---------- */
+function demoDetailShell(meta, innerHTML){
+  return '<div class="g-card" style="padding:14px 16px">'
+    + '<div style="display:flex;align-items:center;gap:10px"><button class="g-btn ghost small" type="button" data-demo-back>‹ 返回目录</button><b style="font-size:16px">' + esc(meta.name) + '</b></div>'
+    + '<p class="g-note" style="margin:8px 0 0">' + esc(meta.desc || "") + '</p>'
+    + (meta.formula ? '<p style="margin:10px 0 0;font-size:15px;font-weight:600">' + esc(meta.formula) + '</p>' : '')
+    + (meta.point ? '<p class="g-note" style="margin:6px 0 0">' + esc(meta.point) + '</p>' : '')
+    + innerHTML
+    + '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'
+    + '<button class="g-btn small" type="button" data-demo-goto-match="' + esc(meta.q || meta.name) + '">练相关题 ›</button>'
+    + '<span class="g-note" style="align-self:center">关联题来自本地题库 + 已结构化真题（考点匹配）</span></div>'
+    + '</div>';
+}
+function demoParamControls(meta){
+  var ps = meta.params || [];
+  if (!ps.length) return "";
+  var h = '<div class="fx-params">';
+  ps.forEach(function(p){
+    h += '<label class="fx-pl">' + esc(p.label || p.k)
+      + ' <input type="number" data-demo-p2="' + esc(p.k) + '" value="' + p.def + '" step="' + p.step + '" min="' + p.min + '" max="' + p.max + '">'
+      + '</label>';
+  });
+  return h + '</div>';
+}
+function demoReadParams(meta){
+  var out = {};
+  (meta.params || []).forEach(function(p){ out[p.k] = p.def; });
+  document.querySelectorAll('[data-demo-p2]').forEach(function(el){
+    var v = parseFloat(el.value); if (isFinite(v)) out[el.getAttribute("data-demo-p2")] = v;
+  });
+  return out;
+}
+/* 画布小助手 */
+function demoCv(id){
+  var cv = $(id); if (!cv) return null;
+  var ctx = cv.getContext("2d"); if (!ctx) return null;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+  return { cv: cv, ctx: ctx, W: cv.width, H: cv.height };
+}
+function demoAxes(ctx, W, H, ox, oy, color){
+  ctx.strokeStyle = color || "#9ca3af"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(W, oy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, H); ctx.stroke();
+}
+function demoArrow(ctx, x1, y1, x2, y2, color, width){
+  ctx.strokeStyle = color || "#111"; ctx.lineWidth = width || 2;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  var ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.fillStyle = color || "#111";
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - 10 * Math.cos(ang - 0.42), y2 - 10 * Math.sin(ang - 0.42));
+  ctx.lineTo(x2 - 10 * Math.cos(ang + 0.42), y2 - 10 * Math.sin(ang + 0.42));
+  ctx.closePath(); ctx.fill();
+}
+function demoDot(ctx, x, y, r, color){ ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+function demoDashed(ctx, fn){ ctx.save(); ctx.setLineDash([6, 5]); fn(); ctx.restore(); }
+
+/* ---------- 圆锥曲线 ---------- */
+function demoOpenConic(id){
+  demoStopAll();
+  var meta = demoFindModel("conic", id); if (!meta) return;
+  DEMO_STATE.current = { kind: "conic", id: id, meta: meta };
+  var host = $("g-demo-detail"); if (!host) return;
+  host.innerHTML = demoDetailShell(meta,
+    demoParamControls(meta)
+    + '<div class="fx-canvas-wrap"><canvas id="g-demo-canvas" width="680" height="440"></canvas></div>'
+    + '<div id="g-demo-features" style="margin-top:10px"></div>');
+  demoDrawConic();
+}
+function demoDrawConic(){
+  var cur = DEMO_STATE.current; if (!cur || cur.kind !== "conic") return;
+  var meta = cur.meta, P = demoReadParams(meta);
+  var g = demoCv("g-demo-canvas"); if (!g) return;
+  var ctx = g.ctx, W = g.W, H = g.H, cx = W / 2, cy = H / 2, S = 34;
+  demoAxes(ctx, W, H, cx, cy);
+  ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 2.5;
+  var feat = "";
+  var type = (meta.data || {}).type || "ellipse";
+  function px(x){ return cx + x * S; }
+  function py(y){ return cy - y * S; }
+  if (type === "circle"){
+    var r = P.r || 3;
+    ctx.beginPath(); ctx.arc(cx, cy, r * S, 0, Math.PI * 2); ctx.stroke();
+    demoDot(ctx, cx, cy, 5, "#E8734A");
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(px(-r), cy); ctx.lineTo(px(r), cy); ctx.stroke(); });
+    feat = "圆心 (0, 0) · 半径 r=" + r + " · 圆方程 x²+y²=" + (r * r) + " · 直径端点用虚线标出";
+    if (P.d != null){
+      var dd = P.d;
+      ctx.strokeStyle = "#E8734A"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, py(dd)); ctx.lineTo(W, py(dd)); ctx.stroke();
+      var chord = dd < r ? 2 * Math.sqrt(r * r - dd * dd) : 0;
+      demoDot(ctx, px(-Math.sqrt(Math.max(0, r * r - dd * dd))), py(dd), 4, "#0E9F6E");
+      demoDot(ctx, px(Math.sqrt(Math.max(0, r * r - dd * dd))), py(dd), 4, "#0E9F6E");
+      feat += "<br>红线为直线（到圆心距离 d=" + dd + "）· " + (dd < r ? "d<r：直线与圆相交，弦长 l=2√(r²−d²)=" + chord.toFixed(2) + "（绿点为弦端点）" : dd === r ? "d=r：直线与圆相切" : "d>r：直线与圆相离");
+    }
+    if (P.k != null){
+      var kk = P.k, bb = r * Math.sqrt(kk * kk + 1);
+      ctx.strokeStyle = "#E8734A"; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.moveTo(px(-9), py(kk * -9 + bb)); ctx.lineTo(px(9), py(kk * 9 + bb)); ctx.stroke();
+      var tx = -kk * bb / (kk * kk + 1), ty = kk * tx + bb;
+      demoDot(ctx, px(tx), py(ty), 5, "#0E9F6E");
+      feat += "<br>红线为切线 y=" + kk + "x+" + bb.toFixed(2) + "（斜率 k=" + kk + "）· 切点 (" + tx.toFixed(2) + ", " + ty.toFixed(2) + ") 绿点 · 切点处半径与切线垂直";
+    }
+  } else if (type === "ellipse"){
+    var a = P.a || 5, b = P.b || 3;
+    if (P.e != null){ b = a * Math.sqrt(Math.max(0.01, 1 - P.e * P.e)); }
+    if (b > a){ var tmp = a; a = b; b = tmp; }
+    var c = Math.sqrt(Math.max(0, a * a - b * b));
+    ctx.beginPath();
+    for (var i = 0; i <= 120; i++){ var t = 2 * Math.PI * i / 120; var x = a * Math.cos(t), y = b * Math.sin(t); if (i === 0) ctx.moveTo(px(x), py(y)); else ctx.lineTo(px(x), py(y)); }
+    ctx.stroke();
+    demoDot(ctx, px(-c), cy, 5, "#E8734A"); demoDot(ctx, px(c), cy, 5, "#E8734A");
+    demoDot(ctx, px(-a), cy, 4, "#0E9F6E"); demoDot(ctx, px(a), cy, 4, "#0E9F6E");
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(px(-a * a / c), 0); ctx.lineTo(px(-a * a / c), H); ctx.moveTo(px(a * a / c), 0); ctx.lineTo(px(a * a / c), H); ctx.stroke(); });
+    feat = "长轴 2a=" + (2 * a) + " · 短轴 2b=" + (2 * b) + " · 焦点 (±" + c.toFixed(2) + ", 0) 红点 · 顶点 (±" + a + ", 0) 绿点 · 离心率 e=" + (c / a).toFixed(2) + " · 准线 x=±" + (a * a / c).toFixed(2) + "（虚线）";
+  } else if (type === "parabola"){
+    var p = P.p || 2;
+    ctx.beginPath();
+    for (var yy = -6; yy <= 6; yy += 0.1){ var xx = yy * yy / (2 * p); if (yy === -6) ctx.moveTo(px(xx), py(yy)); else ctx.lineTo(px(xx), py(yy)); }
+    ctx.stroke();
+    demoDot(ctx, px(p / 2), cy, 5, "#E8734A");
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(px(-p / 2), 0); ctx.lineTo(px(-p / 2), H); ctx.stroke(); });
+    feat = "焦点 (" + (p / 2) + ", 0) 红点 · 准线 x=" + (-p / 2) + "（虚线） · 顶点 (0, 0) · 方程 y²=" + (2 * p) + "x · p=" + p;
+  } else if (type === "hyperbola"){
+    var ha = P.a || 3, hb = P.b || 2;
+    var hc = Math.sqrt(ha * ha + hb * hb);
+    ctx.beginPath();
+    for (var xx2 = ha; xx2 <= 9; xx2 += 0.1){ var yy2 = hb * Math.sqrt(xx2 * xx2 / (ha * ha) - 1); ctx.moveTo(px(xx2), py(yy2)); ctx.lineTo(px(xx2 + 0.1), py(hb * Math.sqrt((xx2 + 0.1) * (xx2 + 0.1) / (ha * ha) - 1))); }
+    ctx.stroke(); ctx.beginPath();
+    for (var xx3 = ha; xx3 <= 9; xx3 += 0.1){ var yy3 = -hb * Math.sqrt(xx3 * xx3 / (ha * ha) - 1); ctx.moveTo(px(xx3), py(yy3)); ctx.lineTo(px(xx3 + 0.1), py(-hb * Math.sqrt((xx3 + 0.1) * (xx3 + 0.1) / (ha * ha) - 1))); }
+    ctx.stroke(); ctx.beginPath();
+    for (var xx4 = -ha; xx4 >= -9; xx4 -= 0.1){ var yy4 = hb * Math.sqrt(xx4 * xx4 / (ha * ha) - 1); ctx.moveTo(px(xx4), py(yy4)); ctx.lineTo(px(xx4 - 0.1), py(hb * Math.sqrt((xx4 - 0.1) * (xx4 - 0.1) / (ha * ha) - 1))); }
+    ctx.stroke(); ctx.beginPath();
+    for (var xx5 = -ha; xx5 >= -9; xx5 -= 0.1){ var yy5 = -hb * Math.sqrt(xx5 * xx5 / (ha * ha) - 1); ctx.moveTo(px(xx5), py(yy5)); ctx.lineTo(px(xx5 - 0.1), py(-hb * Math.sqrt((xx5 - 0.1) * (xx5 - 0.1) / (ha * ha) - 1))); }
+    ctx.stroke();
+    demoDot(ctx, px(-hc), cy, 5, "#E8734A"); demoDot(ctx, px(hc), cy, 5, "#E8734A");
+    demoDot(ctx, px(-ha), cy, 4, "#0E9F6E"); demoDot(ctx, px(ha), cy, 4, "#0E9F6E");
+    demoDashed(ctx, function(){
+      ctx.strokeStyle = "#9ca3af";
+      ctx.beginPath(); ctx.moveTo(px(-9), py(-9 * hb / ha)); ctx.lineTo(px(9), py(9 * hb / ha)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px(-9), py(9 * hb / ha)); ctx.lineTo(px(9), py(-9 * hb / ha)); ctx.stroke();
+    });
+    feat = "实轴 2a=" + (2 * ha) + " · 虚轴 2b=" + (2 * hb) + " · 焦点 (±" + hc.toFixed(2) + ", 0) 红点 · 顶点 (±" + ha + ", 0) 绿点 · 离心率 e=" + (hc / ha).toFixed(2) + " · 渐近线 y=±" + (hb / ha).toFixed(2) + "x（虚线）";
+  }
+  var f = $("g-demo-features"); if (f) f.innerHTML = '<div style="font-size:14px;line-height:1.8"><b>重要特征</b>（虚线为辅助线、实线为主曲线；<span style="color:#E8734A">●</span> 焦点、<span style="color:#0E9F6E">●</span> 顶点）<br>' + esc(feat) + '</div>';
+}
+
+/* ---------- 立体几何 3D ---------- */
+function demoOpenSolid(id){
+  demoStopAll();
+  var meta = demoFindModel("solid", id); if (!meta) return;
+  DEMO_STATE.current = { kind: "solid", id: id, meta: meta };
+  var host = $("g-demo-detail"); if (!host) return;
+  host.innerHTML = demoDetailShell(meta,
+    demoParamControls(meta)
+    + '<div class="fx-canvas-wrap"><canvas id="g-demo-canvas" width="680" height="440"></canvas></div>'
+    + '<p class="g-note" style="margin-top:8px">3D 视图 · 拖动旋转、滚轮缩放（Three.js 本地库）；隐藏棱用虚线效果由半透明面 + 棱线表示，顶点字母见下方特征。</p>'
+    + '<div id="g-demo-features" style="margin-top:10px"></div>');
+  demoDrawSolid();
+}
+function demoSolidGeometry(shape, P){
+  var T = window.THREE, geos = [];
+  function mesh(geo, color, opacity){
+    var m = new T.Mesh(geo, new T.MeshLambertMaterial({ color: color || 0x2F6FED, transparent: !!opacity, opacity: opacity || 1 }));
+    geos.push(m); return m;
+  }
+  function edges(obj, color){
+    var e = new T.LineSegments(new T.EdgesGeometry(obj.geometry), new T.LineBasicMaterial({ color: color || 0x111111 }));
+    e.position.copy(obj.position); geos.push(e); return e;
+  }
+  function labelPoints(pts){ return pts; }
+  var a = P.a || 2, b = P.b || 2, h = (P.h != null ? P.h : P.c) || 3, r = P.r || 1.5;
+  var info = "";
+  if (shape === "cube"){
+    var m = mesh(new T.BoxGeometry(a, a, a), 0x2F6FED, 0.85); edges(m);
+    info = "正方体 · 棱长 a=" + a + " · 表面积 S=6a²=" + (6 * a * a).toFixed(1) + " · 体积 V=a³=" + (a * a * a).toFixed(1) + " · 体对角线 √3·a=" + (Math.sqrt(3) * a).toFixed(2) + " · 顶点：ABCD-EFGH（底面 ABCD，顶面 EFGH）";
+  } else if (shape === "cuboid"){
+    var m2 = mesh(new T.BoxGeometry(a, b, h), 0x2F6FED, 0.85); edges(m2);
+    info = "长方体 · 长 a=" + a + " 宽 b=" + b + " 高 h=" + h + " · 表面积 S=2(ab+ah+bh)=" + (2 * (a * b + a * h + b * h)).toFixed(1) + " · 体积 V=abh=" + (a * b * h).toFixed(1) + " · 体对角线 √(" + (a * a + b * b + h * h).toFixed(1) + ")=" + Math.sqrt(a * a + b * b + h * h).toFixed(2);
+  } else if (shape === "prism3"){
+    var m3 = mesh(new T.CylinderGeometry(a, a, h, 3), 0x2F6FED, 0.85); edges(m3);
+    info = "正三棱柱 · 底面边长 a=" + a + " 高 h=" + h + " · 底面积 S底=(√3/4)a²=" + (Math.sqrt(3) / 4 * a * a).toFixed(2) + " · 体积 V=S底·h=" + (Math.sqrt(3) / 4 * a * a * h).toFixed(2);
+  } else if (shape === "pyramid4"){
+    var m4 = mesh(new T.ConeGeometry(a, h, 4), 0x2F6FED, 0.85); m4.rotation.y = Math.PI / 4; edges(m4);
+    info = "正四棱锥 · 底面边长 a=" + a + " 高 h=" + h + " · 底面积 S底=a²=" + (a * a) + " · 体积 V=(1/3)S底·h=" + (a * a * h / 3).toFixed(2) + " · 顶点 S，底面 ABCD";
+  } else if (shape === "pyramid3"){
+    var m5 = mesh(new T.ConeGeometry(a, h, 3), 0x2F6FED, 0.85); edges(m5);
+    info = "正三棱锥 · 底面边长 a=" + a + " 高 h=" + h + " · 体积 V=(1/3)S底·h=" + (Math.sqrt(3) / 4 * a * a * h / 3).toFixed(2) + " · 顶点 S，底面 ABC";
+  } else if (shape === "cone"){
+    var m6 = mesh(new T.ConeGeometry(r, h, 48), 0x2F6FED, 0.85); edges(m6);
+    var l = Math.sqrt(r * r + h * h);
+    info = "圆锥 · 底面半径 r=" + r + " 高 h=" + h + " · 母线 l=√(r²+h²)=" + l.toFixed(2) + " · 侧面积 S侧=πrl=" + (Math.PI * r * l).toFixed(2) + " · 体积 V=(1/3)πr²h=" + (Math.PI * r * r * h / 3).toFixed(2);
+  } else if (shape === "cylinder"){
+    var m7 = mesh(new T.CylinderGeometry(r, r, h, 48), 0x2F6FED, 0.85); edges(m7);
+    info = "圆柱 · 底面半径 r=" + r + " 高 h=" + h + " · 侧面积 S侧=2πrh=" + (2 * Math.PI * r * h).toFixed(2) + " · 体积 V=πr²h=" + (Math.PI * r * r * h).toFixed(2);
+  } else if (shape === "sphere"){
+    var m8 = mesh(new T.SphereGeometry(r, 48, 32), 0x2F6FED, 0.85); edges(m8);
+    info = "球 · 半径 R=" + r + " · 表面积 S=4πR²=" + (4 * Math.PI * r * r).toFixed(2) + " · 体积 V=(4/3)πR³=" + (4 / 3 * Math.PI * r * r * r).toFixed(2) + " · 大圆直径 2R=" + (2 * r);
+  } else if (shape === "tetra"){
+    var m9 = mesh(new T.TetrahedronGeometry(a), 0x2F6FED, 0.85); edges(m9);
+    info = "正四面体 · 棱长 a=" + a + " · 表面积 S=√3·a²=" + (Math.sqrt(3) * a * a).toFixed(2) + " · 体积 V=(√2/12)a³=" + (Math.sqrt(2) / 12 * a * a * a).toFixed(2) + " · 顶点 ABCD";
+  } else if (shape === "octa"){
+    var m10 = mesh(new T.OctahedronGeometry(a), 0x2F6FED, 0.85); edges(m10);
+    info = "正八面体 · 棱长 a=" + a + " · 表面积 S=2√3·a²=" + (2 * Math.sqrt(3) * a * a).toFixed(2) + " · 体积 V=(√2/3)a³=" + (Math.sqrt(2) / 3 * a * a * a).toFixed(2) + " · 顶点：上下两顶点 + 赤道四顶点";
+  } else if (shape === "frustum"){
+    var rTop = P.r || 1, rBot = P.R || rTop * 1.6;
+    var m11 = mesh(new T.CylinderGeometry(rTop, rBot, h, 48), 0x2F6FED, 0.85); edges(m11);
+    info = "圆台 · 上底半径 r=" + rTop + " 下底半径 R=" + rBot + " 高 h=" + h + " · 体积 V=(1/3)πh(R²+Rr+r²)=" + (Math.PI * h * (rBot * rBot + rBot * rTop + rTop * rTop) / 3).toFixed(2);
+  } else if (shape === "cube-section"){
+    var m12 = mesh(new T.BoxGeometry(a, a, a), 0x2F6FED, 0.55); edges(m12);
+    var tsec = P.t != null ? P.t : 0.5;
+    var plane = new T.Mesh(new T.PlaneGeometry(a * 1.5, a * 1.5), new T.MeshBasicMaterial({ color: 0xE8734A, transparent: true, opacity: 0.45, side: T.DoubleSide }));
+    plane.rotation.set(0.6, 0.4, 0.8 + tsec * 0.6); plane.position.x = (tsec - 0.5) * a * 0.5; geos.push(plane);
+    info = "正方体的可变截面 · 棱长 a=" + a + " · 截面位置 t=" + tsec + "（滑杆移动截面）· 橙色半透明平面为截面，拖动旋转可看截面形状随位置变化（三角形/四边形/五边形/六边形）· 截面与正方体各面的交线即截面边";
+  }
+  return { objects: geos, info: info };
+}
+function demoDrawSolid(){
+  var cur = DEMO_STATE.current; if (!cur || cur.kind !== "solid") return;
+  var meta = cur.meta, P = demoReadParams(meta);
+  var cv = $("g-demo-canvas"); if (!cv) return;
+  var note = $("g-demo-features");
+  if (DEMO_STATE.three && DEMO_STATE.three.renderer){ try { DEMO_STATE.three.renderer.dispose(); } catch (e) {} DEMO_STATE.three = null; }
+  if (!window.THREE){ if (note) note.innerHTML = '<p class="g-note">当前环境未加载 Three.js（本地库），请重试。</p>'; return; }
+  var renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); }
+  catch (e){ if (note) note.innerHTML = '<p class="g-note">当前设备不支持 WebGL 3D。</p>'; return; }
+  renderer.setSize(cv.width, cv.height, false);
+  renderer.setClearColor(0xffffff, 1);
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(50, cv.width / cv.height, 0.1, 200);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+  var dl = new THREE.DirectionalLight(0xffffff, 0.9); dl.position.set(5, 8, 6); scene.add(dl);
+  var built = demoSolidGeometry((meta.data || {}).shape || "cube", P);
+  built.objects.forEach(function(o){ scene.add(o); });
+  function render(){ renderer.render(scene, camera); }
+  var orbit = demoMakeOrbit(cv, camera, render);
+  DEMO_STATE.three = { renderer: renderer, scene: scene, camera: camera, orbit: orbit };
+  render();
+  if (note) note.innerHTML = '<div style="font-size:14px;line-height:1.8"><b>重要特征</b><br>' + esc(built.info) + '</div>';
+}
+
+/* ---------- 向量 ---------- */
+function demoOpenVector(id){
+  demoStopAll();
+  var meta = demoFindModel("vector", id); if (!meta) return;
+  DEMO_STATE.current = { kind: "vector", id: id, meta: meta };
+  var host = $("g-demo-detail"); if (!host) return;
+  host.innerHTML = demoDetailShell(meta,
+    demoParamControls(meta)
+    + '<div class="fx-canvas-wrap"><canvas id="g-demo-canvas" width="680" height="440"></canvas></div>'
+    + '<div id="g-demo-features" style="margin-top:10px"></div>');
+  demoDrawVector();
+}
+function demoDrawVector(){
+  var cur = DEMO_STATE.current; if (!cur || cur.kind !== "vector") return;
+  var meta = cur.meta, P = demoReadParams(meta);
+  var g = demoCv("g-demo-canvas"); if (!g) return;
+  var ctx = g.ctx, W = g.W, H = g.H, ox = 90, oy = H - 70, S = 42;
+  ctx.strokeStyle = "#e5e7eb"; ctx.lineWidth = 1;
+  for (var gx = -2; gx <= 12; gx++){ ctx.beginPath(); ctx.moveTo(ox + gx * S, 0); ctx.lineTo(ox + gx * S, H); ctx.stroke(); }
+  for (var gy = -1; gy <= 9; gy++){ ctx.beginPath(); ctx.moveTo(0, oy - gy * S); ctx.lineTo(W, oy - gy * S); ctx.stroke(); }
+  demoAxes(ctx, W, H, ox, oy);
+  var type = (meta.data || {}).type || "add";
+  var ax = P.ax != null ? P.ax : (P.x != null ? P.x : 3), ay = P.ay != null ? P.ay : (P.y != null ? P.y : 2), bx = P.bx != null ? P.bx : 2, by = P.by != null ? P.by : -1;
+  function V(x, y){ return [ox + x * S, oy - y * S]; }
+  function drawVec(x, y, color, label, lx, ly){
+    var p = V(x, y);
+    demoArrow(ctx, ox, oy, p[0], p[1], color, 2.5);
+    ctx.fillStyle = color; ctx.font = "bold 15px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(label, p[0] + (lx || 8), p[1] + (ly || -8));
+  }
+  var feat = "";
+  if (type === "add"){
+    drawVec(ax, ay, "#2F6FED", "a⃗", 8, -8);
+    var b0 = V(ax, ay);
+    demoArrow(ctx, b0[0], b0[1], b0[0] + bx * S, b0[1] - by * S, "#E8734A", 2.5);
+    ctx.fillStyle = "#E8734A"; ctx.font = "bold 15px sans-serif";
+    ctx.fillText("b⃗", b0[0] + bx * S / 2 + 8, b0[1] - by * S / 2 - 8);
+    drawVec(ax + bx, ay + by, "#0E9F6E", "a⃗+b⃗", 8, -8);
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(V(ax, ay)[0], V(ax, ay)[1]); ctx.lineTo(V(ax + bx, ay + by)[0], V(ax + bx, ay + by)[1]); ctx.stroke(); ctx.beginPath(); ctx.moveTo(V(bx, by)[0], V(bx, by)[1]); ctx.lineTo(V(ax + bx, ay + by)[0], V(ax + bx, ay + by)[1]); ctx.stroke(); });
+    feat = "a⃗=(" + ax + ", " + ay + ") · b⃗=(" + bx + ", " + by + ") · a⃗+b⃗=(" + (ax + bx) + ", " + (ay + by) + ") · 平行四边形法则：虚线为平行四边形的另外两边 · |a⃗|=" + Math.hypot(ax, ay).toFixed(2) + " · |b⃗|=" + Math.hypot(bx, by).toFixed(2);
+  } else if (type === "sub"){
+    drawVec(ax, ay, "#2F6FED", "a⃗", 8, -8);
+    drawVec(bx, by, "#E8734A", "b⃗", 8, -8);
+    drawVec(ax - bx, ay - by, "#0E9F6E", "a⃗−b⃗", 8, -8);
+    feat = "a⃗−b⃗=(" + (ax - bx) + ", " + (ay - by) + ") · 减法 = 加上 b⃗ 的相反向量 · |a⃗−b⃗|=" + Math.hypot(ax - bx, ay - by).toFixed(2);
+  } else if (type === "dot"){
+    drawVec(ax, ay, "#2F6FED", "a⃗", 8, -8);
+    drawVec(bx, by, "#E8734A", "b⃗", 8, -8);
+    var dot = ax * bx + ay * by, na = Math.hypot(ax, ay), nb = Math.hypot(bx, by);
+    var cos = na * nb ? dot / (na * nb) : 0;
+    demoDashed(ctx, function(){
+      ctx.strokeStyle = "#9ca3af";
+      var proj = dot / (nb * nb);
+      var px2 = bx * proj, py2 = by * proj;
+      ctx.beginPath(); ctx.moveTo(V(ax, ay)[0], V(ax, ay)[1]); ctx.lineTo(V(px2, py2)[0], V(px2, py2)[1]); ctx.stroke();
+    });
+    feat = "a⃗·b⃗ = " + ax + "×" + bx + " + " + ay + "×" + by + " = " + dot + " · |a⃗||b⃗|cosθ = " + na.toFixed(2) + "×" + nb.toFixed(2) + "×" + cos.toFixed(2) + " · 夹角 θ=" + (Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI).toFixed(1) + "° · 数量积只用点乘，不用叉乘";
+  } else if (type === "proj"){
+    drawVec(ax, ay, "#2F6FED", "a⃗", 8, -8);
+    drawVec(bx, by, "#E8734A", "b⃗（方向）", 8, -8);
+    var nb2 = Math.hypot(bx, by) || 1, ux = bx / nb2, uy = by / nb2;
+    var pr = ax * ux + ay * uy;
+    demoArrow(ctx, ox, oy, ox + pr * ux * S, oy - pr * uy * S, "#0E9F6E", 3);
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(V(ax, ay)[0], V(ax, ay)[1]); ctx.lineTo(ox + pr * ux * S, oy - pr * uy * S); ctx.stroke(); });
+    feat = "a⃗ 在 b⃗ 方向上的投影 = |a⃗|cosθ = " + pr.toFixed(2) + " · 投影向量（绿）= " + pr.toFixed(2) + "·e⃗，e⃗ 为 b⃗ 方向单位向量 · 点到直线距离公式 d=√(|AP|²−(AP·e)²) 用的就是投影";
+  } else if (type === "decomp"){
+    drawVec(ax, ay, "#2F6FED", "a⃗", 8, -8);
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#E8734A"; ctx.beginPath(); ctx.moveTo(V(ax, ay)[0], V(ax, ay)[1]); ctx.lineTo(V(ax, 0)[0], V(ax, 0)[1]); ctx.stroke(); ctx.beginPath(); ctx.moveTo(V(ax, ay)[0], V(ax, ay)[1]); ctx.lineTo(V(0, ay)[0], V(0, ay)[1]); ctx.stroke(); });
+    demoArrow(ctx, ox, oy, V(ax, 0)[0], V(ax, 0)[1], "#E8734A", 2.5);
+    demoArrow(ctx, ox, oy, V(0, ay)[0], V(0, ay)[1], "#0E9F6E", 2.5);
+    feat = "a⃗=(" + ax + ", " + ay + ") = " + ax + "·i⃗ + " + ay + "·j⃗ · 红色为横向分量，绿色为纵向分量（虚线为分解辅助线）· 坐标运算：加减按分量，数乘按分量";
+  } else {
+    var x1 = P.x1 != null ? P.x1 : ax, y1 = P.y1 != null ? P.y1 : ay, x2 = P.x2 != null ? P.x2 : bx, y2 = P.y2 != null ? P.y2 : by;
+    drawVec(x1, y1, "#2F6FED", "a⃗", 8, -8);
+    drawVec(x2, y2, "#E8734A", "b⃗", 8, -8);
+    var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    demoDot(ctx, ox + mx * S, oy - my * S, 5, "#0E9F6E");
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(V(x1, y1)[0], V(x1, y1)[1]); ctx.lineTo(V(mx, my)[0], V(mx, my)[1]); ctx.stroke(); ctx.beginPath(); ctx.moveTo(V(x2, y2)[0], V(x2, y2)[1]); ctx.lineTo(V(mx, my)[0], V(mx, my)[1]); ctx.stroke(); });
+    feat = "a⃗=(" + x1 + ", " + y1 + ") · b⃗=(" + x2 + ", " + y2 + ") · a⃗+b⃗=(" + (x1 + x2) + ", " + (y1 + y2) + ") · a⃗−b⃗=(" + (x1 - x2) + ", " + (y1 - y2) + ") · 数量积 a⃗·b⃗=" + (x1 * x2 + y1 * y2) + " · 中点（绿点）((" + mx + ", " + my + "))，中点公式 ((x₁+x₂)/2, (y₁+y₂)/2)";
+  }
+  var f = $("g-demo-features"); if (f) f.innerHTML = '<div style="font-size:14px;line-height:1.8"><b>重要特征</b>（虚线为辅助线、实线为向量）<br>' + esc(feat) + '</div>';
+}
+
+/* ---------- 数列与分布图表 ---------- */
+function demoOpenChart(id){
+  demoStopAll();
+  var meta = demoFindModel("chart", id); if (!meta) return;
+  DEMO_STATE.current = { kind: "chart", id: id, meta: meta };
+  var host = $("g-demo-detail"); if (!host) return;
+  host.innerHTML = demoDetailShell(meta,
+    demoParamControls(meta)
+    + '<div class="fx-canvas-wrap"><canvas id="g-demo-canvas" width="680" height="440"></canvas></div>'
+    + '<div id="g-demo-features" style="margin-top:10px"></div>');
+  demoDrawChart();
+}
+function demoDrawChart(){
+  var cur = DEMO_STATE.current; if (!cur || cur.kind !== "chart") return;
+  var meta = cur.meta, P = demoReadParams(meta);
+  var g = demoCv("g-demo-canvas"); if (!g) return;
+  var ctx = g.ctx, W = g.W, H = g.H;
+  var type = (meta.data || {}).type || "arith";
+  var feat = "";
+  function chartFrame(maxV, xLabel){
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(50, 20); ctx.lineTo(50, H - 50); ctx.lineTo(W - 20, H - 50); ctx.stroke();
+    ctx.fillStyle = "#6b7280"; ctx.font = "13px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("0", 30, H - 30);
+    ctx.fillText(String(maxV), 10, 35);
+    if (xLabel){ ctx.textAlign = "center"; ctx.fillText(xLabel, W / 2, H - 15); }
+  }
+  if (type === "arith" || type === "geo"){
+    var a1 = P.a1 != null ? P.a1 : 2, d = P.d != null ? P.d : 3, n = 10;
+    var vals = [], sum = 0;
+    for (var i = 0; i < n; i++){ var v = type === "arith" ? a1 + i * d : a1 * Math.pow(d, i); vals.push(v); sum += v; }
+    var mx = Math.max.apply(null, vals) * 1.15;
+    chartFrame(Math.round(mx), "项数 n");
+    var bw = (W - 90) / n;
+    vals.forEach(function(v, i){
+      var bh = (H - 90) * v / mx;
+      ctx.fillStyle = i === 0 ? "#E8734A" : "#2F6FED";
+      ctx.fillRect(60 + i * bw + 4, H - 50 - bh, bw - 8, bh);
+      ctx.fillStyle = "#111"; ctx.font = "12px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(v.toFixed(0), 60 + i * bw + bw / 2, H - 58 - bh);
+    });
+    feat = type === "arith"
+      ? "等差数列：首项 a₁=" + a1 + " · 公差 d=" + d + " · 通项 aₙ=a₁+(n−1)d · 前 10 项和 S₁₀=" + sum.toFixed(0) + "（Sₙ=n(a₁+aₙ)/2）"
+      : "等比数列：首项 a₁=" + a1 + " · 公比 q=" + d + " · 通项 aₙ=a₁qⁿ⁻¹ · 前 10 项和 S₁₀=" + sum.toFixed(0) + "（Sₙ=a₁(1−qⁿ)/(1−q)，q≠1）";
+  } else if (type === "binomial" || type === "normal"){
+    var mu = P.mu != null ? P.mu : 0, sg = P.sigma != null ? P.sigma : 1;
+    var xs = [], ys = [];
+    for (var x = -4; x <= 4; x += 0.2){ xs.push(x); ys.push(Math.exp(-Math.pow(x - mu, 2) / (2 * sg * sg)) / (sg * Math.sqrt(2 * Math.PI))); }
+    var my = Math.max.apply(null, ys) * 1.15;
+    chartFrame(my.toFixed(2), "x（均值 μ=" + mu + "，标准差 σ=" + sg + "）");
+    ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 2.5; ctx.beginPath();
+    xs.forEach(function(x, i){ var px = 60 + (x + 4) / 8 * (W - 90), py = H - 50 - ys[i] / my * (H - 90); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+    ctx.stroke();
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; var pxm = 60 + (mu + 4) / 8 * (W - 90); ctx.beginPath(); ctx.moveTo(pxm, 20); ctx.lineTo(pxm, H - 50); ctx.stroke(); });
+    feat = "正态分布 N(" + mu + ", " + sg + "²) · 对称轴 x=μ=" + mu + "（虚线）· 峰值 " + (1 / (sg * Math.sqrt(2 * Math.PI))).toFixed(3) + " · σ 越小曲线越瘦高 · P(μ−σ<X<μ+σ)≈68.3%";
+    if (type === "binomial"){
+      var nn = 10, pp = 0.5;
+      var bvals = [];
+      for (var k = 0; k <= nn; k++){ var c = 1; for (var j = 1; j <= k; j++) c = c * (nn - j + 1) / j; bvals.push(c * Math.pow(pp, k) * Math.pow(1 - pp, nn - k)); }
+      var bm = Math.max.apply(null, bvals) * 1.15;
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+      chartFrame(bm.toFixed(2), "成功次数 k（n=10，p=0.5）");
+      var bw2 = (W - 90) / (nn + 1);
+      bvals.forEach(function(v, i){
+        var bh2 = (H - 90) * v / bm;
+        ctx.fillStyle = "#2F6FED"; ctx.fillRect(60 + i * bw2 + 4, H - 50 - bh2, bw2 - 8, bh2);
+      });
+      feat = "二项分布 B(10, 0.5) · P(X=k)=C(10,k)·0.5¹⁰ · 期望 E(X)=np=5 · 方差 D(X)=np(1−p)=2.5 · 最可能 k=5";
+    }
+  } else if (type === "titration"){
+    var c = P.c != null ? P.c : 0.1;
+    ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 2.5; ctx.beginPath();
+    for (var vx = 0; vx <= 40; vx += 0.5){
+      var ph = 1 + 12 / (1 + Math.exp(-(vx - 20) / 1.2));
+      var px = 60 + vx / 40 * (W - 90), py = H - 50 - (ph - 1) / 13 * (H - 90);
+      if (vx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    chartFrame("pH 14", "加入 NaOH 体积 (mL)");
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#E8734A"; ctx.beginPath(); ctx.moveTo(60 + 20 / 40 * (W - 90), 20); ctx.lineTo(60 + 20 / 40 * (W - 90), H - 50); ctx.stroke(); });
+    feat = "强酸强碱滴定曲线（c=" + c + " mol/L）· 突跃点在 20 mL、pH=7 附近（红虚线）· 指示剂：酚酞（8.2–10.0）或甲基橙（3.1–4.4）";
+  } else if (type === "pv"){
+    var C = P.C != null ? P.C : 5;
+    ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 2.5; ctx.beginPath();
+    for (var vv = 1; vv <= 10; vv += 0.1){ var pp = C / vv; var px3 = 60 + vv / 10 * (W - 90), py3 = H - 50 - pp / 5 * (H - 90); if (vv === 1) ctx.moveTo(px3, py3); else ctx.lineTo(px3, py3); }
+    ctx.stroke();
+    chartFrame("p", "体积 V (L)");
+    feat = "等温变化：pV=C=" + C + "（玻意耳定律）· 双曲线 · 温度越高曲线离原点越远 · 增大压强体积减小";
+  } else if (type === "growth"){
+    var K = P.K != null ? P.K : 100, r0 = P.r != null ? P.r : 0.5;
+    ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 2.5; ctx.beginPath();
+    for (var tt = 0; tt <= 20; tt += 0.2){
+      var N = K / (1 + 99 * Math.exp(-r0 * tt));
+      var px4 = 60 + tt / 20 * (W - 90), py4 = H - 50 - N / (K * 1.15) * (H - 90);
+      if (tt === 0) ctx.moveTo(px4, py4); else ctx.lineTo(px4, py4);
+    }
+    ctx.stroke();
+    chartFrame("K=" + K, "时间 t");
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; var pyK = H - 50 - K / (K * 1.15) * (H - 90); ctx.beginPath(); ctx.moveTo(60, pyK); ctx.lineTo(W - 20, pyK); ctx.stroke(); });
+    feat = "逻辑斯谛增长：环境容纳量 K=" + K + "（虚线）· 增长率 r=" + r0 + " · S 形曲线 · K/2 时增长最快 · 指数增长是前期的近似";
+  } else if (type === "sum"){
+    var a1 = P.a1 != null ? P.a1 : 1, nn = P.n != null ? P.n : 10;
+    var isGeo = P.q != null, q = P.q != null ? P.q : (P.d != null ? P.d : 2);
+    var sums = [], s = 0;
+    for (var ii = 1; ii <= nn; ii++){ var ai = isGeo ? a1 * Math.pow(q, ii - 1) : a1 + (ii - 1) * q; s += ai; sums.push(s); }
+    var smax = Math.max.apply(null, sums) * 1.15;
+    chartFrame(Math.round(smax), "项数 n");
+    var bw3 = (W - 90) / nn;
+    sums.forEach(function(v, i){
+      var bh3 = (H - 90) * v / smax;
+      ctx.fillStyle = "#2F6FED"; ctx.fillRect(60 + i * bw3 + 4, H - 50 - bh3, bw3 - 8, bh3);
+      ctx.fillStyle = "#111"; ctx.font = "11px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("S" + (i + 1), 60 + i * bw3 + bw3 / 2, H - 36);
+    });
+    feat = isGeo
+      ? "等比数列前 n 项和：首项 a₁=" + a1 + " · 公比 q=" + q + " · Sₙ=a₁(1−qⁿ)/(1−q)（q≠1）· n=" + nn + " 时 Sₙ=" + s.toFixed(1)
+      : "等差数列前 n 项和：首项 a₁=" + a1 + " · 公差 d=" + q + " · Sₙ=n·a₁+n(n−1)d/2 · n=" + nn + " 时 Sₙ=" + s.toFixed(1);
+  } else if (type === "freq"){
+    var w = P.w != null ? P.w : 5;
+    var fr = [0.06, 0.14, 0.24, 0.28, 0.18, 0.10];
+    var fh = H - 90, fmax = Math.max.apply(null, fr);
+    chartFrame("频率/组距", "成绩区间（组距 " + w + "）");
+    var bw4 = (W - 90) / fr.length;
+    fr.forEach(function(v, i){
+      var bh4 = fh * v / (fmax * 1.15);
+      ctx.fillStyle = "#2F6FED"; ctx.fillRect(60 + i * bw4 + 4, H - 50 - bh4, bw4 - 8, bh4);
+      ctx.fillStyle = "#111"; ctx.font = "12px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(v.toFixed(2), 60 + i * bw4 + bw4 / 2, H - 58 - bh4);
+      ctx.fillText((50 + i * w) + "–" + (50 + (i + 1) * w), 60 + i * bw4 + bw4 / 2, H - 36);
+    });
+    if ((meta.data || {}).type === "freq" && /折线/.test(meta.name)){
+      ctx.strokeStyle = "#E8734A"; ctx.lineWidth = 2.5; ctx.beginPath();
+      fr.forEach(function(v, i){
+        var px5 = 60 + i * bw4 + bw4 / 2, py5 = H - 50 - fh * v / (fmax * 1.15);
+        if (i === 0) ctx.moveTo(px5, py5); else ctx.lineTo(px5, py5);
+      });
+      ctx.stroke();
+      feat = "频率分布折线图：取各组组中值，纵坐标为频率/组距，连线即折线 · 组距 w=" + w + " · 各组频率之和为 1";
+    } else {
+      feat = "频率分布直方图：组距 w=" + w + " · 纵轴为频率/组距 · 小矩形面积 = 该组频率，全部面积之和 = 1 · 众数落在最高矩形对应的组";
+    }
+  } else {
+    ctx.fillStyle = "#111"; ctx.font = "16px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("该图表模型数据待完善", W / 2, H / 2);
+    feat = "图表数据待完善";
+  }
+  var f = $("g-demo-features"); if (f) f.innerHTML = '<div style="font-size:14px;line-height:1.8"><b>重要特征</b><br>' + esc(feat) + '</div>';
+}
+
+/* ---------- 物理通用仿真（phys2）：参数驱动 + 分发表 ---------- */
+function demoOpenPhys2(id){
+  demoStopAll();
+  var meta = demoFindModel("phys", id); if (!meta) return;
+  DEMO_STATE.current = { kind: "phys2", id: id, meta: meta };
+  var host = $("g-demo-detail"); if (!host) return;
+  host.innerHTML = demoDetailShell(meta,
+    demoParamControls(meta)
+    + '<div class="fx-canvas-wrap"><canvas id="g-demo-canvas" width="680" height="440"></canvas></div>'
+    + '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">'
+    + '<button class="g-btn small" type="button" data-demo-sim-start>开始模拟</button>'
+    + '<button class="g-btn ghost small" type="button" data-demo-sim-pause>暂停</button>'
+    + '<button class="g-btn ghost small" type="button" data-demo-sim-reset>重置</button>'
+    + '<label class="fx-pl" style="margin:0">速度 <input type="range" id="g-demo-sim-speed" min="0.25" max="3" step="0.25" value="1"><span id="g-demo-sim-speed-val">1×</span></label>'
+    + '</div><div id="g-demo-sim-readout" style="margin-top:10px;font-size:14px;line-height:1.8"></div>'
+    + '<p class="g-note" style="margin-top:8px">只模拟本模型这一种情形，不宣称通用物理引擎；调参数后点“开始模拟”，静态类模型调参即实时重绘。</p>');
+  DEMO_STATE.sim = { running: false, t: 0, last: 0, speed: 1, params: demoReadParams(meta) };
+  demoPhys2Draw(0);
+}
+function demoPhys2Params(){ var cur = DEMO_STATE.current; return cur && cur.meta ? demoReadParams(cur.meta) : {}; }
+function demoPhys2Draw(t){
+  var cur = DEMO_STATE.current; if (!cur || cur.kind !== "phys2") return;
+  var g = demoCv("g-demo-canvas"); if (!g) return;
+  var fn = DEMO_PHYS2_DRAW[(cur.meta.data || {}).sim];
+  var ro = $("g-demo-sim-readout");
+  if (fn) fn(g.ctx, g.W, g.H, demoPhys2Params(), t, ro);
+}
+function demoPhys2Start(){
+  var cur = DEMO_STATE.current; if (!cur || cur.kind !== "phys2") return;
+  var sim = DEMO_STATE.sim; if (!sim) return;
+  sim.params = demoPhys2Params(); sim.t = 0; sim.last = performance.now(); sim.running = true;
+  function tick(now){
+    if (!DEMO_STATE.sim || !DEMO_STATE.sim.running) return;
+    var dt = Math.min(0.05, (now - sim.last) / 1000) * sim.speed;
+    sim.last = now; sim.t += dt;
+    demoPhys2Draw(sim.t);
+    var doneFn = DEMO_PHYS2_DONE[(cur.meta.data || {}).sim];
+    if (doneFn && doneFn(sim.params, sim.t)){ sim.running = false; return; }
+    DEMO_STATE.raf = requestAnimationFrame(tick);
+  }
+  DEMO_STATE.raf = requestAnimationFrame(tick);
+}
+function demoPhys2Reset(){
+  var cur = DEMO_STATE.current; if (!cur || cur.kind !== "phys2") return;
+  if (DEMO_STATE.sim){ DEMO_STATE.sim.running = false; DEMO_STATE.sim.t = 0; }
+  if (DEMO_STATE.raf){ try { cancelAnimationFrame(DEMO_STATE.raf); } catch (e) {} DEMO_STATE.raf = 0; }
+  demoPhys2Draw(0);
+}
+/* 分发表：每个函数画 t 时刻的状态；ro 为读数区元素 */
+var DEMO_PHYS2_DRAW = {
+  "freefall": function(ctx, W, H, P, t, ro){
+    var g = 10, h0 = P.h || 20, y = Math.max(0, h0 - 0.5 * g * t * t);
+    var sy = (H - 80) / h0, oy = 30;
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(120, oy); ctx.lineTo(120, H - 40); ctx.stroke();
+    ctx.fillStyle = "#E8734A"; ctx.beginPath(); ctx.arc(120, oy + (h0 - y) * sy, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("高度 h₀=" + h0 + " m", 160, 60);
+    if (ro) ro.innerHTML = "t=" + t.toFixed(2) + " s · 下落高度 h=" + (h0 - y).toFixed(1) + " m · 速度 v=gt=" + (g * t).toFixed(1) + " m/s · 落地时间 √(2h/g)=" + Math.sqrt(2 * h0 / g).toFixed(2) + " s";
+  },
+  "vertical-throw": function(ctx, W, H, P, t, ro){
+    var g = 10, v0 = P.v0 || 15, y = v0 * t - 0.5 * g * t * t;
+    var oy = H - 40, sy = (H - 100) / Math.max(1, v0 * v0 / (2 * g));
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(120, 30); ctx.lineTo(120, oy); ctx.stroke();
+    ctx.strokeStyle = "#2F6FED"; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(120, oy - v0 * v0 / (2 * g) * sy); ctx.lineTo(300, oy - v0 * v0 / (2 * g) * sy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#E8734A"; ctx.beginPath(); ctx.arc(120, oy - Math.max(0, y) * sy, 12, 0, Math.PI * 2); ctx.fill();
+    if (ro) ro.innerHTML = "t=" + t.toFixed(2) + " s · 高度 y=" + Math.max(0, y).toFixed(1) + " m · 速度 v=" + (v0 - g * t).toFixed(1) + " m/s · 最高点 hₘₐₓ=v₀²/2g=" + (v0 * v0 / (2 * g)).toFixed(1) + " m · 上升时间 v₀/g=" + (v0 / g).toFixed(1) + " s";
+  },
+  "incline": function(ctx, W, H, P, t, ro){
+    var th = (P.angle || 30) * Math.PI / 180, mu = P.mu || 0.1, g = 10;
+    var a = g * (Math.sin(th) - mu * Math.cos(th));
+    var s = Math.max(0, 0.5 * a * t * t);
+    var x0 = 80, y0 = H - 60, L = 480;
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + L * Math.cos(th), y0 - L * Math.sin(th)); ctx.stroke();
+    ctx.strokeStyle = "#e5e7eb"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + L, y0); ctx.stroke();
+    var px = x0 + Math.min(s * 14, L - 40) * Math.cos(th), py = y0 - Math.min(s * 14, L - 40) * Math.sin(th);
+    ctx.fillStyle = "#2F6FED"; ctx.fillRect(px - 18, py - 18, 36, 36);
+    demoArrow(ctx, px, py - 20, px, py - 60, "#E8734A", 2);
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("θ=" + (P.angle || 30) + "° · μ=" + mu, x0, 40);
+    if (ro) ro.innerHTML = "t=" + t.toFixed(2) + " s · 位移 s=" + s.toFixed(2) + " m · 加速度 a=g(sinθ−μcosθ)=" + a.toFixed(2) + " m/s²" + (a <= 0 ? " · 注意：a≤0 时物块静止（mgsinθ≤μmgcosθ）" : "");
+  },
+  "shm": function(ctx, W, H, P, t, ro){
+    var k = P.k || 20, m = P.m || 1, A = P.A || 0.3;
+    var w = Math.sqrt(k / m), x = A * Math.sin(w * t);
+    var cx = W / 2, cy = H / 2;
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(40, cy); ctx.lineTo(W - 40, cy); ctx.stroke();
+    ctx.strokeStyle = "#2F6FED"; ctx.beginPath();
+    for (var i = 0; i <= 100; i++){ var xx = -A + 2 * A * i / 100; var yy = cy; if (i === 0) ctx.moveTo(cx - 120, cy); else ctx.lineTo(cx - 120 + i * 2.4, cy + Math.sin(i / 100 * Math.PI * 2) * 2); }
+    ctx.stroke();
+    var bx = cx + x / A * 110;
+    ctx.fillStyle = "#E8734A"; ctx.beginPath(); ctx.arc(bx, cy, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("平衡位置", cx - 30, cy + 60);
+    if (ro) ro.innerHTML = "t=" + t.toFixed(2) + " s · 位移 x=" + x.toFixed(3) + " m · ω=√(k/m)=" + w.toFixed(2) + " rad/s · 周期 T=2π√(m/k)=" + (2 * Math.PI / w).toFixed(2) + " s · 速度 v=Aωcos(ωt)=" + (A * w * Math.cos(w * t)).toFixed(2) + " m/s";
+  },
+  "pendulum": function(ctx, W, H, P, t, ro){
+    var L = P.L || 1, th0 = (P.angle || 10) * Math.PI / 180, g = 10;
+    var w = Math.sqrt(g / L), th = th0 * Math.cos(w * t);
+    var ox = W / 2, oy = 70, len = 220;
+    var bx = ox + len * Math.sin(th), by = oy + len * Math.cos(th);
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox - 60, oy); ctx.lineTo(ox + 60, oy); ctx.stroke();
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox, oy + len + 20); ctx.stroke(); });
+    ctx.strokeStyle = "#111"; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(bx, by); ctx.stroke();
+    ctx.fillStyle = "#E8734A"; ctx.beginPath(); ctx.arc(bx, by, 15, 0, Math.PI * 2); ctx.fill();
+    if (ro) ro.innerHTML = "t=" + t.toFixed(2) + " s · 摆角 θ=" + (th * 180 / Math.PI).toFixed(1) + "° · 周期 T=2π√(L/g)=" + (2 * Math.PI * Math.sqrt(L / g)).toFixed(2) + " s · 摆长 L=" + L + " m（小角度近似）";
+  },
+  "wave": function(ctx, W, H, P, t, ro){
+    var lam = P.lambda || 4, v = P.v || 2, A = P.A || 1;
+    var k = 2 * Math.PI / lam, w = v * k;
+    ctx.strokeStyle = "#e5e7eb"; ctx.beginPath(); ctx.moveTo(30, H / 2); ctx.lineTo(W - 30, H / 2); ctx.stroke();
+    ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 2.5; ctx.beginPath();
+    for (var x = 30; x <= W - 30; x += 2){ var y = H / 2 - A * 40 * Math.sin(k * (x - 30) / 14 - w * t); if (x === 30) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+    ctx.stroke();
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(30 + lam * 14, 40); ctx.lineTo(30 + lam * 14, H - 40); ctx.stroke(); });
+    if (ro) ro.innerHTML = "波长 λ=" + lam + " m · 波速 v=" + v + " m/s · 频率 f=v/λ=" + (v / lam).toFixed(2) + " Hz · 周期 T=" + (lam / v).toFixed(2) + " s · 虚线间距为一个波长";
+  },
+  "wave-interference": function(ctx, W, H, P, t, ro){
+    var d = P.d || 3, lam = P.lambda || 2;
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("S₁", 60, 60); ctx.fillText("S₂", 60, H - 60);
+    demoDot(ctx, 80, 60, 6, "#E8734A"); demoDot(ctx, 80, H - 60, 6, "#E8734A");
+    for (var r = 20; r <= 420; r += 40){
+      ctx.strokeStyle = "rgba(47,111,237,.5)"; ctx.beginPath(); ctx.arc(80, 60, r, -0.9, 0.9); ctx.stroke();
+      ctx.strokeStyle = "rgba(232,115,74,.5)"; ctx.beginPath(); ctx.arc(80, H - 60, r, -0.9, 0.9); ctx.stroke();
+    }
+    ctx.strokeStyle = "#0E9F6E"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(80, H / 2); ctx.lineTo(W - 40, H / 2); ctx.stroke();
+    if (ro) ro.innerHTML = "两列相干波叠加 · 中央亮纹（绿线）是波程差为 0 的位置 · 相邻亮纹间距 Δx=Lλ/d（d=" + d + "，λ=" + lam + "）· 振动加强点振幅为两列之和";
+  },
+  "doppler": function(ctx, W, H, P, t, ro){
+    var vs = P.vs || 20, f = P.f || 440, v = P.v || 340;
+    var sx = 120 + vs * t * 6;
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("波源 → 运动中", 40, 40); ctx.fillText("观察者", W - 120, H / 2 - 20);
+    for (var i = 0; i < 6; i++){
+      var age = t - i / f; if (age < 0) continue;
+      var rr = v * age * 0.9;
+      ctx.strokeStyle = "rgba(47,111,237," + Math.max(0.15, 0.8 - i * 0.12) + ")";
+      ctx.beginPath(); ctx.arc(Math.min(sx, W - 160), H / 2, rr, 0, Math.PI * 2); ctx.stroke();
+    }
+    demoDot(ctx, Math.min(sx, W - 160), H / 2, 8, "#E8734A");
+    demoDot(ctx, W - 100, H / 2, 8, "#0E9F6E");
+    var fp = f * v / (v - vs);
+    if (ro) ro.innerHTML = "波源靠近观察者时听到的频率 f′=" + fp.toFixed(0) + " Hz（原频率 " + f + " Hz，声速 " + v + " m/s，波源速度 " + vs + " m/s）· f′=f·v/(v−vₛ) · 波源远离时频率变低";
+  },
+  "momentum-conservation": function(ctx, W, H, P, t, ro){
+    var m1 = P.m1 || 2, m2 = P.m2 || 1, v1 = P.v1 || 3, v2 = P.v2 || 0;
+    var tc = 2, x1 = 120 + v1 * Math.min(t, tc) * 30 + (t > tc ? ((m1 - m2) * v1 + 2 * m2 * v2) / (m1 + m2) * (t - tc) * 30 : 0);
+    var x2 = 420 + v2 * Math.min(t, tc) * 30 + (t > tc ? ((m2 - m1) * v2 + 2 * m1 * v1) / (m1 + m2) * (t - tc) * 30 : 0);
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(30, H / 2 + 40); ctx.lineTo(W - 30, H / 2 + 40); ctx.stroke();
+    ctx.fillStyle = "#2F6FED"; ctx.beginPath(); ctx.arc(Math.min(x1, W - 60), H / 2, 18, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#E8734A"; ctx.beginPath(); ctx.arc(Math.min(x2, W - 60), H / 2, 14, 0, Math.PI * 2); ctx.fill();
+    var v1p = ((m1 - m2) * v1 + 2 * m2 * v2) / (m1 + m2), v2p = ((m2 - m1) * v2 + 2 * m1 * v1) / (m1 + m2);
+    if (ro) ro.innerHTML = (t > tc ? "已碰撞 · " : "碰撞前 · ") + "动量守恒：m₁v₁+m₂v₂=" + (m1 * v1 + m2 * v2).toFixed(1) + " kg·m/s · 弹性碰撞后 v₁′=" + v1p.toFixed(2) + " m/s，v₂′=" + v2p.toFixed(2) + " m/s";
+  },
+  "work-energy": function(ctx, W, H, P, t, ro){
+    var F = P.F || 10, m = P.m || 2, s = 0.5 * (F / m) * t * t;
+    var x = 80 + Math.min(s * 20, W - 200);
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(40, H / 2 + 40); ctx.lineTo(W - 40, H / 2 + 40); ctx.stroke();
+    demoArrow(ctx, x - 60, H / 2, x - 10, H / 2, "#E8734A", 2.5);
+    ctx.fillStyle = "#111"; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "left"; ctx.fillText("F=" + F + " N", x - 60, H / 2 - 14);
+    ctx.fillStyle = "#2F6FED"; ctx.fillRect(x - 20, H / 2 - 20, 40, 40);
+    var Ek = 0.5 * m * Math.pow(F / m * t, 2), Wk = F * s;
+    if (ro) ro.innerHTML = "t=" + t.toFixed(2) + " s · 位移 s=" + s.toFixed(2) + " m · 合外力做功 W=Fs=" + Wk.toFixed(1) + " J · 动能 Eₖ=½mv²=" + Ek.toFixed(1) + " J · 动能定理 W=ΔEₖ（两者相等）";
+  },
+  "spring-energy": function(ctx, W, H, P, t, ro){
+    var k = P.k || 20, A = P.A || 0.4, m = P.m || 1;
+    var w = Math.sqrt(k / m), x = A * Math.cos(w * t), v = -A * w * Math.sin(w * t);
+    var Ep = 0.5 * k * x * x, Ek = 0.5 * m * v * v, E = 0.5 * k * A * A;
+    var bx = W / 2 + x / A * 130;
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(40, H / 2); ctx.lineTo(W - 40, H / 2); ctx.stroke();
+    ctx.strokeStyle = "#2F6FED"; ctx.beginPath();
+    for (var i = 0; i < 12; i++){ ctx.moveTo(60 + i * 14, H / 2 - 12); ctx.lineTo(60 + i * 14 + 7, H / 2 + 12); }
+    ctx.stroke();
+    ctx.fillStyle = "#E8734A"; ctx.beginPath(); ctx.arc(bx, H / 2, 16, 0, Math.PI * 2); ctx.fill();
+    if (ro) ro.innerHTML = "弹性势能 Eₚ=½kx²=" + Ep.toFixed(2) + " J · 动能 Eₖ=½mv²=" + Ek.toFixed(2) + " J · 机械能守恒 E=Eₚ+Eₖ=½kA²=" + E.toFixed(2) + " J · 平衡位置动能最大、端点势能最大";
+  },
+  "friction": function(ctx, W, H, P, t, ro){
+    var mu = P.mu || 0.3, m = P.m || 5, F = P.F || 20;
+    var fmax = mu * m * 10, a = F > fmax ? (F - fmax) / m : 0;
+    var s = 0.5 * a * t * t, x = 80 + Math.min(s * 12, W - 220);
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(40, H / 2 + 40); ctx.lineTo(W - 40, H / 2 + 40); ctx.stroke();
+    demoArrow(ctx, x - 70, H / 2, x - 16, H / 2, "#E8734A", 2.5);
+    demoArrow(ctx, x + 70, H / 2, x + 16, H / 2, "#0E9F6E", 2.5);
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("拉力 F=" + F + " N（红）", x - 70, H / 2 - 16); ctx.fillText("摩擦力 f（绿）", x + 16, H / 2 - 16);
+    ctx.fillStyle = "#2F6FED"; ctx.fillRect(x - 20, H / 2 - 20, 40, 40);
+    if (ro) ro.innerHTML = "最大静摩擦 fₘₐₓ=μmg=" + fmax.toFixed(1) + " N · " + (F <= fmax ? "F≤fₘₐₓ：物块静止，静摩擦力 f=F=" + F + " N" : "F>fₘₐₓ：滑动，加速度 a=(F−f)/m=" + a.toFixed(2) + " m/s²，滑动摩擦力 f=μmg=" + fmax.toFixed(1) + " N");
+  },
+  "newton2": function(ctx, W, H, P, t, ro){
+    var F = P.F || 10, m = P.m || 2;
+    var a = F / m, s = 0.5 * a * t * t, x = 80 + Math.min(s * 18, W - 220);
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(40, H / 2 + 40); ctx.lineTo(W - 40, H / 2 + 40); ctx.stroke();
+    demoArrow(ctx, x - 70, H / 2, x - 16, H / 2, "#E8734A", 2.5);
+    ctx.fillStyle = "#2F6FED"; ctx.fillRect(x - 20, H / 2 - 20, 40, 40);
+    if (ro) ro.innerHTML = "F=" + F + " N · m=" + m + " kg · a=F/m=" + a.toFixed(2) + " m/s² · t=" + t.toFixed(2) + " s 时 v=at=" + (a * t).toFixed(2) + " m/s，s=½at²=" + s.toFixed(2) + " m";
+  },
+  "centripetal": function(ctx, W, H, P, t, ro){
+    var r = P.r || 3, v = P.v || 2;
+    var w = v / r, ang = w * t, cx = W / 2, cy = H / 2, R = 130;
+    var px = cx + R * Math.cos(ang), py = cy - R * Math.sin(ang);
+    ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke(); });
+    ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+    demoArrow(ctx, px, py, px - (px - cx) / R * 40, py - (py - cy) / R * 40, "#E8734A", 2.5);
+    ctx.fillStyle = "#E8734A"; ctx.beginPath(); ctx.arc(px, py, 11, 0, Math.PI * 2); ctx.fill();
+    if (ro) ro.innerHTML = "线速度 v=" + v + " m/s · 半径 r=" + r + " m · 向心加速度 a=v²/r=" + (v * v / r).toFixed(2) + " m/s²（红箭头指向圆心）· 角速度 ω=v/r=" + w.toFixed(2) + " rad/s · 周期 T=2πr/v=" + (2 * Math.PI * r / v).toFixed(2) + " s";
+  },
+  "kepler": function(ctx, W, H, P, t, ro){
+    var a = P.a || 5, e = P.e || 0.3;
+    var b = a * Math.sqrt(1 - e * e), cx = W / 2, cy = H / 2, S = 26;
+    var M = 0.6 * t % (2 * Math.PI);
+    var E = M + e * Math.sin(M);
+    var x = a * (Math.cos(E) - e), y = b * Math.sin(E);
+    ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 2; ctx.beginPath();
+    for (var i = 0; i <= 120; i++){ var tt = 2 * Math.PI * i / 120; ctx.lineTo(cx + a * Math.cos(tt) * S, cy - b * Math.sin(tt) * S); }
+    ctx.stroke();
+    demoDot(ctx, cx - a * e * S, cy, 7, "#E8734A");
+    ctx.fillStyle = "#E8734A"; ctx.font = "14px sans-serif"; ctx.textAlign = "left"; ctx.fillText("太阳（焦点）", cx - a * e * S + 12, cy - 8);
+    demoDot(ctx, cx + x * S, cy - y * S, 9, "#0E9F6E");
+    if (ro) ro.innerHTML = "椭圆轨道：半长轴 a=" + a + " · 偏心率 e=" + e + " · 开普勒第一定律：行星沿椭圆轨道运行，太阳在焦点上 · 第二定律：相等时间扫过相等面积（近日点快、远日点慢）· 第三定律：a³/T²=k（对同一中心天体）";
+  },
+  "satellite": function(ctx, W, H, P, t, ro){
+    var h = P.h || 400, m = P.m || 500;
+    var R = 6370, r = R + h, v = Math.sqrt(398600 / r), T = 2 * Math.PI * r / v;
+    var ang = 2 * Math.PI * t / 12;
+    var cx = W / 2, cy = H / 2, RR = 130;
+    ctx.fillStyle = "#2F6FED"; ctx.beginPath(); ctx.arc(cx, cy, 42, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "13px sans-serif"; ctx.textAlign = "center"; ctx.fillText("地球", cx, cy + 4);
+    ctx.strokeStyle = "#9ca3af"; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.arc(cx, cy, RR, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    var px = cx + RR * Math.cos(ang), py = cy - RR * Math.sin(ang);
+    ctx.fillStyle = "#E8734A"; ctx.beginPath(); ctx.arc(px, py, 9, 0, Math.PI * 2); ctx.fill();
+    if (ro) ro.innerHTML = "轨道高度 h=" + h + " km · 轨道半径 r=R+h=" + r + " km · 环绕速度 v=√(GM/r)=" + v.toFixed(2) + " km/s · 周期 T=" + (T / 60).toFixed(1) + " min · 与卫星质量 m=" + m + " kg 无关 · 第一宇宙速度 7.9 km/s";
+  },
+  "efield": function(ctx, W, H, P, t, ro){
+    var Q = P.Q || 2, r0 = P.r || 1;
+    var cx = W / 2, cy = H / 2;
+    ctx.fillStyle = "#E8734A"; ctx.beginPath(); ctx.arc(cx, cy, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "bold 15px sans-serif"; ctx.textAlign = "center"; ctx.fillText(Q > 0 ? "+" : "−", cx, cy + 5);
+    for (var i = 0; i < 12; i++){
+      var an = i * Math.PI / 6;
+      var x1 = cx + 24 * Math.cos(an), y1 = cy + 24 * Math.sin(an);
+      var x2 = cx + 130 * Math.cos(an), y2 = cy + 130 * Math.sin(an);
+      if (Q < 0){ var tx = x1; x1 = x2; x2 = tx; var ty = y1; y1 = y2; y2 = ty; }
+      demoArrow(ctx, x1, y1, x2, y2, "#2F6FED", 1.5);
+    }
+    var E = 9e9 * Math.abs(Q) * 1e-6 / (r0 * r0);
+    if (ro) ro.innerHTML = "点电荷 Q=" + Q + " μC · 距离 r=" + r0 + " m 处场强 E=kQ/r²=" + E.toExponential(2) + " N/C · 正电荷电场线向外、负电荷向内 · 场强方向沿电场线切线";
+  },
+  "efield-lines": function(ctx, W, H, P, t, ro){
+    var s = P.sign || 1;
+    var x1 = 150, x2 = W - 150, cy = H / 2;
+    [[x1, "+Q"], [x2, s > 0 ? "+Q" : "−Q"]].forEach(function(pt){
+      ctx.fillStyle = pt[1] === "+Q" ? "#E8734A" : "#2F6FED";
+      ctx.beginPath(); ctx.arc(pt[0], cy, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center"; ctx.fillText(pt[1], pt[0], cy + 5);
+    });
+    for (var i = -3; i <= 3; i++){
+      var y0 = cy + i * 26;
+      ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(x1 + 20, y0);
+      ctx.bezierCurveTo((x1 + x2) / 2, y0 + i * 10, (x1 + x2) / 2, y0 + i * 10, x2 - 20, y0);
+      ctx.stroke();
+    }
+    if (ro) ro.innerHTML = s > 0 ? "同种正电荷：电场线从正电荷出发、彼此排斥弯曲 · 电场线不相交、不闭合 · 越密场强越大" : "异种电荷：电场线从正电荷出发、终止于负电荷 · 中间区域场线最密、场强最大";
+  },
+  "capacitor": function(ctx, W, H, P, t, ro){
+    var d = P.d || 2, U = P.U || 12, S = P.S || 1;
+    var x0 = 150, x1 = W - 150, y0 = 90, y1 = H - 90;
+    ctx.fillStyle = "#2F6FED"; ctx.fillRect(x0, y0 - 8, x1 - x0, 14);
+    ctx.fillStyle = "#E8734A"; ctx.fillRect(x0, y1 - 8, x1 - x0, 14);
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("+U", x1 + 10, y0 + 4); ctx.fillText("−", x1 + 10, y1 + 4);
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; for (var x = x0 + 40; x < x1; x += 50){ ctx.beginPath(); ctx.moveTo(x, y0 + 16); ctx.lineTo(x, y1 - 16); ctx.stroke(); } });
+    var C = 8.85e-12 * S / (d * 1e-3) * 1e12, E = U / (d * 1e-3), Q = C * U * 1e-12;
+    if (ro) ro.innerHTML = "板间距 d=" + d + " mm · 电压 U=" + U + " V · 电容 C=ε₀S/d=" + C.toFixed(1) + " pF · 场强 E=U/d=" + E.toExponential(2) + " V/m（匀强电场，虚线为电场线）· 电荷量 Q=CU=" + Q.toExponential(2) + " C";
+  },
+  "current": function(ctx, W, H, P, t, ro){
+    var I = P.I || 2, n = 5;
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 3; ctx.strokeRect(90, 120, W - 180, 180);
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("电源 +", 80, 110); ctx.fillText("导线", W / 2 - 20, 110);
+    for (var i = 0; i < n; i++){
+      var xx = 120 + ((t * 60 * I / 2 + i * (W - 240) / n) % (W - 240));
+      demoDot(ctx, xx, 140, 6, "#E8734A");
+      var xx2 = 120 + ((t * 60 * I / 2 + i * (W - 240) / n + 40) % (W - 240));
+      demoDot(ctx, xx2, 280, 6, "#E8734A");
+    }
+    if (ro) ro.innerHTML = "电流 I=" + I + " A · 红点为定向移动的自由电荷（速度与 I 成正比）· 电流方向规定为正电荷定向移动方向 · I=Q/t：1 s 通过横截面的电荷量为 " + I + " C";
+  },
+  "ohm": function(ctx, W, H, P, t, ro){
+    var U = P.U || 6, R = P.R || 3;
+    var I = U / R;
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(60, 60); ctx.lineTo(W - 60, 60); ctx.stroke();
+    ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 2.5; ctx.beginPath();
+    for (var u = 0; u <= 12; u += 0.5){ var px = 60 + u / 12 * (W - 120), py = H - 60 - (u / R) / 4 * (H - 120); if (u === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+    ctx.stroke();
+    demoDot(ctx, 60 + U / 12 * (W - 120), H - 60 - (U / R) / 4 * (H - 120), 6, "#E8734A");
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(60 + U / 12 * (W - 120), H - 60); ctx.lineTo(60 + U / 12 * (W - 120), H - 60 - (U / R) / 4 * (H - 120)); ctx.stroke(); });
+    if (ro) ro.innerHTML = "电压 U=" + U + " V · 电阻 R=" + R + " Ω · 电流 I=U/R=" + I.toFixed(2) + " A（红点）· U–I 图象是过原点的直线，斜率就是 R";
+  },
+  "power": function(ctx, W, H, P, t, ro){
+    var U = P.U || 220, P0 = P.P || 100;
+    var R = U * U / P0, I = P0 / U;
+    ctx.fillStyle = "#111"; ctx.font = "16px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("灯泡 " + P0 + " W", 60, 60);
+    ctx.strokeStyle = "#E8734A"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(W / 2, H / 2, 70, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(W / 2 - 30, H / 2); ctx.lineTo(W / 2 + 30, H / 2); ctx.stroke();
+    ctx.fillStyle = "#E8734A"; ctx.beginPath(); ctx.arc(W / 2, H / 2 - 30, 10, 0, Math.PI * 2); ctx.fill();
+    if (ro) ro.innerHTML = "额定电压 U=" + U + " V · 额定功率 P=" + P0 + " W · 灯丝电阻 R=U²/P=" + R.toFixed(0) + " Ω · 工作电流 I=P/U=" + I.toFixed(2) + " A · 1 度电 = 1 kW·h";
+  },
+  "bfield": function(ctx, W, H, P, t, ro){
+    var I = P.I || 3;
+    var cx = W / 2, cy = H / 2;
+    ctx.fillStyle = "#E8734A"; ctx.beginPath(); ctx.arc(cx, cy, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center"; ctx.fillText("⊙", cx, cy + 5);
+    for (var r = 40; r <= 160; r += 40){
+      ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      demoArrow(ctx, cx, cy - r, cx + 12, cy - r + 4, "#2F6FED", 1.5);
+    }
+    if (ro) ro.innerHTML = "电流 I=" + I + " A 垂直纸面向外（⊙）· 磁感线是以导线为圆心的同心圆 · 方向用右手螺旋定则判断（俯视逆时针）· 距导线越远磁感应强度越小";
+  },
+  "lorentz": function(ctx, W, H, P, t, ro){
+    var v = P.v || 2, B = P.B || 1, q = P.q || 1;
+    var m = 1, R = m * v / (q * B) * 40, cx = W / 2, cy = H / 2;
+    var ang = v * t / (R / 40) * 0.4;
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("× × × × ×  匀强磁场 B（垂直纸面向里）", 40, 40);
+    for (var i = 0; i < 6; i++) for (var j = 0; j < 4; j++){ ctx.fillStyle = "#9ca3af"; ctx.font = "16px sans-serif"; ctx.fillText("×", 60 + i * 100, 90 + j * 80); }
+    ctx.strokeStyle = "#9ca3af"; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    var px = cx + R * Math.cos(ang), py = cy - R * Math.sin(ang);
+    ctx.fillStyle = "#E8734A"; ctx.beginPath(); ctx.arc(px, py, 10, 0, Math.PI * 2); ctx.fill();
+    if (ro) ro.innerHTML = "带电粒子 q=" + q + " · 速度 v=" + v + " · 磁感应强度 B=" + B + " T · 洛伦兹力 f=qvB 提供向心力 · 轨道半径 R=mv/qB（图中按比例缩放）· 周期 T=2πm/qB 与速度无关";
+  },
+  "em-induction": function(ctx, W, H, P, t, ro){
+    var v = P.v || 1, B = P.B || 1, L = P.L || 2;
+    var x = 120 + (t * v * 40) % 360;
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 3; ctx.strokeRect(100, 100, 400, 220);
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("× 磁场 B", 110, 90);
+    ctx.fillStyle = "#2F6FED"; ctx.fillRect(x, 100, 10, 220);
+    demoArrow(ctx, x + 5, 210, x + 45, 210, "#E8734A", 2);
+    var E = B * L * v;
+    if (ro) ro.innerHTML = "导体棒长 L=" + L + " m · 以 v=" + v + " m/s 切割磁感线 · 感应电动势 E=BLv=" + E.toFixed(1) + " V · 右手定则判断感应电流方向 · 磁通量变化越快电动势越大（法拉第电磁感应定律）";
+  },
+  "lens": function(ctx, W, H, P, t, ro){
+    var f = P.f || 10, u = P.u || 25;
+    var v = 1 / (1 / f - 1 / u), cx = W / 2, cy = H / 2, S = 8;
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(30, cy); ctx.lineTo(W - 30, cy); ctx.stroke();
+    ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, cy - 130); ctx.lineTo(cx, cy + 130); ctx.stroke();
+    demoDot(ctx, cx - f * S, cy, 5, "#E8734A"); demoDot(ctx, cx + f * S, cy, 5, "#E8734A");
+    ctx.fillStyle = "#E8734A"; ctx.font = "13px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("F", cx - f * S, cy + 22); ctx.fillText("F", cx + f * S, cy + 22);
+    var ox = cx - u * S, oy = cy - 60;
+    demoArrow(ctx, ox, cy, ox, oy, "#111", 2);
+    var ix = cx + v * S, ih = -60 * v / u;
+    if (v > 0){ demoArrow(ctx, ix, cy, ix, cy + ih, "#0E9F6E", 2); }
+    ctx.strokeStyle = "#9ca3af"; ctx.setLineDash([5, 5]);
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(cx, oy); ctx.lineTo(ix, cy + ih); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(cx, cy); ctx.lineTo(ix, cy + ih); ctx.stroke();
+    ctx.setLineDash([]);
+    if (ro) ro.innerHTML = "焦距 f=" + f + " cm · 物距 u=" + u + " cm · 像距 v=" + (v > 0 ? v.toFixed(1) + " cm（实像）" : "负值（虚像）") + " · 成像公式 1/f=1/u+1/v · 放大率 m=v/u=" + (v / u).toFixed(2) + (u > 2 * f ? " · u>2f：倒立缩小实像" : u > f ? " · f<u<2f：倒立放大实像" : " · u<f：正立放大虚像");
+  },
+  "lens-concave": function(ctx, W, H, P, t, ro){
+    var f = P.f || 10, u = P.u || 25;
+    var v = 1 / (-1 / f - 1 / u), cx = W / 2, cy = H / 2, S = 8;
+    ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(30, cy); ctx.lineTo(W - 30, cy); ctx.stroke();
+    ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx - 12, cy - 130); ctx.lineTo(cx, cy - 100); ctx.lineTo(cx + 12, cy - 130); ctx.moveTo(cx - 12, cy + 130); ctx.lineTo(cx, cy + 100); ctx.lineTo(cx + 12, cy + 130); ctx.stroke();
+    demoDot(ctx, cx - f * S, cy, 5, "#E8734A");
+    var ox = cx - u * S;
+    demoArrow(ctx, ox, cy, ox, cy - 60, "#111", 2);
+    var ix = cx + v * S, ih = -60 * v / u;
+    demoArrow(ctx, ix, cy, ix, cy + ih, "#0E9F6E", 2);
+    if (ro) ro.innerHTML = "凹透镜 f=−" + f + " cm · 物距 u=" + u + " cm · 像距 v=" + v.toFixed(1) + " cm · 只能成正立缩小的虚像 · 1/f=1/u+1/v（f 取负）";
+  },
+  "reflection": function(ctx, W, H, P, t, ro){
+    var ang = (P.angle || 30) * Math.PI / 180;
+    var cx = W / 2, cy = H / 2;
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(60, cy + 60); ctx.lineTo(W - 60, cy + 60); ctx.stroke();
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left"; ctx.fillText("平面镜", 60, cy + 84);
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(cx, cy - 120); ctx.lineTo(cx, cy + 60); ctx.stroke(); });
+    demoArrow(ctx, cx, cy + 40, cx - 130 * Math.sin(ang), cy + 40 - 130 * Math.cos(ang), "#2F6FED", 2.5);
+    demoArrow(ctx, cx, cy + 40, cx + 130 * Math.sin(ang), cy + 40 - 130 * Math.cos(ang), "#E8734A", 2.5);
+    if (ro) ro.innerHTML = "入射角 i=" + (P.angle || 30) + "° · 反射角 r=i（反射定律）· 入射光线（蓝）与反射光线（红）分居法线两侧 · 法线为虚线";
+  },
+  "refraction": function(ctx, W, H, P, t, ro){
+    var i = (P.angle || 30) * Math.PI / 180, n = P.n || 1.5;
+    var r = Math.asin(Math.sin(i) / n);
+    var cx = W / 2, cy = H / 2;
+    ctx.fillStyle = "#dbeafe"; ctx.fillRect(60, cy, W - 120, H - cy - 30);
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(60, cy); ctx.lineTo(W - 60, cy); ctx.stroke();
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("空气 n=1", 70, cy - 12); ctx.fillText("水 n=" + n, 70, cy + 24);
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(cx, 40); ctx.lineTo(cx, H - 40); ctx.stroke(); });
+    demoArrow(ctx, cx, cy, cx - 150 * Math.sin(i), cy - 150 * Math.cos(i), "#2F6FED", 2.5);
+    demoArrow(ctx, cx, cy, cx + 150 * Math.sin(r), cy + 150 * Math.cos(r), "#E8734A", 2.5);
+    if (ro) ro.innerHTML = "入射角 i=" + (P.angle || 30) + "° · 折射角 r=" + (r * 180 / Math.PI).toFixed(1) + "° · 折射定律 sin i/sin r=n=" + n + " · 光从空气斜射入水向法线偏折";
+  },
+  "total-reflection": function(ctx, W, H, P, t, ro){
+    var i = (P.angle || 30) * Math.PI / 180, n = P.n || 1.5;
+    var ic = Math.asin(1 / n);
+    var cx = W / 2, cy = H / 2;
+    ctx.fillStyle = "#dbeafe"; ctx.fillRect(60, 30, W - 120, cy - 30);
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(60, cy); ctx.lineTo(W - 60, cy); ctx.stroke();
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("水 n=" + n, 70, cy - 12); ctx.fillText("空气 n=1", 70, cy + 24);
+    demoArrow(ctx, cx, cy, cx - 130 * Math.sin(i), cy + 130 * Math.cos(i), "#2F6FED", 2.5);
+    if (i >= ic){
+      demoArrow(ctx, cx, cy, cx + 130 * Math.sin(i), cy + 130 * Math.cos(i), "#E8734A", 2.5);
+      if (ro) ro.innerHTML = "入射角 i=" + (P.angle || 30) + "° ≥ 临界角 C=" + (ic * 180 / Math.PI).toFixed(1) + "° · 发生全反射，没有折射光线 · C=arcsin(1/n)";
+    } else {
+      var r = Math.asin(n * Math.sin(i));
+      demoArrow(ctx, cx, cy, cx + 130 * Math.sin(r), cy - 130 * Math.cos(r), "#E8734A", 2.5);
+      if (ro) ro.innerHTML = "入射角 i=" + (P.angle || 30) + "° < 临界角 C=" + (ic * 180 / Math.PI).toFixed(1) + "° · 未发生全反射，有折射光线 · 增大入射角到 C 即可发生全反射";
+    }
+  },
+  "photoelectric": function(ctx, W, H, P, t, ro){
+    var nu = P.nu || 8, W0 = P.W0 || 4.5;
+    var E = 4.14e-15 * nu * 1e14, Ek = Math.max(0, E - W0);
+    ctx.fillStyle = "#111"; ctx.font = "15px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("光子", 60, 80);
+    demoArrow(ctx, 80, 90, 260, 200, "#E8734A", 2.5);
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 3; ctx.strokeRect(280, 120, 260, 160);
+    ctx.fillText("金属板", 360, 110);
+    demoArrow(ctx, 420, 200, 560, 110, "#2F6FED", 2.5);
+    ctx.fillText("光电子", 540, 100);
+    if (ro) ro.innerHTML = "入射光频率 ν=" + nu + "×10¹⁴ Hz · 光子能量 E=hν=" + E.toFixed(2) + " eV · 逸出功 W₀=" + W0 + " eV · " + (Ek > 0 ? "最大初动能 Eₖₘₐₓ=E−W₀=" + Ek.toFixed(2) + " eV，有光电子逸出" : "E<W₀：无光电子逸出（频率低于截止频率）") + " · 光电效应方程 Eₖₘₐₓ=hν−W₀";
+  },
+  "pv": function(ctx, W, H, P, t, ro){
+    var C = P.C || 5;
+    ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 2.5; ctx.beginPath();
+    for (var vv = 1; vv <= 10; vv += 0.1){ var pp = C / vv; var px = 60 + vv / 10 * (W - 90), py = H - 50 - pp / 5 * (H - 90); if (vv === 1) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+    ctx.stroke();
+    ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(60, 20); ctx.lineTo(60, H - 50); ctx.lineTo(W - 20, H - 50); ctx.stroke();
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("p", 30, 40); ctx.fillText("V", W - 40, H - 30);
+    var v0 = 5, p0 = C / v0;
+    demoDot(ctx, 60 + v0 / 10 * (W - 90), H - 50 - p0 / 5 * (H - 90), 6, "#E8734A");
+    if (ro) ro.innerHTML = "等温变化 pV=C=" + C + " · 当前点 V=5 L 时 p=" + p0.toFixed(2) + "×10⁵ Pa（红点）· 玻意耳定律：温度不变，压强与体积成反比";
+  },
+  "adiabatic": function(ctx, W, H, P, t, ro){
+    var V1 = P.V1 || 2, V2 = P.V2 || 5, g = 1.4;
+    ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 2.5; ctx.beginPath();
+    for (var vv = V1; vv <= V2; vv += 0.1){ var pp = 5 * Math.pow(V1 / vv, g); var px = 60 + vv / 6 * (W - 90), py = H - 50 - pp / 5 * (H - 90); if (vv === V1) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+    ctx.stroke();
+    ctx.strokeStyle = "#9ca3af"; ctx.setLineDash([6, 5]); ctx.beginPath();
+    for (var vv2 = V1; vv2 <= V2; vv2 += 0.1){ var pp2 = 5 * V1 / vv2; var px2 = 60 + vv2 / 6 * (W - 90), py2 = H - 50 - pp2 / 5 * (H - 90); if (vv2 === V1) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2); }
+    ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("绝热线（实线）比等温线（虚线）陡", 60, 40);
+    if (ro) ro.innerHTML = "绝热过程 Q=0 · 体积 V₁=" + V1 + " L → V₂=" + V2 + " L · 绝热方程 pV^γ=C（γ=1.4）· 绝热膨胀对外做功，内能减小、温度降低";
+  },
+  "carnot": function(ctx, W, H, P, t, ro){
+    var Th = P.Th || 600, Tc = P.Tc || 300;
+    var eta = 1 - Tc / Th;
+    var pts = [[90, 300], [300, 200], [480, 300], [270, 380]];
+    ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 2.5; ctx.beginPath();
+    pts.forEach(function(p, i){ if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
+    ctx.closePath(); ctx.stroke();
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("高温热源 Tₕ=" + Th + " K", 90, 280); ctx.fillText("低温热源 Tc=" + Tc + " K", 300, 410);
+    ctx.fillText("等温膨胀 → 绝热膨胀 → 等温压缩 → 绝热压缩", 90, 60);
+    if (ro) ro.innerHTML = "卡诺循环效率 η=1−Tc/Tₕ=" + (eta * 100).toFixed(1) + "% · 只与两热源温度有关 · 提高 Tₕ 或降低 Tc 可提高效率 · 热力学第二定律：不可能从单一热源吸热全部变成功";
+  },
+  "sound": function(ctx, W, H, P, t, ro){
+    var f = P.f || 440, v = P.v || 340;
+    var lam = v / f;
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("音叉", 50, 60);
+    demoDot(ctx, 80, 90, 8, "#E8734A");
+    for (var i = 0; i < 5; i++){
+      var rr = 30 + ((t * v * 0.6 + i * lam * 14) % 380);
+      ctx.strokeStyle = "rgba(47,111,237," + Math.max(0.15, 0.85 - rr / 500) + ")";
+      ctx.beginPath(); ctx.arc(80, 90, rr, -1.1, 1.1); ctx.stroke();
+    }
+    if (ro) ro.innerHTML = "声波频率 f=" + f + " Hz · 声速 v=" + v + " m/s · 波长 λ=v/f=" + lam.toFixed(2) + " m · 声波是纵波，靠介质传播 · 真空中不能传声";
+  },
+  "standing-wave": function(ctx, W, H, P, t, ro){
+    var n = P.n || 2, L = P.L || 2;
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(60, H / 2); ctx.lineTo(W - 60, H / 2); ctx.stroke();
+    ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 2.5; ctx.beginPath();
+    for (var x = 60; x <= W - 60; x += 2){
+      var xx = (x - 60) / (W - 120) * L;
+      var y = H / 2 - 90 * Math.sin(n * Math.PI * xx / L) * Math.cos(2 * Math.PI * t);
+      if (x === 60) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    for (var k = 0; k <= n; k++){ var nx = 60 + k / n * (W - 120); demoDot(ctx, nx, H / 2, 5, "#E8734A"); }
+    if (ro) ro.innerHTML = "弦长 L=" + L + " m · 第 " + n + " 谐波 · 波节（红点）共 " + (n + 1) + " 个，波节处振幅为 0 · 波长 λ=2L/n=" + (2 * L / n).toFixed(2) + " m · 两端固定形成驻波";
+  },
+  "buoyancy": function(ctx, W, H, P, t, ro){
+    var rho = P.rho || 1, V = P.V || 0.5;
+    var Fb = rho * 1000 * V * 10 / 1000;
+    ctx.fillStyle = "#dbeafe"; ctx.fillRect(60, 200, W - 120, H - 230);
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("液体 ρ=" + rho + "×10³ kg/m³", 70, 190);
+    var by = 260 - Math.min(60, (Fb - 5) * 4);
+    ctx.fillStyle = "#E8734A"; ctx.fillRect(W / 2 - 40, by, 80, 80);
+    demoArrow(ctx, W / 2, by + 80, W / 2, by + 130, "#0E9F6E", 2.5);
+    ctx.fillStyle = "#0E9F6E"; ctx.fillText("浮力 F浮", W / 2 + 10, by + 120);
+    if (ro) ro.innerHTML = "排开液体体积 V排=" + V + " L · 浮力 F浮=ρ液gV排=" + Fb.toFixed(1) + " N（阿基米德原理）· 物体密度小于液体密度时上浮";
+  },
+  "pressure": function(ctx, W, H, P, t, ro){
+    var h = P.h || 5, rho = P.rho || 1;
+    var p = rho * 10 * h;
+    ctx.fillStyle = "#dbeafe"; ctx.fillRect(120, 60, 200, H - 120);
+    ctx.fillStyle = "#111"; ctx.font = "14px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("液体", 200, 50);
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#E8734A"; ctx.beginPath(); ctx.moveTo(120, 60 + h * 22); ctx.lineTo(320, 60 + h * 22); ctx.stroke(); });
+    demoDot(ctx, 220, 60 + h * 22, 6, "#E8734A");
+    if (ro) ro.innerHTML = "深度 h=" + h + " m · 液体密度 ρ=" + rho + "×10³ kg/m³ · 压强 p=ρgh=" + p.toFixed(1) + " kPa · 同一深度各方向压强相等，随深度增大而增大";
+  }
+};
+var DEMO_PHYS2_DONE = {
+  "freefall": function(P, t){ return t >= Math.sqrt(2 * (P.h || 20) / 10) + 0.05; },
+  "vertical-throw": function(P, t){ return t >= 2 * (P.v0 || 15) / 10 + 0.05; },
+  "incline": function(P, t){ return t >= 8; },
+  "work-energy": function(P, t){ return t >= 6; },
+  "newton2": function(P, t){ return t >= 6; },
+  "friction": function(P, t){ return t >= 6; },
+  "momentum-conservation": function(P, t){ return t >= 6; },
+  "em-induction": function(P, t){ return t >= 9; }
+};
+
+/* ---------- 分子 3D 通用球棍 / 化学反应 ---------- */
+var DEMO_MOL_COLORS = { H: 0xf5f5f5, C: 0x333333, O: 0xe53935, N: 0x1e88e5, Na: 0x8e24aa, Cl: 0x43a047, S: 0xf9a825, P: 0xfb8c00, Ca: 0x90a4ae, Fe: 0xb0bec5, Mg: 0x66bb6a, Al: 0x9e9e9e, Zn: 0x78909c, Cu: 0xd84315, K: 0x7e57c2, F: 0x4dd0e1, Br: 0x8d6e63 };
+function demoOpenMol(id, kind){
+  demoStopAll();
+  var meta = demoFindModel(kind || "mol", id); if (!meta) return;
+  DEMO_STATE.current = { kind: kind || "mol", id: id, meta: meta };
+  var host = $("g-demo-detail"); if (!host) return;
+  var extra = "";
+  if (kind === "reaction"){
+    var d0 = meta.data || {};
+    extra = (d0.phenomenon ? '<p class="g-note" style="margin:8px 0 0">现象：' + esc(d0.phenomenon) + '</p>' : '')
+      + '<p class="g-note" style="margin:6px 0 0">本模型为策展式预制模型：只模拟这一种反应，任意物质组合的通用模拟不在本轮范围。</p>';
+  }
+  host.innerHTML = demoDetailShell(meta,
+    demoParamControls(meta) + extra
+    + '<div class="fx-canvas-wrap"><canvas id="g-demo-canvas" width="680" height="440"></canvas></div>'
+    + '<p class="g-note" style="margin-top:8px">3D 视图 · 拖动旋转、滚轮缩放（Three.js 本地库）。球棍模型：球为原子，棍为共价键。</p>');
+  demoDrawMol();
+}
+function demoDrawMol(){
+  var cur = DEMO_STATE.current; if (!cur || (cur.kind !== "mol" && cur.kind !== "reaction")) return;
+  var meta = cur.meta, cv = $("g-demo-canvas"); if (!cv) return;
+  if (!window.THREE){ var c0 = cv.getContext("2d"); if (c0) c0.fillText("Three.js 未加载", 20, 40); return; }
+  var built = demoChemScene(cv); if (!built) return;
+  var scene = built.scene;
+  var atoms = (meta.data || {}).atoms || [], bonds = (meta.data || {}).bonds || [];
+  function atomAt(a){
+    var col = DEMO_MOL_COLORS[a[0]] || 0x9e9e9e;
+    var m = demoChemAtom(col, a[4] || 0.5);
+    m.position.set(a[1], a[2], a[3]); scene.add(m); return m;
+  }
+  var meshes = atoms.map(atomAt);
+  bonds.forEach(function(bd){
+    if (meshes[bd[0]] && meshes[bd[1]]) scene.add(demoChemBond(meshes[bd[0]].position, meshes[bd[1]].position));
+  });
+  built.render();
+}
+
+/* ---------- 生物·地理交互 SVG 图解 ---------- */
+function demoOpenDiagram(id){
+  demoStopAll();
+  var meta = demoFindModel("diagram", id); if (!meta) return;
+  DEMO_STATE.current = { kind: "diagram", id: id, meta: meta };
+  var host = $("g-demo-detail"); if (!host) return;
+  host.innerHTML = demoDetailShell(meta,
+    demoParamControls(meta)
+    + '<div id="g-demo-diagram" style="margin-top:10px"></div>'
+    + '<div id="g-demo-features" style="margin-top:10px"></div>');
+  demoDrawDiagram();
+}
+function demoDiagramValues(meta){
+  var P = demoReadParams(meta);
+  var vals = {};
+  Object.keys(P).forEach(function(k){ vals[k] = P[k]; });
+  var d = meta.data || {};
+  if (d.phases){
+    var idx = Math.max(0, Math.min(d.phases.length - 1, Math.round(P.phase != null ? P.phase : (P.step != null ? P.step : 0))));
+    vals.phaseName = d.phases[idx];
+    vals.phaseIndex = idx;
+  }
+  if (d.steps){
+    var idx2 = Math.max(0, Math.min(d.steps.length - 1, Math.round(P.step != null ? P.step : (P.phase != null ? P.phase : 0))));
+    vals.phaseName = d.steps[idx2];
+    vals.phaseIndex = idx2;
+  }
+  return vals;
+}
+function demoDrawDiagram(){
+  var cur = DEMO_STATE.current; if (!cur || cur.kind !== "diagram") return;
+  var meta = cur.meta, d = meta.data || {};
+  var vals = demoDiagramValues(meta);
+  function tpl(s){
+    return String(s == null ? "" : s).replace(/\{\{(\w+)\}\}/g, function(m, k){ return vals[k] != null ? vals[k] : m; });
+  }
+  var host = $("g-demo-diagram"); if (!host) return;
+  host.innerHTML = '<div class="g-card" style="padding:10px">' + tpl(d.svg || "") + '</div>';
+  var f = $("g-demo-features"); if (f){
+    var cur2 = d.phases ? d.phases[vals.phaseIndex] : (d.steps ? d.steps[vals.phaseIndex] : "");
+    f.innerHTML = '<div style="font-size:14px;line-height:1.8"><b>当前：</b>' + esc(tpl(d.readout || cur2)) + '</div>'
+      + (d.note ? '<p class="g-note" style="margin:6px 0 0">' + esc(d.note) + '</p>' : "");
+  }
+}
+
+/* ---------- 注册表查找 / 分包 ---------- */
+function demoFindModel(kind, id){
+  var lists = { "func": DEMO_MATH, "conic": DEMO_CONIC, "solid": DEMO_SOLID, "vector": DEMO_VECTOR, "chart": DEMO_CHART, "phys": DEMO_PHYS, "phys2": DEMO_PHYS2, "mol": DEMO_MOL, "reaction": DEMO_REACTION, "diagram": DEMO_DIAGRAM };
+  var arr = lists[kind] || [];
+  if (kind === "phys") arr = DEMO_PHYS.concat(DEMO_PHYS2);
+  for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+  var dl = DEMO_PACK_MODELS[kind] || [];
+  for (var j = 0; j < dl.length; j++) if (dl[j].id === id) return dl[j];
+  return null;
+}
+var DEMO_PACKS = [
+  { id: "demo-math", title: "数学扩展包", subject: "math", file: "demo-math.json", bytes: 17564 },
+  { id: "demo-physics", title: "物理扩展包", subject: "physics", file: "demo-physics.json", bytes: 15215 },
+  { id: "demo-chem", title: "化学扩展包", subject: "chem", file: "demo-chem.json", bytes: 12778 },
+  { id: "demo-bio", title: "生物扩展包", subject: "bio", file: "demo-bio.json", bytes: 13854 },
+  { id: "demo-geo", title: "地理扩展包", subject: "geo", file: "demo-geo.json", bytes: 13868 }
+];
+var DEMO_PACK_BASE = "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/packages/demo-packs/";
+var DEMO_PACK_CACHE_KEY = "tifen-demo-packs-v1";
+var DEMO_PACK_MODELS = {};
+var DEMO_PACK_LOADED = {};
+function demoPackDownloaded(id){
+  try { var c = JSON.parse(localStorage.getItem(DEMO_PACK_CACHE_KEY) || "{}"); if (c[id]) return true; } catch (e) {}
+  return (dlIndex() || []).some(function(p){ return p.id === id; });
+}
+function demoPackLoad(id){
+  /* 顺序：内存 → localStorage 缓存 → 设备已下载文件 →（不自动联网） */
+  if (DEMO_PACK_LOADED[id]) return Promise.resolve(DEMO_PACK_LOADED[id]);
+  try {
+    var c = JSON.parse(localStorage.getItem(DEMO_PACK_CACHE_KEY) || "{}");
+    if (c[id] && Array.isArray(c[id])){ DEMO_PACK_LOADED[id] = c[id]; demoPackIndex(c[id], id); return Promise.resolve(c[id]); }
+  } catch (e) {}
+  return exReadPackFile(id).then(function(list){
+    if (!Array.isArray(list)) throw new Error("格式不对");
+    DEMO_PACK_LOADED[id] = list; demoPackIndex(list, id);
+    try { var cc = JSON.parse(localStorage.getItem(DEMO_PACK_CACHE_KEY) || "{}"); cc[id] = list; localStorage.setItem(DEMO_PACK_CACHE_KEY, JSON.stringify(cc)); } catch (e2) {}
+    return list;
+  }).catch(function(){ return null; });
+}
+function demoPackIndex(list, packId){
+  list.forEach(function(m){
+    if (!m || !m.id || !m.kind) return;
+    m.pack = packId || m.pack || "";
+    DEMO_PACK_MODELS[m.kind] = DEMO_PACK_MODELS[m.kind] || [];
+    if (!DEMO_PACK_MODELS[m.kind].some(function(x){ return x.id === m.id; })) DEMO_PACK_MODELS[m.kind].push(m);
+  });
+}
+function demoPackDownload(id){
+  var pack = null;
+  DEMO_PACKS.forEach(function(p){ if (p.id === id) pack = p; });
+  if (!pack) return;
+  toast("正在下载 " + pack.title + "…");
+  if (!isNative() || !capPlugin("Filesystem")){
+    fetch(DEMO_PACK_BASE + pack.file).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function(list){
+      if (!Array.isArray(list)) throw new Error("格式不对");
+      try { var c = JSON.parse(localStorage.getItem(DEMO_PACK_CACHE_KEY) || "{}"); c[id] = list; localStorage.setItem(DEMO_PACK_CACHE_KEY, JSON.stringify(c)); } catch (e) {}
+      DEMO_PACK_LOADED[id] = list; demoPackIndex(list, id);
+      toast("已下载 " + pack.title + "（" + list.length + " 个模型）");
+      demoRender();
+    }).catch(function(e){ toast("下载失败：" + (e && e.message ? e.message : "未知错误")); });
+    return;
+  }
+  dlStartDownload({ id: id, title: pack.title, subject: pack.subject, bytes: pack.bytes || 0, downloadUrl: DEMO_PACK_BASE + pack.file, dir: PACK_DIR, ext: ".json" }).then(function(){
+    var tries = 0;
+    var timer = setInterval(function(){
+      tries++;
+      if (demoPackDownloaded(id) || tries > 40){
+        clearInterval(timer);
+        demoPackLoad(id).then(function(list){
+          if (list){ toast("已下载 " + pack.title + "（" + list.length + " 个模型）"); demoRender(); }
+        });
+      }
+    }, 1000);
+  });
+}
+function demoPackDelete(id){
+  try { var c = JSON.parse(localStorage.getItem(DEMO_PACK_CACHE_KEY) || "{}"); delete c[id]; localStorage.setItem(DEMO_PACK_CACHE_KEY, JSON.stringify(c)); } catch (e) {}
+  delete DEMO_PACK_LOADED[id];
+  Object.keys(DEMO_PACK_MODELS).forEach(function(k){ DEMO_PACK_MODELS[k] = DEMO_PACK_MODELS[k].filter(function(m){ return m.pack !== id; }); });
+  dlDeletePack(id, "");
+  demoRender();
+  toast("已删除扩展包，下次需要时可重新下载");
+}
+function demoPackLoadAll(){
+  var jobs = [];
+  DEMO_PACKS.forEach(function(p){ jobs.push(demoPackLoad(p.id)); });
+  return Promise.all(jobs);
+}
+
+function demoChemNote(){ return "化学模拟本轮只做策展式预制模型（33 个：分子结构 24 个、反应 9 个），未实现通用化学模拟，原因是每种反应需单独建模：任意输入物质与仪器就自动模拟反应本轮不做。"; }
 function demoAllModels(){
   var out = [];
-  DEMO_MATH.forEach(function(m){ out.push({ kind: "math", subject: "math", id: m.id, name: m.name, grade: m.grade, kw: m.kw, desc: m.desc }); });
-  DEMO_PHYS.forEach(function(m){ out.push({ kind: "phys", subject: "physics", id: m.id, name: m.name, grade: m.grade, kw: m.kw, desc: m.desc }); });
-  DEMO_CHEM.forEach(function(m){ out.push({ kind: "chem", subject: "chem", id: m.id, name: m.name, grade: m.grade, kw: m.kw, desc: m.note, eq: m.eq, note: m.note }); });
+  function pushAll(arr, kind, subject){ arr.forEach(function(m){ out.push({ kind: kind, subject: subject, id: m.id, name: m.name, grade: m.grade, kw: m.kw, desc: m.desc || m.note || "" }); }); }
+  pushAll(DEMO_MATH, "math", "math");
+  pushAll(DEMO_PHYS, "phys", "physics");
+  pushAll(DEMO_CHEM, "chem", "chem");
+  pushAll(DEMO_CONIC, "conic", "math");
+  pushAll(DEMO_SOLID, "solid", "math");
+  pushAll(DEMO_VECTOR, "vector", "math");
+  pushAll(DEMO_CHART, "chart", "math");
+  pushAll(DEMO_PHYS2, "phys", "physics");
+  pushAll(DEMO_MOL, "mol", "chem");
+  pushAll(DEMO_REACTION, "reaction", "chem");
+  DEMO_DIAGRAM.forEach(function(m){ out.push({ kind: "diagram", subject: m.subject || "bio", id: m.id, name: m.name, grade: m.grade, kw: m.kw, desc: m.desc || "" }); });
+  /* PATCH-V8-1: 扩展包模型（未下载也列出，带下载提示）；已下载的在 DEMO_PACK_MODELS 中，不重复 */
+  (DEMO_PACK_INDEX || []).forEach(function(p){
+    out.push({ kind: p.kind, subject: p.subject, id: p.id, name: p.name, grade: p.grade, kw: p.kw, desc: p.desc || "", pack: p.pack, downloaded: demoPackDownloaded(p.pack) });
+  });
   return out;
 }
 function demoFiltered(){
   var q = (DEMO_STATE.query || "").toLowerCase().replace(/\s+/g, "");
   return demoAllModels().filter(function(m){
-    if (DEMO_STATE.subject === "bio") return false;
     if (DEMO_STATE.subject !== "all" && m.subject !== DEMO_STATE.subject) return false;
     if (DEMO_STATE.grade !== "全部" && m.grade !== DEMO_STATE.grade) return false;
     if (!q) return true;
@@ -24748,7 +25963,7 @@ function demoRender(){
   var host = $("g-demo-list"); if (!host) return;
   var subjHost = $("g-demo-subjects"), gradeHost = $("g-demo-grades"), tabHost = $("g-demo-tabs");
   if (subjHost){
-    var subs = [["math", "数学"], ["physics", "物理"], ["chem", "化学"], ["bio", "生物"]];
+    var subs = [["math", "数学"], ["physics", "物理"], ["chem", "化学"], ["bio", "生物"], ["geo", "地理"]];
     var h = "";
     subs.forEach(function(s){ h += '<button type="button" class="g-chip' + (DEMO_STATE.subject === s[0] ? " on" : "") + '" data-demo-subject="' + s[0] + '">' + s[1] + '</button>'; });
     subjHost.innerHTML = h;
@@ -24770,11 +25985,6 @@ function demoRender(){
     if (detail) detail.innerHTML = "";
     return;
   }
-  if (DEMO_STATE.subject === "bio"){
-    host.innerHTML = '<div class="g-card g-empty"><div class="g-big">🌱</div><div style="font-size:15px;font-weight:600">生物模型本轮未交付</div><p class="g-note" style="margin:8px 0 0">本轮图形演示只做数学 8 个、物理 4 个、化学 8 个模型；生物模型不在本轮范围内。</p></div>';
-    if (detail) detail.innerHTML = "";
-    return;
-  }
   var list = demoFiltered();
   if (!list.length){
     host.innerHTML = '<div class="g-card g-empty"><div class="g-big">🔍</div><div style="font-size:15px;font-weight:600">没有找到相关模型</div><p class="g-note" style="margin:8px 0 0">换个关键词试试，如“sinx”“正弦”“平抛”“碰撞”“甲烷”。</p></div>';
@@ -24782,13 +25992,29 @@ function demoRender(){
   }
   var hh = "";
   list.forEach(function(m){
-    hh += '<button type="button" class="g-card g-demo-item" data-demo-open="' + m.kind + ":" + m.id + '">'
-      + '<span class="g-t"><b>' + esc(m.name) + '</b><span>' + esc(m.desc || "") + '</span></span>'
-      + '<span class="g-chev">›</span></button>';
+    if (m.pack && !m.downloaded){
+      hh += '<div class="g-card g-demo-item" style="display:flex;align-items:center;gap:10px">'
+        + '<span class="g-t" style="flex:1"><b>' + esc(m.name) + '</b><span>' + esc(m.desc || "") + '</span><span class="g-note">扩展包 · 未下载</span></span>'
+        + '<button type="button" class="g-btn small" data-demo-pack-dl="' + esc(m.pack) + '">下载</button></div>';
+    } else {
+      hh += '<button type="button" class="g-card g-demo-item" data-demo-open="' + m.kind + ":" + m.id + '">'
+        + '<span class="g-t"><b>' + esc(m.name) + '</b><span>' + esc(m.desc || "") + '</span>' + (m.pack ? '<span class="g-note">扩展包 · 已下载</span>' : "") + '</span>'
+        + '<span class="g-chev">›</span></button>';
+    }
   });
   host.innerHTML = hh;
+  var cl = $("g-demo-count-line");
+  if (cl){
+    var all = demoAllModels();
+    var cnt = { math: 0, physics: 0, chem: 0, bio: 0, geo: 0 };
+    all.forEach(function(x){ if (cnt[x.subject] != null) cnt[x.subject]++; });
+    var coreN = all.filter(function(x){ return !x.pack; }).length;
+    var packN = all.length - coreN;
+    cl.textContent = "数学 " + cnt.math + " 个 · 物理 " + cnt.physics + " 个 · 化学 " + cnt.chem + " 个 · 生物 " + cnt.bio + " 个 · 地理 " + cnt.geo + " 个 · 共 " + all.length + " 个模型（核心 " + coreN + " 个离线可用 + 扩展包 " + packN + " 个按需下载）";
+  }
 }
 function openDemoView(){
+  demoPackLoadAll().then(function(){ demoRender(); });
   $("g-home-main").style.display = "none";
   $("g-subject-view").classList.remove("active");
   $("g-detail-view").classList.remove("active");
@@ -24883,6 +26109,7 @@ function demoOpenMath(id){
   demoStopAll();
   var m = demoMathModel(id);
   DEMO_STATE.current = { kind: "math", id: id, a: 1, b: 1, c: 0, d: 0, view3d: false };
+  (m.params || []).forEach(function(p){ DEMO_STATE.current[p.k] = p.def; }); /* PATCH-V8-1: 新函数模型参数按定义默认值初始化 */
   var host = $("g-demo-detail"); if (!host) return;
   var params = "";
   if (m.family === "sin" || m.family === "cos" || m.family === "tan")
@@ -24901,6 +26128,10 @@ function demoOpenMath(id){
     params = '<label class="fx-pl">系数 a <input type="range" min="0.5" max="3" step="0.5" value="1" data-demo-param="a"><span data-demo-param-val="a">1</span></label>'
       + '<label class="fx-pl">指数系数 b <input type="range" min="0.5" max="2" step="0.5" value="1" data-demo-param="b"><span data-demo-param-val="b">1</span></label>'
       + '<label class="fx-pl">平移 d <input type="range" min="-2" max="2" step="0.5" value="0" data-demo-param="d"><span data-demo-param-val="d">0</span></label>';
+  else if (m.params && m.params.length)
+    params = m.params.map(function(p){
+      return '<label class="fx-pl">' + esc(p.label || p.k) + ' <input type="range" min="' + p.min + '" max="' + p.max + '" step="' + p.step + '" value="' + p.def + '" data-demo-param="' + esc(p.k) + '"><span data-demo-param-val="' + esc(p.k) + '">' + p.def + '</span></label>';
+    }).join("");
   host.innerHTML = '<div class="g-card" style="padding:14px 16px">'
     + '<div style="display:flex;align-items:center;gap:10px"><button class="g-btn ghost small" type="button" data-demo-back>‹ 返回目录</button><b style="font-size:16px">' + esc(m.name) + '</b></div>'
     + '<p class="g-note" style="margin:8px 0 0">' + esc(m.desc) + ' · 当前表达式：<span id="g-demo-expr-label">' + esc(m.expr) + '</span></p>'
@@ -24909,6 +26140,7 @@ function demoOpenMath(id){
     + '<div class="fx-canvas-wrap"><canvas id="g-demo-canvas" width="680" height="440"></canvas></div>'
     + '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="g-btn small" type="button" data-demo-view3d>切换 3D 视角</button><span class="g-note" id="g-demo-view-note" style="align-self:center">2D 视图 · 拖动 3D 视图可旋转</span></div>'
     + '<div id="g-demo-features" style="margin-top:10px"></div>'
+    + '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="g-btn small" type="button" data-demo-goto-match="' + esc(m.q || m.name) + '">练相关题 ›</button><span class="g-note" style="align-self:center">关联题来自本地题库 + 已结构化真题（考点匹配）</span></div>'
     + '</div>';
   demoDrawMath();
 }
@@ -25034,14 +26266,30 @@ function demoMakeOrbit(canvas, camera, render){
     camera.lookAt(0, 0, 0); render();
   }
   canvas.style.touchAction = "none";
-  canvas.addEventListener("pointerdown", function(ev){ st.dragging = true; st.lx = ev.clientX; st.ly = ev.clientY; try { canvas.setPointerCapture(ev.pointerId); } catch (e) {} });
+  var pts = {}, pinchD = 0; /* PATCH-V8-1: 双指捏合只缩放模型（改相机距离），绝不缩放页面 */
+  canvas.addEventListener("pointerdown", function(ev){
+    pts[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    var keys = Object.keys(pts);
+    if (keys.length === 2){ var a0 = pts[keys[0]], b0 = pts[keys[1]]; pinchD = Math.hypot(a0.x - b0.x, a0.y - b0.y); st.dragging = false; }
+    else { st.dragging = true; st.lx = ev.clientX; st.ly = ev.clientY; }
+    try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+  });
   canvas.addEventListener("pointermove", function(ev){
+    if (!pts[ev.pointerId]) return;
+    pts[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    var keys = Object.keys(pts);
+    if (keys.length === 2){
+      var a1 = pts[keys[0]], b1 = pts[keys[1]];
+      var d = Math.hypot(a1.x - b1.x, a1.y - b1.y);
+      if (pinchD > 0 && d > 0){ st.r = Math.max(6, Math.min(40, st.r * pinchD / d)); apply(); }
+      pinchD = d; return;
+    }
     if (!st.dragging) return;
     st.theta -= (ev.clientX - st.lx) * 0.008; st.phi -= (ev.clientY - st.ly) * 0.008;
     st.phi = Math.max(0.15, Math.min(Math.PI - 0.15, st.phi));
     st.lx = ev.clientX; st.ly = ev.clientY; apply();
   });
-  function end(){ st.dragging = false; }
+  function end(ev){ delete pts[ev.pointerId]; var kn = Object.keys(pts).length; if (kn < 2) pinchD = 0; if (kn === 0) st.dragging = false; else if (kn === 1){ var k1 = Object.keys(pts)[0]; st.dragging = true; st.lx = pts[k1].x; st.ly = pts[k1].y; } }
   canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end);
   canvas.addEventListener("wheel", function(ev){ ev.preventDefault(); st.r = Math.max(6, Math.min(40, st.r * (ev.deltaY > 0 ? 1.1 : 0.9))); apply(); }, { passive: false });
   apply();
@@ -25084,6 +26332,7 @@ function demoDrawMath3D(){
 
 /* ----- 物理模拟（参数化，可暂停/调速/换视角） ----- */
 function demoOpenPhys(id){
+  if (!DEMO_PHYS.some(function(m){ return m.id === id; })){ demoOpenPhys2(id); return; } /* PATCH-V8-1: 新物理模型走通用仿真引擎 */
   demoStopAll();
   DEMO_STATE.current = { kind: "phys", id: id, view3d: false };
   var host = $("g-demo-detail"); if (!host) return;
@@ -25123,6 +26372,7 @@ function demoOpenPhys(id){
     + ((id === "projectile" || id === "circular") ? '<button class="g-btn ghost small" type="button" data-demo-view3d>切换 3D 视角</button>' : '')
     + '</div>'
     + '<div id="g-demo-sim-readout" style="margin-top:10px;font-size:14px;line-height:1.8"></div>'
+    + '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="g-btn small" type="button" data-demo-goto-match="' + esc(meta.name) + '">练相关题 ›</button><span class="g-note" style="align-self:center">关联题来自本地题库 + 已结构化真题（考点匹配）</span></div>'
     + '</div>';
   DEMO_STATE.sim = { running: false, t: 0, last: 0, speed: 1, data: null };
   demoDrawPhysStatic();
@@ -25275,6 +26525,11 @@ function demoChemScene(canvas){
   return { scene: scene, render: render };
 }
 function demoOpenChem(id){
+  if (!DEMO_CHEM.some(function(m){ return m.id === id; })){
+    var km = demoFindModel("mol", id) ? "mol" : (demoFindModel("reaction", id) ? "reaction" : null);
+    if (km){ demoOpenMol(id, km); }
+    return;
+  } /* PATCH-V8-1: 新化学模型走通用球棍引擎 */
   demoStopAll();
   DEMO_STATE.current = { kind: "chem", id: id };
   var meta = null;
@@ -25287,6 +26542,7 @@ function demoOpenChem(id){
     + '<p class="g-note" style="margin:6px 0 0">' + esc(meta.note) + '</p>'
     + '<div class="fx-canvas-wrap"><canvas id="g-demo-canvas" width="680" height="440"></canvas></div>'
     + '<p class="g-note" style="margin-top:8px">3D 视图 · 拖动旋转、滚轮缩放（Three.js 本地库）。' + esc(demoChemNote()) + '</p>'
+    + '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="g-btn small" type="button" data-demo-goto-match="' + esc(meta.name) + '">练相关题 ›</button><span class="g-note" style="align-self:center">关联题来自本地题库 + 已结构化真题（考点匹配）</span></div>'
     + '</div>';
   demoBuildChem(id);
 }
@@ -25355,10 +26611,29 @@ function demoOpen(kind, id){
   if (kind === "math") demoOpenMath(id);
   else if (kind === "phys") demoOpenPhys(id);
   else if (kind === "chem") demoOpenChem(id);
+  else if (kind === "conic") demoOpenConic(id);
+  else if (kind === "solid") demoOpenSolid(id);
+  else if (kind === "vector") demoOpenVector(id);
+  else if (kind === "chart") demoOpenChart(id);
+  else if (kind === "phys2") demoOpenPhys2(id);
+  else if (kind === "mol" || kind === "reaction") demoOpenMol(id, kind);
+  else if (kind === "diagram") demoOpenDiagram(id);
 }
 function demoWireEvents(){
+  document.addEventListener("dblclick", function(ev){ ev.preventDefault(); }, { passive: false }); /* PATCH-V8-1: 禁双击缩放 */
+  document.addEventListener("gesturestart", function(ev){ ev.preventDefault(); }); /* PATCH-V8-1: 禁 iOS 手势缩放 */
   document.addEventListener("input", function(ev){
     var t = ev.target;
+    if (t && t.getAttribute && t.getAttribute("data-demo-p2")){ /* PATCH-V8-1: 新模型通用参数 */
+      var cur2 = DEMO_STATE.current; if (!cur2) return;
+      if (cur2.kind === "conic") demoDrawConic();
+      else if (cur2.kind === "solid") demoDrawSolid();
+      else if (cur2.kind === "vector") demoDrawVector();
+      else if (cur2.kind === "chart") demoDrawChart();
+      else if (cur2.kind === "phys2") demoPhys2Draw(0);
+      else if (cur2.kind === "diagram") demoDrawDiagram();
+      return;
+    }
     if (t && t.getAttribute && t.getAttribute("data-demo-param")){
       var cur = DEMO_STATE.current; if (!cur || cur.kind !== "math") return;
       cur[t.getAttribute("data-demo-param")] = parseFloat(t.value) || 0;
@@ -25379,7 +26654,7 @@ function demoWireEvents(){
   });
 }
 
-window.__glass = { switchTab:switchTab, openSubject:openSubject, renderTree:renderTree, loadBooks:loadBooks, importBooks:importBooks, importOneFile:importOneFile, showImportDiag:showImportDiag, copyImportDiag:copyImportDiag, loadImportDiags:loadImportDiags, openBook:openBook, checkUpdate:checkUpdate, loadFav:loadFav, loadNotes:loadNotes,  funState:funState, exLoad:exLoad, exRender:exRender, exReload:exReload, exGroups:exGroups, aiBuildRequest:aiBuildRequest, aiRenderMarkdown:aiRenderMarkdown, aiPickImage:aiPickImage, aiRun:aiRun, autoUpdateEnabled:autoUpdateEnabled, renderDownloadManager:renderDownloadManager, dlIndex:dlIndex, dlDownloadPack:dlDownloadPack, dlOpenDetail:dlOpenDetail, dlCloseDetail:dlCloseDetail, dlStartDownload:dlStartDownload, dlPauseDownload:dlPauseDownload, dlDeletePack:dlDeletePack, renderDlDetail:renderDlDetail, EX:EX, AI_STATE:AI_STATE, exBuildTree:exBuildTree, exMountQuestion:exMountQuestion, exTreeHTML:exTreeHTML, exOpenSet:exOpenSet, exTreeToggle:exTreeToggle, exOpenList:exOpenList, exOpenGroup:exOpenGroup, paperLoadIndex:paperLoadIndex, paperRender:paperRender, examOpen:examOpen, examStart:examStart, examPickOpt:examPickOpt, examPhoto:examPhoto, examRender:examRender, examAiGrade:examAiGrade, matchRenderDetail:matchRenderDetail, examStartFromPaper:examStartFromPaper, examStructIdForIndexId:examStructIdForIndexId, examSubmit:examSubmit, examTick:examTick, examGradeQuestion:examGradeQuestion, examNormalizeFill:examNormalizeFill, examFillEqual:examFillEqual, examClose:examClose, structLoadIndex:structLoadIndex, structLoadAll:structLoadAll, structLoadPaper:structLoadPaper, matchSearch:matchSearch, matchRender:matchRender, matchOpen:matchOpen, matchClose:matchClose, matchScore:matchScore, synthCreate:synthCreate, synthSharePdf:synthSharePdf, synthList:synthList, synthOpenView:synthOpenView, synthDelete:synthDelete, synthOpenDetail:synthOpenDetail, synthRenderList:synthRenderList, renderSynthCard:renderSynthCard, EXAM:EXAM, MATCH:MATCH, STRUCT:STRUCT, paperMatches:paperMatches, paperFiltered:paperFiltered, paperOpenPreview:paperOpenPreview, paperStartDownload:paperStartDownload, paperShare:paperShare, paperUpdateBadge:paperUpdateBadge, paperDlRow:paperDlRow, PAPER_STATE:PAPER_STATE, paperViewer:paperViewer, loadPaperFav:loadPaperFav, togglePaperFav:togglePaperFav, renderPaperFavCard:renderPaperFavCard, renderMeCollections:renderMeCollections, formulaLoad:formulaLoad, formulaRender:formulaRender, formulaFiltered:formulaFiltered, formulaExport:formulaExport, openFormulaView:openFormulaView, closeFormulaView:closeFormulaView, openDemoView:openDemoView, closeDemoView:closeDemoView, demoOpen:demoOpen, demoRender:demoRender, demoFiltered:demoFiltered, demoAllModels:demoAllModels, demoParseExpr:demoParseExpr, demoChemNote:demoChemNote, cancelLegacyReminders:cancelLegacyReminders, exToggleWrong:exToggleWrong, exRemoveFromList:exRemoveFromList, exClearList:exClearList, FORMULA_STATE:FORMULA_STATE, DEMO_STATE:DEMO_STATE, DEMO_MATH:DEMO_MATH, DEMO_PHYS:DEMO_PHYS, DEMO_CHEM:DEMO_CHEM}; /* PATCH-ITEM1-v1: 导出习题树入口供测试 */
+window.__glass = { switchTab:switchTab, openSubject:openSubject, renderTree:renderTree, loadBooks:loadBooks, importBooks:importBooks, importOneFile:importOneFile, showImportDiag:showImportDiag, copyImportDiag:copyImportDiag, loadImportDiags:loadImportDiags, openBook:openBook, checkUpdate:checkUpdate, loadFav:loadFav, loadNotes:loadNotes,  funState:funState, exLoad:exLoad, exRender:exRender, exReload:exReload, exGroups:exGroups, aiBuildRequest:aiBuildRequest, aiRenderMarkdown:aiRenderMarkdown, aiPickImage:aiPickImage, aiRun:aiRun, autoUpdateEnabled:autoUpdateEnabled, renderDownloadManager:renderDownloadManager, dlIndex:dlIndex, dlDownloadPack:dlDownloadPack, dlOpenDetail:dlOpenDetail, dlCloseDetail:dlCloseDetail, dlStartDownload:dlStartDownload, dlPauseDownload:dlPauseDownload, dlDeletePack:dlDeletePack, renderDlDetail:renderDlDetail, EX:EX, AI_STATE:AI_STATE, exBuildTree:exBuildTree, exMountQuestion:exMountQuestion, exTreeHTML:exTreeHTML, exOpenSet:exOpenSet, exTreeToggle:exTreeToggle, exOpenList:exOpenList, exOpenGroup:exOpenGroup, paperLoadIndex:paperLoadIndex, paperRender:paperRender, examOpen:examOpen, examStart:examStart, examPickOpt:examPickOpt, examPhoto:examPhoto, examRender:examRender, examAiGrade:examAiGrade, matchRenderDetail:matchRenderDetail, examStartFromPaper:examStartFromPaper, examStructIdForIndexId:examStructIdForIndexId, examSubmit:examSubmit, examTick:examTick, examGradeQuestion:examGradeQuestion, examNormalizeFill:examNormalizeFill, examFillEqual:examFillEqual, examClose:examClose, structLoadIndex:structLoadIndex, structLoadAll:structLoadAll, structLoadPaper:structLoadPaper, matchSearch:matchSearch, matchRender:matchRender, matchOpen:matchOpen, matchClose:matchClose, matchScore:matchScore, synthCreate:synthCreate, synthSharePdf:synthSharePdf, synthList:synthList, synthOpenView:synthOpenView, synthDelete:synthDelete, synthOpenDetail:synthOpenDetail, synthRenderList:synthRenderList, renderSynthCard:renderSynthCard, EXAM:EXAM, MATCH:MATCH, STRUCT:STRUCT, paperMatches:paperMatches, paperFiltered:paperFiltered, paperOpenPreview:paperOpenPreview, paperStartDownload:paperStartDownload, paperShare:paperShare, paperUpdateBadge:paperUpdateBadge, paperDlRow:paperDlRow, PAPER_STATE:PAPER_STATE, paperViewer:paperViewer, loadPaperFav:loadPaperFav, togglePaperFav:togglePaperFav, renderPaperFavCard:renderPaperFavCard, renderMeCollections:renderMeCollections, formulaLoad:formulaLoad, formulaRender:formulaRender, formulaFiltered:formulaFiltered, formulaExport:formulaExport, openFormulaView:openFormulaView, closeFormulaView:closeFormulaView, openDemoView:openDemoView, closeDemoView:closeDemoView, demoOpen:demoOpen, demoRender:demoRender, demoFiltered:demoFiltered, demoAllModels:demoAllModels, demoParseExpr:demoParseExpr, demoChemNote:demoChemNote, demoOpenConic:demoOpenConic, demoOpenSolid:demoOpenSolid, demoOpenVector:demoOpenVector, demoOpenChart:demoOpenChart, demoOpenPhys2:demoOpenPhys2, demoOpenMol:demoOpenMol, demoOpenDiagram:demoOpenDiagram, demoFindModel:demoFindModel, demoPackDownload:demoPackDownload, demoPackDelete:demoPackDelete, demoPackLoadAll:demoPackLoadAll, demoPackDownloaded:demoPackDownloaded, demoPhys2Start:demoPhys2Start, demoPhys2Reset:demoPhys2Reset, DEMO_CONIC:DEMO_CONIC, DEMO_SOLID:DEMO_SOLID, DEMO_VECTOR:DEMO_VECTOR, DEMO_CHART:DEMO_CHART, DEMO_PHYS2:DEMO_PHYS2, DEMO_MOL:DEMO_MOL, DEMO_REACTION:DEMO_REACTION, DEMO_DIAGRAM:DEMO_DIAGRAM, DEMO_PACKS:DEMO_PACKS, DEMO_PACK_INDEX:DEMO_PACK_INDEX, cancelLegacyReminders:cancelLegacyReminders, exToggleWrong:exToggleWrong, exRemoveFromList:exRemoveFromList, exClearList:exClearList, FORMULA_STATE:FORMULA_STATE, DEMO_STATE:DEMO_STATE, DEMO_MATH:DEMO_MATH, DEMO_PHYS:DEMO_PHYS, DEMO_CHEM:DEMO_CHEM}; /* PATCH-ITEM1-v1: 导出习题树入口供测试 */
 initGlass();
 })();
 

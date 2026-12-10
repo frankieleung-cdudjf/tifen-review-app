@@ -1,0 +1,110 @@
+# 云端模拟安装测试（v8.1 发版门槛）
+#
+# 用途：v8 只做页面渲染断言就发版，结果真机全局失灵。本工作流是 v8.1 的发版门：
+# 把云端编出的 APK 装进安卓模拟器，冷启动并走一遍主流程，逐项截图留存。
+# 只有全部通过，才把 APK/IPA 交给用户；任何一项失败就继续修，不带病发版。
+#
+# 触发：手动 Run workflow（发版前由负责人触发），或 release.yml 发布完成后自动触发。
+# 说明：
+# - 模拟器内无法做双指捏合（adb 无多指输入），捏合禁缩放靠 Playwright 双击断言 +
+#   viewport/CSS/双端原生配置三层核验，见 v8.1 验证报告；本工作流不宣称测过捏合。
+# - 模拟器内无 Google Play 服务、无真实网络代理差异：GitHub raw 下载走模拟器网络，
+#   若下载失败需结合 Playwright 拦截测试与真机复核判断。
+# - iOS 无模拟器：iOS 只做云端构建成功 + IPA 解包核验 + Playwright 同尺寸渲染断言，
+#   报告里如实写未在模拟器上跑过。
+
+name: Emulator Smoke Test (Android)
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_source:
+        description: "APK 来源：latest（默认，从 latest Release 取）或 run（从最近一次成功构建取）"
+        required: false
+        default: "latest"
+  workflow_run:
+    workflows: ["Publish Release (latest)"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  emulator-smoke:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: 取 APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APK_SOURCE: ${{ inputs.apk_source || 'latest' }}
+        run: |
+          set -e
+          mkdir -p smoke
+          if [ "$APK_SOURCE" = "run" ]; then
+            RUN=$(gh run list --workflow "build-android.yml" --status success --limit 1 --json databaseId -q '.[0].databaseId')
+            gh run download "$RUN" --name android-release-apk --dir smoke/android
+            APK_FOUND=$(find smoke/android -name 'app-release.apk' -type f | head -n 1)
+            mv "$APK_FOUND" smoke/app-release.apk
+          else
+            gh release download latest --pattern 'app-release.apk' --dir smoke
+          fi
+          ls -lh smoke/app-release.apk
+          sha256sum smoke/app-release.apk
+
+      - name: 模拟器安装 + 主流程冒烟
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_7
+          force-avd-creation: false
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          script: |
+            set -e
+            adb install -r smoke/app-release.apk
+            adb shell am start -n com.tifen.review/.MainActivity
+            sleep 12
+            adb shell screencap -p /sdcard/smoke-01-coldstart.png
+            # 5 个 Tab：底部均匀分布，y 约为屏幕高度 96%
+            H=$(adb shell wm size | sed -n 's/.*: \([0-9]*\)x\([0-9]*\)/\2/p')
+            Y=$((H * 96 / 100))
+            i=0
+            for X in 108 324 540 756 972; do
+              i=$((i+1))
+              adb shell input tap $X $Y
+              sleep 2
+              adb shell screencap -p /sdcard/smoke-tab-$i.png
+            done
+            # 回到首页，点“图形演示”入口（首页中部卡片区，坐标按 pixel_7 1080x2400 估算）
+            adb shell input tap 540 $Y
+            sleep 2
+            # 公式搜索入口在首页工具区：点一次“公式搜索”文字附近再返回
+            adb shell input tap 540 700
+            sleep 2
+            adb shell screencap -p /sdcard/smoke-02-after-taps.png
+            adb shell input keyevent 4
+            sleep 1
+            adb shell screencap -p /sdcard/smoke-03-after-back.png
+            # 进程仍在 = 未闪退
+            adb shell pidof com.tifen.review
+            adb pull /sdcard/smoke-01-coldstart.png smoke/ || true
+            adb pull /sdcard/smoke-tab-1.png smoke/ || true
+            adb pull /sdcard/smoke-tab-2.png smoke/ || true
+            adb pull /sdcard/smoke-tab-3.png smoke/ || true
+            adb pull /sdcard/smoke-tab-4.png smoke/ || true
+            adb pull /sdcard/smoke-tab-5.png smoke/ || true
+            adb pull /sdcard/smoke-02-after-taps.png smoke/ || true
+            adb pull /sdcard/smoke-03-after-back.png smoke/ || true
+            ls -lh smoke/
+
+      - name: 上传冒烟截图
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-smoke-shots
+          path: smoke/*.png
+          retention-days: 30
