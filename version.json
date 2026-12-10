@@ -2,7 +2,7 @@
   "apkUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/app-release.apk",
   "build": 202612102100,
   "ipaUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/tifen-review-unsigned.ipa",
-  "notes": "v8D：真题演练模式（搜索页顶部独立入口，4套已结构化真题离线演练，倒计时按试卷时长，客观题自动判分，主观题有Key调AI批改、无Key待自评，错题进错题本）+考点匹配出题（扫描本地9115道题库+已结构化真题，粉笔式白底详情页，批量选择合成新套题PDF，本地html2canvas+jsPDF）+真题结构化试点4套（2025/2026新高考II卷数学、2025/2026北京卷物理，共78题；2026年II卷数学答案为据题重算，非官方答案文件；北京卷不是II卷）",
+  "notes": "v8：新增“搜索”Tab，真题库234条（2017–2026，7科，试卷126+答案108，离线模糊搜、下载、在线预览）；真题演练（倒计时、客观题自动判分、主观题AI批改/自评、折叠答案，试点4套78题）+考点匹配出题（本地9115道+已结构化真题，批量合成套题PDF）；删除学习提醒/今日目标/每日打卡/打卡日记；错题集/收藏集/试卷收藏做实；公式搜索140条；图形演示20模型；+菜单只留拍照/相册；启动开屏+蓝屏闪现修复",
   "releaseUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/tag/latest",
   "version": "1.0.0"
 }
