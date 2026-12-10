@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/app-release.apk",
-  "build": 202612102134,
+  "build": 202612110130,
   "ipaUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/tifen-review-unsigned.ipa",
-  "notes": "v8.1：修全局失灵（点击分发漏声明 ppPrev 致所有点击抛错、搜索索引数组/对象形不符致搜索页空白、离屏抽屉撑出横向滚动）+ 2025-II-数学答案换真分离版；图形演示扩到 172 个模型（数学 65、物理 42、化学 33、生物 16、地理 16；核心 72 个离线 + 扩展包 100 个按需下载）；全 App 禁双击/捏合缩放（只许 3D 画布内缩放模型）；其余 v8 功能不变",
+  "notes": "v8.2：修扩展模型下载后点开没反应（随包副本+func分发）、下载管理拆题库/真题两个子菜单、我的页与设置隔离、考点匹配分词+同义词+n-gram+兜底、UI统一样式；真题库 126→243 套（468 条索引）、结构化 78→215 题/9 套；其余 v8.1 功能不变",
   "releaseUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/tag/latest",
   "version": "1.0.0"
 }
