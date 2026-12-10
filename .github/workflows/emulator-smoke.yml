@@ -37,6 +37,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: 检出工程
+        uses: actions/checkout@v4
+
       - name: 取 APK
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
