@@ -1,0 +1,994 @@
+[
+ {
+  "id": "2021-YI-english-answer",
+  "year": 2021,
+  "province": "全国乙卷",
+  "subject": "英语",
+  "kind": "answer",
+  "filename": "2021年全国乙卷英语答案解析.pdf",
+  "size": 472377,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年全国乙卷英语答案解析.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 70,
+   "subjective": 2
+  },
+  "note": "无听力音频"
+ },
+ {
+  "id": "2021-YI-english-paper",
+  "year": 2021,
+  "province": "全国乙卷",
+  "subject": "英语",
+  "kind": "paper",
+  "filename": "2021年全国乙卷英语试卷.pdf",
+  "size": 312528,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年全国乙卷英语试卷.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 70,
+   "subjective": 2
+  },
+  "note": "无听力音频"
+ },
+ {
+  "id": "2021-YI-chinese-answer",
+  "year": 2021,
+  "province": "全国乙卷",
+  "subject": "语文",
+  "kind": "answer",
+  "filename": "2021年全国乙卷语文答案解析.pdf",
+  "size": 580639,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年全国乙卷语文答案解析.pdf",
+  "duration": 150,
+  "structure": {
+   "objective": 13,
+   "subjective": 9
+  },
+  "note": ""
+ },
+ {
+  "id": "2021-YI-chinese-paper",
+  "year": 2021,
+  "province": "全国乙卷",
+  "subject": "语文",
+  "kind": "paper",
+  "filename": "2021年全国乙卷语文试卷.pdf",
+  "size": 677187,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年全国乙卷语文试卷.pdf",
+  "duration": 150,
+  "structure": {
+   "objective": 13,
+   "subjective": 9
+  },
+  "note": ""
+ },
+ {
+  "id": "2021-ZJ-biology-answer",
+  "year": 2021,
+  "province": "浙江卷",
+  "subject": "生物",
+  "kind": "answer",
+  "filename": "2021年浙江卷生物答案解析.pdf",
+  "size": 251715,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年浙江卷生物答案解析.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 25,
+   "subjective": 5
+  },
+  "note": "2021年6月卷"
+ },
+ {
+  "id": "2021-ZJ-biology-paper",
+  "year": 2021,
+  "province": "浙江卷",
+  "subject": "生物",
+  "kind": "paper",
+  "filename": "2021年浙江卷生物试卷.pdf",
+  "size": 713637,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年浙江卷生物试卷.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 25,
+   "subjective": 5
+  },
+  "note": "2021年6月卷"
+ },
+ {
+  "id": "2022-YI-chemistry-answer",
+  "year": 2022,
+  "province": "全国乙卷",
+  "subject": "化学",
+  "kind": "answer",
+  "filename": "2022年全国乙卷化学答案解析（自理综抽离）.pdf",
+  "size": 209077,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国乙卷化学答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 7,
+   "subjective": 5
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2022年全国乙卷理科综合"
+ },
+ {
+  "id": "2022-YI-chemistry-paper",
+  "year": 2022,
+  "province": "全国乙卷",
+  "subject": "化学",
+  "kind": "paper",
+  "filename": "2022年全国乙卷化学试卷（自理综抽离）.pdf",
+  "size": 825849,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国乙卷化学试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 7,
+   "subjective": 5
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2022年全国乙卷理科综合"
+ },
+ {
+  "id": "2022-YI-geography-answer",
+  "year": 2022,
+  "province": "全国乙卷",
+  "subject": "地理",
+  "kind": "answer",
+  "filename": "2022年全国乙卷地理答案解析（自文综抽离）.pdf",
+  "size": 241993,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国乙卷地理答案解析（自文综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 11,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2022年全国乙卷文科综合"
+ },
+ {
+  "id": "2022-YI-geography-paper",
+  "year": 2022,
+  "province": "全国乙卷",
+  "subject": "地理",
+  "kind": "paper",
+  "filename": "2022年全国乙卷地理试卷（自文综抽离）.pdf",
+  "size": 686483,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国乙卷地理试卷（自文综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 11,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2022年全国乙卷文科综合"
+ },
+ {
+  "id": "2022-YI-math-li-answer",
+  "year": 2022,
+  "province": "全国乙卷",
+  "subject": "数学",
+  "kind": "answer",
+  "filename": "2022年全国乙卷理科数学答案解析.pdf",
+  "size": 1555687,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国乙卷理科数学答案解析.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 12,
+   "subjective": 11
+  },
+  "note": ""
+ },
+ {
+  "id": "2022-YI-math-wen-answer",
+  "year": 2022,
+  "province": "全国乙卷",
+  "subject": "数学",
+  "kind": "answer",
+  "filename": "2022年全国乙卷文科数学答案解析.pdf",
+  "size": 549600,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国乙卷文科数学答案解析.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 12,
+   "subjective": 11
+  },
+  "note": ""
+ },
+ {
+  "id": "2022-YI-math-li-paper",
+  "year": 2022,
+  "province": "全国乙卷",
+  "subject": "数学",
+  "kind": "paper",
+  "filename": "2022年全国乙卷理科数学试卷.pdf",
+  "size": 634544,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国乙卷理科数学试卷.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 12,
+   "subjective": 11
+  },
+  "note": ""
+ },
+ {
+  "id": "2022-YI-math-wen-paper",
+  "year": 2022,
+  "province": "全国乙卷",
+  "subject": "数学",
+  "kind": "paper",
+  "filename": "2022年全国乙卷文科数学试卷.pdf",
+  "size": 359523,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国乙卷文科数学试卷.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 12,
+   "subjective": 11
+  },
+  "note": ""
+ },
+ {
+  "id": "2022-YI-english-answer",
+  "year": 2022,
+  "province": "全国乙卷",
+  "subject": "英语",
+  "kind": "answer",
+  "filename": "2022年全国乙卷英语答案解析.pdf",
+  "size": 211033,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国乙卷英语答案解析.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 50,
+   "subjective": 2
+  },
+  "note": "无听力音频；听力答案未收录"
+ },
+ {
+  "id": "2022-YI-english-paper",
+  "year": 2022,
+  "province": "全国乙卷",
+  "subject": "英语",
+  "kind": "paper",
+  "filename": "2022年全国乙卷英语试卷.pdf",
+  "size": 402243,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国乙卷英语试卷.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 50,
+   "subjective": 2
+  },
+  "note": "无听力音频；听力答案未收录"
+ },
+ {
+  "id": "2022-YI-chinese-answer",
+  "year": 2022,
+  "province": "全国乙卷",
+  "subject": "语文",
+  "kind": "answer",
+  "filename": "2022年全国乙卷语文答案解析.pdf",
+  "size": 344004,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国乙卷语文答案解析.pdf",
+  "duration": 150,
+  "structure": {
+   "objective": 10,
+   "subjective": 12
+  },
+  "note": ""
+ },
+ {
+  "id": "2022-YI-chinese-paper",
+  "year": 2022,
+  "province": "全国乙卷",
+  "subject": "语文",
+  "kind": "paper",
+  "filename": "2022年全国乙卷语文试卷.pdf",
+  "size": 6835623,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国乙卷语文试卷.pdf",
+  "duration": 150,
+  "structure": {
+   "objective": 10,
+   "subjective": 12
+  },
+  "note": ""
+ },
+ {
+  "id": "2022-JIA-math-li-answer",
+  "year": 2022,
+  "province": "全国甲卷",
+  "subject": "数学",
+  "kind": "answer",
+  "filename": "2022年全国甲卷理科数学答案解析.pdf",
+  "size": 487813,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国甲卷理科数学答案解析.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 12,
+   "subjective": 11
+  },
+  "note": ""
+ },
+ {
+  "id": "2022-JIA-math-wen-answer",
+  "year": 2022,
+  "province": "全国甲卷",
+  "subject": "数学",
+  "kind": "answer",
+  "filename": "2022年全国甲卷文科数学答案解析.pdf",
+  "size": 362554,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国甲卷文科数学答案解析.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 12,
+   "subjective": 11
+  },
+  "note": ""
+ },
+ {
+  "id": "2022-JIA-math-li-paper",
+  "year": 2022,
+  "province": "全国甲卷",
+  "subject": "数学",
+  "kind": "paper",
+  "filename": "2022年全国甲卷理科数学试卷.pdf",
+  "size": 474417,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国甲卷理科数学试卷.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 12,
+   "subjective": 11
+  },
+  "note": ""
+ },
+ {
+  "id": "2022-JIA-math-wen-paper",
+  "year": 2022,
+  "province": "全国甲卷",
+  "subject": "数学",
+  "kind": "paper",
+  "filename": "2022年全国甲卷文科数学试卷.pdf",
+  "size": 619513,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国甲卷文科数学试卷.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 12,
+   "subjective": 11
+  },
+  "note": ""
+ },
+ {
+  "id": "2022-JIA-english-answer",
+  "year": 2022,
+  "province": "全国甲卷",
+  "subject": "英语",
+  "kind": "answer",
+  "filename": "2022年全国甲卷英语答案解析.pdf",
+  "size": 168092,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国甲卷英语答案解析.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 50,
+   "subjective": 2
+  },
+  "note": "无听力音频；听力答案未收录"
+ },
+ {
+  "id": "2022-JIA-english-paper",
+  "year": 2022,
+  "province": "全国甲卷",
+  "subject": "英语",
+  "kind": "paper",
+  "filename": "2022年全国甲卷英语试卷.pdf",
+  "size": 270965,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国甲卷英语试卷.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 50,
+   "subjective": 2
+  },
+  "note": "无听力音频；听力答案未收录"
+ },
+ {
+  "id": "2022-JIA-chinese-answer",
+  "year": 2022,
+  "province": "全国甲卷",
+  "subject": "语文",
+  "kind": "answer",
+  "filename": "2022年全国甲卷语文答案解析.pdf",
+  "size": 330409,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国甲卷语文答案解析.pdf",
+  "duration": 150,
+  "structure": {
+   "objective": 12,
+   "subjective": 10
+  },
+  "note": ""
+ },
+ {
+  "id": "2022-JIA-chinese-paper",
+  "year": 2022,
+  "province": "全国甲卷",
+  "subject": "语文",
+  "kind": "paper",
+  "filename": "2022年全国甲卷语文试卷.pdf",
+  "size": 6271345,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国甲卷语文试卷.pdf",
+  "duration": 150,
+  "structure": {
+   "objective": 12,
+   "subjective": 10
+  },
+  "note": ""
+ },
+ {
+  "id": "2022-ZJ-chemistry-answer",
+  "year": 2022,
+  "province": "浙江卷",
+  "subject": "化学",
+  "kind": "answer",
+  "filename": "2022年浙江卷化学答案解析.pdf",
+  "size": 312940,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年浙江卷化学答案解析.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 25,
+   "subjective": 6
+  },
+  "note": "2022年6月卷"
+ },
+ {
+  "id": "2022-ZJ-chemistry-paper",
+  "year": 2022,
+  "province": "浙江卷",
+  "subject": "化学",
+  "kind": "paper",
+  "filename": "2022年浙江卷化学试卷.pdf",
+  "size": 1006293,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年浙江卷化学试卷.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 25,
+   "subjective": 6
+  },
+  "note": "2022年6月卷"
+ },
+ {
+  "id": "2022-ZJ-geography-answer",
+  "year": 2022,
+  "province": "浙江卷",
+  "subject": "地理",
+  "kind": "answer",
+  "filename": "2022年浙江卷地理答案解析.pdf",
+  "size": 192882,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年浙江卷地理答案解析.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 25,
+   "subjective": 4
+  },
+  "note": "2022年6月卷"
+ },
+ {
+  "id": "2022-ZJ-geography-paper",
+  "year": 2022,
+  "province": "浙江卷",
+  "subject": "地理",
+  "kind": "paper",
+  "filename": "2022年浙江卷地理试卷.pdf",
+  "size": 822937,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年浙江卷地理试卷.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 25,
+   "subjective": 4
+  },
+  "note": "2022年6月卷"
+ },
+ {
+  "id": "2022-ZJ-biology-answer",
+  "year": 2022,
+  "province": "浙江卷",
+  "subject": "生物",
+  "kind": "answer",
+  "filename": "2022年浙江卷生物答案解析.pdf",
+  "size": 233908,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年浙江卷生物答案解析.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 25,
+   "subjective": 5
+  },
+  "note": "2022年6月卷"
+ },
+ {
+  "id": "2022-ZJ-biology-paper",
+  "year": 2022,
+  "province": "浙江卷",
+  "subject": "生物",
+  "kind": "paper",
+  "filename": "2022年浙江卷生物试卷.pdf",
+  "size": 562158,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年浙江卷生物试卷.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 25,
+   "subjective": 5
+  },
+  "note": "2022年6月卷"
+ },
+ {
+  "id": "2023-JIA-chemistry-answer",
+  "year": 2023,
+  "province": "全国甲卷",
+  "subject": "化学",
+  "kind": "answer",
+  "filename": "2023年全国甲卷化学答案解析（自理综抽离）.pdf",
+  "size": 1509859,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年全国甲卷化学答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 7,
+   "subjective": 5
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2023年全国甲卷理科综合"
+ },
+ {
+  "id": "2023-JIA-chemistry-paper",
+  "year": 2023,
+  "province": "全国甲卷",
+  "subject": "化学",
+  "kind": "paper",
+  "filename": "2023年全国甲卷化学试卷（自理综抽离）.pdf",
+  "size": 1495765,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年全国甲卷化学试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 7,
+   "subjective": 5
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2023年全国甲卷理科综合"
+ },
+ {
+  "id": "2023-JIA-geography-answer",
+  "year": 2023,
+  "province": "全国甲卷",
+  "subject": "地理",
+  "kind": "answer",
+  "filename": "2023年全国甲卷地理答案解析（自文综抽离）.pdf",
+  "size": 1381514,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年全国甲卷地理答案解析（自文综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 11,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2023年全国甲卷文科综合"
+ },
+ {
+  "id": "2023-JIA-geography-paper",
+  "year": 2023,
+  "province": "全国甲卷",
+  "subject": "地理",
+  "kind": "paper",
+  "filename": "2023年全国甲卷地理试卷（自文综抽离）.pdf",
+  "size": 1360819,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年全国甲卷地理试卷（自文综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 11,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2023年全国甲卷文科综合"
+ },
+ {
+  "id": "2023-JIA-math-wen-answer",
+  "year": 2023,
+  "province": "全国甲卷",
+  "subject": "数学",
+  "kind": "answer",
+  "filename": "2023年全国甲卷文科数学答案解析.pdf",
+  "size": 1399254,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年全国甲卷文科数学答案解析.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 12,
+   "subjective": 11
+  },
+  "note": ""
+ },
+ {
+  "id": "2023-JIA-math-wen-paper",
+  "year": 2023,
+  "province": "全国甲卷",
+  "subject": "数学",
+  "kind": "paper",
+  "filename": "2023年全国甲卷文科数学试卷.pdf",
+  "size": 1375478,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年全国甲卷文科数学试卷.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 12,
+   "subjective": 11
+  },
+  "note": ""
+ },
+ {
+  "id": "2023-JIA-biology-answer",
+  "year": 2023,
+  "province": "全国甲卷",
+  "subject": "生物",
+  "kind": "answer",
+  "filename": "2023年全国甲卷生物答案解析（自理综抽离）.pdf",
+  "size": 980200,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年全国甲卷生物答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 6,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2023年全国甲卷理科综合"
+ },
+ {
+  "id": "2023-JIA-biology-paper",
+  "year": 2023,
+  "province": "全国甲卷",
+  "subject": "生物",
+  "kind": "paper",
+  "filename": "2023年全国甲卷生物试卷（自理综抽离）.pdf",
+  "size": 972476,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年全国甲卷生物试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 6,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2023年全国甲卷理科综合"
+ },
+ {
+  "id": "2023-JIA-english-answer",
+  "year": 2023,
+  "province": "全国甲卷",
+  "subject": "英语",
+  "kind": "answer",
+  "filename": "2023年全国甲卷英语答案解析.pdf",
+  "size": 964720,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年全国甲卷英语答案解析.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 50,
+   "subjective": 2
+  },
+  "note": "无听力音频"
+ },
+ {
+  "id": "2023-JIA-english-paper",
+  "year": 2023,
+  "province": "全国甲卷",
+  "subject": "英语",
+  "kind": "paper",
+  "filename": "2023年全国甲卷英语试卷.pdf",
+  "size": 942686,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年全国甲卷英语试卷.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 50,
+   "subjective": 2
+  },
+  "note": "无听力音频"
+ },
+ {
+  "id": "2024-JIA-chemistry-answer",
+  "year": 2024,
+  "province": "全国甲卷",
+  "subject": "化学",
+  "kind": "answer",
+  "filename": "2024年全国甲卷化学答案解析（自理综抽离）.pdf",
+  "size": 1097887,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年全国甲卷化学答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 7,
+   "subjective": 5
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2024年全国甲卷理科综合"
+ },
+ {
+  "id": "2024-JIA-chemistry-paper",
+  "year": 2024,
+  "province": "全国甲卷",
+  "subject": "化学",
+  "kind": "paper",
+  "filename": "2024年全国甲卷化学试卷（自理综抽离）.pdf",
+  "size": 840494,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年全国甲卷化学试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 7,
+   "subjective": 5
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2024年全国甲卷理科综合"
+ },
+ {
+  "id": "2024-JIA-geography-answer",
+  "year": 2024,
+  "province": "全国甲卷",
+  "subject": "地理",
+  "kind": "answer",
+  "filename": "2024年全国甲卷地理答案解析（自文综抽离）.pdf",
+  "size": 1091404,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年全国甲卷地理答案解析（自文综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 11,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2024年全国甲卷文科综合"
+ },
+ {
+  "id": "2024-JIA-geography-paper",
+  "year": 2024,
+  "province": "全国甲卷",
+  "subject": "地理",
+  "kind": "paper",
+  "filename": "2024年全国甲卷地理试卷（自文综抽离）.pdf",
+  "size": 1001017,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年全国甲卷地理试卷（自文综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 11,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2024年全国甲卷文科综合"
+ },
+ {
+  "id": "2024-JIA-biology-answer",
+  "year": 2024,
+  "province": "全国甲卷",
+  "subject": "生物",
+  "kind": "answer",
+  "filename": "2024年全国甲卷生物答案解析（自理综抽离）.pdf",
+  "size": 415512,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年全国甲卷生物答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 6,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2024年全国甲卷理科综合"
+ },
+ {
+  "id": "2024-JIA-biology-paper",
+  "year": 2024,
+  "province": "全国甲卷",
+  "subject": "生物",
+  "kind": "paper",
+  "filename": "2024年全国甲卷生物试卷（自理综抽离）.pdf",
+  "size": 322013,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年全国甲卷生物试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 6,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2024年全国甲卷理科综合"
+ },
+ {
+  "id": "2024-JIA-english-answer",
+  "year": 2024,
+  "province": "全国甲卷",
+  "subject": "英语",
+  "kind": "answer",
+  "filename": "2024年全国甲卷英语答案解析.pdf",
+  "size": 578494,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年全国甲卷英语答案解析.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 50,
+   "subjective": 2
+  },
+  "note": "无听力音频"
+ },
+ {
+  "id": "2024-JIA-english-paper",
+  "year": 2024,
+  "province": "全国甲卷",
+  "subject": "英语",
+  "kind": "paper",
+  "filename": "2024年全国甲卷英语试卷.pdf",
+  "size": 366336,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年全国甲卷英语试卷.pdf",
+  "duration": 120,
+  "structure": {
+   "objective": 50,
+   "subjective": 2
+  },
+  "note": "无听力音频"
+ },
+ {
+  "id": "2024-JIA-chinese-answer",
+  "year": 2024,
+  "province": "全国甲卷",
+  "subject": "语文",
+  "kind": "answer",
+  "filename": "2024年全国甲卷语文答案解析.pdf",
+  "size": 846369,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年全国甲卷语文答案解析.pdf",
+  "duration": 150,
+  "structure": {
+   "objective": 11,
+   "subjective": 11
+  },
+  "note": ""
+ },
+ {
+  "id": "2024-JIA-chinese-paper",
+  "year": 2024,
+  "province": "全国甲卷",
+  "subject": "语文",
+  "kind": "paper",
+  "filename": "2024年全国甲卷语文试卷.pdf",
+  "size": 661975,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年全国甲卷语文试卷.pdf",
+  "duration": 150,
+  "structure": {
+   "objective": 11,
+   "subjective": 11
+  },
+  "note": ""
+ },
+ {
+  "id": "2024-BJ-chemistry-answer",
+  "year": 2024,
+  "province": "北京卷",
+  "subject": "化学",
+  "kind": "answer",
+  "filename": "2024年北京卷化学答案解析.pdf",
+  "size": 1440403,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年北京卷化学答案解析.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 14,
+   "subjective": 5
+  },
+  "note": ""
+ },
+ {
+  "id": "2024-BJ-chemistry-paper",
+  "year": 2024,
+  "province": "北京卷",
+  "subject": "化学",
+  "kind": "paper",
+  "filename": "2024年北京卷化学试卷.pdf",
+  "size": 1140789,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年北京卷化学试卷.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 14,
+   "subjective": 5
+  },
+  "note": ""
+ },
+ {
+  "id": "2024-JS-chemistry-answer",
+  "year": 2024,
+  "province": "江苏卷",
+  "subject": "化学",
+  "kind": "answer",
+  "filename": "2024年江苏卷化学答案解析.pdf",
+  "size": 894264,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年江苏卷化学答案解析.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 13,
+   "subjective": 4
+  },
+  "note": ""
+ },
+ {
+  "id": "2024-JS-chemistry-paper",
+  "year": 2024,
+  "province": "江苏卷",
+  "subject": "化学",
+  "kind": "paper",
+  "filename": "2024年江苏卷化学试卷.pdf",
+  "size": 863906,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年江苏卷化学试卷.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 13,
+   "subjective": 4
+  },
+  "note": ""
+ },
+ {
+  "id": "2024-ZJ-chemistry-answer",
+  "year": 2024,
+  "province": "浙江卷",
+  "subject": "化学",
+  "kind": "answer",
+  "filename": "2024年浙江卷化学答案解析.pdf",
+  "size": 1098165,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年浙江卷化学答案解析.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 16,
+   "subjective": 5
+  },
+  "note": "2024年6月卷"
+ },
+ {
+  "id": "2024-ZJ-chemistry-paper",
+  "year": 2024,
+  "province": "浙江卷",
+  "subject": "化学",
+  "kind": "paper",
+  "filename": "2024年浙江卷化学试卷.pdf",
+  "size": 892917,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年浙江卷化学试卷.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 16,
+   "subjective": 5
+  },
+  "note": "2024年6月卷"
+ },
+ {
+  "id": "2024-ZJ-geography-answer",
+  "year": 2024,
+  "province": "浙江卷",
+  "subject": "地理",
+  "kind": "answer",
+  "filename": "2024年浙江卷地理答案解析.pdf",
+  "size": 3172927,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年浙江卷地理答案解析.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 25,
+   "subjective": 3
+  },
+  "note": "2024年1月卷"
+ },
+ {
+  "id": "2024-ZJ-geography-paper",
+  "year": 2024,
+  "province": "浙江卷",
+  "subject": "地理",
+  "kind": "paper",
+  "filename": "2024年浙江卷地理试卷.pdf",
+  "size": 4872127,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年浙江卷地理试卷.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 25,
+   "subjective": 3
+  },
+  "note": "2024年1月卷"
+ },
+ {
+  "id": "2024-ZJ-biology-answer",
+  "year": 2024,
+  "province": "浙江卷",
+  "subject": "生物",
+  "kind": "answer",
+  "filename": "2024年浙江卷生物答案解析.pdf",
+  "size": 1348039,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年浙江卷生物答案解析.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 20,
+   "subjective": 4
+  },
+  "note": "2024年1月卷"
+ },
+ {
+  "id": "2024-ZJ-biology-paper",
+  "year": 2024,
+  "province": "浙江卷",
+  "subject": "生物",
+  "kind": "paper",
+  "filename": "2024年浙江卷生物试卷.pdf",
+  "size": 1292239,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年浙江卷生物试卷.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 20,
+   "subjective": 4
+  },
+  "note": "2024年1月卷"
+ }
+]

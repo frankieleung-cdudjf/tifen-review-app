@@ -1,0 +1,2082 @@
+[
+ {
+  "id": "2017-III-physics-answer",
+  "year": 2017,
+  "province": "全国III卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2017年全国III卷物理答案解析（自理综抽离）.pdf",
+  "size": 487747,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2017/2017年全国III卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2017年全国III卷理科综合"
+ },
+ {
+  "id": "2017-III-physics-paper",
+  "year": 2017,
+  "province": "全国III卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2017年全国III卷物理试卷（自理综抽离）.pdf",
+  "size": 683368,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2017/2017年全国III卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2017年全国III卷理科综合"
+ },
+ {
+  "id": "2017-II-physics-answer",
+  "year": 2017,
+  "province": "全国II卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2017年全国II卷物理答案解析（自理综抽离）.pdf",
+  "size": 508310,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2017/2017年全国II卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2017年全国II卷理科综合"
+ },
+ {
+  "id": "2017-II-physics-paper",
+  "year": 2017,
+  "province": "全国II卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2017年全国II卷物理试卷（自理综抽离）.pdf",
+  "size": 678763,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2017/2017年全国II卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2017年全国II卷理科综合"
+ },
+ {
+  "id": "2017-I-physics-answer",
+  "year": 2017,
+  "province": "全国I卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2017年全国I卷物理答案解析（自理综抽离）.pdf",
+  "size": 560269,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2017/2017年全国I卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2017年全国I卷理科综合"
+ },
+ {
+  "id": "2017-I-physics-paper",
+  "year": 2017,
+  "province": "全国I卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2017年全国I卷物理试卷（自理综抽离）.pdf",
+  "size": 658097,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2017/2017年全国I卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2017年全国I卷理科综合"
+ },
+ {
+  "id": "2017-BJ-physics-answer",
+  "year": 2017,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2017年北京卷物理答案解析（自理综抽离）.pdf",
+  "size": 503828,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2017/2017年北京卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2017年北京卷理科综合"
+ },
+ {
+  "id": "2017-BJ-physics-paper",
+  "year": 2017,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2017年北京卷物理试卷（自理综抽离）.pdf",
+  "size": 687068,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2017/2017年北京卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2017年北京卷理科综合"
+ },
+ {
+  "id": "2017-TJ-physics-answer",
+  "year": 2017,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2017年天津卷物理答案解析（自理综抽离）.pdf",
+  "size": 571262,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2017/2017年天津卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2017年天津卷理科综合"
+ },
+ {
+  "id": "2017-TJ-physics-paper",
+  "year": 2017,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2017年天津卷物理试卷（自理综抽离）.pdf",
+  "size": 651249,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2017/2017年天津卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2017年天津卷理科综合"
+ },
+ {
+  "id": "2017-JS-physics-answer",
+  "year": 2017,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2017年江苏卷物理答案解析.pdf",
+  "size": 495716,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2017/2017年江苏卷物理答案解析.pdf",
+  "duration": 100,
+  "structure": {
+   "objective": 9,
+   "subjective": 6
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2017-JS-physics-paper",
+  "year": 2017,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2017年江苏卷物理试卷.pdf",
+  "size": 721497,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2017/2017年江苏卷物理试卷.pdf",
+  "duration": 100,
+  "structure": {
+   "objective": 9,
+   "subjective": 6
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2017-ZJ-physics-answer",
+  "year": 2017,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2017年浙江卷物理答案解析.pdf",
+  "size": 919667,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2017/2017年浙江卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 10
+  },
+  "note": "浙江卷物理选考（4月）"
+ },
+ {
+  "id": "2017-ZJ-physics-paper",
+  "year": 2017,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2017年浙江卷物理试卷.pdf",
+  "size": 852519,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2017/2017年浙江卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 10
+  },
+  "note": "浙江卷物理选考（4月）"
+ },
+ {
+  "id": "2018-III-physics-answer",
+  "year": 2018,
+  "province": "全国III卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2018年全国III卷物理答案解析（自理综抽离）.pdf",
+  "size": 481558,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2018/2018年全国III卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2018年全国III卷理科综合"
+ },
+ {
+  "id": "2018-III-physics-paper",
+  "year": 2018,
+  "province": "全国III卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2018年全国III卷物理试卷（自理综抽离）.pdf",
+  "size": 540836,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2018/2018年全国III卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2018年全国III卷理科综合"
+ },
+ {
+  "id": "2018-II-physics-answer",
+  "year": 2018,
+  "province": "全国II卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2018年全国II卷物理答案解析（自理综抽离）.pdf",
+  "size": 482369,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2018/2018年全国II卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2018年全国II卷理科综合"
+ },
+ {
+  "id": "2018-II-physics-paper",
+  "year": 2018,
+  "province": "全国II卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2018年全国II卷物理试卷（自理综抽离）.pdf",
+  "size": 566822,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2018/2018年全国II卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2018年全国II卷理科综合"
+ },
+ {
+  "id": "2018-I-physics-answer",
+  "year": 2018,
+  "province": "全国I卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2018年全国I卷物理答案解析（自理综抽离）.pdf",
+  "size": 511079,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2018/2018年全国I卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2018年全国I卷理科综合"
+ },
+ {
+  "id": "2018-I-physics-paper",
+  "year": 2018,
+  "province": "全国I卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2018年全国I卷物理试卷（自理综抽离）.pdf",
+  "size": 547360,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2018/2018年全国I卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2018年全国I卷理科综合"
+ },
+ {
+  "id": "2018-BJ-physics-answer",
+  "year": 2018,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2018年北京卷物理答案解析（自理综抽离）.pdf",
+  "size": 535470,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2018/2018年北京卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2018年北京卷理科综合"
+ },
+ {
+  "id": "2018-BJ-physics-paper",
+  "year": 2018,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2018年北京卷物理试卷（自理综抽离）.pdf",
+  "size": 592741,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2018/2018年北京卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2018年北京卷理科综合"
+ },
+ {
+  "id": "2018-TJ-physics-answer",
+  "year": 2018,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2018年天津卷物理答案解析（自理综抽离）.pdf",
+  "size": 600802,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2018/2018年天津卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2018年天津卷理科综合"
+ },
+ {
+  "id": "2018-TJ-physics-paper",
+  "year": 2018,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2018年天津卷物理试卷（自理综抽离）.pdf",
+  "size": 630757,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2018/2018年天津卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2018年天津卷理科综合"
+ },
+ {
+  "id": "2018-JS-physics-answer",
+  "year": 2018,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2018年江苏卷物理答案解析.pdf",
+  "size": 636006,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2018/2018年江苏卷物理答案解析.pdf",
+  "duration": 100,
+  "structure": {
+   "objective": 9,
+   "subjective": 6
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2018-JS-physics-paper",
+  "year": 2018,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2018年江苏卷物理试卷.pdf",
+  "size": 596142,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2018/2018年江苏卷物理试卷.pdf",
+  "duration": 100,
+  "structure": {
+   "objective": 9,
+   "subjective": 6
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2018-ZJ-physics-answer",
+  "year": 2018,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2018年浙江卷物理答案解析.pdf",
+  "size": 564855,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2018/2018年浙江卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 10
+  },
+  "note": "浙江卷物理选考（4月）"
+ },
+ {
+  "id": "2018-ZJ-physics-paper",
+  "year": 2018,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2018年浙江卷物理试卷.pdf",
+  "size": 824296,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2018/2018年浙江卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 10
+  },
+  "note": "浙江卷物理选考（4月）"
+ },
+ {
+  "id": "2019-III-physics-answer",
+  "year": 2019,
+  "province": "全国III卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2019年全国III卷物理答案解析（自理综抽离）.pdf",
+  "size": 609417,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2019/2019年全国III卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2019年全国III卷理科综合"
+ },
+ {
+  "id": "2019-III-physics-paper",
+  "year": 2019,
+  "province": "全国III卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2019年全国III卷物理试卷（自理综抽离）.pdf",
+  "size": 667360,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2019/2019年全国III卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2019年全国III卷理科综合"
+ },
+ {
+  "id": "2019-II-physics-answer",
+  "year": 2019,
+  "province": "全国II卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2019年全国II卷物理答案解析（自理综抽离）.pdf",
+  "size": 932143,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2019/2019年全国II卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2019年全国II卷理科综合"
+ },
+ {
+  "id": "2019-II-physics-paper",
+  "year": 2019,
+  "province": "全国II卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2019年全国II卷物理试卷（自理综抽离）.pdf",
+  "size": 862746,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2019/2019年全国II卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2019年全国II卷理科综合"
+ },
+ {
+  "id": "2019-I-physics-answer",
+  "year": 2019,
+  "province": "全国I卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2019年全国I卷物理答案解析（自理综抽离）.pdf",
+  "size": 588015,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2019/2019年全国I卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2019年全国I卷理科综合"
+ },
+ {
+  "id": "2019-I-physics-paper",
+  "year": 2019,
+  "province": "全国I卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2019年全国I卷物理试卷（自理综抽离）.pdf",
+  "size": 654906,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2019/2019年全国I卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2019年全国I卷理科综合"
+ },
+ {
+  "id": "2019-BJ-physics-answer",
+  "year": 2019,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2019年北京卷物理答案解析（自理综抽离）.pdf",
+  "size": 592958,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2019/2019年北京卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2019年北京卷理科综合"
+ },
+ {
+  "id": "2019-BJ-physics-paper",
+  "year": 2019,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2019年北京卷物理试卷（自理综抽离）.pdf",
+  "size": 631714,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2019/2019年北京卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2019年北京卷理科综合"
+ },
+ {
+  "id": "2019-TJ-physics-answer",
+  "year": 2019,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2019年天津卷物理答案解析（自理综抽离）.pdf",
+  "size": 798459,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2019/2019年天津卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2019年天津卷理科综合"
+ },
+ {
+  "id": "2019-TJ-physics-paper",
+  "year": 2019,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2019年天津卷物理试卷（自理综抽离）.pdf",
+  "size": 748441,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2019/2019年天津卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2019年天津卷理科综合"
+ },
+ {
+  "id": "2019-JS-physics-answer",
+  "year": 2019,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2019年江苏卷物理答案解析.pdf",
+  "size": 641609,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2019/2019年江苏卷物理答案解析.pdf",
+  "duration": 100,
+  "structure": {
+   "objective": 9,
+   "subjective": 7
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2019-JS-physics-paper",
+  "year": 2019,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2019年江苏卷物理试卷.pdf",
+  "size": 689283,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2019/2019年江苏卷物理试卷.pdf",
+  "duration": 100,
+  "structure": {
+   "objective": 9,
+   "subjective": 7
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2019-ZJ-physics-answer",
+  "year": 2019,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2019年浙江卷物理答案解析.pdf",
+  "size": 644856,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2019/2019年浙江卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 10
+  },
+  "note": "浙江卷物理选考（4月）"
+ },
+ {
+  "id": "2019-ZJ-physics-paper",
+  "year": 2019,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2019年浙江卷物理试卷.pdf",
+  "size": 769722,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2019/2019年浙江卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 10
+  },
+  "note": "浙江卷物理选考（4月）"
+ },
+ {
+  "id": "2020-SH-physics-answer",
+  "year": 2020,
+  "province": "上海",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2020年上海卷物理答案解析.pdf",
+  "size": 577824,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2020/2020年上海卷物理答案解析.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 12,
+   "subjective": 8
+  },
+  "note": "上海卷物理单科卷；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2020-SH-physics-paper",
+  "year": 2020,
+  "province": "上海",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2020年上海卷物理试卷.pdf",
+  "size": 467696,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2020/2020年上海卷物理试卷.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 12,
+   "subjective": 8
+  },
+  "note": "上海卷物理单科卷；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2020-III-physics-answer",
+  "year": 2020,
+  "province": "全国III卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2020年全国III卷物理答案解析（自理综抽离）.pdf",
+  "size": 887804,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2020/2020年全国III卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2020年全国III卷理科综合"
+ },
+ {
+  "id": "2020-III-physics-paper",
+  "year": 2020,
+  "province": "全国III卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2020年全国III卷物理试卷（自理综抽离）.pdf",
+  "size": 755507,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2020/2020年全国III卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2020年全国III卷理科综合"
+ },
+ {
+  "id": "2020-II-physics-answer",
+  "year": 2020,
+  "province": "全国II卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2020年全国II卷物理答案解析（自理综抽离）.pdf",
+  "size": 902128,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2020/2020年全国II卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2020年全国II卷理科综合"
+ },
+ {
+  "id": "2020-II-physics-paper",
+  "year": 2020,
+  "province": "全国II卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2020年全国II卷物理试卷（自理综抽离）.pdf",
+  "size": 729244,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2020/2020年全国II卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2020年全国II卷理科综合"
+ },
+ {
+  "id": "2020-I-physics-answer",
+  "year": 2020,
+  "province": "全国I卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2020年全国I卷物理答案解析（自理综抽离）.pdf",
+  "size": 848067,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2020/2020年全国I卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2020年全国I卷理科综合"
+ },
+ {
+  "id": "2020-I-physics-paper",
+  "year": 2020,
+  "province": "全国I卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2020年全国I卷物理试卷（自理综抽离）.pdf",
+  "size": 682985,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2020/2020年全国I卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2020年全国I卷理科综合"
+ },
+ {
+  "id": "2020-BJ-physics-answer",
+  "year": 2020,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2020年北京卷物理答案解析.pdf",
+  "size": 926763,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2020/2020年北京卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 14,
+   "subjective": 6
+  },
+  "note": "北京卷物理单科卷"
+ },
+ {
+  "id": "2020-BJ-physics-paper",
+  "year": 2020,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2020年北京卷物理试卷.pdf",
+  "size": 695628,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2020/2020年北京卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 14,
+   "subjective": 6
+  },
+  "note": "北京卷物理单科卷"
+ },
+ {
+  "id": "2020-TJ-physics-answer",
+  "year": 2020,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2020年天津卷物理答案解析.pdf",
+  "size": 789603,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2020/2020年天津卷物理答案解析.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "天津卷物理单科卷"
+ },
+ {
+  "id": "2020-TJ-physics-paper",
+  "year": 2020,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2020年天津卷物理试卷.pdf",
+  "size": 673724,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2020/2020年天津卷物理试卷.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "天津卷物理单科卷"
+ },
+ {
+  "id": "2020-JS-physics-answer",
+  "year": 2020,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2020年江苏卷物理答案解析.pdf",
+  "size": 880207,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2020/2020年江苏卷物理答案解析.pdf",
+  "duration": 100,
+  "structure": {
+   "objective": 9,
+   "subjective": 7
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2020-JS-physics-paper",
+  "year": 2020,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2020年江苏卷物理试卷.pdf",
+  "size": 705008,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2020/2020年江苏卷物理试卷.pdf",
+  "duration": 100,
+  "structure": {
+   "objective": 9,
+   "subjective": 7
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2020-ZJ-physics-answer",
+  "year": 2020,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2020年浙江卷物理答案解析.pdf",
+  "size": 1245938,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2020/2020年浙江卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 9
+  },
+  "note": "浙江卷物理选考（7月）"
+ },
+ {
+  "id": "2020-ZJ-physics-paper",
+  "year": 2020,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2020年浙江卷物理试卷.pdf",
+  "size": 1084542,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2020/2020年浙江卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 9
+  },
+  "note": "浙江卷物理选考（7月）"
+ },
+ {
+  "id": "2021-SH-physics-answer",
+  "year": 2021,
+  "province": "上海",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2021年上海卷物理答案解析.pdf",
+  "size": 518520,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年上海卷物理答案解析.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 12,
+   "subjective": 8
+  },
+  "note": "上海卷物理单科卷；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2021-SH-physics-paper",
+  "year": 2021,
+  "province": "上海",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2021年上海卷物理试卷.pdf",
+  "size": 417165,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年上海卷物理试卷.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 12,
+   "subjective": 8
+  },
+  "note": "上海卷物理单科卷；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2021-YI-physics-answer",
+  "year": 2021,
+  "province": "全国乙卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2021年全国乙卷物理答案解析（自理综抽离）.pdf",
+  "size": 825204,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年全国乙卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 8
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2021年全国乙卷理科综合"
+ },
+ {
+  "id": "2021-YI-physics-paper",
+  "year": 2021,
+  "province": "全国乙卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2021年全国乙卷物理试卷（自理综抽离）.pdf",
+  "size": 807841,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年全国乙卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 8
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2021年全国乙卷理科综合"
+ },
+ {
+  "id": "2021-JIA-physics-answer",
+  "year": 2021,
+  "province": "全国甲卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2021年全国甲卷物理答案解析（自理综抽离）.pdf",
+  "size": 879963,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年全国甲卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 8
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2021年全国甲卷理科综合"
+ },
+ {
+  "id": "2021-JIA-physics-paper",
+  "year": 2021,
+  "province": "全国甲卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2021年全国甲卷物理试卷（自理综抽离）.pdf",
+  "size": 833516,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年全国甲卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 8
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2021年全国甲卷理科综合"
+ },
+ {
+  "id": "2021-BJ-physics-answer",
+  "year": 2021,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2021年北京卷物理答案解析.pdf",
+  "size": 949151,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年北京卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 14,
+   "subjective": 6
+  },
+  "note": "北京卷物理单科卷"
+ },
+ {
+  "id": "2021-BJ-physics-paper",
+  "year": 2021,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2021年北京卷物理试卷.pdf",
+  "size": 897531,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年北京卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 14,
+   "subjective": 6
+  },
+  "note": "北京卷物理单科卷"
+ },
+ {
+  "id": "2021-TJ-physics-answer",
+  "year": 2021,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2021年天津卷物理答案解析.pdf",
+  "size": 646300,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年天津卷物理答案解析.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "天津卷物理单科卷"
+ },
+ {
+  "id": "2021-TJ-physics-paper",
+  "year": 2021,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2021年天津卷物理试卷.pdf",
+  "size": 633992,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年天津卷物理试卷.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "天津卷物理单科卷"
+ },
+ {
+  "id": "2021-JS-physics-answer",
+  "year": 2021,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2021年江苏卷物理答案解析.pdf",
+  "size": 921931,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年江苏卷物理答案解析.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 10,
+   "subjective": 5
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2021-JS-physics-paper",
+  "year": 2021,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2021年江苏卷物理试卷.pdf",
+  "size": 818984,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年江苏卷物理试卷.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 10,
+   "subjective": 5
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2021-ZJ-physics-answer",
+  "year": 2021,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2021年浙江卷物理答案解析.pdf",
+  "size": 1455402,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年浙江卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 10
+  },
+  "note": "浙江卷物理选考（6月）"
+ },
+ {
+  "id": "2021-ZJ-physics-paper",
+  "year": 2021,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2021年浙江卷物理试卷.pdf",
+  "size": 1387182,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2021/2021年浙江卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 10
+  },
+  "note": "浙江卷物理选考（6月）"
+ },
+ {
+  "id": "2022-SH-physics-answer",
+  "year": 2022,
+  "province": "上海",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2022年上海卷物理答案解析.pdf",
+  "size": 692839,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年上海卷物理答案解析.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 12,
+   "subjective": 8
+  },
+  "note": "上海卷物理单科卷；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2022-SH-physics-paper",
+  "year": 2022,
+  "province": "上海",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2022年上海卷物理试卷.pdf",
+  "size": 576241,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年上海卷物理试卷.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 12,
+   "subjective": 8
+  },
+  "note": "上海卷物理单科卷；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2022-YI-physics-answer",
+  "year": 2022,
+  "province": "全国乙卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2022年全国乙卷物理答案解析（自理综抽离）.pdf",
+  "size": 1030563,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国乙卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2022年全国乙卷理科综合"
+ },
+ {
+  "id": "2022-YI-physics-paper",
+  "year": 2022,
+  "province": "全国乙卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2022年全国乙卷物理试卷（自理综抽离）.pdf",
+  "size": 1008552,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国乙卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2022年全国乙卷理科综合"
+ },
+ {
+  "id": "2022-JIA-physics-answer",
+  "year": 2022,
+  "province": "全国甲卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2022年全国甲卷物理答案解析（自理综抽离）.pdf",
+  "size": 936497,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国甲卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2022年全国甲卷理科综合"
+ },
+ {
+  "id": "2022-JIA-physics-paper",
+  "year": 2022,
+  "province": "全国甲卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2022年全国甲卷物理试卷（自理综抽离）.pdf",
+  "size": 906770,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年全国甲卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2022年全国甲卷理科综合"
+ },
+ {
+  "id": "2022-BJ-physics-answer",
+  "year": 2022,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2022年北京卷物理答案解析.pdf",
+  "size": 1068797,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年北京卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 14,
+   "subjective": 6
+  },
+  "note": "北京卷物理单科卷"
+ },
+ {
+  "id": "2022-BJ-physics-paper",
+  "year": 2022,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2022年北京卷物理试卷.pdf",
+  "size": 1058125,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年北京卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 14,
+   "subjective": 6
+  },
+  "note": "北京卷物理单科卷"
+ },
+ {
+  "id": "2022-TJ-physics-answer",
+  "year": 2022,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2022年天津卷物理答案解析.pdf",
+  "size": 375884,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年天津卷物理答案解析.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 8,
+   "subjective": 5
+  },
+  "note": "天津卷物理单科卷"
+ },
+ {
+  "id": "2022-TJ-physics-paper",
+  "year": 2022,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2022年天津卷物理试卷.pdf",
+  "size": 1148727,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年天津卷物理试卷.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 8,
+   "subjective": 5
+  },
+  "note": "天津卷物理单科卷"
+ },
+ {
+  "id": "2022-JS-physics-answer",
+  "year": 2022,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2022年江苏卷物理答案解析.pdf",
+  "size": 933304,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年江苏卷物理答案解析.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 10,
+   "subjective": 5
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2022-JS-physics-paper",
+  "year": 2022,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2022年江苏卷物理试卷.pdf",
+  "size": 918848,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年江苏卷物理试卷.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 10,
+   "subjective": 5
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2022-ZJ-physics-answer",
+  "year": 2022,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2022年浙江卷物理答案解析.pdf",
+  "size": 1364965,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年浙江卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 9
+  },
+  "note": "浙江卷物理选考（6月）"
+ },
+ {
+  "id": "2022-ZJ-physics-paper",
+  "year": 2022,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2022年浙江卷物理试卷.pdf",
+  "size": 1325560,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2022/2022年浙江卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 9
+  },
+  "note": "浙江卷物理选考（6月）"
+ },
+ {
+  "id": "2023-SH-physics-answer",
+  "year": 2023,
+  "province": "上海",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2023年上海卷物理答案解析.pdf",
+  "size": 935476,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年上海卷物理答案解析.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 12,
+   "subjective": 8
+  },
+  "note": "上海卷物理单科卷；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2023-SH-physics-paper",
+  "year": 2023,
+  "province": "上海",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2023年上海卷物理试卷.pdf",
+  "size": 809575,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年上海卷物理试卷.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 12,
+   "subjective": 8
+  },
+  "note": "上海卷物理单科卷；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2023-YI-physics-answer",
+  "year": 2023,
+  "province": "全国乙卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2023年全国乙卷物理答案解析（自理综抽离）.pdf",
+  "size": 764379,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年全国乙卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2023年全国乙卷理科综合"
+ },
+ {
+  "id": "2023-YI-physics-paper",
+  "year": 2023,
+  "province": "全国乙卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2023年全国乙卷物理试卷（自理综抽离）.pdf",
+  "size": 704407,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年全国乙卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2023年全国乙卷理科综合"
+ },
+ {
+  "id": "2023-JIA-physics-answer",
+  "year": 2023,
+  "province": "全国甲卷",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2023年全国甲卷物理答案解析（自理综抽离）.pdf",
+  "size": 1034158,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年全国甲卷物理答案解析（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2023年全国甲卷理科综合"
+ },
+ {
+  "id": "2023-JIA-physics-paper",
+  "year": 2023,
+  "province": "全国甲卷",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2023年全国甲卷物理试卷（自理综抽离）.pdf",
+  "size": 980009,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年全国甲卷物理试卷（自理综抽离）.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 8,
+   "subjective": 6
+  },
+  "note": "原卷为综合卷，已抽离；原卷：2023年全国甲卷理科综合"
+ },
+ {
+  "id": "2023-BJ-physics-answer",
+  "year": 2023,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2023年北京卷物理答案解析.pdf",
+  "size": 749976,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年北京卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 14,
+   "subjective": 6
+  },
+  "note": "北京卷物理单科卷"
+ },
+ {
+  "id": "2023-BJ-physics-paper",
+  "year": 2023,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2023年北京卷物理试卷.pdf",
+  "size": 743176,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年北京卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 14,
+   "subjective": 6
+  },
+  "note": "北京卷物理单科卷"
+ },
+ {
+  "id": "2023-TJ-physics-answer",
+  "year": 2023,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2023年天津卷物理答案解析.pdf",
+  "size": 624411,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年天津卷物理答案解析.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "天津卷物理单科卷"
+ },
+ {
+  "id": "2023-TJ-physics-paper",
+  "year": 2023,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2023年天津卷物理试卷.pdf",
+  "size": 616161,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年天津卷物理试卷.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "天津卷物理单科卷"
+ },
+ {
+  "id": "2023-JS-physics-answer",
+  "year": 2023,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2023年江苏卷物理答案解析.pdf",
+  "size": 794643,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年江苏卷物理答案解析.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 10,
+   "subjective": 5
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2023-JS-physics-paper",
+  "year": 2023,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2023年江苏卷物理试卷.pdf",
+  "size": 783587,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年江苏卷物理试卷.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 10,
+   "subjective": 5
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2023-ZJ-physics-answer",
+  "year": 2023,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2023年浙江卷物理答案解析.pdf",
+  "size": 992012,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年浙江卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 7
+  },
+  "note": "浙江卷物理选考（6月）"
+ },
+ {
+  "id": "2023-ZJ-physics-paper",
+  "year": 2023,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2023年浙江卷物理试卷.pdf",
+  "size": 835315,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2023/2023年浙江卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 7
+  },
+  "note": "浙江卷物理选考（6月）"
+ },
+ {
+  "id": "2024-SH-physics-answer",
+  "year": 2024,
+  "province": "上海",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2024年上海卷物理答案解析.pdf",
+  "size": 556348,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年上海卷物理答案解析.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 0,
+   "subjective": 6
+  },
+  "note": "上海卷物理单科卷；6道情境大题；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2024-SH-physics-paper",
+  "year": 2024,
+  "province": "上海",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2024年上海卷物理试卷.pdf",
+  "size": 494444,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年上海卷物理试卷.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 0,
+   "subjective": 6
+  },
+  "note": "上海卷物理单科卷；6道情境大题；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2024-BJ-physics-answer",
+  "year": 2024,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2024年北京卷物理答案解析.pdf",
+  "size": 728492,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年北京卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 14,
+   "subjective": 6
+  },
+  "note": "北京卷物理单科卷"
+ },
+ {
+  "id": "2024-BJ-physics-paper",
+  "year": 2024,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2024年北京卷物理试卷.pdf",
+  "size": 721468,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年北京卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 14,
+   "subjective": 6
+  },
+  "note": "北京卷物理单科卷"
+ },
+ {
+  "id": "2024-TJ-physics-answer",
+  "year": 2024,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2024年天津卷物理答案解析.pdf",
+  "size": 635899,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年天津卷物理答案解析.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "天津卷物理单科卷；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2024-TJ-physics-paper",
+  "year": 2024,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2024年天津卷物理试卷.pdf",
+  "size": 577227,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年天津卷物理试卷.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "天津卷物理单科卷；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2024-JS-physics-answer",
+  "year": 2024,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2024年江苏卷物理答案解析.pdf",
+  "size": 578150,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年江苏卷物理答案解析.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 10,
+   "subjective": 5
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2024-JS-physics-paper",
+  "year": 2024,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2024年江苏卷物理试卷.pdf",
+  "size": 566431,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年江苏卷物理试卷.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 10,
+   "subjective": 5
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2024-ZJ-physics-answer",
+  "year": 2024,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2024年浙江卷物理答案解析.pdf",
+  "size": 828949,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年浙江卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 7
+  },
+  "note": "浙江卷物理选考（6月）"
+ },
+ {
+  "id": "2024-ZJ-physics-paper",
+  "year": 2024,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2024年浙江卷物理试卷.pdf",
+  "size": 742395,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2024/2024年浙江卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 7
+  },
+  "note": "浙江卷物理选考（6月）"
+ },
+ {
+  "id": "2025-SH-physics-answer",
+  "year": 2025,
+  "province": "上海",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2025年上海卷物理答案解析.pdf",
+  "size": 1106279,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2025/2025年上海卷物理答案解析.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 0,
+   "subjective": 6
+  },
+  "note": "上海卷物理单科卷；6道情境大题；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2025-SH-physics-paper",
+  "year": 2025,
+  "province": "上海",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2025年上海卷物理试卷.pdf",
+  "size": 1038911,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2025/2025年上海卷物理试卷.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 0,
+   "subjective": 6
+  },
+  "note": "上海卷物理单科卷；6道情境大题；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2025-BJ-physics-answer",
+  "year": 2025,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2025年北京卷物理答案解析.pdf",
+  "size": 602998,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2025/2025年北京卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 14,
+   "subjective": 6
+  },
+  "note": "北京卷物理单科卷"
+ },
+ {
+  "id": "2025-BJ-physics-paper",
+  "year": 2025,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2025年北京卷物理试卷.pdf",
+  "size": 581970,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2025/2025年北京卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 14,
+   "subjective": 6
+  },
+  "note": "北京卷物理单科卷"
+ },
+ {
+  "id": "2025-TJ-physics-answer",
+  "year": 2025,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2025年天津卷物理答案解析.pdf",
+  "size": 503427,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2025/2025年天津卷物理答案解析.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "天津卷物理单科卷；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2025-TJ-physics-paper",
+  "year": 2025,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2025年天津卷物理试卷.pdf",
+  "size": 460122,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2025/2025年天津卷物理试卷.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "天津卷物理单科卷；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2025-JS-physics-answer",
+  "year": 2025,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2025年江苏卷物理答案解析.pdf",
+  "size": 595005,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2025/2025年江苏卷物理答案解析.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 10,
+   "subjective": 5
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2025-JS-physics-paper",
+  "year": 2025,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2025年江苏卷物理试卷.pdf",
+  "size": 587860,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2025/2025年江苏卷物理试卷.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 10,
+   "subjective": 5
+  },
+  "note": "江苏卷物理单科卷"
+ },
+ {
+  "id": "2025-ZJ-physics-answer",
+  "year": 2025,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2025年浙江卷物理答案解析.pdf",
+  "size": 932476,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2025/2025年浙江卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 5
+  },
+  "note": "浙江卷物理选考（6月）"
+ },
+ {
+  "id": "2025-ZJ-physics-paper",
+  "year": 2025,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2025年浙江卷物理试卷.pdf",
+  "size": 881303,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2025/2025年浙江卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 5
+  },
+  "note": "浙江卷物理选考（6月）"
+ },
+ {
+  "id": "2026-SH-physics-answer",
+  "year": 2026,
+  "province": "上海",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2026年上海卷物理答案解析.pdf",
+  "size": 622931,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2026/2026年上海卷物理答案解析.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 0,
+   "subjective": 6
+  },
+  "note": "上海卷物理单科卷；6道情境大题；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2026-SH-physics-paper",
+  "year": 2026,
+  "province": "上海",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2026年上海卷物理试卷.pdf",
+  "size": 491961,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2026/2026年上海卷物理试卷.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 0,
+   "subjective": 6
+  },
+  "note": "上海卷物理单科卷；6道情境大题；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2026-BJ-physics-answer",
+  "year": 2026,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2026年北京卷物理答案解析.pdf",
+  "size": 803583,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2026/2026年北京卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 14,
+   "subjective": 6
+  },
+  "note": "北京卷物理单科卷"
+ },
+ {
+  "id": "2026-BJ-physics-paper",
+  "year": 2026,
+  "province": "北京",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2026年北京卷物理试卷.pdf",
+  "size": 791962,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2026/2026年北京卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 14,
+   "subjective": 6
+  },
+  "note": "北京卷物理单科卷"
+ },
+ {
+  "id": "2026-TJ-physics-answer",
+  "year": 2026,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2026年天津卷物理答案解析.pdf",
+  "size": 531323,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2026/2026年天津卷物理答案解析.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "天津卷物理单科卷；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2026-TJ-physics-paper",
+  "year": 2026,
+  "province": "天津",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2026年天津卷物理试卷.pdf",
+  "size": 475269,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2026/2026年天津卷物理试卷.pdf",
+  "duration": 60,
+  "structure": {
+   "objective": 8,
+   "subjective": 4
+  },
+  "note": "天津卷物理单科卷；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2026-JS-physics-answer",
+  "year": 2026,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2026年江苏卷物理答案解析.pdf",
+  "size": 758195,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2026/2026年江苏卷物理答案解析.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 10,
+   "subjective": 6
+  },
+  "note": "江苏卷物理单科卷；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2026-JS-physics-paper",
+  "year": 2026,
+  "province": "江苏",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2026年江苏卷物理试卷.pdf",
+  "size": 680190,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2026/2026年江苏卷物理试卷.pdf",
+  "duration": 75,
+  "structure": {
+   "objective": 10,
+   "subjective": 6
+  },
+  "note": "江苏卷物理单科卷；答案解析为 titleROC 编者补写"
+ },
+ {
+  "id": "2026-ZJ-physics-answer",
+  "year": 2026,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "answer",
+  "filename": "2026年浙江卷物理答案解析.pdf",
+  "size": 941169,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2026/2026年浙江卷物理答案解析.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 5
+  },
+  "note": "浙江卷物理选考（6月）"
+ },
+ {
+  "id": "2026-ZJ-physics-paper",
+  "year": 2026,
+  "province": "浙江",
+  "subject": "物理",
+  "kind": "paper",
+  "filename": "2026年浙江卷物理试卷.pdf",
+  "size": 828723,
+  "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2026/2026年浙江卷物理试卷.pdf",
+  "duration": 90,
+  "structure": {
+   "objective": 13,
+   "subjective": 5
+  },
+  "note": "浙江卷物理选考（6月）"
+ }
+]
