@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/app-release.apk",
-  "build": 202612110130,
+  "build": 202612110200,
   "ipaUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/tifen-review-unsigned.ipa",
-  "notes": "v8.2：修扩展模型下载后点开没反应（随包副本+func分发）、下载管理拆题库/真题两个子菜单、我的页与设置隔离、考点匹配分词+同义词+n-gram+兜底、UI统一样式；真题库 126→243 套（468 条索引）、结构化 78→215 题/9 套；其余 v8.1 功能不变",
+  "notes": "v8.2：修扩展模型下载后点开没反应、下载管理拆题库/真题两个子菜单、我的页与设置隔离、考点匹配分词+同义词+n-gram+兜底、UI统一样式；真题库 126→243 套（468 条索引）、结构化 78→215 题/9 套；新增内置浏览器（Bing/百度可切换、浏览器下载第三类、视频增强条）；其余 v8.1 功能不变",
   "releaseUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/tag/latest",
   "version": "1.0.0"
 }
