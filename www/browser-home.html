@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>浏览器首页</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f2f2f7;color:#111;padding:28px 18px 40px}
+h1{font-size:26px;margin:6px 0 4px}p.sub{color:#6b7280;font-size:14px;margin:0 0 20px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:0 auto}
+.card{background:#fff;border-radius:18px;padding:18px 16px;text-decoration:none;color:#111;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card b{display:block;font-size:16px}.card span{display:block;font-size:13px;color:#6b7280;margin-top:4px;line-height:1.5}
+.card .ic{font-size:26px}.wide{grid-column:1/-1}
+video{width:100%;border-radius:12px;background:#000;margin-top:10px}
+.note{max-width:640px;margin:18px auto 0;font-size:12.5px;color:#8e8e93;line-height:1.7;text-align:center}
+@media(prefers-color-scheme:dark){body{background:#1c1c1e;color:#f5f5f7}.card{background:#2c2c2e;color:#f5f5f7}.card span{color:#a1a1aa}p.sub{color:#a1a1aa}}
+</style></head><body>
+<div style="max-width:640px;margin:0 auto"><h1>🌐 浏览器</h1><p class="sub">StudyBot 内置浏览器 · 默认必应 / 百度，大陆直连<br>在上方地址栏输入关键词直接搜索，输入网址直接打开。</p></div>
+<div class="grid">
+<a class="card" href="https://www.bing.com/"><div class="ic">🔍</div><b>必应 Bing</b><span>默认搜索引擎 · 大陆直连</span></a>
+<a class="card" href="https://www.baidu.com/"><div class="ic">🔍</div><b>百度</b><span>可切换的默认搜索引擎</span></a>
+<a class="card wide" href="https://www.bing.com/search?q=%E9%AB%98%E8%80%83%E7%9C%9F%E9%A2%98"><div class="ic">📝</div><b>搜一搜：高考真题</b><span>点一下就用当前默认搜索引擎搜索“高考真题”</span></a>
+<div class="card wide"><div class="ic">🎬</div><b>视频演示（普通网页视频）</b><span>下方为同源演示视频：点开后浏览器工具栏下方会出现“视频增强条”，可播放 / 拖动进度 / 调倍速 / 全屏 / 画中画。跨域页面视频无法由父页控制，请用页面自带播放器。</span>
+<video controls playsinline preload="metadata" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+<p style="font-size:12.5px;color:#8e8e93;line-height:1.6">DRM 加密 / 付费平台受保护视频不承诺可下载、可离线，只保证普通网页视频能在线播放。</p></div>
+</div>
+<p class="note">浏览历史与收藏只保存在本机 · 浏览器内不自动登录任何账号</p>
+</body></html>
