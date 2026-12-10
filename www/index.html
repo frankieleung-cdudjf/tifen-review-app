@@ -13,6 +13,51 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 .g-splash-mark{width:84px;height:84px;margin:0 auto 18px;border-radius:22px;background:linear-gradient(160deg,#2F6FED,#7C5CFF);display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.35)}
 .g-splash-name{font-size:30px;font-weight:800;letter-spacing:.5px}
 .g-splash-sub{margin-top:8px;font-size:14px;opacity:.75}
+/* PATCH-V8-3-longpress: 杜绝设置页长按致页面突然缩小（根因：iOS 长按触发文本选择/系统呼出菜单，
+ * 加上全宽卡片 :active 缩放 scale(.97) 在长按未抬起时不复位，整块卡片看起来像页面缩小了）。
+ * 全 App 禁长按呼出、禁文本选择（输入框除外）、卡片按压只留透明度反馈，缩放只保留在小按钮上。 */
+html,body{-webkit-touch-callout:none}
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+/* PATCH-V8-3-120fps: 动画只用 transform/opacity；Tab 胶囊与开屏进 GPU 合成层；长列表分段渲染 */
+#g-tabbar{transform:translateZ(0);will-change:transform}
+.g-tab-pill{will-change:transform,opacity}
+.g-subpage{transform:translateZ(0)}
+.paper-row,.g-demo-rowwrap{content-visibility:auto;contain-intrinsic-size:auto 96px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* PATCH-V8-3: 模型手风琴内联展开（详情紧贴所点行下方，不再沉底） */
+.g-demo-rowwrap{margin-bottom:8px}
+.g-demo-inline{margin-top:8px}
+.g-demo-inline .g-card{margin:0}
+/* PATCH-V8-3: 通用动态演示条（每个模型 >=2 控件 + 动态过程 + 实时读数） */
+.g-simbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(128,128,128,.12)}
+.g-sim-live{margin-top:8px;font-size:14px;line-height:1.8}
+.g-sim-phenom{margin-top:6px;font-size:13.5px;line-height:1.7;color:var(--label2,#666)}
+/* PATCH-V8-3: 搜索分页按钮 */
+.paper-more{display:block;width:100%;margin:12px 0;padding:12px;border-radius:12px}
+/* PATCH-V8-3-overlap: 子页底部留白加高，主题段/提示条不再被 Tab 栏遮住 */
+.g-subpage .g-wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+/* PATCH-V8-3-browser: 多标签条 + 查找条 */
+.br-tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.br-tabs::-webkit-scrollbar{display:none}
+.br-tab{flex:none;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 10px;border-radius:10px;background:rgba(128,128,128,.14);font-size:13px;color:var(--label)}
+.br-tab.on{background:#0a84ff;color:#fff;font-weight:600}
+.br-tab span{margin-left:6px;opacity:.7}
+.br-tab-new{flex:none;padding:7px 10px;border-radius:10px;background:transparent;font-size:13px;color:var(--blue,#0a84ff);font-weight:600}
+.br-findbar{display:flex;gap:6px;align-items:center;padding:6px 12px}
+.br-findbar input{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:.5px solid var(--sep);font-size:14px}
+[data-br-private-toggle].on{background:#111;color:#fff}
+/* PATCH-V8-3-HIG: iOS 27 HIG 混合版落地（安全区已用 env()；字号跟随系统；热区 44pt；仅预览页可双指缩放） */
+body{font:-apple-system-body;-webkit-text-size-adjust:100%}
+.g-note,.g-t span{overflow-wrap:break-word}
+.g-btn,.br-nav-btn{min-height:44px}
+.g-chip,.paper-chip{position:relative}
+.g-chip::after,.paper-chip::after{content:"";position:absolute;left:0;right:0;top:-7px;bottom:-7px}
+.br-tab{min-height:44px}
+.fx-canvas-wrap,#g-paper-viewer-body{touch-action:pan-x pan-y pinch-zoom}
+#g-tabbar{transition:transform .38s cubic-bezier(.34,1.56,.64,1)}
+#g-tabbar.g-tab-hidden{transform:translateY(115%)}
+@media (prefers-contrast:more){.glass-card,.g-card{border-color:currentColor}}
 #g-splash.g-splash-done{opacity:0;transition:opacity .45s ease;pointer-events:none}
 @keyframes gSplashIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
 </style>
@@ -274,7 +319,7 @@ html[data-theme="dark"] body{background:linear-gradient(180deg,#000000 0%,#0B0B0
   border-radius:24px !important;
   box-shadow:0 8px 30px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.55) !important;
 }
-.glass-card:active{transform:scale(.97) !important;}
+.glass-card:active{opacity:.88;} /* PATCH-V8-3-longpress: 卡片不再缩放 */
 .glass-capsule{
   display:inline-flex; align-items:center; gap:6px;
   padding:6px 14px; border-radius:999px;
@@ -542,7 +587,7 @@ html[data-theme="dark"] #g-tabbar .g-tab-pill{background:rgba(10,132,255,.20); b
 .glass-card:active, #glass-app .g-card:active, #glass-app .card:active,
 #glass-app .g-mod:active, #glass-app .g-subj:active, #glass-app .g-ex-opt:active,
 #glass-app .g-chip:active, .ux-book-btn:active, .ux-chap-btn:active{
-  transform:scale(.97) !important; transition:transform .45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  opacity:.88; transition:opacity .2s ease;
 }
 @media (prefers-reduced-motion: reduce){
   .g-page.active, .g-subpage.active{animation:none !important;}
@@ -19713,7 +19758,7 @@ html[data-theme="dark"] #tf-panel .tf-sec, @media (prefers-color-scheme: dark){ 
 @media (prefers-color-scheme: dark){ .g-card{background:rgba(44,44,46,.62);} }
 html[data-theme="dark"] .g-card{background:rgba(44,44,46,.62);}
 html[data-theme="light"] .g-card{background:rgba(255,255,255,.68);}
-.g-card:active{transform:scale(.98); transition:transform .45s cubic-bezier(0.34, 1.56, 0.64, 1);} /* PATCH-ITEM3-v1 */
+.g-card:active{opacity:.88; transition:opacity .2s ease;} /* PATCH-V8-3-longpress: 卡片不再缩放 */
 .g-row{display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:14px 16px; min-height:52px;}
 .g-row + .g-row{border-top:.5px solid var(--sep);}
 .g-row .g-ic{flex:none; width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:var(--g-blue-soft); color:var(--g-blue);}
@@ -19815,7 +19860,7 @@ html[data-theme="light"] .g-card{background:rgba(255,255,255,.68);}
 .g-mod{display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:12px 14px;
   background:rgba(255,255,255,.68); border:1px solid rgba(255,255,255,.65); border-radius:var(--g-radius-sm); box-shadow:var(--g-shadow-sm);}
 @media (prefers-color-scheme: dark){ .g-mod{background:rgba(44,44,46,.62);} }
-.g-mod:active{transform:scale(.98);}
+.g-mod:active{opacity:.88;} /* PATCH-V8-3-longpress */
 .g-mod .g-t{flex:1; min-width:0;}
 .g-mod .g-t b{display:block; font-size:15.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .g-mod .g-t span{font-size:12.5px; color:var(--label2);}
@@ -20216,7 +20261,6 @@ html[data-theme="dark"] .br-stage iframe{background:#1c1c1e}
 <div id="g-demo-grades" style="margin:0 0 4px"></div>
 <div id="g-demo-tabs" style="margin:0 0 10px"></div>
 <div id="g-demo-list"></div>
-<div id="g-demo-detail" style="margin-top:4px"></div>
 <p class="g-note" id="g-demo-count-line" style="text-align:center;margin:18px 0 6px">数学 8 个 · 物理 4 个 · 化学 8 个预制模型 · 全部离线可用</p>
 </div>
 </div>
@@ -20229,6 +20273,8 @@ html[data-theme="dark"] .br-stage iframe{background:#1c1c1e}
 <button class="g-back" type="button" data-br-open-external style="font-size:15px" aria-label="用系统浏览器打开">↗ 系统打开</button>
 </div></div>
 <div class="br-chrome">
+<div class="br-tabs" id="g-br-tabs"></div>
+<div class="br-findbar" id="g-br-findbar" style="display:none"><input id="g-br-find" type="search" placeholder="在页面内查找…" autocomplete="off"><span id="g-br-find-count" style="font-size:13px;color:var(--label2)"></span><button class="g-btn ghost small" type="button" data-br-find-prev>↑</button><button class="g-btn ghost small" type="button" data-br-find-next>↓</button><button class="g-btn ghost small" type="button" data-br-find-close>✕</button></div>
 <div class="br-progress" aria-hidden="true"><i id="g-br-progress"></i></div>
 <div class="br-addr-row">
 <button class="br-nav-btn" type="button" data-br-nav="back" aria-label="后退" title="后退"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -20236,7 +20282,7 @@ html[data-theme="dark"] .br-stage iframe{background:#1c1c1e}
 <button class="br-nav-btn" type="button" data-br-nav="reload" aria-label="刷新" title="刷新"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/></svg></button>
 <div class="br-addr-capsule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="g-br-addr" type="text" inputmode="url" placeholder="搜索或输入网址" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="地址栏"><button class="br-addr-clear" type="button" data-br-clear aria-label="清除">✕</button><button class="br-addr-go" type="button" data-br-go>搜索</button></div>
 </div>
-<div class="br-engine-row"><div class="br-seg" role="group" aria-label="默认搜索引擎"><button type="button" data-br-engine="bing">必应 Bing</button><button type="button" data-br-engine="baidu">百度</button></div><span class="br-engine-note" style="flex:1 1 100%">大陆直连 · 无需代理 · 默认搜索引擎可切换，不用 Google 作默认</span><span style="flex:1"></span><button class="br-nav-btn" type="button" data-br-nav="home" aria-label="浏览器首页" title="浏览器首页" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button><button class="g-btn ghost small" type="button" data-br-fav-toggle aria-label="收藏当前页">☆ 收藏</button></div>
+<div class="br-engine-row"><div class="br-seg" role="group" aria-label="默认搜索引擎"><button type="button" data-br-engine="bing">必应 Bing</button><button type="button" data-br-engine="baidu">百度</button></div><span class="br-engine-note" style="flex:1 1 100%">大陆直连 · 无需代理 · 默认搜索引擎可切换，不用 Google 作默认</span><span style="flex:1"></span><button class="g-btn ghost small" type="button" data-br-find-toggle>查找</button><button class="g-btn ghost small" type="button" data-br-ua-toggle>桌面版</button><button class="g-btn ghost small" type="button" data-br-private-toggle>无痕</button><button class="g-btn ghost small" type="button" data-br-share>分享</button><button class="br-nav-btn" type="button" data-br-nav="home" aria-label="浏览器首页" title="浏览器首页" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button><button class="g-btn ghost small" type="button" data-br-fav-toggle aria-label="收藏当前页">☆ 收藏</button></div>
 <div class="br-vidbar" id="g-br-vidbar" style="display:none">
 <div class="br-vid-title">🎬 视频增强条 <span id="g-br-vid-name" style="font-weight:400;color:var(--label2)"></span></div>
 <div class="br-vid-row"><button class="br-vid-btn" type="button" data-br-vid-play aria-label="播放或暂停">▶</button><input class="br-vid-seek" id="g-br-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="进度"><span class="br-vid-time" id="g-br-vid-time">0:00 / 0:00</span><button class="br-vid-btn" type="button" data-br-vid-fs aria-label="全屏">⛶</button><button class="br-vid-btn" type="button" data-br-vid-pip aria-label="画中画">▣</button></div>
@@ -20333,7 +20379,7 @@ html[data-theme="dark"] .br-stage iframe{background:#1c1c1e}
       </div>
       <div class="paper-chips" id="g-paper-chips"></div>
       <div class="paper-list" id="g-paper-list"></div>
-      <p class="g-note" style="text-align:center;margin:18px 20px 6px">真题索引随 App 更新下发，搜索离线可用；在线预览与下载需要联网。当前索引为占位，仅含 2025 年新高考II卷数学 2 条。</p>
+      <p class="g-note" style="text-align:center;margin:18px 20px 6px">真题索引随 App 更新下发，搜索离线可用；在线预览与下载需要联网。当前索引共 468 条（243 套试卷与答案解析），近五年高频卷随包离线，其余按需下载。</p>
     </section>
 
     <!-- Tab 5 我的 -->
@@ -20611,26 +20657,33 @@ function applyTheme(){
 
 
 /* PATCH-ITEM3-v1: Tab 滑动指示 pill (FLIP 位移) + 切换轻触反馈 (Haptics) */
+var _pillCache = {};
 function tabPillMove(name){
   try {
     var pill = $("g-tab-pill");
     if (!pill) return;
     var btn = document.querySelector('#g-tabbar button[data-tab="' + name + '"]');
     if (!btn) return;
-    var w = btn.offsetWidth;
-    if (!w) return;
-    /* 用 getBoundingClientRect 相对 .g-tabs 算位移, 不依赖 offsetParent 是谁 */
-    var tabs = pill.parentNode;
-    var left = 0;
-    if (tabs && tabs.getBoundingClientRect) {
-      left = btn.getBoundingClientRect().left - tabs.getBoundingClientRect().left;
-    } else {
-      left = btn.offsetLeft;
+    /* PATCH-V8-3-FPS: 位置按 Tab+视口宽缓存，切 Tab 不再每切一次就 getBoundingClientRect 强制整页布局 */
+    var key = name + "|" + window.innerWidth;
+    var pos = _pillCache[key];
+    if (!pos){
+      var w = btn.offsetWidth;
+      if (!w) return;
+      var tabs = pill.parentNode;
+      var left = 0;
+      if (tabs && tabs.getBoundingClientRect) {
+        left = btn.getBoundingClientRect().left - tabs.getBoundingClientRect().left;
+      } else {
+        left = btn.offsetLeft;
+      }
+      pos = { w: w, left: left }; _pillCache[key] = pos;
     }
-    pill.style.width = w + "px";
-    pill.style.transform = "translateX(" + left + "px)";
+    pill.style.width = pos.w + "px";
+    pill.style.transform = "translateX(" + pos.left + "px)";
   } catch (e) {}
 }
+window.addEventListener("resize", function(){ _pillCache = {}; }); /* PATCH-V8-3-FPS: 视口变则失效 */
 function tabHaptics(){
   try {
     var h = capPlugin("Haptics");
@@ -20663,6 +20716,7 @@ function meShowSub(id){
   var v = $(id); if (v) v.classList.add("active");
 }
 function switchTab(name){
+  try {
   currentTab = name;
   ["home","ex","books","search","me"].forEach(function(n){
     var p = $("g-tab-" + n); if (p) p.classList.toggle("active", n === name);
@@ -20679,7 +20733,12 @@ function switchTab(name){
   if (name === "books") renderBooks();
   if (name === "search") paperRender(); /* PATCH-V8-v1 */
   if (name === "ex") exRender();
+  } catch (e) { /* PATCH-V8-3: 切 Tab 抛错不再导致页面重载闪回首页（故障 3 加固）；错误记入本地诊断 */
+    try { localStorage.setItem("tifen-js-err-v1", JSON.stringify({ at: Date.now(), where: "switchTab:" + name, msg: String((e && e.message) || e) })); } catch (e2) {}
+    toast("切换遇到问题，已记录，可再点一次");
+  }
 }
+window.addEventListener("error", function(ev){ try { localStorage.setItem("tifen-js-err-v1", JSON.stringify({ at: Date.now(), msg: String(ev.message || ev.error || "unknown"), src: ev.filename || "", line: ev.lineno || 0 })); } catch (e) {} });
 
 /* ---------- 首页：科目卡片 ---------- */
 var SUBJECTS = [
@@ -22369,7 +22428,7 @@ var APP_VERSION = "1.0.0";
 /* 发版必须同步改 version.json 的 build，否则更新弹窗复发（2026-12-08 教训：
    APP_BUILD 2026120801 与 version.json 202612080519 不同步，导致每次启动都弹窗；
    另见 .github/workflows/release.yml：发布时取 APP_BUILD 写入 version.json，不再用发布时间戳）。 */
-var APP_BUILD = 202612110200; /* PATCH-V8-1 */ /* PATCH-V8D-v1 */ /* PATCH-V8E-v1 */
+var APP_BUILD = 202612110328; /* PATCH-V8-1 */ /* PATCH-V8D-v1 */ /* PATCH-V8E-v1 */
 var VERSION_URL = "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/version.json";
 var RELEASE_URL = "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/tag/latest";
 var lastRemote = null;
@@ -23403,7 +23462,7 @@ var PAPER_INDEX_URL = "data/papers-index.json";
 var PAPER_DIR = "papers";
 var PAPER_INDEX_KEY = "tifen-papers-v1";
 var PAPER_SUBJECTS = ["语文", "数学", "英语", "物理", "化学", "生物", "地理"]; /* PATCH-V8-v1: 只做 7 科 */
-var PAPER_STATE = { index: null, loading: false, error: false, query: "", year: "all", subject: "all", byId: {} };
+var PAPER_STATE = { index: null, loading: false, error: false, query: "", year: "all", subject: "all", byId: {}, shown: 40, _filterSig: "" };
 function paperIndex(){ var v = loadJSON(PAPER_INDEX_KEY, []); return Array.isArray(v) ? v : []; }
 function paperSaveIndex(v){ saveJSON(PAPER_INDEX_KEY, v); }
 function paperIsKnown(id){
@@ -23454,6 +23513,7 @@ function paperStatus(p){
   if (DL_DL.active[p.id]) return "downloading";
   var part = dlGetPart(p.id);
   if (part) return part.status === "failed" ? "failed" : "paused";
+  if (p.local) return "local"; /* PATCH-V8-3: 随包离线，无需下载 */
   if (paperIndex().some(function(x){ return x.id === p.id; })) return "done";
   return "idle";
 }
@@ -23464,7 +23524,7 @@ function paperRowHTML(p){
   if (active){ received = active.received; total = active.total || total; }
   else if (part){ received = part.downloaded || 0; total = part.bytes || total; }
   var pct = total > 0 ? Math.min(100, Math.round(received * 100 / total)) : 0;
-  var h = '<div class="paper-row g-card glass-card" data-paper-preview="' + esc(p.id) + '">';
+  var h = '<div class="paper-row g-card glass-card" role="button" tabindex="0" data-paper-preview="' + esc(p.id) + '">';
   h += '<div class="paper-name">' + esc(p.filename) + '<span class="paper-kind' + (p.kind === "answer" ? " answer" : "") + '">' + paperKindLabel(p.kind) + '</span></div>';
   h += '<div class="paper-tags">' + esc(p.year) + ' · ' + esc(p.province) + ' · ' + esc(p.subject) + ' · ' + fmtSize(total) + (p.duration ? ' · ' + p.duration + ' 分钟' : '') + (p.structure ? ' · 客观 ' + (p.structure.objective || 0) + ' / 主观 ' + (p.structure.subjective || 0) : '') + '</div>';
   if (st === "downloading" || st === "paused" || st === "failed"){
@@ -23485,6 +23545,9 @@ h += '<button class="g-btn ghost small" type="button" data-paper-fav="' + esc(p.
     h += '<button class="g-btn ghost small" type="button" data-paper-preview="' + esc(p.id) + '">预览</button>';
     h += '<button class="g-btn ghost small" type="button" data-paper-share="' + esc(p.id) + '">分享</button>';
     h += '<button class="g-btn ghost small" type="button" data-dl-delete="' + esc(p.id) + '" data-dl-title="' + esc(p.filename) + '">删除</button>';
+  } else if (st === "local") {
+    h += '<span class="paper-done">✓ 随包离线</span>';
+    h += '<button class="g-btn ghost small" type="button" data-paper-preview="' + esc(p.id) + '">预览</button>';
   } else {
     h += '<button class="g-btn ghost small" type="button" data-paper-download="' + esc(p.id) + '">下载</button>';
     h += '<button class="g-btn ghost small" type="button" data-paper-preview="' + esc(p.id) + '">在线预览</button>';
@@ -23523,8 +23586,12 @@ function paperRender(){
     host.innerHTML = '<div class="g-card g-empty glass-card"><div class="g-big">🔍</div><div style="font-size:16px;font-weight:600">没有找到相关真题</div><p class="g-note" style="margin:8px 0 0">换个关键词试试，如年份、省份或科目。</p></div>';
     return;
   }
+  var sig = PAPER_STATE.query + "|" + PAPER_STATE.year + "|" + PAPER_STATE.subject;
+  if (PAPER_STATE._filterSig !== sig){ PAPER_STATE._filterSig = sig; PAPER_STATE.shown = 40; }
+  var shown = Math.min(list.length, PAPER_STATE.shown || 40);
   var h = "";
-  list.forEach(function(p){ h += paperRowHTML(p); });
+  for (var i = 0; i < shown; i++) h += paperRowHTML(list[i]);
+  if (shown < list.length) h += '<button type="button" class="g-btn paper-more" data-paper-more>加载更多（还剩 ' + (list.length - shown) + ' 套 · 已显示 ' + shown + ' / ' + list.length + '）</button>';
   host.innerHTML = h;
 }
 function paperUpdateBadge(){
@@ -23538,6 +23605,7 @@ function paperUpdateBadge(){
 }
 function paperStartDownload(p){
   if (!p || !p.url){ toast("该真题没有下载地址"); return; }
+  if (p.local){ toast("已随包离线，直接预览即可"); paperOpenPreview(p.id); return; } /* PATCH-V8-3 */
   dlStartDownload({ id: p.id, title: p.filename, subject: p.subject, bytes: p.size || 0, downloadUrl: p.url, dir: PAPER_DIR, ext: ".pdf", isPaper: true }, true);
 }
 function paperShare(id){
@@ -23593,7 +23661,8 @@ function paperOpenPreview(id){
   $("g-paper-viewer-page").textContent = "– / –";
   $("g-paper-viewer").style.display = "flex";
   loadPdfJs().then(function(pdfjs){
-    return pdfjs.getDocument({ url: encodeURI(p.url) }).promise;
+    var src = p.local ? ("./" + p.local) : p.url; /* PATCH-V8-3: 随包离线优先读本地文件 */
+    return pdfjs.getDocument({ url: encodeURI(src) }).promise;
   }).then(function(pdf){
     paperViewer.pdf = pdf; paperViewer.total = pdf.numPages;
     paperRenderPage();
@@ -24326,7 +24395,7 @@ function synthSharePdf(id){
 /* ---------- 启动 ---------- */
 /* PATCH-V8E-v1: 开屏遮罩淡出——只在首页渲染完成后触发（非延时） */
 function hideSplash(){
-  var sp = $("g-splash"); if (!sp) return;
+  var sp = $("g-splash"); if (!sp || sp.__done) return; sp.__done = true;
   sp.classList.add("g-splash-done");
   setTimeout(function(){ try { if (sp.parentNode) sp.parentNode.removeChild(sp); } catch (e) {} }, 600);
 }
@@ -24425,6 +24494,26 @@ function wireEvents(){
     if (dlRp){ var rp = dlGetPart(dlRp.getAttribute("data-dl-resume-part")); if (rp && rp.url) dlStartDownload({ id: rp.id, title: rp.title, subject: rp.subject, count: rp.count, bytes: rp.bytes, downloadUrl: rp.url, dir: rp.dir, ext: rp.ext, isPaper: rp.isPaper }, true); return; }
     var brNavEl = t.closest ? t.closest("[data-br-nav]") : null; /* PATCH-V8-2-browser-v1: 浏览器导航（局部变量不许叫 brNav，会遮住同名函数） */
     if (brNavEl){ brNav(brNavEl.getAttribute("data-br-nav")); return; }
+    var brTabClose = t.closest ? t.closest("[data-br-tab-close]") : null; /* PATCH-V8-3-browser-tabs: 关闭在前（× 在标签按钮内部） */
+    if (brTabClose){ brCloseTab(brTabClose.getAttribute("data-br-tab-close")); return; }
+    var brTabNew = t.closest ? t.closest("[data-br-tab-new]") : null;
+    if (brTabNew){ brNewTab(false); return; }
+    var brTabEl = t.closest ? t.closest("[data-br-tab]") : null;
+    if (brTabEl){ brOpenTab(brTabEl.getAttribute("data-br-tab")); return; }
+    var brFindT = t.closest ? t.closest("[data-br-find-toggle]") : null;
+    if (brFindT){ var fb = $("g-br-findbar"); if (fb){ fb.style.display = fb.style.display === "none" ? "" : "none"; var fi = $("g-br-find"); if (fi && fb.style.display !== "none") fi.focus(); } return; }
+    var brFindClose = t.closest ? t.closest("[data-br-find-close]") : null;
+    if (brFindClose){ var fb2 = $("g-br-findbar"); if (fb2) fb2.style.display = "none"; return; }
+    var brFindNext = t.closest ? t.closest("[data-br-find-next]") : null;
+    if (brFindNext){ var fq = $("g-br-find"); if (fq && fq.value) brFindInPage(fq.value, 1); return; }
+    var brFindPrev = t.closest ? t.closest("[data-br-find-prev]") : null;
+    if (brFindPrev){ var fq2 = $("g-br-find"); if (fq2 && fq2.value) brFindInPage(fq2.value, -1); return; }
+    var brUaT = t.closest ? t.closest("[data-br-ua-toggle]") : null;
+    if (brUaT){ var at3 = brActiveTab(); if (at3){ at3.ua = at3.ua === "desktop" ? "mobile" : "desktop"; brTabsSave(); brRenderTabs(); toast(at3.ua === "desktop" ? "已切桌面版：打开时用 www. 主机" : "已切移动版"); if (at3.url && at3.url !== BROWSER_HOME_URL) brGo(at3.url); } return; }
+    var brPrivT = t.closest ? t.closest("[data-br-private-toggle]") : null;
+    if (brPrivT){ var at4 = brActiveTab(); if (at4 && !at4.priv){ brNewTab(true); toast("已新建无痕标签：不记录历史与收藏"); } else if (at4){ toast("当前已是无痕标签（不记录历史；系统浏览器页仍共用 Safari Cookie，非完全隔离）"); } return; }
+    var brShareBtn = t.closest ? t.closest("[data-br-share]") : null;
+    if (brShareBtn){ brShareCurrent(); return; }
     var brGoBtn = t.closest ? t.closest("[data-br-go]") : null;
     if (brGoBtn){ var av = $("g-br-addr"); brGo(av ? av.value : ""); return; }
     var brClr = t.closest ? t.closest("[data-br-clear]") : null;
@@ -24481,6 +24570,8 @@ function wireEvents(){
     if (ppDown){ var pm = PAPER_STATE.byId[ppDown.getAttribute("data-paper-download")]; if (pm) paperStartDownload(pm); return; }
     var ppShare = t.closest ? t.closest("[data-paper-share]") : null; /* PATCH-V8-v1 */
     if (ppShare){ paperShare(ppShare.getAttribute("data-paper-share")); return; }
+    var ppMore = t.closest ? t.closest("[data-paper-more]") : null; /* PATCH-V8-3: 搜索分页加载更多（追加渲染，不整页重绘，滚动位置不动） */
+    if (ppMore){ PAPER_STATE.shown = (PAPER_STATE.shown || 40) + 40; var list2 = paperFiltered(); var shown2 = Math.min(list2.length, PAPER_STATE.shown); var start2 = PAPER_STATE.shown - 40; var add = ""; for (var i2 = start2; i2 < shown2; i2++) add += paperRowHTML(list2[i2]); ppMore.outerHTML = add + (shown2 < list2.length ? '<button type="button" class="g-btn paper-more" data-paper-more>加载更多（还剩 ' + (list2.length - shown2) + ' 套 · 已显示 ' + shown2 + ' / ' + list2.length + '）</button>' : ""); return; }
     var ppChipY = t.closest ? t.closest("[data-paper-chip-year]") : null; /* PATCH-V8-v1 */
     if (ppChipY){ PAPER_STATE.year = ppChipY.getAttribute("data-paper-chip-year"); paperRender(); return; }
     var ppChipS = t.closest ? t.closest("[data-paper-chip-subject]") : null; /* PATCH-V8-v1 */
@@ -24510,9 +24601,12 @@ if (dmGrade){ DEMO_STATE.grade = dmGrade.getAttribute("data-demo-grade"); demoRe
 var dmTab = t.closest? t.closest("[data-demo-tab]"): null;
 if (dmTab){ DEMO_STATE.tab = dmTab.getAttribute("data-demo-tab"); demoRender(); return;}
 var dmOpen = t.closest? t.closest("[data-demo-open]"): null;
-if (dmOpen){ var kv = dmOpen.getAttribute("data-demo-open").split(":"); demoOpen(kv[0], kv[1]); return;}
+if (dmOpen){ var kv = dmOpen.getAttribute("data-demo-open").split(":"); var dkey = kv[0] + ":" + kv.slice(1).join(":");
+  if (DEMO_STATE.openKey === dkey){ DEMO_STATE.openKey = null; demoStopAll(); demoRender(); }
+  else { DEMO_STATE.openKey = dkey; demoRender(); var rw = document.querySelector('[data-demo-rowwrap="' + dkey + '"]'); if (rw) rw.scrollIntoView({ block: "start" }); }
+  return;}
 var dmBack = t.closest? t.closest("[data-demo-back]"): null;
-if (dmBack){ demoStopAll(); var dd = $("g-demo-detail"); if (dd) dd.innerHTML = ""; demoRender(); window.scrollTo(0, 0); return;}
+if (dmBack){ DEMO_STATE.openKey = null; demoStopAll(); demoRender(); return;}
 var dmMatch = t.closest? t.closest("[data-demo-goto-match]"): null;
 if (dmMatch){ var mkw = dmMatch.getAttribute("data-demo-goto-match"); closeDemoView(); switchTab("search"); var mi = $("g-match-input"); if (mi){ mi.value = mkw; } matchSearch(); return;}
 var dmPdl = t.closest? t.closest("[data-demo-pack-dl]"): null;
@@ -24531,6 +24625,22 @@ var dmPause = t.closest? t.closest("[data-demo-sim-pause]"): null;
 if (dmPause){ if (DEMO_STATE.sim) DEMO_STATE.sim.running = false; if (DEMO_STATE.raf){ try { cancelAnimationFrame(DEMO_STATE.raf);} catch (e) {} DEMO_STATE.raf = 0;} toast("已暂停"); return;}
 var dmReset = t.closest? t.closest("[data-demo-sim-reset]"): null;
 if (dmReset){ if (DEMO_STATE.current && DEMO_STATE.current.kind === "phys2"){ demoPhys2Reset(); return;} if (DEMO_STATE.sim){ DEMO_STATE.sim.running = false; DEMO_STATE.sim.t = 0;} if (DEMO_STATE.raf){ try { cancelAnimationFrame(DEMO_STATE.raf);} catch (e) {} DEMO_STATE.raf = 0;} demoDrawPhysStatic(); return;}
+var dmAnimPlay = t.closest? t.closest("[data-demo-anim-play]"): null;
+if (dmAnimPlay){ demoAnimStart(); return; }
+var dmAnimPause = t.closest? t.closest("[data-demo-anim-pause]"): null;
+if (dmAnimPause){ demoAnimStop(); toast("已暂停"); return; }
+var dmAnimReset = t.closest? t.closest("[data-demo-anim-reset]"): null;
+if (dmAnimReset){ demoAnimReset(); return; }
+var dmLabSw = t.closest? t.closest("[data-demo-lab-switch]"): null;
+if (dmLabSw){ demoLabToggleSwitch(); return; }
+var dmLabStart = t.closest? t.closest("[data-demo-lab-start]"): null;
+if (dmLabStart){ demoLabStart(); return; }
+var dmLabPause = t.closest? t.closest("[data-demo-lab-pause]"): null;
+if (dmLabPause){ demoLabPause(); return; }
+var dmLabReset = t.closest? t.closest("[data-demo-lab-reset]"): null;
+if (dmLabReset){ demoLabReset(); return; }
+var dmLabDrop = t.closest? t.closest("[data-demo-lab-drop]"): null;
+if (dmLabDrop){ demoLabDropOnce(); return; }
 var exListFilter = t.closest? t.closest("[data-ex-list-filter]"): null; /* PATCH-V8E-v1: 收藏/错题按科目筛 */
 if (exListFilter){ EX.listFilter = exListFilter.getAttribute("data-ex-list-filter"); exOpenList(EX.listKind); return;}
 var exClear = t.closest? t.closest("[data-ex-clear-list]"): null;
@@ -25139,7 +25249,7 @@ function closeFormulaView(){
 }
 
 /* ---------- §6 图形演示 ---------- */
-var DEMO_STATE = { subject: "math", grade: "全部", tab: "models", query: "", current: null, raf: 0, three: null, sim: null };
+var DEMO_STATE = { subject: "math", grade: "全部", tab: "models", query: "", current: null, raf: 0, three: null, sim: null, openKey: null, anim: null, animLast: null, animPhase: null, lab: null, _diagDrawn: false };
 var DEMO_MATH = [
   { id: "sin", name: "正弦函数", expr: "a*sin(b*x+c)+d", family: "sin", grade: "高一", kw: "sinx 正弦函数图像 正弦", desc: "y=A sin(Bx+C)+D，可调振幅/周期/相位/上下平移" },
   { id: "cos", name: "余弦函数", expr: "a*cos(b*x+c)+d", family: "cos", grade: "高一", kw: "cosx 余弦函数图像 余弦", desc: "y=A cos(Bx+C)+D，与正弦函数只差一个相位" },
@@ -25164,7 +25274,8 @@ var DEMO_CHEM = [
   { id: "co2", name: "二氧化碳分子 CO₂", grade: "高二", kw: "二氧化碳 直线形 分子构型", eq: "CO₂", note: "直线形构型，键角 180°，非极性分子。" },
   { id: "diamond", name: "金刚石晶体结构", grade: "高一", kw: "金刚石 共价晶体 碳", eq: "C（共价晶体）", note: "每个碳原子与 4 个碳原子以共价键结合，空间网状结构，硬度大。" },
   { id: "electrolysis", name: "电解水", grade: "高二", kw: "电解水 电解 氢气 氧气", eq: "2H₂O ═通电═ 2H₂↑ + O₂↑", note: "现象：两极均产生气泡，正极（氧气）与负极（氢气）体积比约 1∶2。" },
-  { id: "neutralization", name: "酸碱中和反应", grade: "高二", kw: "酸碱中和 盐酸 氢氧化钠 中和反应", eq: "HCl + NaOH ═══ NaCl + H₂O", note: "现象：放热；实质是 H⁺ + OH⁻ ═══ H₂O。" }
+  { id: "neutralization", name: "酸碱中和反应", grade: "高二", kw: "酸碱中和 盐酸 氢氧化钠 中和反应", eq: "HCl + NaOH ═══ NaCl + H₂O", note: "现象：放热；实质是 H⁺ + OH⁻ ═══ H₂O。" },
+  { id: "galvanic", name: "锌铜原电池", grade: "高二", kw: "原电池 锌铜 电化学 电流表 电子", eq: "Zn + Cu²⁺ ═══ Zn²⁺ + Cu", note: "点“接通导线”：电流表指针偏转，电子从锌片流向铜片；断开则指针回零、电子停下。" }
 ];
 /* ================= PATCH-V8-1: 图形演示扩容注册表（核心包 52 个新模型） ================= */
 var DEMO_CONIC = [{"id": "math-conic-circle", "kind": "conic", "subject": "math", "grade": "高二", "name": "圆的标准方程", "kw": "圆 标准方程 半径 圆心", "desc": "x^2+y^2=r^2，圆心 (0,0)，半径 r，调 r 看圆的大小", "formula": "x^2+y^2 = r^2", "point": "考点：圆的标准方程（选择性必修一·直线与圆的方程）", "q": "圆的标准方程", "params": [{"k": "r", "label": "r", "min": 1, "max": 5, "step": 0.5, "def": 3}], "data": {"type": "circle"}}, {"id": "math-conic-ellipse", "kind": "conic", "subject": "math", "grade": "高二", "name": "椭圆的标准方程", "kw": "椭圆 标准方程 长轴 短轴", "desc": "x^2/a^2+y^2/b^2=1（a>b>0），长轴 2a，短轴 2b", "formula": "x^2/a^2+y^2/b^2 = 1", "point": "考点：椭圆的标准方程与几何性质（选择性必修一·圆锥曲线的方程）", "q": "椭圆标准方程", "params": [{"k": "a", "label": "a", "min": 4, "max": 8, "step": 0.5, "def": 5}, {"k": "b", "label": "b", "min": 1, "max": 3, "step": 0.5, "def": 3}], "data": {"type": "ellipse"}}, {"id": "math-conic-ellipse-ecc", "kind": "conic", "subject": "math", "grade": "高二", "name": "椭圆离心率", "kw": "椭圆 离心率 焦点 焦距", "desc": "a 固定，调离心率 e（0<e<1），e 越大椭圆越扁，c=ae", "formula": "e = c/a，0<e<1", "point": "考点：椭圆的离心率（选择性必修一·圆锥曲线的方程）", "q": "椭圆离心率", "params": [{"k": "a", "label": "a", "min": 4, "max": 6, "step": 0.5, "def": 5}, {"k": "e", "label": "e", "min": 0.1, "max": 0.9, "step": 0.1, "def": 0.6}], "data": {"type": "ellipse"}}, {"id": "math-conic-hyperbola", "kind": "conic", "subject": "math", "grade": "高二", "name": "双曲线的标准方程", "kw": "双曲线 标准方程 渐近线 实轴", "desc": "x^2/a^2-y^2/b^2=1，实轴 2a，渐近线 y=±(b/a)x", "formula": "x^2/a^2-y^2/b^2 = 1", "point": "考点：双曲线的标准方程与几何性质（选择性必修一·圆锥曲线的方程）", "q": "双曲线标准方程", "params": [{"k": "a", "label": "a", "min": 1, "max": 5, "step": 0.5, "def": 3}, {"k": "b", "label": "b", "min": 1, "max": 5, "step": 0.5, "def": 2}], "data": {"type": "hyperbola"}}, {"id": "math-conic-parabola-up", "kind": "conic", "subject": "math", "grade": "高二", "name": "抛物线（开口向上）", "kw": "抛物线 开口向上 焦点 准线", "desc": "x^2=2py（p>0），焦点 (0,p/2)，准线 y=-p/2", "formula": "x^2 = 2py", "point": "考点：抛物线的标准方程与几何性质（选择性必修一·圆锥曲线的方程）", "q": "抛物线标准方程", "params": [{"k": "p", "label": "p", "min": 0.5, "max": 5, "step": 0.5, "def": 2}], "data": {"type": "parabola"}}];
@@ -25190,13 +25301,14 @@ DEMO_MATH_NEW.forEach(function(m){
  */
 
 /* ---------- 通用：详情页壳 + 相关题按钮 ---------- */
-function demoDetailShell(meta, innerHTML){
+function demoDetailShell(meta, innerHTML, opts){
   return '<div class="g-card" style="padding:14px 16px">'
     + '<div style="display:flex;align-items:center;gap:10px"><button class="g-btn ghost small" type="button" data-demo-back>‹ 返回目录</button><b style="font-size:16px">' + esc(meta.name) + '</b></div>'
     + '<p class="g-note" style="margin:8px 0 0">' + esc(meta.desc || "") + '</p>'
     + (meta.formula ? '<p style="margin:10px 0 0;font-size:15px;font-weight:600">' + esc(meta.formula) + '</p>' : '')
     + (meta.point ? '<p class="g-note" style="margin:6px 0 0">' + esc(meta.point) + '</p>' : '')
     + innerHTML
+    + ((!opts || !opts.noSimBar) ? demoSimBarHTML(meta) : "")
     + '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'
     + '<button class="g-btn small" type="button" data-demo-goto-match="' + esc(meta.q || meta.name) + '">练相关题 ›</button>'
     + '<span class="g-note" style="align-self:center">关联题来自本地题库 + 已结构化真题（考点匹配）</span></div>'
@@ -25248,6 +25360,63 @@ function demoArrow(ctx, x1, y1, x2, y2, color, width){
 function demoDot(ctx, x, y, r, color){ ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
 function demoDashed(ctx, fn){ ctx.save(); ctx.setLineDash([6, 5]); fn(); ctx.restore(); }
 
+/* ================= PATCH-V8-3: 通用动态演示引擎 =================
+ * 质量标尺（用户 2026-12-11 要求）：每个模型 >=2 个可交互控件 + 1 个动态过程 + 1 个实时读数；
+ * 详情紧贴所点行下方手风琴展开；电化学实验台按 @看见化学 互动课件标准做（开关/电流表/电子离子流动）。 */
+function demoSimBarHTML(meta){
+  return '<div class="g-simbar">'
+    + '<button class="g-btn small" type="button" data-demo-anim-play>▶ 播放</button>'
+    + '<button class="g-btn ghost small" type="button" data-demo-anim-pause>⏸ 暂停</button>'
+    + '<button class="g-btn ghost small" type="button" data-demo-anim-reset>↺ 重置</button>'
+    + '<label class="fx-pl" style="margin:0">速度 <input type="range" id="g-demo-anim-speed" min="0.25" max="3" step="0.25" value="1"><span id="g-demo-anim-speed-val">1×</span></label>'
+    + '</div><div class="g-sim-live" id="g-demo-sim-live"></div><div class="g-sim-phenom" id="g-demo-sim-phenom"></div>';
+}
+function demoOpenFill(key){ var kv = String(key || "").split(":"); if (kv.length < 2) return; try { demoOpen(kv[0], kv.slice(1).join(":")); } catch (e) { try { localStorage.setItem("tifen-js-err-v1", JSON.stringify({ at: Date.now(), where: "demoOpen:" + key, msg: String((e && e.message) || e) })); } catch (e2) {} toast("该模型打开失败，已记录"); return; } if (typeof demoAnimInit === "function") demoAnimInit(); }
+function demoAnimSetText(id, html){ var el = $(id); if (el) el.innerHTML = html; }
+function demoAnimInit(){ var cur = DEMO_STATE.current; if (!cur) return; if (!DEMO_STATE.anim) DEMO_STATE.anim = { t: 0, speed: 1, running: false, raf: 0, last: 0, lastMathDraw: -1 }; DEMO_STATE.anim.t = 0; DEMO_STATE.anim.running = false; demoAnimFrame(0); }
+function demoAnimStart(){ var cur = DEMO_STATE.current; if (!cur) return; var a = DEMO_STATE.anim || (DEMO_STATE.anim = { t: 0, speed: 1, running: false, raf: 0, last: 0, lastMathDraw: -1 }); if (a.running) return; a.running = true; a.last = performance.now(); demoAnimSetText("g-demo-sim-phenom", "▶ 播放中：调参数，画面会立即跟着动。"); function tick(now){ if (!DEMO_STATE.anim || !DEMO_STATE.anim.running) return; var dt = Math.min(0.05, (now - a.last) / 1000) * a.speed; a.last = now; a.t += dt; demoAnimFrame(a.t); a.raf = requestAnimationFrame(tick); } a.raf = requestAnimationFrame(tick); }
+function demoAnimStop(){ if (DEMO_STATE.anim){ DEMO_STATE.anim.running = false; if (DEMO_STATE.anim.raf){ try { cancelAnimationFrame(DEMO_STATE.anim.raf); } catch (e) {} DEMO_STATE.anim.raf = 0; } } demoAnimSetText("g-demo-sim-phenom", "⏸ 已暂停：画面停在当前状态，调参数后点 ▶ 继续。"); }
+function demoAnimReset(){ var a = DEMO_STATE.anim; if (a){ a.t = 0; a.lastMathDraw = -1; } DEMO_STATE.animPhase = null; DEMO_STATE._diagDrawn = false; demoAnimFrame(0); demoAnimSetText("g-demo-sim-phenom", "↺ 已重置到初始状态。"); }
+function demoAnimFrame(t){
+  var cur = DEMO_STATE.current; if (!cur) return; var k = cur.kind, a = DEMO_STATE.anim;
+  if (k === "math"){ if (!a || t - (a.lastMathDraw == null ? -1 : a.lastMathDraw) >= 0.05){ demoDrawMath(); if (a) a.lastMathDraw = t; } var L = DEMO_STATE.animLast; demoAnimSetText("g-demo-sim-live", (a && a.running && L) ? ("动点沿曲线移动：x = " + L.x.toFixed(2) + "，y = f(x) = " + (isFinite(L.y) ? L.y.toFixed(2) : "—") + " · 调 A/B/C/D 看曲线实时变形") : "调上方滑杆，曲线与特征点实时变化；点 ▶ 播放，看动点沿曲线移动。"); }
+  else if (k === "conic"){ demoDrawConic(); var L2 = DEMO_STATE.animLast; demoAnimSetText("g-demo-sim-live", (a && a.running && L2) ? ("动点沿曲线运动：当前点 (" + L2.x.toFixed(2) + ", " + L2.y.toFixed(2) + ") · 调参数看图形实时变形") : "调上方参数，图形与特征数据实时变化；点 ▶ 播放，看动点沿曲线运动。"); }
+  else if (k === "solid"){ demoAnimRotate3D(t); demoAnimSetText("g-demo-sim-live", "立体图形持续旋转：调参数改尺寸，隐藏棱用虚线效果表示，顶点字母见下方特征；拖动可手动旋转。"); }
+  else if (k === "vector"){ demoDrawVector(); demoAnimSetText("g-demo-sim-live", "调上方参数，向量与合成结果实时变化；点 ▶ 播放，看合向量由 0 增长到完整长度的动画。"); }
+  else if (k === "chart"){ demoDrawChart(); var cv = $("g-demo-canvas"); if (cv){ var cx2 = cv.getContext("2d"); if (cx2){ var sx = 60 + ((t % 4) / 4) * (cv.width - 90); cx2.strokeStyle = "#E8734A"; cx2.setLineDash([4, 4]); cx2.lineWidth = 1.5; cx2.beginPath(); cx2.moveTo(sx, 20); cx2.lineTo(sx, cv.height - 50); cx2.stroke(); cx2.setLineDash([]); } } demoAnimSetText("g-demo-sim-live", "橙色扫描线从左向右扫过图表：调上方参数，图表实时重绘。"); }
+  else if (k === "diagram"){ demoAnimDiagram(t); }
+  else if (k === "mol" || k === "reaction"){ demoAnimMol(t); }
+  else if (k === "chem"){ demoAnimChem(t); }
+}
+function demoAnimRotate3D(t){ var th = DEMO_STATE.three; if (th && th.scene && th.renderer){ try { th.scene.rotation.y = t * 0.5; th.renderer.render(th.scene, th.camera); } catch (e) {} } }
+function demoAnimDiagram(t){
+  var cur = DEMO_STATE.current; if (!cur || cur.kind !== "diagram") return; var meta = cur.meta, d = meta.data || {};
+  var arr = d.phases || d.steps || []; if (!arr.length) return;
+  var idx = Math.floor(t / 2) % arr.length;
+  if (DEMO_STATE.animPhase !== idx || !DEMO_STATE._diagDrawn){ DEMO_STATE.animPhase = idx; demoDrawDiagram(); DEMO_STATE._diagDrawn = true; }
+  var next = arr[(idx + 1) % arr.length];
+  demoAnimSetText("g-demo-sim-live", "当前阶段 " + (idx + 1) + " / " + arr.length + "：" + esc(arr[idx]));
+  demoAnimSetText("g-demo-sim-phenom", "▶ 播放中：阶段每 2 秒自动推进，下一步是「" + esc(next) + "」；也可直接拖动上方阶段滑杆跳转。");
+}
+function demoAnimMol(t){
+  demoAnimRotate3D(t);
+  var cur = DEMO_STATE.current; if (!cur) return; var meta = cur.meta, d = meta.data || {};
+  var atoms = d.atoms || [], bonds = d.bonds || [];
+  var legend = {}; atoms.forEach(function(a){ legend[a[0]] = 1; });
+  var leg = Object.keys(legend).map(function(el){ var c = DEMO_MOL_COLORS[el] || 0x9e9e9e; return '<span style="color:#' + ("000000" + c.toString(16)).slice(-6) + '">●</span> ' + el; }).join(" · ");
+  var angleTxt = "";
+  if (atoms.length >= 3){ var A = atoms[0], B = atoms[1], C = atoms[2]; var v1 = [B[1] - A[1], B[2] - A[2], B[3] - A[3]], v2 = [C[1] - A[1], C[2] - A[2], C[3] - A[3]]; var dot = v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]; var n1 = Math.sqrt(v1[0] * v1[0] + v1[1] * v1[1] + v1[2] * v1[2]), n2 = Math.sqrt(v2[0] * v2[0] + v2[1] * v2[1] + v2[2] * v2[2]); if (n1 > 0 && n2 > 0){ var ang = Math.acos(Math.max(-1, Math.min(1, dot / (n1 * n2)))) * 180 / Math.PI; angleTxt = " · 键角约 " + ang.toFixed(1) + "°"; } }
+  demoAnimSetText("g-demo-sim-live", "原子 " + atoms.length + " 个 · 化学键 " + bonds.length + " 条" + angleTxt + "<br>图例：" + (leg || "—"));
+  demoAnimSetText("g-demo-sim-phenom", "▶ 分子持续旋转：拖动可手动旋转、双指捏合缩放；调上方参数，结构实时变化。");
+}
+var DEMO_CHEM_FACTS = { nacl: "Na⁺ : Cl⁻ = 1 : 1 · 配位数 6 · 离子晶体，硬而脆", ch4: "键角 109°28′ · 正四面体 · 非极性分子", nh3: "键角 107° · 三角锥 · 有一对孤电子对 · 极性分子", h2o: "键角约 104.5° · V 形 · 极性分子", co2: "键角 180° · 直线形 · 非极性分子", diamond: "每个 C 与 4 个 C 以共价键结合 · 空间网状结构 · 硬度大" };
+function demoAnimChem(t){
+  demoAnimRotate3D(t);
+  var cur = DEMO_STATE.current; if (!cur) return;
+  demoAnimSetText("g-demo-sim-live", DEMO_CHEM_FACTS[cur.id] || "");
+  demoAnimSetText("g-demo-sim-phenom", "▶ 结构持续旋转：拖动可手动旋转、双指捏合缩放；点 ▶ / ⏸ 控制转动。");
+}
+
 /* ---------- 圆锥曲线 ---------- */
 function demoOpenConic(id){
   demoStopAll();
@@ -25265,32 +25434,41 @@ function demoDrawConic(){
   var meta = cur.meta, P = demoReadParams(meta);
   var g = demoCv("g-demo-canvas"); if (!g) return;
   var ctx = g.ctx, W = g.W, H = g.H, cx = W / 2, cy = H / 2, S = 34;
-  demoAxes(ctx, W, H, cx, cy);
-  ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 2.5;
   var feat = "";
   var type = (meta.data || {}).type || "ellipse";
   function px(x){ return cx + x * S; }
   function py(y){ return cy - y * S; }
+  /* PATCH-V8-3-FPS: 静态层（坐标轴/曲线/特征点/特征文案）离屏缓存；动画帧只贴图+画动点 */
+  var key = (cur.id || "") + "|" + JSON.stringify(P) + "|" + W + "x" + H;
+  var cache = DEMO_STATE.conicCache || (DEMO_STATE.conicCache = {});
+  if (cache.key === key && cache.off){
+    ctx.drawImage(cache.off, 0, 0);
+  } else {
+    var off = document.createElement("canvas"); off.width = W; off.height = H;
+    var octx = off.getContext("2d");
+    if (!octx){ octx = ctx; }
+  demoAxes(octx, W, H, cx, cy);
+  octx.strokeStyle = "#2F6FED"; octx.lineWidth = 2.5;
   if (type === "circle"){
     var r = P.r || 3;
-    ctx.beginPath(); ctx.arc(cx, cy, r * S, 0, Math.PI * 2); ctx.stroke();
-    demoDot(ctx, cx, cy, 5, "#E8734A");
-    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(px(-r), cy); ctx.lineTo(px(r), cy); ctx.stroke(); });
+    octx.beginPath(); octx.arc(cx, cy, r * S, 0, Math.PI * 2); octx.stroke();
+    demoDot(octx, cx, cy, 5, "#E8734A");
+    demoDashed(octx, function(){ octx.strokeStyle = "#9ca3af"; octx.beginPath(); octx.moveTo(px(-r), cy); octx.lineTo(px(r), cy); octx.stroke(); });
     feat = "圆心 (0, 0) · 半径 r=" + r + " · 圆方程 x²+y²=" + (r * r) + " · 直径端点用虚线标出";
     if (P.d != null){
       var dd = P.d;
-      ctx.strokeStyle = "#E8734A"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, py(dd)); ctx.lineTo(W, py(dd)); ctx.stroke();
+      octx.strokeStyle = "#E8734A"; octx.lineWidth = 2; octx.beginPath(); octx.moveTo(0, py(dd)); octx.lineTo(W, py(dd)); octx.stroke();
       var chord = dd < r ? 2 * Math.sqrt(r * r - dd * dd) : 0;
-      demoDot(ctx, px(-Math.sqrt(Math.max(0, r * r - dd * dd))), py(dd), 4, "#0E9F6E");
-      demoDot(ctx, px(Math.sqrt(Math.max(0, r * r - dd * dd))), py(dd), 4, "#0E9F6E");
+      demoDot(octx, px(-Math.sqrt(Math.max(0, r * r - dd * dd))), py(dd), 4, "#0E9F6E");
+      demoDot(octx, px(Math.sqrt(Math.max(0, r * r - dd * dd))), py(dd), 4, "#0E9F6E");
       feat += "<br>红线为直线（到圆心距离 d=" + dd + "）· " + (dd < r ? "d<r：直线与圆相交，弦长 l=2√(r²−d²)=" + chord.toFixed(2) + "（绿点为弦端点）" : dd === r ? "d=r：直线与圆相切" : "d>r：直线与圆相离");
     }
     if (P.k != null){
       var kk = P.k, bb = r * Math.sqrt(kk * kk + 1);
-      ctx.strokeStyle = "#E8734A"; ctx.lineWidth = 2; ctx.beginPath();
-      ctx.moveTo(px(-9), py(kk * -9 + bb)); ctx.lineTo(px(9), py(kk * 9 + bb)); ctx.stroke();
+      octx.strokeStyle = "#E8734A"; octx.lineWidth = 2; octx.beginPath();
+      octx.moveTo(px(-9), py(kk * -9 + bb)); octx.lineTo(px(9), py(kk * 9 + bb)); octx.stroke();
       var tx = -kk * bb / (kk * kk + 1), ty = kk * tx + bb;
-      demoDot(ctx, px(tx), py(ty), 5, "#0E9F6E");
+      demoDot(octx, px(tx), py(ty), 5, "#0E9F6E");
       feat += "<br>红线为切线 y=" + kk + "x+" + bb.toFixed(2) + "（斜率 k=" + kk + "）· 切点 (" + tx.toFixed(2) + ", " + ty.toFixed(2) + ") 绿点 · 切点处半径与切线垂直";
     }
   } else if (type === "ellipse"){
@@ -25298,43 +25476,56 @@ function demoDrawConic(){
     if (P.e != null){ b = a * Math.sqrt(Math.max(0.01, 1 - P.e * P.e)); }
     if (b > a){ var tmp = a; a = b; b = tmp; }
     var c = Math.sqrt(Math.max(0, a * a - b * b));
-    ctx.beginPath();
-    for (var i = 0; i <= 120; i++){ var t = 2 * Math.PI * i / 120; var x = a * Math.cos(t), y = b * Math.sin(t); if (i === 0) ctx.moveTo(px(x), py(y)); else ctx.lineTo(px(x), py(y)); }
-    ctx.stroke();
-    demoDot(ctx, px(-c), cy, 5, "#E8734A"); demoDot(ctx, px(c), cy, 5, "#E8734A");
-    demoDot(ctx, px(-a), cy, 4, "#0E9F6E"); demoDot(ctx, px(a), cy, 4, "#0E9F6E");
-    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(px(-a * a / c), 0); ctx.lineTo(px(-a * a / c), H); ctx.moveTo(px(a * a / c), 0); ctx.lineTo(px(a * a / c), H); ctx.stroke(); });
+    octx.beginPath();
+    for (var i = 0; i <= 120; i++){ var t = 2 * Math.PI * i / 120; var x = a * Math.cos(t), y = b * Math.sin(t); if (i === 0) octx.moveTo(px(x), py(y)); else octx.lineTo(px(x), py(y)); }
+    octx.stroke();
+    demoDot(octx, px(-c), cy, 5, "#E8734A"); demoDot(octx, px(c), cy, 5, "#E8734A");
+    demoDot(octx, px(-a), cy, 4, "#0E9F6E"); demoDot(octx, px(a), cy, 4, "#0E9F6E");
+    demoDashed(octx, function(){ octx.strokeStyle = "#9ca3af"; octx.beginPath(); octx.moveTo(px(-a * a / c), 0); octx.lineTo(px(-a * a / c), H); octx.moveTo(px(a * a / c), 0); octx.lineTo(px(a * a / c), H); octx.stroke(); });
     feat = "长轴 2a=" + (2 * a) + " · 短轴 2b=" + (2 * b) + " · 焦点 (±" + c.toFixed(2) + ", 0) 红点 · 顶点 (±" + a + ", 0) 绿点 · 离心率 e=" + (c / a).toFixed(2) + " · 准线 x=±" + (a * a / c).toFixed(2) + "（虚线）";
   } else if (type === "parabola"){
     var p = P.p || 2;
-    ctx.beginPath();
-    for (var yy = -6; yy <= 6; yy += 0.1){ var xx = yy * yy / (2 * p); if (yy === -6) ctx.moveTo(px(xx), py(yy)); else ctx.lineTo(px(xx), py(yy)); }
-    ctx.stroke();
-    demoDot(ctx, px(p / 2), cy, 5, "#E8734A");
-    demoDashed(ctx, function(){ ctx.strokeStyle = "#9ca3af"; ctx.beginPath(); ctx.moveTo(px(-p / 2), 0); ctx.lineTo(px(-p / 2), H); ctx.stroke(); });
+    octx.beginPath();
+    for (var yy = -6; yy <= 6; yy += 0.1){ var xx = yy * yy / (2 * p); if (yy === -6) octx.moveTo(px(xx), py(yy)); else octx.lineTo(px(xx), py(yy)); }
+    octx.stroke();
+    demoDot(octx, px(p / 2), cy, 5, "#E8734A");
+    demoDashed(octx, function(){ octx.strokeStyle = "#9ca3af"; octx.beginPath(); octx.moveTo(px(-p / 2), 0); octx.lineTo(px(-p / 2), H); octx.stroke(); });
     feat = "焦点 (" + (p / 2) + ", 0) 红点 · 准线 x=" + (-p / 2) + "（虚线） · 顶点 (0, 0) · 方程 y²=" + (2 * p) + "x · p=" + p;
   } else if (type === "hyperbola"){
     var ha = P.a || 3, hb = P.b || 2;
     var hc = Math.sqrt(ha * ha + hb * hb);
-    ctx.beginPath();
-    for (var xx2 = ha; xx2 <= 9; xx2 += 0.1){ var yy2 = hb * Math.sqrt(xx2 * xx2 / (ha * ha) - 1); ctx.moveTo(px(xx2), py(yy2)); ctx.lineTo(px(xx2 + 0.1), py(hb * Math.sqrt((xx2 + 0.1) * (xx2 + 0.1) / (ha * ha) - 1))); }
-    ctx.stroke(); ctx.beginPath();
-    for (var xx3 = ha; xx3 <= 9; xx3 += 0.1){ var yy3 = -hb * Math.sqrt(xx3 * xx3 / (ha * ha) - 1); ctx.moveTo(px(xx3), py(yy3)); ctx.lineTo(px(xx3 + 0.1), py(-hb * Math.sqrt((xx3 + 0.1) * (xx3 + 0.1) / (ha * ha) - 1))); }
-    ctx.stroke(); ctx.beginPath();
-    for (var xx4 = -ha; xx4 >= -9; xx4 -= 0.1){ var yy4 = hb * Math.sqrt(xx4 * xx4 / (ha * ha) - 1); ctx.moveTo(px(xx4), py(yy4)); ctx.lineTo(px(xx4 - 0.1), py(hb * Math.sqrt((xx4 - 0.1) * (xx4 - 0.1) / (ha * ha) - 1))); }
-    ctx.stroke(); ctx.beginPath();
-    for (var xx5 = -ha; xx5 >= -9; xx5 -= 0.1){ var yy5 = -hb * Math.sqrt(xx5 * xx5 / (ha * ha) - 1); ctx.moveTo(px(xx5), py(yy5)); ctx.lineTo(px(xx5 - 0.1), py(-hb * Math.sqrt((xx5 - 0.1) * (xx5 - 0.1) / (ha * ha) - 1))); }
-    ctx.stroke();
-    demoDot(ctx, px(-hc), cy, 5, "#E8734A"); demoDot(ctx, px(hc), cy, 5, "#E8734A");
-    demoDot(ctx, px(-ha), cy, 4, "#0E9F6E"); demoDot(ctx, px(ha), cy, 4, "#0E9F6E");
-    demoDashed(ctx, function(){
-      ctx.strokeStyle = "#9ca3af";
-      ctx.beginPath(); ctx.moveTo(px(-9), py(-9 * hb / ha)); ctx.lineTo(px(9), py(9 * hb / ha)); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(px(-9), py(9 * hb / ha)); ctx.lineTo(px(9), py(-9 * hb / ha)); ctx.stroke();
+    octx.beginPath();
+    for (var xx2 = ha; xx2 <= 9; xx2 += 0.1){ var yy2 = hb * Math.sqrt(xx2 * xx2 / (ha * ha) - 1); octx.moveTo(px(xx2), py(yy2)); octx.lineTo(px(xx2 + 0.1), py(hb * Math.sqrt((xx2 + 0.1) * (xx2 + 0.1) / (ha * ha) - 1))); }
+    octx.stroke(); octx.beginPath();
+    for (var xx3 = ha; xx3 <= 9; xx3 += 0.1){ var yy3 = -hb * Math.sqrt(xx3 * xx3 / (ha * ha) - 1); octx.moveTo(px(xx3), py(yy3)); octx.lineTo(px(xx3 + 0.1), py(-hb * Math.sqrt((xx3 + 0.1) * (xx3 + 0.1) / (ha * ha) - 1))); }
+    octx.stroke(); octx.beginPath();
+    for (var xx4 = -ha; xx4 >= -9; xx4 -= 0.1){ var yy4 = hb * Math.sqrt(xx4 * xx4 / (ha * ha) - 1); octx.moveTo(px(xx4), py(yy4)); octx.lineTo(px(xx4 - 0.1), py(hb * Math.sqrt((xx4 - 0.1) * (xx4 - 0.1) / (ha * ha) - 1))); }
+    octx.stroke(); octx.beginPath();
+    for (var xx5 = -ha; xx5 >= -9; xx5 -= 0.1){ var yy5 = -hb * Math.sqrt(xx5 * xx5 / (ha * ha) - 1); octx.moveTo(px(xx5), py(yy5)); octx.lineTo(px(xx5 - 0.1), py(-hb * Math.sqrt((xx5 - 0.1) * (xx5 - 0.1) / (ha * ha) - 1))); }
+    octx.stroke();
+    demoDot(octx, px(-hc), cy, 5, "#E8734A"); demoDot(octx, px(hc), cy, 5, "#E8734A");
+    demoDot(octx, px(-ha), cy, 4, "#0E9F6E"); demoDot(octx, px(ha), cy, 4, "#0E9F6E");
+    demoDashed(octx, function(){
+      octx.strokeStyle = "#9ca3af";
+      octx.beginPath(); octx.moveTo(px(-9), py(-9 * hb / ha)); octx.lineTo(px(9), py(9 * hb / ha)); octx.stroke();
+      octx.beginPath(); octx.moveTo(px(-9), py(9 * hb / ha)); octx.lineTo(px(9), py(-9 * hb / ha)); octx.stroke();
     });
     feat = "实轴 2a=" + (2 * ha) + " · 虚轴 2b=" + (2 * hb) + " · 焦点 (±" + hc.toFixed(2) + ", 0) 红点 · 顶点 (±" + ha + ", 0) 绿点 · 离心率 e=" + (hc / ha).toFixed(2) + " · 渐近线 y=±" + (hb / ha).toFixed(2) + "x（虚线）";
   }
   var f = $("g-demo-features"); if (f) f.innerHTML = '<div style="font-size:14px;line-height:1.8"><b>重要特征</b>（虚线为辅助线、实线为主曲线；<span style="color:#E8734A">●</span> 焦点、<span style="color:#0E9F6E">●</span> 顶点）<br>' + esc(feat) + '</div>';
+    if (octx !== ctx){ cache.key = key; cache.off = off; ctx.drawImage(off, 0, 0); }
+  }
+  if (DEMO_STATE.anim && DEMO_STATE.anim.running){
+    var th = DEMO_STATE.anim.t % (Math.PI * 2), qx = 0, qy = 0;
+    if (type === "circle"){ var rr = P.r || 3; qx = rr * Math.cos(th); qy = rr * Math.sin(th); }
+    else if (type === "ellipse"){ var ea = P.a || 5, eb = P.b || 3; if (P.e != null) eb = ea * Math.sqrt(Math.max(0.01, 1 - P.e * P.e)); if (eb > ea){ var _t = ea; ea = eb; eb = _t; } qx = ea * Math.cos(th); qy = eb * Math.sin(th); }
+    else if (type === "parabola"){ var pp = P.p || 2, s2 = Math.sin(th) * 6; qy = s2; qx = s2 * s2 / (2 * pp); }
+    else if (type === "hyperbola"){ var ha = P.a || 3, hb = P.b || 2; var u = (DEMO_STATE.anim.t % 4) - 2; qx = ha + Math.abs(u) * 1.5; qy = hb * Math.sqrt(Math.max(0, qx * qx / (ha * ha) - 1)) * (u >= 0 ? 1 : -1); }
+    demoDot(ctx, px(qx), py(qy), 7, "#E8734A");
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(px(qx), py(qy), 3, 0, Math.PI * 2); ctx.fill();
+    demoDashed(ctx, function(){ ctx.strokeStyle = "#E8734A"; ctx.beginPath(); ctx.moveTo(px(qx), cy); ctx.lineTo(px(qx), py(qy)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(cx, py(qy)); ctx.lineTo(px(qx), py(qy)); ctx.stroke(); });
+    DEMO_STATE.animLast = { x: qx, y: qy };
+  }
 }
 
 /* ---------- 立体几何 3D ---------- */
@@ -25513,6 +25704,15 @@ function demoDrawVector(){
     feat = "a⃗=(" + x1 + ", " + y1 + ") · b⃗=(" + x2 + ", " + y2 + ") · a⃗+b⃗=(" + (x1 + x2) + ", " + (y1 + y2) + ") · a⃗−b⃗=(" + (x1 - x2) + ", " + (y1 - y2) + ") · 数量积 a⃗·b⃗=" + (x1 * x2 + y1 * y2) + " · 中点（绿点）((" + mx + ", " + my + "))，中点公式 ((x₁+x₂)/2, (y₁+y₂)/2)";
   }
   var f = $("g-demo-features"); if (f) f.innerHTML = '<div style="font-size:14px;line-height:1.8"><b>重要特征</b>（虚线为辅助线、实线为向量）<br>' + esc(feat) + '</div>';
+  if (DEMO_STATE.anim && DEMO_STATE.anim.running && type === "add"){
+    var ph = (DEMO_STATE.anim.t % 2) / 2, ex = (ax + bx) * ph, ey = (ay + by) * ph;
+    var ep = V(ex, ey);
+    ctx.strokeStyle = "#0E9F6E"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ep[0], ep[1]); ctx.stroke();
+    demoDot(ctx, ep[0], ep[1], 7, "#0E9F6E");
+    ctx.fillStyle = "#0E9F6E"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("合向量生长中 " + Math.round(ph * 100) + "%", ep[0] + 10, ep[1] - 10);
+  }
 }
 
 /* ---------- 数列与分布图表 ---------- */
@@ -25679,7 +25879,7 @@ function demoOpenPhys2(id){
     + '<button class="g-btn ghost small" type="button" data-demo-sim-reset>重置</button>'
     + '<label class="fx-pl" style="margin:0">速度 <input type="range" id="g-demo-sim-speed" min="0.25" max="3" step="0.25" value="1"><span id="g-demo-sim-speed-val">1×</span></label>'
     + '</div><div id="g-demo-sim-readout" style="margin-top:10px;font-size:14px;line-height:1.8"></div>'
-    + '<p class="g-note" style="margin-top:8px">只模拟本模型这一种情形，不宣称通用物理引擎；调参数后点“开始模拟”，静态类模型调参即实时重绘。</p>');
+    + '<p class="g-note" style="margin-top:8px">只模拟本模型这一种情形，不宣称通用物理引擎；调参数后点“开始模拟”，静态类模型调参即实时重绘。</p>', { noSimBar: true });
   DEMO_STATE.sim = { running: false, t: 0, last: 0, speed: 1, params: demoReadParams(meta) };
   demoPhys2Draw(0);
 }
@@ -26241,6 +26441,7 @@ function demoOpenDiagram(id){
 function demoDiagramValues(meta){
   var P = demoReadParams(meta);
   var vals = {};
+  if (DEMO_STATE.anim && DEMO_STATE.anim.running && DEMO_STATE.animPhase != null){ P.phase = DEMO_STATE.animPhase; P.step = DEMO_STATE.animPhase; }
   Object.keys(P).forEach(function(k){ vals[k] = P[k]; });
   var d = meta.data || {};
   if (d.phases){
@@ -26381,7 +26582,7 @@ function demoPackLoadAll(){
   return Promise.all(jobs);
 }
 
-function demoChemNote(){ return "化学模拟本轮只做策展式预制模型（33 个：分子结构 24 个、反应 9 个），未实现通用化学模拟，原因是每种反应需单独建模：任意输入物质与仪器就自动模拟反应本轮不做。"; }
+function demoChemNote(){ return "化学模型分两类：分子结构用球棍 3D（可旋转、自动转动、带键角读数）；原电池 / 电解水 / 酸碱中和是互动实验台（可开关、调参、看电流表指针与实时现象）。通用“任意物质自动模拟”仍不做，每种反应需单独建模。"; }
 function demoAllModels(){
   var out = [];
   function pushAll(arr, kind, subject){ arr.forEach(function(m){ out.push({ kind: kind, subject: subject, id: m.id, name: m.name, grade: m.grade, kw: m.kw, desc: m.desc || m.note || "" }); }); }
@@ -26431,6 +26632,7 @@ function demoRender(){
   }
   var detail = $("g-demo-detail");
   if (DEMO_STATE.tab === "papers"){
+    DEMO_STATE.openKey = null;
     host.innerHTML = '<div class="g-card g-empty"><div style="font-size:15px;font-weight:600">图形演示的配套真题在“搜索”Tab 里找</div>'
       + '<p class="g-note" style="margin:8px 0 12px">本轮图形演示只做模型本身；配套真题请到搜索页按科目与年份检索。</p>'
       + '<button class="g-btn small" type="button" data-demo-goto-search>去搜索真题 ›</button></div>';
@@ -26448,16 +26650,21 @@ function demoRender(){
       /* PATCH-V8-2-v1: 未下载行整行可点 → 触发下载（此前只有小按钮可点，点卡片本身毫无反应）；
        * 下载中显示“下载中…”禁用态，下载完重渲染为“打开”。 */
       var dlNow = (DEMO_STATE.downloadingPack === m.pack);
+      hh += '<div class="g-demo-rowwrap" data-demo-rowwrap="' + esc(m.kind + ":" + m.id) + '">';
       hh += '<div class="g-card g-demo-item" style="display:flex;align-items:center;gap:10px;cursor:pointer" data-demo-pack-dl="' + esc(m.pack) + '">'
         + '<span class="g-t" style="flex:1"><b>' + esc(m.name) + '</b><span>' + esc(m.desc || "") + '</span><span class="g-note">扩展包 · 未下载 · 点此下载</span></span>'
         + '<button type="button" class="g-btn small"' + (dlNow ? ' disabled' : '') + ' data-demo-pack-dl="' + esc(m.pack) + '">' + (dlNow ? "下载中…" : "下载") + '</button></div>';
     } else {
+      hh += '<div class="g-demo-rowwrap" data-demo-rowwrap="' + esc(m.kind + ":" + m.id) + '">';
       hh += '<button type="button" class="g-card g-demo-item" data-demo-open="' + m.kind + ":" + m.id + '">'
         + '<span class="g-t"><b>' + esc(m.name) + '</b><span>' + esc(m.desc || "") + '</span>' + (m.pack ? '<span class="g-note">扩展包 · 已下载</span>' : "") + '</span>'
         + '<span style="flex:none;font-size:13px;color:var(--blue,#0a84ff);font-weight:600">打开</span><span class="g-chev">›</span></button>';
     }
+    if (DEMO_STATE.openKey === (m.kind + ":" + m.id)) hh += '<div class="g-demo-inline" id="g-demo-detail"></div>';
+    hh += '</div>';
   });
   host.innerHTML = hh;
+  if (DEMO_STATE.openKey){ var _ok = list.some(function(x){ return (x.kind + ":" + x.id) === DEMO_STATE.openKey; }); if (_ok) demoOpenFill(DEMO_STATE.openKey); else DEMO_STATE.openKey = null; }
   var cl = $("g-demo-count-line");
   if (cl){
     var all = demoAllModels();
@@ -26479,6 +26686,7 @@ function openDemoView(){
   window.scrollTo(0, 0);
 }
 function closeDemoView(){
+  DEMO_STATE.openKey = null;
   demoStopAll();
   $("g-demo-view").classList.remove("active");
   $("g-home-main").style.display = "";
@@ -26487,6 +26695,9 @@ function closeDemoView(){
   window.scrollTo(0, 0);
 }
 function demoStopAll(){
+  if (DEMO_STATE.anim){ DEMO_STATE.anim.running = false; if (DEMO_STATE.anim.raf){ try { cancelAnimationFrame(DEMO_STATE.anim.raf); } catch (e) {} } DEMO_STATE.anim = null; }
+  if (DEMO_STATE.lab){ DEMO_STATE.lab.running = false; if (DEMO_STATE.lab.raf){ try { cancelAnimationFrame(DEMO_STATE.lab.raf); } catch (e) {} } DEMO_STATE.lab = null; }
+  DEMO_STATE.animPhase = null; DEMO_STATE._diagDrawn = false;
   if (DEMO_STATE.raf){ try { cancelAnimationFrame(DEMO_STATE.raf); } catch (e) {} DEMO_STATE.raf = 0; }
   if (DEMO_STATE.sim){ DEMO_STATE.sim.running = false; DEMO_STATE.sim = null; }
   if (DEMO_STATE.three){ try { if (DEMO_STATE.three.renderer) DEMO_STATE.three.renderer.dispose(); } catch (e) {} DEMO_STATE.three = null; }
@@ -26603,6 +26814,7 @@ function demoOpenMath(id){
     + '<div class="fx-canvas-wrap"><canvas id="g-demo-canvas" width="680" height="440"></canvas></div>'
     + '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="g-btn small" type="button" data-demo-view3d>切换 3D 视角</button><span class="g-note" id="g-demo-view-note" style="align-self:center">2D 视图 · 拖动 3D 视图可旋转</span></div>'
     + '<div id="g-demo-features" style="margin-top:10px"></div>'
+    + demoSimBarHTML(m)
     + '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="g-btn small" type="button" data-demo-goto-match="' + esc(m.q || m.name) + '">练相关题 ›</button><span class="g-note" style="align-self:center">关联题来自本地题库 + 已结构化真题（考点匹配）</span></div>'
     + '</div>';
   demoDrawMath();
@@ -26654,37 +26866,47 @@ function demoDrawMath(){
   if (!parsed.fn){ if (feat) feat.innerHTML = '<p class="g-note">表达式解析失败：' + esc(parsed.err || "") + '。只支持数字、x、π、e、+ - * / ^ 与 sin/cos/tan/ln/log/sqrt/abs/exp。</p>'; return; }
   var ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
     if (!ctx){ var m0 = (cur.meta || demoMathModel(cur.id)); var fd0 = demoMathFeaturesData(parsed.fn); if (feat) feat.innerHTML = demoMathFeaturesHTML(m0, cur, fd0.zeros, fd0.extrema, []) + '<p class="g-note">当前环境不支持 Canvas 2D 绘图，曲线未绘制，特征数据如上。</p>'; return; }
-  ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
   var x0 = -10, x1 = 10, y0 = -7, y1 = 7;
   function px(x){ return (x - x0) / (x1 - x0) * W; }
   function py(y){ return H - (y - y0) / (y1 - y0) * H; }
-  ctx.strokeStyle = "#e5e7eb"; ctx.lineWidth = 1;
-  for (var gx = -10; gx <= 10; gx += 2){ ctx.beginPath(); ctx.moveTo(px(gx), 0); ctx.lineTo(px(gx), H); ctx.stroke(); }
-  for (var gy = -6; gy <= 6; gy += 2){ ctx.beginPath(); ctx.moveTo(0, py(gy)); ctx.lineTo(W, py(gy)); ctx.stroke(); }
-  ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(0, py(0)); ctx.lineTo(W, py(0)); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(px(0), 0); ctx.lineTo(px(0), H); ctx.stroke();
   var m = (cur.meta || demoMathModel(cur.id));
+  /* PATCH-V8-3-FPS: 静态层（网格/曲线/特征点/特征文案）离屏缓存；动画帧只贴图+画动点，不再每帧重算 600 点+二分零点+重写 innerHTML */
+  var key = (cur.id || "") + "|" + (parsed.src || "") + "|" + W + "x" + H;
+  var cache = DEMO_STATE.mathCache || (DEMO_STATE.mathCache = {});
+  if (cache.key === key && cache.off){
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(cache.off, 0, 0);
+  } else {
+    var off = document.createElement("canvas"); off.width = W; off.height = H;
+    var octx = off.getContext("2d");
+    if (!octx){ octx = ctx; }
+  octx.clearRect(0, 0, W, H);
+  octx.fillStyle = "#fff"; octx.fillRect(0, 0, W, H);
+  octx.strokeStyle = "#e5e7eb"; octx.lineWidth = 1;
+  for (var gx = -10; gx <= 10; gx += 2){ octx.beginPath(); octx.moveTo(px(gx), 0); octx.lineTo(px(gx), H); octx.stroke(); }
+  for (var gy = -6; gy <= 6; gy += 2){ octx.beginPath(); octx.moveTo(0, py(gy)); octx.lineTo(W, py(gy)); octx.stroke(); }
+  octx.strokeStyle = "#9ca3af"; octx.lineWidth = 1.5;
+  octx.beginPath(); octx.moveTo(0, py(0)); octx.lineTo(W, py(0)); octx.stroke();
+  octx.beginPath(); octx.moveTo(px(0), 0); octx.lineTo(px(0), H); octx.stroke();
   /* 辅助线（虚线）：渐近线 / 对称轴 / 水平渐近线 */
-  ctx.setLineDash([6, 5]); ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 1.2;
+  octx.setLineDash([6, 5]); octx.strokeStyle = "#9ca3af"; octx.lineWidth = 1.2;
   var aux = [];
   if (m.family === "tan"){
     for (var k = -3; k <= 3; k++){
       var ax = (Math.PI / 2 + k * Math.PI - cur.c) / cur.b;
-      if (ax > x0 && ax < x1){ ctx.beginPath(); ctx.moveTo(px(ax), 0); ctx.lineTo(px(ax), H); ctx.stroke(); aux.push("渐近线 x=" + ax.toFixed(2)); }
+      if (ax > x0 && ax < x1){ octx.beginPath(); octx.moveTo(px(ax), 0); octx.lineTo(px(ax), H); octx.stroke(); aux.push("渐近线 x=" + ax.toFixed(2)); }
     }
   }
-  if (m.family === "log"){ ctx.beginPath(); ctx.moveTo(px(0), 0); ctx.lineTo(px(0), H); ctx.stroke(); aux.push("渐近线 x=0"); }
-  if (m.family === "exp"){ ctx.beginPath(); ctx.moveTo(0, py(cur.d)); ctx.lineTo(W, py(cur.d)); ctx.stroke(); aux.push("水平渐近线 y=" + cur.d); }
+  if (m.family === "log"){ octx.beginPath(); octx.moveTo(px(0), 0); octx.lineTo(px(0), H); octx.stroke(); aux.push("渐近线 x=0"); }
+  if (m.family === "exp"){ octx.beginPath(); octx.moveTo(0, py(cur.d)); octx.lineTo(W, py(cur.d)); octx.stroke(); aux.push("水平渐近线 y=" + cur.d); }
   if (m.family === "quadratic" && cur.a !== 0){
     var vx = -cur.b / (2 * cur.a);
-    ctx.beginPath(); ctx.moveTo(px(vx), 0); ctx.lineTo(px(vx), H); ctx.stroke();
+    octx.beginPath(); octx.moveTo(px(vx), 0); octx.lineTo(px(vx), H); octx.stroke();
     aux.push("对称轴 x=" + vx.toFixed(2));
   }
-  ctx.setLineDash([]);
+  octx.setLineDash([]);
   /* 主曲线（实线） */
-  ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 2.5; ctx.beginPath();
+  octx.strokeStyle = "#2F6FED"; octx.lineWidth = 2.5; octx.beginPath();
   var started = false, prevY = 0;
   var N = 600, zeros = [], extrema = [], pts = [];
   for (var i = 0; i <= N; i++){
@@ -26692,14 +26914,14 @@ function demoDrawMath(){
     var y = demoEvalAt(parsed.fn, x);
     pts.push([x, y]);
     if (!isFinite(y) || y < y0 - 3 || y > y1 + 3){ started = false; continue; }
-    if (!started){ ctx.moveTo(px(x), py(y)); started = true; }
+    if (!started){ octx.moveTo(px(x), py(y)); started = true; }
     else {
-      if (Math.abs(y - prevY) > 4){ ctx.moveTo(px(x), py(y)); }
-      else ctx.lineTo(px(x), py(y));
+      if (Math.abs(y - prevY) > 4){ octx.moveTo(px(x), py(y)); }
+      else octx.lineTo(px(x), py(y));
     }
     prevY = y;
   }
-  ctx.stroke();
+  octx.stroke();
   /* 特征点：零点（采样符号变号 + 二分）与极值点 */
   for (var j = 1; j < pts.length; j++){
     var yA = pts[j - 1][1], yB = pts[j][1];
@@ -26716,11 +26938,26 @@ function demoDrawMath(){
         extrema.push([pts[k2][0], y1v]);
     }
   }
-  ctx.fillStyle = "#E8734A";
-  zeros.slice(0, 12).forEach(function(zx){ ctx.beginPath(); ctx.arc(px(zx), py(0), 4.5, 0, Math.PI * 2); ctx.fill(); });
-  ctx.fillStyle = "#0E9F6E";
-  extrema.slice(0, 12).forEach(function(p){ ctx.beginPath(); ctx.arc(px(p[0]), py(p[1]), 4.5, 0, Math.PI * 2); ctx.fill(); });
+  octx.fillStyle = "#E8734A";
+  zeros.slice(0, 12).forEach(function(zx){ octx.beginPath(); octx.arc(px(zx), py(0), 4.5, 0, Math.PI * 2); octx.fill(); });
+  octx.fillStyle = "#0E9F6E";
+  extrema.slice(0, 12).forEach(function(p){ octx.beginPath(); octx.arc(px(p[0]), py(p[1]), 4.5, 0, Math.PI * 2); octx.fill(); });
   if (feat) feat.innerHTML = demoMathFeaturesHTML(m, cur, zeros, extrema, aux);
+    if (octx !== ctx){ cache.key = key; cache.off = off; ctx.clearRect(0, 0, W, H); ctx.drawImage(off, 0, 0); }
+  }
+  if (DEMO_STATE.anim && DEMO_STATE.anim.running){
+    var at = DEMO_STATE.anim.t % 6, ax = -10 + 20 * (at / 6);
+    var ay = demoEvalAt(parsed.fn, ax);
+    if (isFinite(ay) && ay > y0 - 3 && ay < y1 + 3){
+      ctx.strokeStyle = "#E8734A"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(px(ax), py(0)); ctx.lineTo(px(ax), py(ay)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "#E8734A"; ctx.beginPath(); ctx.arc(px(ax), py(ay), 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(px(ax), py(ay), 3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#E8734A"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "left";
+      ctx.fillText("(" + ax.toFixed(1) + ", " + ay.toFixed(2) + ")", Math.min(px(ax) + 10, W - 110), Math.max(py(ay) - 10, 16));
+    }
+    DEMO_STATE.animLast = { x: ax, y: ay };
+  }
 }
 function demoMakeOrbit(canvas, camera, render){
   var st = { theta: 0.7, phi: 1.05, r: 16, dragging: false, lx: 0, ly: 0 };
@@ -26994,6 +27231,7 @@ function demoOpenChem(id){
     else toast("该模型尚未下载，请先下载扩展包");
     return;
   } /* PATCH-V8-1: 新化学模型走通用球棍引擎 */
+  if (id === "galvanic" || id === "electrolysis" || id === "neutralization"){ demoOpenLab(id); return; } /* PATCH-V8-3: 电化学/中和互动实验台 */
   demoStopAll();
   DEMO_STATE.current = { kind: "chem", id: id };
   var meta = null;
@@ -27005,6 +27243,7 @@ function demoOpenChem(id){
     + '<p style="margin:10px 0 0;font-size:16px;font-weight:600">' + esc(meta.eq) + '</p>'
     + '<p class="g-note" style="margin:6px 0 0">' + esc(meta.note) + '</p>'
     + '<div class="fx-canvas-wrap"><canvas id="g-demo-canvas" width="680" height="440"></canvas></div>'
+    + demoSimBarHTML(meta)
     + '<p class="g-note" style="margin-top:8px">3D 视图 · 拖动旋转、滚轮缩放（Three.js 本地库）。' + esc(demoChemNote()) + '</p>'
     + '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="g-btn small" type="button" data-demo-goto-match="' + esc(meta.name) + '">练相关题 ›</button><span class="g-note" style="align-self:center">关联题来自本地题库 + 已结构化真题（考点匹配）</span></div>'
     + '</div>';
@@ -27071,6 +27310,184 @@ function demoBuildChem(id){
 }
 
 /* ----- 演示入口分发与事件接线 ----- */
+
+/* ================= PATCH-V8-3: 电化学 / 中和互动实验台 =================
+ * 标准：@看见化学 互动课件——可上手点：开关、电流表指针、电子/离子流动、标注、步骤、实时现象。 */
+function demoLabCv(){ var cv = $("g-demo-canvas"); if (!cv) return null; var ctx = cv.getContext("2d"); ctx.clearRect(0, 0, 680, 440); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 680, 440); return { cv: cv, ctx: ctx }; }
+function demoLabLabel(ctx, x, y, text, color){ ctx.fillStyle = color || "#111"; ctx.font = "13px sans-serif"; ctx.textAlign = "left"; ctx.fillText(text, x, y); }
+function demoLabBeaker(ctx, x, y, w, h, fill, label){ ctx.fillStyle = fill; ctx.fillRect(x + 3, y + h * 0.45, w - 6, h * 0.55 - 3); ctx.strokeStyle = "#6b7280"; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h); ctx.fillStyle = "#111"; ctx.font = "13px sans-serif"; ctx.textAlign = "center"; ctx.fillText(label, x + w / 2, y + h + 16); }
+function demoOpenLab(id){
+  demoStopAll();
+  var meta = null; DEMO_CHEM.forEach(function(m){ if (m.id === id) meta = m; });
+  if (!meta){ toast("找不到该实验模型"); return; }
+  DEMO_STATE.current = { kind: "lab", id: id, meta: meta };
+  var host = $("g-demo-detail"); if (!host) return;
+  var ctrls = "";
+  if (id === "galvanic"){
+    ctrls = '<label class="fx-pl">Cu²⁺ 浓度 <input type="range" data-demo-lab-param="cu" min="0.1" max="2" step="0.1" value="1"><span data-demo-lab-param-val="cu">1.0</span> mol/L</label>'
+      + '<label class="fx-pl">Zn²⁺ 浓度 <input type="range" data-demo-lab-param="zn" min="0.1" max="2" step="0.1" value="1"><span data-demo-lab-param-val="zn">1.0</span> mol/L</label>'
+      + '<label class="fx-pl">外电阻 R <input type="range" data-demo-lab-param="R" min="1" max="20" step="1" value="5"><span data-demo-lab-param-val="R">5</span> Ω</label>';
+  } else if (id === "electrolysis"){
+    ctrls = '<label class="fx-pl">电源电压 <input type="range" data-demo-lab-param="V" min="6" max="12" step="1" value="9"><span data-demo-lab-param-val="V">9</span> V</label>';
+  } else {
+    ctrls = '<label class="fx-pl">NaOH 浓度 <input type="range" data-demo-lab-param="C" min="0.05" max="0.2" step="0.05" value="0.1"><span data-demo-lab-param-val="C">0.10</span> mol/L</label>'
+      + '<button class="g-btn small" type="button" data-demo-lab-drop>滴加 1 mL</button>';
+  }
+  var swLabel = id === "neutralization" ? "开始自动滴定" : "接通导线";
+  host.innerHTML = demoDetailShell(meta,
+    '<p style="margin:10px 0 0;font-size:16px;font-weight:600">' + esc(meta.eq) + '</p>'
+    + '<p class="g-note" style="margin:6px 0 0">' + esc(meta.note) + '</p>'
+    + '<div class="g-simbar"><button class="g-btn small" type="button" data-demo-lab-switch>' + swLabel + '</button>'
+    + '<button class="g-btn ghost small" type="button" data-demo-lab-start>▶ 开始</button>'
+    + '<button class="g-btn ghost small" type="button" data-demo-lab-pause>⏸ 暂停</button>'
+    + '<button class="g-btn ghost small" type="button" data-demo-lab-reset>↺ 重置</button></div>'
+    + '<div class="fx-params">' + ctrls + '</div>'
+    + '<div class="fx-canvas-wrap"><canvas id="g-demo-canvas" width="680" height="440"></canvas></div>'
+    + '<div class="g-sim-live" id="g-demo-lab-readout"></div><div class="g-sim-phenom" id="g-demo-lab-phenom"></div>',
+    { noSimBar: true });
+  DEMO_STATE.lab = { id: id, connected: false, running: true, t: 0, raf: 0, last: 0, charge: 0, h2: 0, o2: 0, naoh: 0, dropY: -1, dropT: 0, bubbles: [], _bubT: 0, lastDom: 0, params: id === "galvanic" ? { cu: 1, zn: 1, R: 5 } : (id === "electrolysis" ? { V: 9 } : { C: 0.1 }) };
+  demoLabDraw();
+  demoLabReadout();
+  function tick(now){ var L = DEMO_STATE.lab; if (!L) return; var dt = Math.min(0.05, (now - L.last) / 1000); L.last = now; if (L.running){ L.t += dt; demoLabStep(dt); } demoLabDraw(); if (now - L.lastDom > 150){ L.lastDom = now; demoLabReadout(); } L.raf = requestAnimationFrame(tick); }
+  DEMO_STATE.lab.last = performance.now();
+  DEMO_STATE.lab.raf = requestAnimationFrame(tick);
+}
+function demoLabStep(dt){
+  var L = DEMO_STATE.lab; if (!L) return;
+  if (L.id === "galvanic"){
+    if (L.connected){ var E = 1.10 + 0.0296 * Math.log(Math.max(0.05, L.params.cu / L.params.zn)) / Math.LN10; var I = E / (L.params.R + 1); L.charge += I * dt; }
+  } else if (L.id === "electrolysis"){
+    if (L.connected){ var rate = (L.params.V / 9) * 0.02; L.h2 += rate * dt; L.o2 = L.h2 / 2; L._bubT += dt; if (L._bubT > 0.15){ L._bubT = 0; L.bubbles.push({ x: 240, y: 330, r: 3 + Math.random() * 2, side: "h" }); if (Math.random() < 0.5) L.bubbles.push({ x: 440, y: 330, r: 2 + Math.random() * 2, side: "o" }); } }
+    L.bubbles.forEach(function(b){ b.y -= 42 * dt; }); L.bubbles = L.bubbles.filter(function(b){ return b.y > 250; });
+  } else if (L.id === "neutralization"){
+    if (L.connected){ L.dropT += dt; if (L.dropT > 0.9){ L.dropT = 0; L.dropY = 195; } }
+    if (L.dropY >= 0){ L.dropY += 260 * dt; if (L.dropY >= 300){ L.dropY = -1; L.naoh += 0.5; } }
+  }
+}
+function demoLabDraw(){
+  var L = DEMO_STATE.lab; if (!L) return;
+  var g = demoLabCv(); if (!g) return; var ctx = g.ctx;
+  if (L.id === "galvanic") demoLabDrawGalvanic(ctx, L);
+  else if (L.id === "electrolysis") demoLabDrawElectrolysis(ctx, L);
+  else demoLabDrawNeutralization(ctx, L);
+}
+function demoLabDrawGalvanic(ctx, L){
+  var E = 1.10 + 0.0296 * Math.log(Math.max(0.05, L.params.cu / L.params.zn)) / Math.LN10;
+  var I = L.connected ? E / (L.params.R + 1) : 0;
+  demoLabBeaker(ctx, 40, 170, 190, 180, "rgba(147,197,253,.45)", "ZnSO₄ 溶液");
+  demoLabBeaker(ctx, 450, 170, 190, 180, "rgba(59,130,246,.5)", "CuSO₄ 溶液");
+  ctx.strokeStyle = "#6b7280"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(232, 210); ctx.lineTo(232, 130); ctx.lineTo(448, 130); ctx.lineTo(448, 210); ctx.stroke();
+  ctx.strokeStyle = "rgba(34,197,94,.8)"; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(232, 205); ctx.lineTo(232, 135); ctx.lineTo(448, 135); ctx.lineTo(448, 205); ctx.stroke();
+  demoLabLabel(ctx, 300, 118, "盐桥（KCl）", "#166534");
+  if (L.connected){ var n = 6; for (var i = 0; i < n; i++){ var s = ((L.t * 0.25 + i / n) % 1); var bx = 232 + s * 216; ctx.fillStyle = i % 2 ? "#22c55e" : "#a16207"; ctx.beginPath(); ctx.arc(bx, 132 + Math.sin(s * 9) * 2, 3.5, 0, Math.PI * 2); ctx.fill(); } }
+  var znW = 30 - Math.min(10, L.charge * 0.02), cuW = 30 + Math.min(8, L.charge * 0.02);
+  ctx.fillStyle = "#9ca3af"; ctx.fillRect(100, 90, znW, 210);
+  ctx.fillStyle = "#b45309"; ctx.fillRect(540, 90, cuW, 210);
+  demoLabLabel(ctx, 78, 78, "锌片 Zn（负极）", "#374151");
+  demoLabLabel(ctx, 520, 78, "铜片 Cu（正极）", "#7c2d12");
+  if (L.connected){
+    for (var j = 0; j < 5; j++){ var jy = 300 - ((L.t * 30 + j * 40) % 120); ctx.fillStyle = "#7c3aed"; ctx.beginPath(); ctx.arc(150 + (j % 2) * 30, jy, 4, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#fff"; ctx.font = "8px sans-serif"; ctx.textAlign = "center"; ctx.fillText("2+", 150 + (j % 2) * 30, jy + 3); }
+    for (var k = 0; k < 5; k++){ var kx = 620 - ((L.t * 36 + k * 46) % 130); ctx.fillStyle = "#1d4ed8"; ctx.beginPath(); ctx.arc(kx, 250 + (k % 2) * 40, 4, 0, Math.PI * 2); ctx.fill(); }
+  }
+  ctx.strokeStyle = "#374151"; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(115, 90); ctx.lineTo(115, 50); ctx.lineTo(200, 50); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(240, 50); ctx.lineTo(300, 50); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(380, 50); ctx.lineTo(555, 50); ctx.lineTo(555, 90); ctx.stroke();
+  ctx.fillStyle = "#374151"; ctx.beginPath(); ctx.arc(200, 50, 4, 0, Math.PI * 2); ctx.arc(240, 50, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#374151"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(200, 50);
+  if (L.connected) ctx.lineTo(240, 50); else ctx.lineTo(232, 26); ctx.stroke();
+  demoLabLabel(ctx, 196, 18, L.connected ? "开关：接通" : "开关：断开", "#374151");
+  ctx.fillStyle = "#fff"; ctx.strokeStyle = "#374151"; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(340, 50, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  var ang = (-50 + 100 * Math.min(1, I / 0.5)) * Math.PI / 180;
+  ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(340, 50); ctx.lineTo(340 + 18 * Math.sin(ang), 50 - 18 * Math.cos(ang)); ctx.stroke();
+  ctx.fillStyle = "#111"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center"; ctx.fillText("A", 340, 78);
+  demoLabLabel(ctx, 306, 100, "电流表", "#374151");
+  if (L.connected){
+    var pts = [[115, 90], [115, 50], [300, 50], [380, 50], [555, 50], [555, 90]];
+    var total = 0, segs = [];
+    for (var s0 = 0; s0 < pts.length - 1; s0++){ var dx = pts[s0 + 1][0] - pts[s0][0], dy = pts[s0 + 1][1] - pts[s0][1]; var ln = Math.sqrt(dx * dx + dy * dy); segs.push(ln); total += ln; }
+    for (var e = 0; e < 8; e++){ var d = ((L.t * 90 + e * total / 8) % total); var acc = 0, ex = pts[0][0], ey = pts[0][1];
+      for (var s1 = 0; s1 < segs.length; s1++){ if (d <= acc + segs[s1]){ var f = (d - acc) / segs[s1]; ex = pts[s1][0] + (pts[s1 + 1][0] - pts[s1][0]) * f; ey = pts[s1][1] + (pts[s1 + 1][1] - pts[s1][1]) * f; break; } acc += segs[s1]; }
+      ctx.fillStyle = "#ea580c"; ctx.beginPath(); ctx.arc(ex, ey, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "8px sans-serif"; ctx.textAlign = "center"; ctx.fillText("e", ex, ey + 3);
+    }
+    demoLabLabel(ctx, 120, 40, "电子 e⁻：锌片 → 导线 → 铜片", "#ea580c");
+  }
+  demoLabLabel(ctx, 40, 400, "负极：Zn − 2e⁻ ═══ Zn²⁺（锌片溶解）", "#374151");
+  demoLabLabel(ctx, 40, 420, "正极：Cu²⁺ + 2e⁻ ═══ Cu（铜析出）", "#374151");
+}
+function demoLabDrawElectrolysis(ctx, L){
+  demoLabBeaker(ctx, 150, 150, 380, 210, "rgba(147,197,253,.35)", "水（加少量 H₂SO₄ 增强导电）");
+  ctx.fillStyle = "#4b5563"; ctx.fillRect(230, 80, 20, 220);
+  ctx.fillStyle = "#4b5563"; ctx.fillRect(430, 80, 20, 220);
+  demoLabLabel(ctx, 196, 70, "阴极（−）", "#374151");
+  demoLabLabel(ctx, 402, 70, "阳极（+）", "#374151");
+  ctx.strokeStyle = "#374151"; ctx.lineWidth = 2; ctx.strokeRect(300, 30, 80, 34);
+  demoLabLabel(ctx, 312, 52, "直流电源", "#111");
+  ctx.beginPath(); ctx.moveTo(240, 80); ctx.lineTo(240, 47); ctx.lineTo(300, 47); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(380, 47); ctx.lineTo(440, 47); ctx.lineTo(440, 80); ctx.stroke();
+  ctx.fillStyle = "#374151"; ctx.beginPath(); ctx.arc(400, 47, 3.5, 0, Math.PI * 2); ctx.arc(420, 47, 3.5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#374151"; ctx.beginPath(); ctx.moveTo(400, 47); if (L.connected) ctx.lineTo(420, 47); else ctx.lineTo(414, 28); ctx.stroke();
+  demoLabLabel(ctx, 392, 20, L.connected ? "接通" : "断开", "#374151");
+  L.bubbles.forEach(function(b){ ctx.fillStyle = b.side === "h" ? "rgba(59,130,246,.7)" : "rgba(34,197,94,.7)"; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(b.x - 1, b.y - 1, b.r * 0.5, 0, Math.PI * 2); ctx.stroke(); });
+  demoLabLabel(ctx, 200, 330, "H₂↑", "#1d4ed8");
+  demoLabLabel(ctx, 420, 330, "O₂↑", "#15803d");
+  demoLabLabel(ctx, 40, 400, "2H₂O ═通电═ 2H₂↑ + O₂↑", "#374151");
+  demoLabLabel(ctx, 40, 420, "阴极产生 H₂，阳极产生 O₂，体积比约 2 : 1", "#374151");
+}
+function demoLabPh(V, C){ var Veq = 20 * 0.1 / C; var nH = Math.max(0, 2 - V * C), nOH = Math.max(0, V * C - 2), tot = 20 + V; if (nH > 0) return -Math.log10(nH / tot); if (nOH > 0) return 14 + Math.log10(nOH / tot); return 7; }
+function demoLabDrawNeutralization(ctx, L){
+  var C = L.params.C, Veq = 20 * 0.1 / C, V = L.naoh, ph = demoLabPh(V, C);
+  ctx.strokeStyle = "#6b7280"; ctx.lineWidth = 2; ctx.strokeRect(320, 40, 30, 150);
+  ctx.fillStyle = "rgba(59,130,246,.5)"; var lvl = Math.max(50, 185 - V * 3); ctx.fillRect(323, 45, 24, lvl - 45);
+  demoLabLabel(ctx, 360, 60, "NaOH " + C.toFixed(2) + " mol/L", "#1d4ed8");
+  demoLabLabel(ctx, 360, 80, "已加 " + V.toFixed(1) + " mL", "#374151");
+  if (L.dropY >= 0){ ctx.fillStyle = "#3b82f6"; ctx.beginPath(); ctx.arc(335, L.dropY, 5, 0, Math.PI * 2); ctx.fill(); }
+  var pink = ph >= 8.2 ? Math.min(0.55, (ph - 8.2) * 0.25) : 0;
+  var fill = pink > 0 ? "rgba(219,39,119," + pink.toFixed(2) + ")" : "rgba(147,197,253,.25)";
+  demoLabBeaker(ctx, 220, 210, 240, 150, fill, "HCl 20 mL（酚酞）");
+  ctx.fillStyle = "#111827"; ctx.fillRect(500, 60, 130, 64);
+  ctx.fillStyle = "#4ade80"; ctx.font = "bold 26px monospace"; ctx.textAlign = "center";
+  ctx.fillText("pH " + ph.toFixed(2), 565, 102);
+  demoLabLabel(ctx, 500, 145, "pH 计", "#374151");
+  ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(50, 390); ctx.lineTo(50, 430); ctx.lineTo(630, 430); ctx.stroke();
+  ctx.strokeStyle = "#2F6FED"; ctx.lineWidth = 2; ctx.beginPath();
+  for (var vx = 0; vx <= 40; vx += 0.5){ var p2 = 1 + 12 / (1 + Math.exp(-(vx - Veq) / 1.2)); var px = 50 + vx / 40 * 580, py = 430 - (p2 - 1) / 13 * 40; if (vx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+  ctx.stroke();
+  var cxp = 50 + Math.min(40, V) / 40 * 580, cyp = 430 - (ph - 1) / 13 * 40;
+  ctx.fillStyle = "#E8734A"; ctx.beginPath(); ctx.arc(cxp, cyp, 6, 0, Math.PI * 2); ctx.fill();
+  demoLabLabel(ctx, 50, 385, "滴定曲线（红点为当前点，突跃点 " + Veq.toFixed(0) + " mL）", "#374151");
+}
+function demoLabReadout(){
+  var L = DEMO_STATE.lab; if (!L) return;
+  var ro = $("g-demo-lab-readout"), ph = $("g-demo-lab-phenom"); if (!ro || !ph) return;
+  if (L.id === "galvanic"){
+    var E = 1.10 + 0.0296 * Math.log(Math.max(0.05, L.params.cu / L.params.zn)) / Math.LN10;
+    var I = L.connected ? E / (L.params.R + 1) : 0;
+    var znLost = L.charge / 96485 * 65.38, cuGain = L.charge / 96485 * 63.55;
+    ro.innerHTML = "电动势 E = 1.10 + 0.0296·lg([Cu²⁺]/[Zn²⁺]) = " + E.toFixed(3) + " V · 电流 I = E/(R+1) = " + I.toFixed(3) + " A<br>已通过电量 " + L.charge.toFixed(1) + " C · 锌片溶解 " + znLost.toFixed(3) + " g · 铜片析出 " + cuGain.toFixed(3) + " g";
+    ph.innerHTML = L.connected ? "🟢 接通导线：电流表指针偏转（I=" + I.toFixed(2) + " A），电子从锌片经导线流向铜片；锌片失电子溶解，Cu²⁺ 在铜片得电子析出。调 Cu²⁺/Zn²⁺ 浓度看 E 变化，调 R 看电流变化。" : "🔴 断开导线：指针回零，电子停下，Zn 不再溶解、Cu²⁺ 不再析出，反应停止。点「接通导线」开始。";
+  } else if (L.id === "electrolysis"){
+    ro.innerHTML = "电源电压 " + L.params.V + " V · 通电时间 " + L.t.toFixed(1) + " s · V(H₂) = " + L.h2.toFixed(2) + " mL · V(O₂) = " + L.o2.toFixed(2) + " mL · 体积比 H₂ : O₂ ≈ 2 : 1";
+    ph.innerHTML = L.connected ? "🟢 通电中：阴极冒气泡快（H₂），阳极冒气泡慢（O₂）；调电压，气泡速度跟着变。" : "🔴 未通电：没有气泡。点「接通导线」开始电解。";
+  } else {
+    var C = L.params.C, Veq = 20 * 0.1 / C, V = L.naoh, pH = demoLabPh(V, C);
+    ro.innerHTML = "已加 NaOH " + V.toFixed(1) + " mL（浓度 " + C.toFixed(2) + " mol/L）· 滴定终点约 " + Veq.toFixed(0) + " mL · 当前 pH = " + pH.toFixed(2);
+    ph.innerHTML = (V < Veq - 1) ? "🟢 未到终点：溶液无色，pH < 7，继续滴加。" : (Math.abs(V - Veq) <= 1 ? "🟠 接近终点：pH 突跃，溶液刚变浅红，半滴都关键。" : "🔴 已过终点：溶液变红，pH > 7；点「重置」可重做。");
+  }
+}
+function demoLabToggleSwitch(){ var L = DEMO_STATE.lab; if (!L) return; L.connected = !L.connected; var b = document.querySelector("[data-demo-lab-switch]"); if (b) b.textContent = L.id === "neutralization" ? (L.connected ? "停止自动滴定" : "开始自动滴定") : (L.connected ? "断开导线" : "接通导线"); demoLabReadout(); }
+function demoLabStart(){ var L = DEMO_STATE.lab; if (!L) return; L.running = true; }
+function demoLabPause(){ var L = DEMO_STATE.lab; if (!L) return; L.running = false; }
+function demoLabReset(){ var L = DEMO_STATE.lab; if (!L) return; L.connected = false; L.t = 0; L.charge = 0; L.h2 = 0; L.o2 = 0; L.naoh = 0; L.dropY = -1; L.bubbles = []; var b = document.querySelector("[data-demo-lab-switch]"); if (b) b.textContent = L.id === "neutralization" ? "开始自动滴定" : "接通导线"; demoLabDraw(); demoLabReadout(); }
+function demoLabDropOnce(){ var L = DEMO_STATE.lab; if (!L || L.id !== "neutralization") return; L.dropY = 195; }
+function demoLabParam(k, v){ var L = DEMO_STATE.lab; if (!L || !isFinite(v)) return; L.params[k] = v; var lab = document.querySelector('[data-demo-lab-param-val="' + k + '"]'); if (lab) lab.textContent = (k === "C") ? v.toFixed(2) : ((k === "cu" || k === "zn") ? v.toFixed(1) : v); demoLabReadout(); }
+
 function demoOpen(kind, id){
   /* PATCH-V8-2-v1: 扩展包函数模型 kind 为 "func"，此前无此分支，点开直接落空；未知 kind/找不到模型时给提示，不再静默无反应 */
   if (kind === "func") demoOpenMath(id);
@@ -27088,6 +27505,11 @@ function demoOpen(kind, id){
 }
 function demoWireEvents(){
   document.addEventListener("dblclick", function(ev){ ev.preventDefault(); }, { passive: false }); /* PATCH-V8-1: 禁双击缩放 */
+  document.addEventListener("contextmenu", function(ev){ if (!(ev.target && ev.target.closest && ev.target.closest("input,textarea,select,[contenteditable]"))) ev.preventDefault(); }); /* PATCH-V8-3-longpress: 长按不呼出系统菜单 */
+  document.addEventListener("touchcancel", function(){ if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }, { passive: true }); /* PATCH-V8-3-longpress: 手势取消即失焦，防 :active 残留 */
+  var _tabHideY = 0;
+  window.addEventListener("scroll", function(){ var y = window.scrollY || 0; var tb = $("g-tabbar"); if (tb){ if (y > _tabHideY + 24 && y > 120) tb.classList.add("g-tab-hidden"); else if (y < _tabHideY - 24 || y < 60) tb.classList.remove("g-tab-hidden"); } _tabHideY = y; }, { passive: true }); /* PATCH-V8-3-HIG: Tab 栏随滚动收起、上滑展开（系统行为） */
+  document.addEventListener("keydown", function(ev){ if ((ev.key === "Enter" || ev.key === " ") && ev.target && ev.target.getAttribute && (ev.target.getAttribute("data-paper-preview") || ev.target.getAttribute("data-demo-open"))){ ev.preventDefault(); ev.target.click(); } }); /* PATCH-V8-3-HIG: 可点击卡片支持键盘操作 */
   document.addEventListener("gesturestart", function(ev){ ev.preventDefault(); }); /* PATCH-V8-1: 禁 iOS 手势缩放 */
   document.addEventListener("input", function(ev){
     var t = ev.target;
@@ -27108,10 +27530,13 @@ function demoWireEvents(){
       if (lab) lab.textContent = t.value;
       demoDrawMath();
     }
+    if (t && t.id === "g-br-find" && t.value){ brFindInPage(t.value, 1, true); return; }
     if (t && t.id === "g-demo-sim-speed" && DEMO_STATE.sim){
       DEMO_STATE.sim.speed = parseFloat(t.value) || 1;
       var sv = $("g-demo-sim-speed-val"); if (sv) sv.textContent = t.value + "×";
     }
+    if (t && t.id === "g-demo-anim-speed" && DEMO_STATE.anim){ DEMO_STATE.anim.speed = parseFloat(t.value) || 1; var sv2 = $("g-demo-anim-speed-val"); if (sv2) sv2.textContent = t.value + "×"; }
+    if (t && t.getAttribute && t.getAttribute("data-demo-lab-param")){ demoLabParam(t.getAttribute("data-demo-lab-param"), parseFloat(t.value)); }
   });
   document.addEventListener("change", function(ev){
     var t = ev.target;
@@ -27162,6 +27587,41 @@ var BROWSER_FILE_EXT = /\.(pdf|docx?|xlsx?|pptx?|png|jpe?g|gif|webp|zip|rar|7z|t
 var BROWSER_STATE = { engine: "bing", panel: "hist", currentUrl: "", loaded: false, blocked: false, videoFound: false, rate: 1 };
 try { var _be = localStorage.getItem(BROWSER_ENGINE_KEY); if (_be === "bing" || _be === "baidu") BROWSER_STATE.engine = _be; } catch (e) {}
 var BR_DL = { active: {} };
+/* ================= PATCH-V8-3-browser-tabs: 多标签 / 查找 / 桌面版 / 无痕 / 分享 =================
+ * 渲染器：真机走 @capacitor/browser（SFSafariViewController，App 内 overlay，见 brGo 原生分支），
+ * Bing/百度结果页在系统浏览器页内真实渲染、可点链接、可前进后退、点「完成」回 App；
+ * iframe 只保留给本地起始页 browser-home.html（同源，可查找/可拦截文件链接）。
+ * 多标签：标签栏是真实的标签管理器（新建/切换/关闭，localStorage 持久化，见 BR_TABS_KEY），
+ * 点标签即用原生页打开该标签的网址；SFSafariViewController 单次只呈现一页，标签切换即重开对应网址，
+ * 这是该插件的固有限制（见报告），标签本身的管理、历史/收藏/下载入口全部真实可用。
+ * 桌面版/移动版：切换 m./www. 主机（Bing/百度/维基等主流站均支持，见 brTabUrlFor）。
+ * 无痕：新建不记录历史、不持久化的标签；诚实说明：原生页与 Safari 共用 Cookie  jar，不是完全隔离
+ * 的隐私浏览（真隔离需原生 WKWebView 非持久数据存储，www 层做不到），因此只承诺“不记录”。
+ * 查找：同源/本地页用 window.find 实时查找；跨域页/原生页用系统浏览器页自带查找（分享菜单「查找」）。 */
+var BR_TABS_KEY = "tifen-browser-tabs-v1";
+var BR_TABS = { list: [], active: null };
+function brTabsLoad(){ try { var v = JSON.parse(localStorage.getItem(BR_TABS_KEY) || "[]"); if (Array.isArray(v) && v.length){ BR_TABS.list = v; BR_TABS.active = v[0].id; return; } } catch (e) {} BR_TABS.list = [{ id: "tab-" + Date.now().toString(36), url: BROWSER_HOME_URL, title: "起始页", ua: "mobile", priv: false }]; BR_TABS.active = BR_TABS.list[0].id; }
+function brTabsSave(){ try { localStorage.setItem(BR_TABS_KEY, JSON.stringify(BR_TABS.list.filter(function(t){ return !t.priv; }))); } catch (e) {} }
+function brActiveTab(){ var t = null; BR_TABS.list.forEach(function(x){ if (x.id === BR_TABS.active) t = x; }); return t || BR_TABS.list[0] || null; }
+function brTabUrlFor(u, ua){
+  try { var a = new URL(u, "https://example.com"); if (!/^https?:$/.test(a.protocol)) return u; var h = a.hostname;
+    if (ua === "desktop"){ if (h.indexOf("m.") === 0) h = "www." + h.slice(2); } /* PATCH-V8-3-FIX1: 桌面版 m. 必须换 www.，此前只去掉 m. 导致 baidu.com 裸域 */
+    else if (h.indexOf("www.") === 0 && (h.indexOf("bing.com") >= 0 || h.indexOf("baidu.com") >= 0 || h.indexOf("wikipedia.org") >= 0)) h = "m." + h.slice(4);
+    a.hostname = h; return a.href; } catch (e) { return u; }
+}
+function brRenderTabs(){ var host = $("g-br-tabs"); if (!host) return; var h = "";
+  BR_TABS.list.forEach(function(t){ h += '<button type="button" class="br-tab' + (t.id === BR_TABS.active ? " on" : "") + '" data-br-tab="' + esc(t.id) + '">' + (t.priv ? "\u{1F576} " : "") + esc(t.title || brHost(t.url)) + '<span data-br-tab-close="' + esc(t.id) + '" aria-label="关闭标签">\u2715</span></button>'; });
+  h += '<button type="button" class="br-tab-new" data-br-tab-new>\uFF0B 新标签</button>';
+  host.innerHTML = h;
+  var uaBtn = document.querySelector("[data-br-ua-toggle]"); if (uaBtn){ var at = brActiveTab(); uaBtn.textContent = (at && at.ua === "desktop") ? "移动版" : "桌面版"; }
+  var pvBtn = document.querySelector("[data-br-private-toggle]"); if (pvBtn){ var at2 = brActiveTab(); pvBtn.classList.toggle("on", !!(at2 && at2.priv)); pvBtn.textContent = (at2 && at2.priv) ? "无痕·开" : "无痕"; }
+}
+function brOpenTab(id){ var t = null; BR_TABS.list.forEach(function(x){ if (x.id === id) t = x; }); if (!t) return; BR_TABS.active = id; brTabsSave(); brRenderTabs(); if (t.url && t.url !== BROWSER_HOME_URL) brGo(t.url); else { BROWSER_STATE.currentUrl = BROWSER_HOME_URL; var f = brFrame(); if (f) f.setAttribute("src", BROWSER_HOME_URL); var addr = $("g-br-addr"); if (addr) addr.value = ""; } }
+function brNewTab(priv){ var t = { id: "tab-" + Date.now().toString(36) + Math.floor(Math.random() * 1000), url: BROWSER_HOME_URL, title: priv ? "无痕起始页" : "起始页", ua: "mobile", priv: !!priv }; BR_TABS.list.push(t); BR_TABS.active = t.id; brTabsSave(); brRenderTabs(); BROWSER_STATE.currentUrl = BROWSER_HOME_URL; var f = brFrame(); if (f) f.setAttribute("src", BROWSER_HOME_URL); var addr = $("g-br-addr"); if (addr) addr.value = ""; }
+function brCloseTab(id){ if (BR_TABS.list.length <= 1){ toast("至少保留一个标签"); return; } var idx = -1; BR_TABS.list.forEach(function(x, i){ if (x.id === id) idx = i; }); if (idx < 0) return; var wasActive = (BR_TABS.active === id); BR_TABS.list.splice(idx, 1); if (wasActive) BR_TABS.active = BR_TABS.list[Math.max(0, idx - 1)].id; brTabsSave(); brRenderTabs(); if (wasActive) brOpenTab(BR_TABS.active); }
+function brSetTabUrl(url, title){ var t = brActiveTab(); if (!t) return; t.url = url; if (title) t.title = title; brTabsSave(); brRenderTabs(); }
+function brFindInPage(q, dir, quiet){ var f = brFrame(); try { if (f && f.contentWindow && f.contentWindow.find){ var ok = f.contentWindow.find(q, false, dir < 0, true); var c = $("g-br-find-count"); if (c) c.textContent = ok ? "已找到" : "未找到"; return ok; } } catch (e) {} if (!quiet) toast("当前页在系统浏览器页内：点右上角 ↗ 分享菜单里的「查找」可在页内搜索"); return false; }
+function brShareCurrent(){ var t = brActiveTab(); var url = (t && t.url && t.url !== BROWSER_HOME_URL) ? t.url : BROWSER_STATE.currentUrl; if (!url || url === BROWSER_HOME_URL){ toast("当前是起始页，没有可分享的网址"); return; } var sh = capPlugin("Share"); if (sh && isNative()){ sh.share({ title: (t && t.title) || url, url: url, dialogTitle: "分享网址" }).catch(function(){}); } else if (navigator.share){ navigator.share({ title: (t && t.title) || url, url: url }).catch(function(){}); } else { try { if (navigator.clipboard) navigator.clipboard.writeText(url); toast("链接已复制"); } catch (e) { toast(url); } } }
 function brHist(){ var v = loadJSON(BROWSER_HIST_KEY, []); return Array.isArray(v) ? v : []; }
 function brSaveHist(v){ saveJSON(BROWSER_HIST_KEY, v); }
 function brFav(){ var v = loadJSON(BROWSER_FAV_KEY, []); return Array.isArray(v) ? v : []; }
@@ -27211,7 +27671,7 @@ function brWireFrame(){ var f = brFrame(); if (!f || f.__brWired) return; f.__br
   var brOnLoad = function(){ BROWSER_STATE.loaded = true; brShowSkeleton(false); brSetProgress(100); setTimeout(function(){ brSetProgress(0); }, 400);
     var src = f.getAttribute("src") || "";
     try { var _href = f.contentWindow && f.contentWindow.location ? f.contentWindow.location.href : ""; if (_href && _href.indexOf("about:") !== 0) src = _href; } catch (e) {}
-    if (src && (src.indexOf("browser-home.html") < 0 || BROWSER_STATE._explicitNav)){ BROWSER_STATE._explicitNav = false; var t = ""; try { t = f.contentDocument ? (f.contentDocument.title || "") : ""; } catch (e) { t = ""; } brAddHist(src, t || brHost(src)); }
+    if (src && (src.indexOf("browser-home.html") < 0 || BROWSER_STATE._explicitNav)){ BROWSER_STATE._explicitNav = false; var t = ""; try { t = f.contentDocument ? (f.contentDocument.title || "") : ""; } catch (e) { t = ""; } brAddHist(src, t || brHost(src)); try { if (typeof brSetTabUrl === "function") brSetTabUrl(src, t || brHost(src)); } catch (e) {} }
     var addr = $("g-br-addr"); if (addr) addr.value = src.indexOf("browser-home.html") >= 0 ? "" : brDisplayUrl(src);
     var clr = document.querySelector("[data-br-clear]"); if (clr) clr.classList.toggle("show", !!(addr && addr.value));
     /* 不自动判定被禁：跨域页 contentDocument 恒为 null，与真被禁不可区分（见模块注释），误报会毁掉必应/百度搜索；只在 12 秒超时或用户手动点“页面打不开？”时出兜底条 */
@@ -27227,8 +27687,29 @@ function brWireFrame(){ var f = brFrame(); if (!f || f.__brWired) return; f.__br
   f.addEventListener("error", function(){ brShowSkeleton(false); brShowBlocked(true, true); });
   setTimeout(function(){ if (!BROWSER_STATE.loaded && BROWSER_STATE.currentUrl && BROWSER_STATE.currentUrl.indexOf("http") === 0) brShowBlocked(true, true); }, 12000);
 }
-function brGo(input){ var url = typeof input === "string" ? brResolveInput(input) : (BROWSER_STATE.currentUrl || BROWSER_HOME_URL); if (!url) return; BROWSER_STATE.currentUrl = url; BROWSER_STATE._explicitNav = true; BROWSER_STATE.loaded = false; BROWSER_STATE.blocked = false; brShowBlocked(false); brShowSkeleton(true); brSetProgress(30); var f = brFrame(); if (!f) return; brWireFrame(); if (f.getAttribute("src") === url){ try { f.contentWindow.location.reload(); } catch (e) { f.setAttribute("src", url); } } else f.setAttribute("src", url); var addr = $("g-br-addr"); if (addr) addr.value = brDisplayUrl(url); var clr = document.querySelector("[data-br-clear]"); if (clr) clr.classList.add("show"); brRenderPanel(BROWSER_STATE.panel); }
-function brNav(cmd){ var f = brFrame(); if (!f) return; if (cmd === "back"){ try { f.contentWindow.history.back(); } catch (e) { toast("无法后退（跨域页面历史由页面自身管理）"); } }
+function brGo(input){ var url = typeof input === "string" ? brResolveInput(input) : (BROWSER_STATE.currentUrl || BROWSER_HOME_URL); if (!url) return;
+  /* PATCH-V8-3-browser-native: 故障 2 根因——Bing/百度禁 iframe（X-Frame-Options/CSP），WKWebView 里根本嵌不进去。
+   * 真机改走 @capacitor/browser（SFSafariViewController，App 内 overlay，可返回、可前进后退、点「完成」回 App）。
+   * 本地起始页 browser-home.html 仍走 iframe（同源，可查找/可拦截文件链接）。 */
+  if (url !== BROWSER_HOME_URL && /^https?:\/\//i.test(url) && isNative() && capPlugin("Browser")){
+    var _tab = (typeof brActiveTab === "function") ? brActiveTab() : null;
+    var _final = _tab ? brTabUrlFor(url, _tab.ua) : url;
+    if (_tab){ _tab.url = _final; brTabsSave(); brRenderTabs(); }
+    if (!_tab || !_tab.priv){ try { brAddHist(_final, brHost(_final)); } catch (e) {} }
+    BROWSER_STATE.currentUrl = _final;
+    var addr0 = $("g-br-addr"); if (addr0) addr0.value = brDisplayUrl(_final);
+    var clr0 = document.querySelector("[data-br-clear]"); if (clr0) clr0.classList.add("show");
+    brSetProgress(100); setTimeout(function(){ brSetProgress(0); }, 400);
+    if (BROWSER_STATE.panel) brRenderPanel(BROWSER_STATE.panel);
+    capPlugin("Browser").open({ url: _final }).catch(function(e){ toast("打开失败：" + (e && e.message ? e.message : "未知错误")); });
+    return;
+  }BROWSER_STATE.currentUrl = url; BROWSER_STATE._explicitNav = true; BROWSER_STATE.loaded = false; BROWSER_STATE.blocked = false; brShowBlocked(false); brShowSkeleton(true); brSetProgress(30); var f = brFrame(); if (!f) return; brWireFrame(); if (f.getAttribute("src") === url){ try { f.contentWindow.location.reload(); } catch (e) { f.setAttribute("src", url); } } else f.setAttribute("src", url); var addr = $("g-br-addr"); if (addr) addr.value = brDisplayUrl(url); var clr = document.querySelector("[data-br-clear]"); if (clr) clr.classList.add("show"); brRenderPanel(BROWSER_STATE.panel); }
+function brNav(cmd){ var f = brFrame(); if (!f) return;
+  if (isNative() && capPlugin("Browser")){ /* PATCH-V8-3: 原生页内前进/后退/刷新由系统浏览器页自身管理 */
+    if (cmd === "back" || cmd === "forward"){ toast("已在系统浏览器页内：用页内自带的前进/后退按钮，点右上角「完成」返回 App"); return; }
+    if (cmd === "reload"){ var _u = BROWSER_STATE.currentUrl; if (_u && _u !== BROWSER_HOME_URL) brGo(_u); return; }
+  }
+  if (cmd === "back"){ try { f.contentWindow.history.back(); } catch (e) { toast("无法后退（跨域页面历史由页面自身管理）"); } }
   else if (cmd === "forward"){ try { f.contentWindow.history.forward(); } catch (e) { toast("无法前进（跨域页面历史由页面自身管理）"); } }
   else if (cmd === "reload"){ BROWSER_STATE.loaded = false; brShowSkeleton(true); brSetProgress(30); try { f.contentWindow.location.reload(); } catch (e) { var s2 = f.getAttribute("src"); f.setAttribute("src", s2); } }
   else if (cmd === "home"){ brGo(BROWSER_HOME_URL); var addr = $("g-br-addr"); if (addr) addr.value = ""; } }
@@ -27298,7 +27779,7 @@ function brDlResume(id){ var list = brDlList(); var rec = null; list.forEach(fun
 function brDlDelete(id){ nativeConfirm("删除下载", "确定删除这个浏览器下载文件吗？").then(function(ok){ if (!ok) return; var st = BR_DL.active[id]; if (st){ st.status = "deleted"; if (st.ctrl && st.ctrl.abort){ try { st.ctrl.abort(); } catch (e) {} } } var rec = null; brDlList().forEach(function(x){ if (x.id === id) rec = x; }); var done = function(){ brSaveDlList(brDlList().filter(function(x){ return x.id !== id; })); if (BROWSER_STATE.panel === "dl") brRenderPanel("dl"); renderDownloadManager(); renderDlDetail(); toast("已删除"); }; var fs = capPlugin("Filesystem"); if (fs && isNative() && rec && rec.path) fs.deleteFile({ path: rec.path, directory: "DOCUMENTS" }).catch(function(){}).then(done); else done(); }); }
 function brDlOpen(id){ var rec = null; brDlList().forEach(function(x){ if (x.id === id) rec = x; }); if (!rec){ toast("找不到该文件"); return; } var fs = capPlugin("Filesystem"); if (fs && isNative() && rec.path && fs.getUri){ fs.getUri({ path: rec.path, directory: "DOCUMENTS" }).then(function(r){ window.open(r.uri, "_blank"); }).catch(function(){ toast("打开失败，请检查文件是否还在"); }); return; } if (rec.url) window.open(rec.url, "_blank"); else toast("当前环境无法直接打开，请重新下载"); }
 function brDlShare(id){ var rec = null; brDlList().forEach(function(x){ if (x.id === id) rec = x; }); if (!rec){ toast("找不到该文件"); return; } var fs = capPlugin("Filesystem"), share = capPlugin("Share"); if (!fs || !share || !isNative() || !rec.path){ toast("当前环境不支持分享（请在 App 内下载后分享）"); return; } fs.getUri({ path: rec.path, directory: "DOCUMENTS" }).then(function(r){ return share.share({ title: rec.file, url: r.uri, dialogTitle: "分享" }); }).catch(function(e){ if (e && /cancel/i.test(String(e.message || ""))) return; toast("分享失败：" + (e && e.message ? e.message : "未知错误")); }); }
-function openBrowserView(){ if (typeof switchTab === "function" && currentTab !== "home") switchTab("home"); var hm = $("g-home-main"); if (hm) hm.style.display = "none"; ["g-subject-view", "g-detail-view", "g-formula-view", "g-demo-view"].forEach(function(id){ var v = $(id); if (v) v.classList.remove("active"); }); var v = $("g-browser-view"); if (v) v.classList.add("active"); brRenderEngine(); brWireFrame();
+function openBrowserView(){ if (typeof switchTab === "function" && currentTab !== "home") switchTab("home"); var hm = $("g-home-main"); if (hm) hm.style.display = "none"; ["g-subject-view", "g-detail-view", "g-formula-view", "g-demo-view"].forEach(function(id){ var v = $(id); if (v) v.classList.remove("active"); }); var v = $("g-browser-view"); if (v) v.classList.add("active"); brRenderEngine(); brWireFrame(); if (typeof brTabsLoad === "function"){ brTabsLoad(); brRenderTabs(); }
   if (!window.__brInputWired){ window.__brInputWired = true; var addr = $("g-br-addr"); if (addr){ addr.addEventListener("keydown", function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); brGo(addr.value); } }); addr.addEventListener("input", function(){ var c = document.querySelector("[data-br-clear]"); if (c) c.classList.toggle("show", !!addr.value); }); }
     var sk = $("g-br-seek"); if (sk) sk.addEventListener("input", function(){ brVideoCtl("seek", sk.value); });
     var vo = $("g-br-vol"); if (vo) vo.addEventListener("input", function(){ brVideoCtl("volume", vo.value); }); } if (!BROWSER_STATE.currentUrl){ BROWSER_STATE.currentUrl = BROWSER_HOME_URL; } brRenderPanel(BROWSER_STATE.panel || "hist"); window.scrollTo(0, 0); }

@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/app-release.apk",
-  "build": 202612110200,
+  "build": 202612110328,
   "ipaUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/tifen-review-unsigned.ipa",
-  "notes": "v8.2：修扩展模型下载后点开没反应、下载管理拆题库/真题两个子菜单、我的页与设置隔离、考点匹配分词+同义词+n-gram+兜底、UI统一样式；真题库 126→243 套（468 条索引）、结构化 78→215 题/9 套；新增内置浏览器（Bing/百度可切换、浏览器下载第三类、视频增强条）；其余 v8.1 功能不变",
+  "notes": "v8.3：iOS 三大故障修复（搜索 Tab 闪回、模型点开无反应、浏览器 Bing/百度空白改走 Capacitor Browser 原生内嵌）；模型改手风琴内联展开+电化学互动实验台标准重做 172 模型；设置长按缩放杜绝；浏览器多标签/查找/桌面版/无痕/分享做实；120Hz 动效优化（函数/圆锥静态层离屏缓存、Tab 胶囊位置缓存）；172 模型与 178 套近五年高频真题 PDF（196.8MB）+15 题库包随包离线，包体不设上限；18 道三电荷题未动",
   "releaseUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/tag/latest",
   "version": "1.0.0"
 }
