@@ -243,4 +243,4 @@
 - `www/data/papers-structured/`（4 套结构化 JSON + `index.json`，新建）
 - `app/patches/v8d.js`（功能源码）、`app/patches/v8d-jsdom.js`（jsdom 断言）、`app/patches/v8d-playwright.py`（Playwright 验证）、`app/patches/v8d-shots/`（截图与合成 PDF 样张）、`app/patches/v8d-report.md`（本报告）
 
-本地提交（不推送）：待填入提交哈希。
+本地提交（不推送）：**`0fe2bf2`**（19 个文件，+2981/−16 行）。
