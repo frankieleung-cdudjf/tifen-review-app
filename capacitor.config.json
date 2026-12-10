@@ -1,5 +1,6 @@
 {
   "appId": "com.tifen.review",
   "appName": "StudyBot",
-  "webDir": "www"
+  "webDir": "www",
+  "backgroundColor": "#16386B"
 }

@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/app-release.apk",
-  "build": 202612101800,
+  "build": 202612101930,
   "ipaUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/download/latest/tifen-review-unsigned.ipa",
-  "notes": "v8：底部新增“搜索”Tab（首页/习题/教材/搜索/我的）；真题搜索（本地索引 data/papers-index.json，离线模糊搜年份/省份/科目，年份+科目 chips，科目只做语数英物化生地 7 科）；真题下载进下载管理（流式+暂停+断点续传，独立登记 tifen-papers-v1）；在线预览（PDF.js 流式加载，不计入下载）；索引为占位，仅含 2025 年新高考II卷数学试卷+答案解析 2 条，最终构建前替换为真实合并索引",
+  "notes": "v8E：删学习提醒/今日目标/每日打卡/打卡日记（v2脚本整块删除，升级取消旧提醒排程）；错题集与收藏集做实（新键tifen-ex-fav-v2/tifen-ex-wrong-v2，旧v1一次性迁移；我的页聚合入口）；试卷收藏（新键tifen-paper-fav-v1，只存索引id）；首页公式搜索（140条公式，KaTeX渲染，可存图/导出PDF）；首页图形演示（数学8+物理4+化学8预制模型，函数DIY+3D，离线本地库）；首页+菜单只留拍照/相册，拍照翻译删除；启动开屏动效+安卓蓝屏闪现修复（开屏遮罩与原生开屏同底色#16386B）",
   "releaseUrl": "https://github.com/frankieleung-cdudjf/tifen-review-app/releases/tag/latest",
   "version": "1.0.0"
 }

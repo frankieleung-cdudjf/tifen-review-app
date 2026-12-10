@@ -1,0 +1,4198 @@
+{
+ "total_lessons": 2503,
+ "total_modules": 463,
+ "candidates": 523,
+ "by_subject": {
+  "physics": 317,
+  "math": 188,
+  "chem": 16,
+  "bio": 2
+ },
+ "modules_covered": 185,
+ "items": [
+  {
+   "subject": "physics",
+   "lhs": "I",
+   "rhs": "q/t：q 是通过导体横截面的总电荷量",
+   "pid": "1-2",
+   "module": "电流与恒定电流",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "q",
+   "rhs": "|q正| + |q负|",
+   "pid": "1-2",
+   "module": "电流与恒定电流",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "I",
+   "rhs": "nqSv：n 为单位体积内的自由电荷数",
+   "pid": "1-3",
+   "module": "电流与恒定电流",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "I",
+   "rhs": "q/t 理解：1 A 表示每秒通过横截面 1 C 电荷量",
+   "pid": "1-7",
+   "module": "电流与恒定电流",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "R",
+   "rhs": "U/I（比值定义法）：R 只由导体本身决定",
+   "pid": "2-1",
+   "module": "电阻与电阻定律",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "I",
+   "rhs": "U/R：只适用于纯电阻电路（金属导体、电解液导电）",
+   "pid": "2-2",
+   "module": "电阻与电阻定律",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "R",
+   "rhs": "ρL/S：同种材料、温度一定时",
+   "pid": "2-3",
+   "module": "电阻与电阻定律",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "R",
+   "rhs": "U/I 求",
+   "pid": "2-10",
+   "module": "电阻与电阻定律",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "U",
+   "rhs": "U₁ + U₂",
+   "pid": "3-1",
+   "module": "串联与并联电路规律",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "R",
+   "rhs": "R₁ + R₂（长度相加）",
+   "pid": "3-1",
+   "module": "串联与并联电路规律",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "I",
+   "rhs": "I₁ + I₂",
+   "pid": "3-3",
+   "module": "串联与并联电路规律",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "R",
+   "rhs": "1/R₁ + 1/R₂（比任一支路都小）",
+   "pid": "3-3",
+   "module": "串联与并联电路规律",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "P",
+   "rhs": "I²R",
+   "pid": "3-5",
+   "module": "串联与并联电路规律",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "P",
+   "rhs": "U²/R",
+   "pid": "3-5",
+   "module": "串联与并联电路规律",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Im",
+   "rhs": "U量程/RV",
+   "pid": "3-8",
+   "module": "串联与并联电路规律",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Ug",
+   "rhs": "IgRg",
+   "pid": "4-1",
+   "module": "电表的改装",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Rs",
+   "rhs": "(n − 1)Rg",
+   "pid": "4-2",
+   "module": "电表的改装",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "U/Ug 为扩程倍率",
+   "pid": "4-2",
+   "module": "电表的改装",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Rp",
+   "rhs": "Rg/(n − 1)",
+   "pid": "4-3",
+   "module": "电表的改装",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "I/Ig",
+   "pid": "4-3",
+   "module": "电表的改装",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "ρ",
+   "rhs": "RS/L",
+   "pid": "5-1",
+   "module": "实验：导体电阻率的测量",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "S",
+   "rhs": "πd²/4",
+   "pid": "5-1",
+   "module": "实验：导体电阻率的测量",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "ρ",
+   "rhs": "πd²R/(4L)",
+   "pid": "5-1",
+   "module": "实验：导体电阻率的测量",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Rx",
+   "rhs": "R测 − RA",
+   "pid": "5-7",
+   "module": "实验：导体电阻率的测量",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Rx",
+   "rhs": "1/R测 − 1/RV",
+   "pid": "5-7",
+   "module": "实验：导体电阻率的测量",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "I",
+   "rhs": "E/(R内 + Rx)",
+   "pid": "6-2",
+   "module": "实验：练习使用多用电表",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Rx",
+   "rhs": "0 时满偏（右端零欧）",
+   "pid": "6-2",
+   "module": "实验：练习使用多用电表",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Rx",
+   "rhs": "∞ 时电流为零（左端）",
+   "pid": "6-2",
+   "module": "实验：练习使用多用电表",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "I",
+   "rhs": "Ig/2）",
+   "pid": "6-4",
+   "module": "实验：练习使用多用电表",
+   "topic": "第十一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "W",
+   "rhs": "Q",
+   "pid": "7-3",
+   "module": "电路中的能量转化",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "W",
+   "rhs": "Q + E其他",
+   "pid": "7-4",
+   "module": "电路中的能量转化",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "UIt",
+   "rhs": "I²Rt + 其他形式能",
+   "pid": "7-4",
+   "module": "电路中的能量转化",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "η",
+   "rhs": "P出/P入",
+   "pid": "7-5",
+   "module": "电路中的能量转化",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "UIt",
+   "rhs": "I²Rt + E化学",
+   "pid": "7-6",
+   "module": "电路中的能量转化",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "R",
+   "rhs": "U额²/P额",
+   "pid": "7-7",
+   "module": "电路中的能量转化",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "W非/q：非静电力把 1 C 正电荷从负极搬到正极所做的功",
+   "pid": "8-1",
+   "module": "闭合电路欧姆定律",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "I",
+   "rhs": "E/(R + r)",
+   "pid": "8-4",
+   "module": "闭合电路欧姆定律",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "U",
+   "rhs": "E",
+   "pid": "8-5",
+   "module": "闭合电路欧姆定律",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Pr",
+   "rhs": "I²r：电源内部的热损耗",
+   "pid": "9-2",
+   "module": "闭合电路的功率与效率",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "R",
+   "rhs": "r 处取最大值",
+   "pid": "9-3",
+   "module": "闭合电路的功率与效率",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Pmax",
+   "rhs": "E²/(4r)",
+   "pid": "9-4",
+   "module": "闭合电路的功率与效率",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "R",
+   "rhs": "r 时 η 只有 50%",
+   "pid": "9-6",
+   "module": "闭合电路的功率与效率",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "I",
+   "rhs": "E/(2r) 处",
+   "pid": "9-8",
+   "module": "闭合电路的功率与效率",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Q",
+   "rhs": "CU",
+   "pid": "11-4",
+   "module": "含电容电路",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Q",
+   "rhs": "C·ΔU（C 不变时）",
+   "pid": "11-4",
+   "module": "含电容电路",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "U/d",
+   "pid": "11-7",
+   "module": "含电容电路",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "d",
+   "rhs": "mg",
+   "pid": "11-7",
+   "module": "含电容电路",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "U",
+   "rhs": "E − Ir",
+   "pid": "13-1",
+   "module": "实验：测量电源的电动势和内阻",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "I",
+   "rhs": "0 处读取（截距值大于图面下限）",
+   "pid": "13-3",
+   "module": "实验：测量电源的电动势和内阻",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "U",
+   "rhs": "I₁RA₁）",
+   "pid": "15-3",
+   "module": "测电阻的其他方法",
+   "topic": "跨章方法群"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Rx",
+   "rhs": "U/I₂",
+   "pid": "15-3",
+   "module": "测电阻的其他方法",
+   "topic": "跨章方法群"
+  },
+  {
+   "subject": "physics",
+   "lhs": "I",
+   "rhs": "U₁/RV₁）",
+   "pid": "15-4",
+   "module": "测电阻的其他方法",
+   "topic": "跨章方法群"
+  },
+  {
+   "subject": "physics",
+   "lhs": "η",
+   "rhs": "有用能量/输入总能量（与电源效率同构）",
+   "pid": "16-3",
+   "module": "能源与可持续发展",
+   "topic": "第十二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "e",
+   "rhs": "1.60×10⁻¹⁹ C",
+   "pid": "17-1",
+   "module": "电荷与电荷守恒定律",
+   "topic": "第九章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "|ΔQ|/e：先由电荷守恒求出电荷变化量",
+   "pid": "17-6",
+   "module": "电荷与电荷守恒定律",
+   "topic": "第九章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "F",
+   "rhs": "kQ₁Q₂/r²",
+   "pid": "18-1",
+   "module": "库仑定律",
+   "topic": "第九章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "k",
+   "rhs": "9.0×10⁹ N·m²/C²",
+   "pid": "18-3",
+   "module": "库仑定律",
+   "topic": "第九章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "F/q：放入电场中某点的试探电荷所受电场力 F 与其电荷量 q 之比",
+   "pid": "19-2",
+   "module": "电场与电场强度",
+   "topic": "第九章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "kQ/r²：Q 为场源电荷（取绝对值算大小）",
+   "pid": "19-5",
+   "module": "电场与电场强度",
+   "topic": "第九章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "F",
+   "rhs": "Eq：已知场强求力用乘法",
+   "pid": "19-6",
+   "module": "电场与电场强度",
+   "topic": "第九章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "kQ/r² 对点电荷）",
+   "pid": "19-7",
+   "module": "电场与电场强度",
+   "topic": "第九章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "F/q 只是定义式",
+   "pid": "19-7",
+   "module": "电场与电场强度",
+   "topic": "第九章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "tanθ",
+   "rhs": "F库/(mg) 或相似三角形法（力三角形与几何三角形相似）",
+   "pid": "22-3",
+   "module": "库仑力作用下的平衡问题",
+   "topic": "第九章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "F",
+   "rhs": "0：把库仑力与重力、弹力、摩擦力一起画受力图",
+   "pid": "22-4",
+   "module": "库仑力作用下的平衡问题",
+   "topic": "第九章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "W",
+   "rhs": "qEd",
+   "pid": "25-1",
+   "module": "电势能与电势",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "WAB",
+   "rhs": "EpA−EpB",
+   "pid": "25-2",
+   "module": "电势能与电势",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "φ",
+   "rhs": "Ep/q",
+   "pid": "25-4",
+   "module": "电势能与电势",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "V",
+   "rhs": "1 J/C",
+   "pid": "25-4",
+   "module": "电势能与电势",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Ep",
+   "rhs": "qφ 计算、带着符号比较最可靠",
+   "pid": "25-8",
+   "module": "电势能与电势",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "UAB",
+   "rhs": "φA−φB",
+   "pid": "26-1",
+   "module": "电势差",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "UAB",
+   "rhs": "WAB/q：把单位正电荷从 A 移到 B 静电力所做的功",
+   "pid": "26-2",
+   "module": "电势差",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "qU",
+   "rhs": "½mv²−½mv₀²",
+   "pid": "26-5",
+   "module": "电势差",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "W",
+   "rhs": "−ΔEp）",
+   "pid": "26-7",
+   "module": "电势差",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "UAB",
+   "rhs": "Ed",
+   "pid": "27-1",
+   "module": "电势差与电场强度的关系",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "U",
+   "rhs": "Ed 只适用于匀强电场",
+   "pid": "27-2",
+   "module": "电势差与电场强度的关系",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "U/d（d 为等势线间垂距）",
+   "pid": "27-4",
+   "module": "电势差与电场强度的关系",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "m",
+   "rhs": "1 N/C",
+   "pid": "27-5",
+   "module": "电势差与电场强度的关系",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "W",
+   "rhs": "qU（U 为始末面电势差",
+   "pid": "28-6",
+   "module": "等势面",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "C",
+   "rhs": "Q/U 是比值定义：C 由电容器本身结构决定",
+   "pid": "29-2",
+   "module": "电容器与电容",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "C",
+   "rhs": "εrS/(4πkd)：C 与正对面积 S、相对介电常数 εr 成正比",
+   "pid": "29-3",
+   "module": "电容器与电容",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "F",
+   "rhs": "1 C/V",
+   "pid": "29-4",
+   "module": "电容器与电容",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "μF",
+   "rhs": "10⁻⁶ F",
+   "pid": "29-4",
+   "module": "电容器与电容",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "pF",
+   "rhs": "10⁻¹² F",
+   "pid": "29-4",
+   "module": "电容器与电容",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "σ",
+   "rhs": "Q/S 决定（E∝σ）",
+   "pid": "30-4",
+   "module": "平行板电容器的动态分析",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "φP",
+   "rhs": "E·x（x 为到参考板距离）",
+   "pid": "30-5",
+   "module": "平行板电容器的动态分析",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "√(2qU/m)",
+   "pid": "31-1",
+   "module": "带电粒子在电场中的加速",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "√(2(q/m)U) 只由比荷决定：比荷越大速度越大",
+   "pid": "31-3",
+   "module": "带电粒子在电场中的加速",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Ek",
+   "rhs": "qU 只由电荷量决定",
+   "pid": "31-3",
+   "module": "带电粒子在电场中的加速",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "mgh",
+   "rhs": "ΔEk",
+   "pid": "31-4",
+   "module": "带电粒子在电场中的加速",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "x",
+   "rhs": "v₀t）",
+   "pid": "32-1",
+   "module": "带电粒子在电场中的偏转",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "tanθ",
+   "rhs": "2y/L",
+   "pid": "32-3",
+   "module": "带电粒子在电场中的偏转",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Y",
+   "rhs": "y+L′tanθ（L′ 为板末端到屏距离）",
+   "pid": "32-4",
+   "module": "带电粒子在电场中的偏转",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "y",
+   "rhs": "d/2（从中间入射）",
+   "pid": "32-6",
+   "module": "带电粒子在电场中的偏转",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "y",
+   "rhs": "U₂L²/(4dU₁)（对从静止经 U₁ 加速的粒子）",
+   "pid": "32-7",
+   "module": "带电粒子在电场中的偏转",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "tanθ",
+   "rhs": "U₂L/(2dU₁)",
+   "pid": "32-7",
+   "module": "带电粒子在电场中的偏转",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "qE",
+   "rhs": "mg",
+   "pid": "33-1",
+   "module": "带电粒子在电场中运动的综合应用",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "W",
+   "rhs": "qU 反推",
+   "pid": "33-5",
+   "module": "带电粒子在电场中运动的综合应用",
+   "topic": "第十章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "B",
+   "rhs": "F/(IL) 只适用于通电导线与磁场方向垂直放置的情形",
+   "pid": "35-2",
+   "module": "磁感应强度",
+   "topic": "第十三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "T",
+   "rhs": "1 N/(A·m)",
+   "pid": "35-3",
+   "module": "磁感应强度",
+   "topic": "第十三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "c",
+   "rhs": "3×10⁸ m/s 传播",
+   "pid": "38-3",
+   "module": "电磁波的发现及应用",
+   "topic": "第十三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "c",
+   "rhs": "λν",
+   "pid": "38-3",
+   "module": "电磁波的发现及应用",
+   "topic": "第十三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "ε",
+   "rhs": "hν",
+   "pid": "39-2",
+   "module": "能量量子化",
+   "topic": "第十三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "h",
+   "rhs": "6.63×10⁻³⁴ J·s 为普朗克常量",
+   "pid": "39-2",
+   "module": "能量量子化",
+   "topic": "第十三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "p",
+   "rhs": "mv",
+   "pid": "40-1",
+   "module": "动量",
+   "topic": "选择性必修一 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "p",
+   "rhs": "√(2mEₖ)",
+   "pid": "40-4",
+   "module": "动量",
+   "topic": "选择性必修一 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "I",
+   "rhs": "Ft",
+   "pid": "41-1",
+   "module": "冲量与动量定理",
+   "topic": "选择性必修一 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "G",
+   "rhs": "mgt 永远向下",
+   "pid": "41-2",
+   "module": "冲量与动量定理",
+   "topic": "选择性必修一 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "p",
+   "rhs": "p′−p",
+   "pid": "41-4",
+   "module": "冲量与动量定理",
+   "topic": "选择性必修一 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Ft",
+   "rhs": "mv′−mv（合力为恒力或用平均力时）",
+   "pid": "41-4",
+   "module": "冲量与动量定理",
+   "topic": "选择性必修一 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Ft",
+   "rhs": "Δp 可知：动量变化量一定时",
+   "pid": "41-5",
+   "module": "冲量与动量定理",
+   "topic": "选择性必修一 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "F",
+   "rhs": "Δp/Δt",
+   "pid": "41-6",
+   "module": "冲量与动量定理",
+   "topic": "选择性必修一 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "F",
+   "rhs": "(Δm/Δt)·Δv",
+   "pid": "41-7",
+   "module": "冲量与动量定理",
+   "topic": "选择性必修一 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "(m₁v₁+m₂v₂)/(m₁+m₂)",
+   "pid": "43-4",
+   "module": "碰撞",
+   "topic": "选择性必修一 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Q",
+   "rhs": "f·x相对 联系",
+   "pid": "43-6",
+   "module": "碰撞",
+   "topic": "选择性必修一 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "F",
+   "rhs": "(Δm/Δt)·u",
+   "pid": "44-4",
+   "module": "反冲运动与火箭",
+   "topic": "选择性必修一 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "挡光片宽度/挡光时间）",
+   "pid": "45-1",
+   "module": "实验：验证动量守恒定律",
+   "topic": "选择性必修一 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "OP",
+   "rhs": "m₁·OM+m₂·ON",
+   "pid": "45-2",
+   "module": "实验：验证动量守恒定律",
+   "topic": "选择性必修一 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "T",
+   "rhs": "2π√(m/k)",
+   "pid": "47-4",
+   "module": "简谐运动",
+   "topic": "选择性必修一 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "f",
+   "rhs": "1/T",
+   "pid": "48-2",
+   "module": "简谐运动的描述",
+   "topic": "选择性必修一 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "t",
+   "rhs": "0 时的相位（初相位）",
+   "pid": "48-3",
+   "module": "简谐运动的描述",
+   "topic": "选择性必修一 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "x",
+   "rhs": "A sin(ωt+φ)",
+   "pid": "48-4",
+   "module": "简谐运动的描述",
+   "topic": "选择性必修一 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "ω",
+   "rhs": "2π/T 由系统决定",
+   "pid": "48-4",
+   "module": "简谐运动的描述",
+   "topic": "选择性必修一 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "½kA²",
+   "pid": "49-4",
+   "module": "简谐运动的回复力与能量",
+   "topic": "选择性必修一 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "½mv_max²",
+   "pid": "49-4",
+   "module": "简谐运动的回复力与能量",
+   "topic": "选择性必修一 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "T",
+   "rhs": "2π√(L/g)：周期与摆长平方根成正比",
+   "pid": "50-2",
+   "module": "单摆",
+   "topic": "选择性必修一 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "L",
+   "rhs": "线长+d/2",
+   "pid": "51-1",
+   "module": "实验：用单摆测量重力加速度",
+   "topic": "选择性必修一 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "g",
+   "rhs": "4π²/k",
+   "pid": "51-3",
+   "module": "实验：用单摆测量重力加速度",
+   "topic": "选择性必修一 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "g",
+   "rhs": "4π²L/T²",
+   "pid": "51-4",
+   "module": "实验：用单摆测量重力加速度",
+   "topic": "选择性必修一 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "f",
+   "rhs": "f₀ 处出现尖峰",
+   "pid": "52-3",
+   "module": "受迫振动与共振",
+   "topic": "选择性必修一 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "λf",
+   "pid": "53-3",
+   "module": "波的形成与传播",
+   "topic": "选择性必修一 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "t",
+   "rhs": "nT 时波形不变",
+   "pid": "55-2",
+   "module": "波的周期性与多解问题",
+   "topic": "选择性必修一 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "t",
+   "rhs": "x/v",
+   "pid": "55-6",
+   "module": "波的周期性与多解问题",
+   "topic": "选择性必修一 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "s",
+   "rhs": "vt/2",
+   "pid": "56-5",
+   "module": "波的反射与折射",
+   "topic": "选择性必修一 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "r",
+   "rhs": "(2k+1)λ/2 的点振动减弱",
+   "pid": "57-5",
+   "module": "波的衍射与干涉",
+   "topic": "选择性必修一 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "φ",
+   "rhs": "2πΔr/λ+φ₀差）综合判断",
+   "pid": "57-6",
+   "module": "波的衍射与干涉",
+   "topic": "选择性必修一 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "λ/T 把两者焊接起来",
+   "pid": "59-1",
+   "module": "波的综合应用",
+   "topic": "选择性必修一 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "sini/sinr",
+   "pid": "60-2",
+   "module": "光的折射",
+   "topic": "选择性必修一 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "c/v",
+   "pid": "60-3",
+   "module": "光的折射",
+   "topic": "选择性必修一 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "sini",
+   "rhs": "n₂sinr 列式 → 求解并判断偏折方向",
+   "pid": "60-4",
+   "module": "光的折射",
+   "topic": "选择性必修一 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "sinC",
+   "rhs": "1/n（光疏介质为空气或真空时）",
+   "pid": "61-3",
+   "module": "全反射",
+   "topic": "选择性必修一 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "sini/sinr 判断：折射角量偏大则 n 偏小",
+   "pid": "62-4",
+   "module": "实验：测量玻璃的折射率",
+   "topic": "选择性必修一 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "实深/视深）、最小偏向角法（棱镜）、全反射临界角法（测临界角 C",
+   "pid": "62-5",
+   "module": "实验：测量玻璃的折射率",
+   "topic": "选择性必修一 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "1/sinC）",
+   "pid": "62-5",
+   "module": "实验：测量玻璃的折射率",
+   "topic": "选择性必修一 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "x",
+   "rhs": "(L/d)·λ",
+   "pid": "63-3",
+   "module": "光的干涉",
+   "topic": "选择性必修一 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "λ",
+   "rhs": "Δx·d/L",
+   "pid": "64-1",
+   "module": "实验：用双缝干涉测量光的波长",
+   "topic": "选择性必修一 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "F",
+   "rhs": "BILsinθ",
+   "pid": "67-2",
+   "module": "安培力",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "F",
+   "rhs": "BIL 最大",
+   "pid": "67-2",
+   "module": "安培力",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "L",
+   "rhs": "μ₀I₁I₂/(2πr)",
+   "pid": "67-4",
+   "module": "安培力",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "W",
+   "rhs": "Fs（恒力）或用动能定理处理",
+   "pid": "67-7",
+   "module": "安培力",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "f",
+   "rhs": "qvBsinθ",
+   "pid": "68-1",
+   "module": "洛伦兹力",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "f",
+   "rhs": "qvB 最大",
+   "pid": "68-1",
+   "module": "洛伦兹力",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "F",
+   "rhs": "Nf（N 为磁场中导线内的电荷总数）",
+   "pid": "68-3",
+   "module": "洛伦兹力",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "F",
+   "rhs": "qE：方向与场强及电性有关、与速度无关",
+   "pid": "68-5",
+   "module": "洛伦兹力",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "f",
+   "rhs": "qvBsinθ：方向由 v 与 B 共同决定、与速度密切相关",
+   "pid": "68-5",
+   "module": "洛伦兹力",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "f",
+   "rhs": "qvBsinθ 的适用条件：电荷必须运动（v≠0）、磁场可为匀强或非匀强（取所在点 B）",
+   "pid": "68-7",
+   "module": "洛伦兹力",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "r",
+   "rhs": "mv/(qB)",
+   "pid": "69-1",
+   "module": "带电粒子在匀强磁场中的运动",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "T",
+   "rhs": "2πm/(qB)",
+   "pid": "69-1",
+   "module": "带电粒子在匀强磁场中的运动",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "qU",
+   "rhs": "½mv²）后垂直射入匀强磁场做半圆运动",
+   "pid": "70-1",
+   "module": "质谱仪与回旋加速器",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "r",
+   "rhs": "(1/B)√(2mU/q)",
+   "pid": "70-1",
+   "module": "质谱仪与回旋加速器",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "max",
+   "rhs": "q²B²R²/(2m)",
+   "pid": "70-4",
+   "module": "质谱仪与回旋加速器",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "H",
+   "rhs": "IB/(nqd)（d 为沿磁场方向的厚度）",
+   "pid": "71-2",
+   "module": "带电粒子在复合场中的运动",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "ε",
+   "rhs": "BvL（L 为极板间距）",
+   "pid": "71-3",
+   "module": "带电粒子在复合场中的运动",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "U",
+   "rhs": "Bdv（d 为管径",
+   "pid": "71-4",
+   "module": "带电粒子在复合场中的运动",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Q",
+   "rhs": "v·πd²/4",
+   "pid": "71-4",
+   "module": "带电粒子在复合场中的运动",
+   "topic": "选择性必修二 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "nΔΦ/Δt",
+   "pid": "73-2",
+   "module": "法拉第电磁感应定律",
+   "topic": "选择性必修二 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "BLv",
+   "pid": "73-3",
+   "module": "法拉第电磁感应定律",
+   "topic": "选择性必修二 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "e",
+   "rhs": "Eₘ sinωt",
+   "pid": "73-4",
+   "module": "法拉第电磁感应定律",
+   "topic": "选择性必修二 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "e",
+   "rhs": "0、磁通量最大",
+   "pid": "73-4",
+   "module": "法拉第电磁感应定律",
+   "topic": "选择性必修二 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "q",
+   "rhs": "nΔΦ/R总",
+   "pid": "73-6",
+   "module": "法拉第电磁感应定律",
+   "topic": "选择性必修二 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "LΔI/Δt",
+   "pid": "75-4",
+   "module": "互感和自感",
+   "topic": "选择性必修二 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "I",
+   "rhs": "E/(R总) 求",
+   "pid": "76-2",
+   "module": "电磁感应中的电路与图像问题",
+   "topic": "选择性必修二 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "a",
+   "rhs": "F/(m+B²L²C)",
+   "pid": "77-2",
+   "module": "电磁感应中的动力学与能量问题",
+   "topic": "选择性必修二 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "t",
+   "rhs": "BLq（q 为通过回路的电荷量）",
+   "pid": "77-5",
+   "module": "电磁感应中的动力学与能量问题",
+   "topic": "选择性必修二 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "e",
+   "rhs": "Eₘcosωt",
+   "pid": "78-3",
+   "module": "交变电流的产生",
+   "topic": "选择性必修二 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "e",
+   "rhs": "Eₘsinθ",
+   "pid": "78-5",
+   "module": "交变电流的产生",
+   "topic": "选择性必修二 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "i",
+   "rhs": "Iₘsin(ωt+φ)",
+   "pid": "79-2",
+   "module": "交变电流的描述",
+   "topic": "选择性必修二 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "q",
+   "rhs": "ĪΔt",
+   "pid": "79-5",
+   "module": "交变电流的描述",
+   "topic": "选择性必修二 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "q",
+   "rhs": "NΔΦ/R——电荷量只取决于磁通量变化量、匝数与总电阻",
+   "pid": "79-5",
+   "module": "交变电流的描述",
+   "topic": "选择性必修二 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "q",
+   "rhs": "0 时 i 最大",
+   "pid": "82-2",
+   "module": "电磁振荡",
+   "topic": "选择性必修二 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "T",
+   "rhs": "2π√(LC)",
+   "pid": "82-4",
+   "module": "电磁振荡",
+   "topic": "选择性必修二 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "f",
+   "rhs": "1/(2π√(LC))",
+   "pid": "82-4",
+   "module": "电磁振荡",
+   "topic": "选择性必修二 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "c",
+   "rhs": "3.0×10⁸ m/s",
+   "pid": "83-4",
+   "module": "电磁场与电磁波",
+   "topic": "选择性必修二 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "c",
+   "rhs": "λf",
+   "pid": "83-4",
+   "module": "电磁场与电磁波",
+   "topic": "选择性必修二 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "U",
+   "rhs": "kIB/d",
+   "pid": "86-4",
+   "module": "传感器及其工作原理",
+   "topic": "选择性必修二 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "C",
+   "rhs": "εS/d 改变",
+   "pid": "86-5",
+   "module": "传感器及其工作原理",
+   "topic": "选择性必修二 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "N",
+   "rhs": "n·Nₐ 求分子数",
+   "pid": "88-2",
+   "module": "物质由大量分子组成",
+   "topic": "选择性必修三 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "d",
+   "rhs": "V/S 计算",
+   "pid": "89-3",
+   "module": "实验：用油膜法估测油酸分子的大小",
+   "topic": "选择性必修三 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "r",
+   "rhs": "r₀ 处曲线最低",
+   "pid": "91-5",
+   "module": "分子间的作用力",
+   "topic": "选择性必修三 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "F",
+   "rhs": "0 处正是 Eₚ 的极小值点",
+   "pid": "91-5",
+   "module": "分子间的作用力",
+   "topic": "选择性必修三 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "k",
+   "rhs": "1.38×10⁻²³ J/K 为玻尔兹曼常量",
+   "pid": "92-3",
+   "module": "分子运动速率分布规律",
+   "topic": "选择性必修三 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "N/V）",
+   "pid": "92-5",
+   "module": "分子运动速率分布规律",
+   "topic": "选择性必修三 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "T",
+   "rhs": "t + 273.15",
+   "pid": "93-2",
+   "module": "温度和温标",
+   "topic": "选择性必修三 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "pV",
+   "rhs": "C",
+   "pid": "94-1",
+   "module": "气体的等温变化",
+   "topic": "选择性必修三 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "p",
+   "rhs": "C·(1/V)",
+   "pid": "94-3",
+   "module": "气体的等温变化",
+   "topic": "选择性必修三 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "p",
+   "rhs": "p₀ ± ρgh（液柱高侧压强大",
+   "pid": "94-5",
+   "module": "气体的等温变化",
+   "topic": "选择性必修三 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "p",
+   "rhs": "p₀ + mg/S（活塞在上压气体时）等",
+   "pid": "94-5",
+   "module": "气体的等温变化",
+   "topic": "选择性必修三 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "T",
+   "rhs": "C）",
+   "pid": "95-1",
+   "module": "气体的等压变化和等容变化",
+   "topic": "选择性必修三 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "p",
+   "rhs": "p₀(1 + t/273.15)",
+   "pid": "95-2",
+   "module": "气体的等压变化和等容变化",
+   "topic": "选择性必修三 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "T",
+   "rhs": "C/p",
+   "pid": "95-3",
+   "module": "气体的等压变化和等容变化",
+   "topic": "选择性必修三 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "T",
+   "rhs": "C/V",
+   "pid": "95-3",
+   "module": "气体的等压变化和等容变化",
+   "topic": "选择性必修三 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "h",
+   "rhs": "2σcosθ/(ρgr)",
+   "pid": "98-3",
+   "module": "液体",
+   "topic": "选择性必修三 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "T",
+   "rhs": "b（维恩位移定律）",
+   "pid": "103-2",
+   "module": "普朗克黑体辐射与能量子",
+   "topic": "选择性必修三 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "P/ε",
+   "pid": "103-4",
+   "module": "普朗克黑体辐射与能量子",
+   "topic": "选择性必修三 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "hν",
+   "rhs": "Eₘ−Eₙ",
+   "pid": "106-2",
+   "module": "氢原子光谱和玻尔的原子模型",
+   "topic": "选择性必修三 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "1 为基态（−13.6 eV）",
+   "pid": "106-3",
+   "module": "氢原子光谱和玻尔的原子模型",
+   "topic": "选择性必修三 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "0 为电离态",
+   "pid": "106-3",
+   "module": "氢原子光谱和玻尔的原子模型",
+   "topic": "选择性必修三 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "λ",
+   "rhs": "hc/(Eₘ−Eₙ)",
+   "pid": "106-4",
+   "module": "氢原子光谱和玻尔的原子模型",
+   "topic": "选择性必修三 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "∞）的过程",
+   "pid": "106-6",
+   "module": "氢原子光谱和玻尔的原子模型",
+   "topic": "选择性必修三 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "λ",
+   "rhs": "h/p 算出的波长一致",
+   "pid": "107-2",
+   "module": "粒子的波动性和概率波",
+   "topic": "选择性必修三 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "Δp/m 估速度不确定量",
+   "pid": "108-2",
+   "module": "不确定性关系",
+   "topic": "选择性必修三 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "N",
+   "rhs": "A−Z",
+   "pid": "109-2",
+   "module": "原子核的组成",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "N",
+   "rhs": "N₀(1/2)^(t/T)",
+   "pid": "110-3",
+   "module": "放射性元素的衰变",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "m",
+   "rhs": "m₀(1/2)^(t/T)",
+   "pid": "110-3",
+   "module": "放射性元素的衰变",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "t/T（可以是整数",
+   "pid": "110-4",
+   "module": "放射性元素的衰变",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "1 是 1/2",
+   "pid": "110-4",
+   "module": "放射性元素的衰变",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "2 是 1/4",
+   "pid": "110-4",
+   "module": "放射性元素的衰变",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "3 是 1/8",
+   "pid": "110-4",
+   "module": "放射性元素的衰变",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "n",
+   "rhs": "4 是 1/16",
+   "pid": "110-4",
+   "module": "放射性元素的衰变",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "x",
+   "rhs": "(A₀−A)/4",
+   "pid": "110-5",
+   "module": "放射性元素的衰变",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "Δm·c² 的形式释放",
+   "pid": "111-2",
+   "module": "核力与结合能",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "u",
+   "rhs": "1.6606×10⁻²⁷ kg",
+   "pid": "111-4",
+   "module": "核力与结合能",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "Δm×931.5 MeV",
+   "pid": "111-5",
+   "module": "核力与结合能",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "N",
+   "rhs": "(m/M)·Nₐ（m 为燃料质量",
+   "pid": "112-5",
+   "module": "核裂变与核聚变",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "MeV",
+   "rhs": "1.602×10⁻¹³ J）",
+   "pid": "112-5",
+   "module": "核裂变与核聚变",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "P·t 衔接",
+   "pid": "112-5",
+   "module": "核裂变与核聚变",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Z",
+   "rhs": "（Z−2)＋2)",
+   "pid": "113-3",
+   "module": "原子核综合",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "m",
+   "rhs": "m母原子−m子原子−m氦原子",
+   "pid": "113-3",
+   "module": "原子核综合",
+   "topic": "选择性必修三 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "A",
+   "rhs": "B）",
+   "pid": "204-4",
+   "module": "充分条件与必要条件",
+   "topic": "必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "A",
+   "rhs": "{x | p(x)}",
+   "pid": "204-5",
+   "module": "充分条件与必要条件",
+   "topic": "必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "B",
+   "rhs": "{x | q(x)}",
+   "pid": "204-5",
+   "module": "充分条件与必要条件",
+   "topic": "必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "a",
+   "rhs": "b 时成立",
+   "pid": "207-1",
+   "module": "基本不等式",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "b",
+   "rhs": "1（或某式等于定值）时",
+   "pid": "207-4",
+   "module": "基本不等式",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "ax²+bx+c（a≠0）的图像是抛物线：a>0 开口向上、a<0 开口向下",
+   "pid": "208-1",
+   "module": "二次函数与一元二次方程、不等式",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "x",
+   "rhs": "−b/(2a)",
+   "pid": "208-1",
+   "module": "二次函数与一元二次方程、不等式",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "c",
+   "rhs": "0（a≠0）有两实根 x₁、x₂ 时",
+   "pid": "208-4",
+   "module": "二次函数与一元二次方程、不等式",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "a",
+   "rhs": "0 的退化情形",
+   "pid": "209-4",
+   "module": "一元二次不等式的解法与恒成立",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "f(g(x)) 按“同增异减”判断：内、外层单调性相同则复合后递增",
+   "pid": "213-3",
+   "module": "函数的单调性与最值",
+   "topic": "必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "x^α（α 为常数）的函数：底数是自变量、指数是常数、系数必须为 1",
+   "pid": "215-1",
+   "module": "幂函数",
+   "topic": "必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "f(x)+k",
+   "pid": "216-1",
+   "module": "函数的图像与变换",
+   "topic": "必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "f(ωx) 控制（变为原来的 1/ω）",
+   "pid": "216-1",
+   "module": "函数的图像与变换",
+   "topic": "必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "Af(x) 控制（变为原来的 A 倍）",
+   "pid": "216-1",
+   "module": "函数的图像与变换",
+   "topic": "必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "|f(x)| 保留 x 轴上方图像、把下方部分翻折到上方",
+   "pid": "216-2",
+   "module": "函数的图像与变换",
+   "topic": "必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "f(|x|) 保留 y 轴右侧图像、删去左侧并把右侧镜像到左侧",
+   "pid": "216-2",
+   "module": "函数的图像与变换",
+   "topic": "必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "a 上下平移",
+   "pid": "216-4",
+   "module": "函数的图像与变换",
+   "topic": "必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "s",
+   "rhs": "a^(r+s)",
+   "pid": "217-2",
+   "module": "指数与指数运算",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "s",
+   "rhs": "a^(rs)",
+   "pid": "217-2",
+   "module": "指数与指数运算",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "r",
+   "rhs": "a^r b^r",
+   "pid": "217-2",
+   "module": "指数与指数运算",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "a^x（a>0 且 a≠1）：底数是正常数且不为 1",
+   "pid": "218-1",
+   "module": "指数函数",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "a^x 的图像与性质：恒过 (0,1)",
+   "pid": "218-2",
+   "module": "指数函数",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "a^(u(x))：先求内层 u(x) 的值域得外层定义范围",
+   "pid": "218-4",
+   "module": "指数函数",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "t",
+   "rhs": "a^x",
+   "pid": "218-5",
+   "module": "指数函数",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "a^(x−m)+n（a>0",
+   "pid": "218-6",
+   "module": "指数函数",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "b",
+   "rhs": "N（a>0",
+   "pid": "219-1",
+   "module": "对数与对数运算",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "b",
+   "rhs": "log_a N",
+   "pid": "219-1",
+   "module": "对数与对数运算",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "n",
+   "rhs": "n log_a M",
+   "pid": "219-2",
+   "module": "对数与对数运算",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "b",
+   "rhs": "ln b/ln a（或任意合规底数之比）",
+   "pid": "219-3",
+   "module": "对数与对数运算",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "c",
+   "rhs": "log_a c",
+   "pid": "219-3",
+   "module": "对数与对数运算",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "n",
+   "rhs": "(n/m)·log_a b",
+   "pid": "219-3",
+   "module": "对数与对数运算",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "k",
+   "rhs": "k 等恒等式收尾",
+   "pid": "219-4",
+   "module": "对数与对数运算",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "log_a x 本身要求 a>0 且 a≠1、x>0",
+   "pid": "220-1",
+   "module": "对数函数",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "log_a x 的图像与性质：定义域 (0,+∞)、值域 R",
+   "pid": "220-2",
+   "module": "对数函数",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "log_a(u(x))：先求定义域（u(x)>0）",
+   "pid": "220-4",
+   "module": "对数函数",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "x 对称",
+   "pid": "220-6",
+   "module": "对数函数",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "a",
+   "rhs": "g(x)）或两图像交点问题",
+   "pid": "221-5",
+   "module": "函数的零点与方程的解",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "a(1+r)^x",
+   "pid": "222-1",
+   "module": "函数模型的应用",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "a(1−r)^x",
+   "pid": "222-1",
+   "module": "函数模型的应用",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "A",
+   "rhs": "P(1+r)^n",
+   "pid": "222-1",
+   "module": "函数模型的应用",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "y₀(1/2)^(t/T)",
+   "pid": "222-1",
+   "module": "函数模型的应用",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "a+b·ln x 描述“先快后慢”的增长（学习曲线、声强、震级等）",
+   "pid": "222-2",
+   "module": "函数模型的应用",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "a·x^b 增长介于线性与指数之间",
+   "pid": "222-2",
+   "module": "函数模型的应用",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "l",
+   "rhs": "αr",
+   "pid": "223-4",
+   "module": "任意角与弧度制",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "β",
+   "rhs": "α+2kπ 化范围",
+   "pid": "223-5",
+   "module": "任意角与弧度制",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "r",
+   "rhs": "√(x²+y²)>0",
+   "pid": "224-1",
+   "module": "三角函数的概念与同角关系",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "α",
+   "rhs": "y/r",
+   "pid": "224-1",
+   "module": "三角函数的概念与同角关系",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "α",
+   "rhs": "x/r",
+   "pid": "224-1",
+   "module": "三角函数的概念与同角关系",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "α",
+   "rhs": "y/x（x≠0）",
+   "pid": "224-1",
+   "module": "三角函数的概念与同角关系",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "α",
+   "rhs": "1（平方关系）",
+   "pid": "224-3",
+   "module": "三角函数的概念与同角关系",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "α",
+   "rhs": "sin α/cos α（商数关系",
+   "pid": "224-3",
+   "module": "三角函数的概念与同角关系",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "sin x 的图像是波浪曲线",
+   "pid": "226-1",
+   "module": "三角函数的图像与性质",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "x",
+   "rhs": "2kπ 处取最大值 1",
+   "pid": "226-2",
+   "module": "三角函数的图像与性质",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "x",
+   "rhs": "π+2kπ 处取最小值 −1",
+   "pid": "226-2",
+   "module": "三角函数的图像与性质",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "sin u（或 cos u）的标准单调区间解出 x",
+   "pid": "226-4",
+   "module": "三角函数的图像与性质",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "tan x：定义域 {x|x≠π/2+kπ,k∈Z}",
+   "pid": "226-5",
+   "module": "三角函数的图像与性质",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "x",
+   "rhs": "π/2+kπ",
+   "pid": "226-5",
+   "module": "三角函数的图像与性质",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "a sin x+b 型函数的最大值与最小值之和为 2b、差为 2|a|",
+   "pid": "226-7",
+   "module": "三角函数的图像与性质",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "α",
+   "rhs": "2sin αcos α",
+   "pid": "227-2",
+   "module": "三角恒等变换",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "α",
+   "rhs": "2tan α/(1−tan²α)",
+   "pid": "227-2",
+   "module": "三角恒等变换",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "x",
+   "rhs": "√(a²+b²)·sin(x+φ)",
+   "pid": "227-3",
+   "module": "三角恒等变换",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "φ",
+   "rhs": "a/√(a²+b²)",
+   "pid": "227-3",
+   "module": "三角恒等变换",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "φ",
+   "rhs": "b/√(a²+b²)",
+   "pid": "227-3",
+   "module": "三角恒等变换",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "φ",
+   "rhs": "b/a",
+   "pid": "227-3",
+   "module": "三角恒等变换",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "Asin(ωx+φ) 中",
+   "pid": "228-1",
+   "module": "函数 y=Asin(ωx+φ) 与三角函数的应用",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "T",
+   "rhs": "2π/ω",
+   "pid": "228-1",
+   "module": "函数 y=Asin(ωx+φ) 与三角函数的应用",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "Asin(ωt+φ) 中",
+   "pid": "228-1",
+   "module": "函数 y=Asin(ωx+φ) 与三角函数的应用",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "f",
+   "rhs": "1/T、初相 φ 分别对应振幅、周期、频率与初始相位",
+   "pid": "228-1",
+   "module": "函数 y=Asin(ωx+φ) 与三角函数的应用",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "Asin(ωx+φ) 的解析式三步：最大值定 A",
+   "pid": "228-3",
+   "module": "函数 y=Asin(ωx+φ) 与三角函数的应用",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "Asin(ωt+φ)+B 后",
+   "pid": "228-4",
+   "module": "函数 y=Asin(ωx+φ) 与三角函数的应用",
+   "topic": "必修第一册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "λ",
+   "rhs": "0 时为零向量",
+   "pid": "230-2",
+   "module": "平面向量的运算",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "a",
+   "rhs": "λa+μa",
+   "pid": "230-2",
+   "module": "平面向量的运算",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "b",
+   "rhs": "λa",
+   "pid": "230-3",
+   "module": "平面向量的运算",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "AB",
+   "rhs": "λAC",
+   "pid": "230-3",
+   "module": "平面向量的运算",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "b",
+   "rhs": "|a||b|cosθ",
+   "pid": "230-4",
+   "module": "平面向量的运算",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "b",
+   "rhs": "b·a",
+   "pid": "230-5",
+   "module": "平面向量的运算",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "b",
+   "rhs": "λ(a·b)",
+   "pid": "230-5",
+   "module": "平面向量的运算",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "c",
+   "rhs": "a·c+b·c",
+   "pid": "230-5",
+   "module": "平面向量的运算",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "cosθ",
+   "rhs": "(a·b)/(|a||b|)",
+   "pid": "230-5",
+   "module": "平面向量的运算",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "a",
+   "rhs": "λ₁e₁+λ₂e₂",
+   "pid": "231-1",
+   "module": "平面向量基本定理与坐标表示",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "b",
+   "rhs": "(x₁±x₂, y₁±y₂)",
+   "pid": "231-2",
+   "module": "平面向量基本定理与坐标表示",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "λa",
+   "rhs": "(λx, λy)",
+   "pid": "231-2",
+   "module": "平面向量基本定理与坐标表示",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "a",
+   "rhs": "(x₁,y₁)",
+   "pid": "231-3",
+   "module": "平面向量基本定理与坐标表示",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "b",
+   "rhs": "(x₂,y₂)",
+   "pid": "231-3",
+   "module": "平面向量基本定理与坐标表示",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "b",
+   "rhs": "x₁x₂+y₁y₂",
+   "pid": "231-4",
+   "module": "平面向量基本定理与坐标表示",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "cosθ",
+   "rhs": "(x₁x₂+y₁y₂)/(|a||b|)",
+   "pid": "231-4",
+   "module": "平面向量基本定理与坐标表示",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "AP",
+   "rhs": "λ·PB（λ＞0）时",
+   "pid": "231-5",
+   "module": "平面向量基本定理与坐标表示",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "θ",
+   "rhs": "0° 时合量最大",
+   "pid": "232-2",
+   "module": "平面向量的应用",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "θ",
+   "rhs": "180° 时最小",
+   "pid": "232-2",
+   "module": "平面向量的应用",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "AF",
+   "rhs": "t·AE）再用共线/共点条件列方程",
+   "pid": "232-4",
+   "module": "平面向量的应用",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "cosA",
+   "rhs": "(b²+c²−a²)/(2bc) 用于已知三边求角",
+   "pid": "233-1",
+   "module": "正弦定理与余弦定理",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "a",
+   "rhs": "2RsinA 把边全化成角",
+   "pid": "233-4",
+   "module": "正弦定理与余弦定理",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "S",
+   "rhs": "(1/2)·两边×夹角正弦（最常用）",
+   "pid": "234-1",
+   "module": "解三角形及其应用",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "S",
+   "rhs": "abc/(4R)（已知三边与外接圆半径）",
+   "pid": "234-1",
+   "module": "解三角形及其应用",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "S",
+   "rhs": "√(s(s−a)(s−b)(s−c))",
+   "pid": "234-1",
+   "module": "解三角形及其应用",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "s",
+   "rhs": "(a+b+c)/2（已知三边）",
+   "pid": "234-1",
+   "module": "解三角形及其应用",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "C",
+   "rhs": "90° 是直角",
+   "pid": "234-2",
+   "module": "解三角形及其应用",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "C",
+   "rhs": "180°−A、(B−C)/2 的范围）求最值",
+   "pid": "234-5",
+   "module": "解三角形及其应用",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "B",
+   "rhs": "180°−C",
+   "pid": "234-6",
+   "module": "解三角形及其应用",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "tanC",
+   "rhs": "tanA·tanB·tanC（A、B、C 均非直角时）等关系",
+   "pid": "234-6",
+   "module": "解三角形及其应用",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "z",
+   "rhs": "a+bi（a、b∈R）的数叫复数",
+   "pid": "235-1",
+   "module": "复数的概念",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "a",
+   "rhs": "0 且 b≠0 时是纯虚数",
+   "pid": "235-3",
+   "module": "复数的概念",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "z",
+   "rhs": "a+bi 与点 Z(a, b) 一一对应",
+   "pid": "236-1",
+   "module": "复数的几何意义",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "z",
+   "rhs": "z̄",
+   "pid": "237-3",
+   "module": "复数的四则运算",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "c",
+   "rhs": "0（a≠0）在复数范围内的求根公式不变：Δ≥0 时有实根",
+   "pid": "237-4",
+   "module": "复数的四则运算",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "x",
+   "rhs": "(−b±√(4ac−b²)·i)/(2a)",
+   "pid": "237-4",
+   "module": "复数的四则运算",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "z",
+   "rhs": "r(cosθ+isinθ)",
+   "pid": "238-1",
+   "module": "复数的三角表示",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "r",
+   "rhs": "|z|≥0",
+   "pid": "238-1",
+   "module": "复数的三角表示",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "z",
+   "rhs": "x+yi 化简得到轨迹方程",
+   "pid": "239-1",
+   "module": "复数综合与方程问题",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "z",
+   "rhs": "cosθ+isinθ（θ 为参数）",
+   "pid": "239-3",
+   "module": "复数综合与方程问题",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "V",
+   "rhs": "(1/3)Sh 反求点到平面的距离（高）",
+   "pid": "241-6",
+   "module": "立体图形的直观图与表面积、体积",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "α",
+   "rhs": "A、a∥α",
+   "pid": "242-3",
+   "module": "空间点、直线、平面的位置关系",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "β",
+   "rhs": "b ⇒ a∥b",
+   "pid": "243-3",
+   "module": "直线、平面平行的判定与性质",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "γ",
+   "rhs": "b ⇒ a∥b",
+   "pid": "243-4",
+   "module": "直线、平面平行的判定与性质",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "R",
+   "rhs": "√(a²+b²+c²)/2",
+   "pid": "245-3",
+   "module": "立体几何综合问题",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "i",
+   "rhs": "n×p%",
+   "pid": "247-4",
+   "module": "用样本估计总体：频率分布与百分位数",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "s",
+   "rhs": "√s²",
+   "pid": "248-2",
+   "module": "用样本估计总体：数字特征",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "|a|·s_x",
+   "pid": "248-3",
+   "module": "用样本估计总体：数字特征",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "ax+b 变换",
+   "pid": "248-3",
+   "module": "用样本估计总体：数字特征",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "math",
+   "lhs": "B",
+   "rhs": "∅）",
+   "pid": "250-4",
+   "module": "随机事件与概率",
+   "topic": "必修第二册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "P",
+   "rhs": "目标类选法×其余类选法 / 总选法）",
+   "pid": "251-3",
+   "module": "古典概型",
+   "topic": "必修第二册 · 第五章"
+  },
+  {
+   "subject": "math",
+   "lhs": "p",
+   "rhs": "xa+yb",
+   "pid": "255-2",
+   "module": "空间向量及其运算",
+   "topic": "选择性必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "b",
+   "rhs": "|a||b|cos⟨a,b⟩",
+   "pid": "255-3",
+   "module": "空间向量及其运算",
+   "topic": "选择性必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "c",
+   "rhs": "a(b·c) 不成立",
+   "pid": "255-3",
+   "module": "空间向量及其运算",
+   "topic": "选择性必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "b",
+   "rhs": "0（a、b 为非零向量）",
+   "pid": "255-3",
+   "module": "空间向量及其运算",
+   "topic": "选择性必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "p",
+   "rhs": "xa+yb+zc",
+   "pid": "256-1",
+   "module": "空间向量基本定理与坐标表示",
+   "topic": "选择性必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "AB",
+   "rhs": "终点坐标−起点坐标",
+   "pid": "256-3",
+   "module": "空间向量基本定理与坐标表示",
+   "topic": "选择性必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "a",
+   "rhs": "(x₁,y₁,z₁)",
+   "pid": "256-4",
+   "module": "空间向量基本定理与坐标表示",
+   "topic": "选择性必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "n",
+   "rhs": "(x,y,z)",
+   "pid": "256-5",
+   "module": "空间向量基本定理与坐标表示",
+   "topic": "选择性必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "cosθ",
+   "rhs": "|a·b|/(|a||b|)",
+   "pid": "258-1",
+   "module": "空间向量求角度",
+   "topic": "选择性必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "cosφ",
+   "rhs": "(n₁·n₂)/(|n₁||n₂|)",
+   "pid": "258-3",
+   "module": "空间向量求角度",
+   "topic": "选择性必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "θ",
+   "rhs": "180°−φ",
+   "pid": "258-4",
+   "module": "空间向量求角度",
+   "topic": "选择性必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "d",
+   "rhs": "|AP·n|/|n|（AP·n 的绝对值是 AP 在 n 方向上投影的长度）",
+   "pid": "259-1",
+   "module": "空间向量求距离与探索性问题",
+   "topic": "选择性必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "d",
+   "rhs": "|AP·n|",
+   "pid": "259-1",
+   "module": "空间向量求距离与探索性问题",
+   "topic": "选择性必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "d",
+   "rhs": "√(|AP|²−(AP·u)²/|u|²)（勾股：斜边 AP、投影长、距离构成直角三角形）",
+   "pid": "259-3",
+   "module": "空间向量求距离与探索性问题",
+   "topic": "选择性必修第一册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "k",
+   "rhs": "tanα（α≠90°）",
+   "pid": "260-1",
+   "module": "直线的倾斜角与斜率",
+   "topic": "选择性必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "α",
+   "rhs": "90°",
+   "pid": "260-1",
+   "module": "直线的倾斜角与斜率",
+   "topic": "选择性必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "k",
+   "rhs": "(y₂−y₁)/(x₂−x₁)（要求 x₁≠x₂）",
+   "pid": "260-2",
+   "module": "直线的倾斜角与斜率",
+   "topic": "选择性必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "d",
+   "rhs": "|C₁−C₂|/√(A²+B²)",
+   "pid": "262-3",
+   "module": "直线的交点坐标与距离公式",
+   "topic": "选择性必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "F",
+   "rhs": "0 表示圆的条件是 D²+E²−4F＞0",
+   "pid": "263-2",
+   "module": "圆的方程",
+   "topic": "选择性必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "r",
+   "rhs": "(1/2)√(D²+E²−4F)",
+   "pid": "263-2",
+   "module": "圆的方程",
+   "topic": "选择性必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "F",
+   "rhs": "0 时表示一个点",
+   "pid": "263-2",
+   "module": "圆的方程",
+   "topic": "选择性必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "d",
+   "rhs": "r 相切（一个公共点）",
+   "pid": "264-1",
+   "module": "直线与圆、圆与圆的位置关系",
+   "topic": "选择性必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "r²）",
+   "pid": "264-3",
+   "module": "直线与圆、圆与圆的位置关系",
+   "topic": "选择性必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "d",
+   "rhs": "r₁+r₂ 外切",
+   "pid": "264-4",
+   "module": "直线与圆、圆与圆的位置关系",
+   "topic": "选择性必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "d",
+   "rhs": "r₁−r₂ 内切",
+   "pid": "264-4",
+   "module": "直线与圆、圆与圆的位置关系",
+   "topic": "选择性必修第一册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "e",
+   "rhs": "c/a∈(0,1)",
+   "pid": "265-2",
+   "module": "椭圆",
+   "topic": "选择性必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "OM",
+   "rhs": "−b²/a²（焦点在 x 轴）",
+   "pid": "265-6",
+   "module": "椭圆",
+   "topic": "选择性必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "±(b/a)x",
+   "pid": "266-2",
+   "module": "双曲线",
+   "topic": "选择性必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "e",
+   "rhs": "c/a＞1",
+   "pid": "266-2",
+   "module": "双曲线",
+   "topic": "选择性必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "a",
+   "rhs": "√(e²−1)（焦点在 x 轴）",
+   "pid": "266-4",
+   "module": "双曲线",
+   "topic": "选择性必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "x",
+   "rhs": "−p/2",
+   "pid": "267-1",
+   "module": "抛物线",
+   "topic": "选择性必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "e",
+   "rhs": "1 抛物线、e＞1 双曲线",
+   "pid": "268-3",
+   "module": "圆锥曲线的性质与离心率综合",
+   "topic": "选择性必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "x",
+   "rhs": "±a²/c（与焦点同侧对应）",
+   "pid": "268-4",
+   "module": "圆锥曲线的性质与离心率综合",
+   "topic": "选择性必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "S",
+   "rhs": "(1/2)|AB|·d",
+   "pid": "269-2",
+   "module": "直线与圆锥曲线的综合问题",
+   "topic": "选择性必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "OM",
+   "rhs": "−b²/a²",
+   "pid": "269-4",
+   "module": "直线与圆锥曲线的综合问题",
+   "topic": "选择性必修第一册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "n",
+   "rhs": "1 时 Sₙ−Sₙ₋₁ 的表达式是否与 S₁ 一致：一致可合并为一个式子",
+   "pid": "270-3",
+   "module": "数列的概念",
+   "topic": "选择性必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "T",
+   "rhs": "aₙ 对一切 n 成立",
+   "pid": "270-5",
+   "module": "数列的概念",
+   "topic": "选择性必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "d",
+   "rhs": "(aₘ−aₖ)/(m−k)",
+   "pid": "271-1",
+   "module": "等差数列",
+   "topic": "选择性必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "n",
+   "rhs": "p+q（m,n,p,q∈N*）",
+   "pid": "271-2",
+   "module": "等差数列",
+   "topic": "选择性必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "A",
+   "rhs": "d/2",
+   "pid": "271-3",
+   "module": "等差数列",
+   "topic": "选择性必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "B",
+   "rhs": "a₁−d/2",
+   "pid": "271-3",
+   "module": "等差数列",
+   "topic": "选择性必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "n",
+   "rhs": "p+q",
+   "pid": "272-2",
+   "module": "等比数列",
+   "topic": "选择性必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "G",
+   "rhs": "±√(ab)",
+   "pid": "272-2",
+   "module": "等比数列",
+   "topic": "选择性必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "B",
+   "rhs": "−A 才对应等比数列",
+   "pid": "272-4",
+   "module": "等比数列",
+   "topic": "选择性必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "q",
+   "rhs": "1 时退化为等差求和",
+   "pid": "273-2",
+   "module": "数列求和的方法",
+   "topic": "选择性必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "S",
+   "rhs": "n(a₁+aₙ)",
+   "pid": "273-4",
+   "module": "数列求和的方法",
+   "topic": "选择性必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "t",
+   "rhs": "p(aₙ+t)",
+   "pid": "274-1",
+   "module": "数列的综合应用与数学归纳法",
+   "topic": "选择性必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "t",
+   "rhs": "q/(p−1)",
+   "pid": "274-1",
+   "module": "数列的综合应用与数学归纳法",
+   "topic": "选择性必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "n",
+   "rhs": "k（k≥n₀）时命题成立",
+   "pid": "274-4",
+   "module": "数列的综合应用与数学归纳法",
+   "topic": "选择性必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "n",
+   "rhs": "k+1 时也成立",
+   "pid": "274-4",
+   "module": "数列的综合应用与数学归纳法",
+   "topic": "选择性必修第二册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "f(x) 在点 (x₀,f(x₀)) 处切线的斜率",
+   "pid": "275-3",
+   "module": "导数的概念与几何意义",
+   "topic": "选择性必修第二册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "N",
+   "rhs": "m₁+m₂+…+mₙ 种方法",
+   "pid": "280-1",
+   "module": "分类加法计数原理与分步乘法计数原理",
+   "topic": "选择性必修第三册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "N",
+   "rhs": "m₁×m₂×…×mₙ 种方法",
+   "pid": "280-2",
+   "module": "分类加法计数原理与分步乘法计数原理",
+   "topic": "选择性必修第三册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "x",
+   "rhs": "1 得全体系数和 a₀+a₁+…+aₙ",
+   "pid": "283-4",
+   "module": "二项式定理",
+   "topic": "选择性必修第三册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "x",
+   "rhs": "0 得常数项 a₀",
+   "pid": "283-4",
+   "module": "二项式定理",
+   "topic": "选择性必修第三册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "x",
+   "rhs": "−1 得交错和 a₀−a₁+a₂−…",
+   "pid": "283-4",
+   "module": "二项式定理",
+   "topic": "选择性必修第三册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "r",
+   "rhs": "n）的项系数为 n!/(p!q!r!)",
+   "pid": "283-6",
+   "module": "二项式定理",
+   "topic": "选择性必修第三册 · 第一章"
+  },
+  {
+   "subject": "math",
+   "lhs": "n",
+   "rhs": "1 时的特例",
+   "pid": "285-4",
+   "module": "离散型随机变量及其分布列",
+   "topic": "选择性必修第三册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "p",
+   "rhs": "1/2 时最大",
+   "pid": "287-2",
+   "module": "二项分布与超几何分布",
+   "topic": "选择性必修第三册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "E",
+   "rhs": "np 等公式求数字特征并回扣实际问题",
+   "pid": "287-5",
+   "module": "二项分布与超几何分布",
+   "topic": "选择性必修第三册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "x",
+   "rhs": "μ 对称",
+   "pid": "288-1",
+   "module": "正态分布",
+   "topic": "选择性必修第三册 · 第二章"
+  },
+  {
+   "subject": "math",
+   "lhs": "S",
+   "rhs": "πr²",
+   "pid": "289-2",
+   "module": "成对数据的统计相关性",
+   "topic": "选择性必修第三册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "r",
+   "rhs": "Σ(xᵢ−x̄)(yᵢ−ȳ) / √(Σ(xᵢ−x̄)²·Σ(yᵢ−ȳ)²)",
+   "pid": "289-3",
+   "module": "成对数据的统计相关性",
+   "topic": "选择性必修第三册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "b₁x + b₀ + e（e 为随机误差）",
+   "pid": "290-1",
+   "module": "一元线性回归模型",
+   "topic": "选择性必修第三册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "Q",
+   "rhs": "Σ(yᵢ − b₀ − b₁xᵢ)² 最小」为准则求回归系数",
+   "pid": "290-2",
+   "module": "一元线性回归模型",
+   "topic": "选择性必修第三册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "y",
+   "rhs": "c·e^{kx} 型两边取自然对数",
+   "pid": "290-5",
+   "module": "一元线性回归模型",
+   "topic": "选择性必修第三册 · 第三章"
+  },
+  {
+   "subject": "math",
+   "lhs": "z",
+   "rhs": "ln y",
+   "pid": "290-5",
+   "module": "一元线性回归模型",
+   "topic": "选择性必修第三册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "x",
+   "rhs": "x₂ − x₁ 就是位移",
+   "pid": "114-4",
+   "module": "质点、参考系与坐标系",
+   "topic": "必修第一册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "Δx/Δt",
+   "pid": "116-1",
+   "module": "速度与速率",
+   "topic": "必修第一册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "a",
+   "rhs": "Δv/Δt",
+   "pid": "117-1",
+   "module": "加速度",
+   "topic": "必修第一册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "v − v₀ 是矢量减法",
+   "pid": "117-2",
+   "module": "加速度",
+   "topic": "必修第一册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "a",
+   "rhs": "(v − v₀)/Δt 计算",
+   "pid": "117-5",
+   "module": "加速度",
+   "topic": "必修第一册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "v₀ + at 描述匀变速运动中速度随时间的变化：at 是这段时间内的速度变化量",
+   "pid": "118-2",
+   "module": "匀变速直线运动的基本公式",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "x",
+   "rhs": "v₀t + ½at² 描述匀变速运动的位移随时间的变化",
+   "pid": "118-3",
+   "module": "匀变速直线运动的基本公式",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "v₀ + at 不含位移 x",
+   "pid": "118-5",
+   "module": "匀变速直线运动的基本公式",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "x",
+   "rhs": "v₀t + ½at² 不含末速度 v",
+   "pid": "118-5",
+   "module": "匀变速直线运动的基本公式",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "x",
+   "rhs": "aT²",
+   "pid": "119-5",
+   "module": "匀变速直线运动的推论",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "a",
+   "rhs": "g）",
+   "pid": "120-1",
+   "module": "自由落体与竖直上抛",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "h",
+   "rhs": "½gt²",
+   "pid": "120-2",
+   "module": "自由落体与竖直上抛",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "x",
+   "rhs": "v₀t − ½gt²",
+   "pid": "120-4",
+   "module": "自由落体与竖直上抛",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "H",
+   "rhs": "v₀²/(2g)",
+   "pid": "120-4",
+   "module": "自由落体与竖直上抛",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "h",
+   "rhs": "½g[t² − (t−1)²] 反解总时间",
+   "pid": "120-5",
+   "module": "自由落体与竖直上抛",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "v₀ − at 求停车时间 t停",
+   "pid": "122-4",
+   "module": "追及相遇问题",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "a",
+   "rhs": "[(s₄ + s₅ + s₆) − (s₁ + s₂ + s₃)]/(9T²) 以充分利用数据、减小误差",
+   "pid": "123-2",
+   "module": "实验：研究小车速度随时间变化的规律",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "G",
+   "rhs": "mg",
+   "pid": "124-1",
+   "module": "重力与弹力",
+   "topic": "必修第一册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "F",
+   "rhs": "kx",
+   "pid": "124-3",
+   "module": "重力与弹力",
+   "topic": "必修第一册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "f",
+   "rhs": "μN",
+   "pid": "125-1",
+   "module": "摩擦力",
+   "topic": "必修第一册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "f",
+   "rhs": "μN（先求 N）",
+   "pid": "125-4",
+   "module": "摩擦力",
+   "topic": "必修第一册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "T",
+   "rhs": "G/cosθ）",
+   "pid": "127-5",
+   "module": "共点力的平衡",
+   "topic": "必修第一册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "N",
+   "rhs": "1 kg·m/s²",
+   "pid": "130-2",
+   "module": "牛顿第二定律",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "F",
+   "rhs": "ma 得加速度",
+   "pid": "132-1",
+   "module": "牛顿运动定律的应用（一）",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "a",
+   "rhs": "F合/(m₁ + m₂)",
+   "pid": "133-1",
+   "module": "牛顿运动定律的应用（二）",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "N",
+   "rhs": "m(g + a) ＞ 重力",
+   "pid": "133-2",
+   "module": "牛顿运动定律的应用（二）",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "N",
+   "rhs": "m(g − a) ＜ 重力",
+   "pid": "133-2",
+   "module": "牛顿运动定律的应用（二）",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "a",
+   "rhs": "μg",
+   "pid": "133-4",
+   "module": "牛顿运动定律的应用（二）",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "t",
+   "rhs": "d/v船",
+   "pid": "135-4",
+   "module": "曲线运动与运动的合成与分解",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "y",
+   "rhs": "½gt²",
+   "pid": "136-2",
+   "module": "平抛运动",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "s",
+   "rhs": "√(x² + y²)",
+   "pid": "136-2",
+   "module": "平抛运动",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "tanα",
+   "rhs": "y/x 确定",
+   "pid": "136-2",
+   "module": "平抛运动",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "t",
+   "rhs": "√(2h/g)",
+   "pid": "136-2",
+   "module": "平抛运动",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "vx",
+   "rhs": "v₀",
+   "pid": "136-3",
+   "module": "平抛运动",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "vy",
+   "rhs": "gt",
+   "pid": "136-3",
+   "module": "平抛运动",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "√(v₀² + g²t²)",
+   "pid": "136-3",
+   "module": "平抛运动",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "tanθ",
+   "rhs": "2tanα",
+   "pid": "136-3",
+   "module": "平抛运动",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "y",
+   "rhs": "gx²/(2v₀²)（以抛出点为原点、竖直向下为 y 正方向）",
+   "pid": "136-4",
+   "module": "平抛运动",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "x",
+   "rhs": "v₀√(2h/g)",
+   "pid": "136-4",
+   "module": "平抛运动",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "vx",
+   "rhs": "v₀cosθ",
+   "pid": "137-1",
+   "module": "斜抛与类抛体运动",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "vy",
+   "rhs": "v₀sinθ − gt",
+   "pid": "137-1",
+   "module": "斜抛与类抛体运动",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "x",
+   "rhs": "v₀²sin2θ/g",
+   "pid": "137-1",
+   "module": "斜抛与类抛体运动",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "a",
+   "rhs": "F/m 即可类比使用",
+   "pid": "137-2",
+   "module": "斜抛与类抛体运动",
+   "topic": "必修第二册 · 第一章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "Δs/Δt 描述质点沿圆弧运动的快慢",
+   "pid": "138-1",
+   "module": "圆周运动的描述",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "ω",
+   "rhs": "Δθ/Δt 描述半径转动的快慢",
+   "pid": "138-1",
+   "module": "圆周运动的描述",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "ωr 联系：半径越大",
+   "pid": "138-1",
+   "module": "圆周运动的描述",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "f",
+   "rhs": "1/T 是单位时间内转的圈数（单位 Hz）",
+   "pid": "138-2",
+   "module": "圆周运动的描述",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "f",
+   "rhs": "mω²r 且 f≤μmg",
+   "pid": "139-2",
+   "module": "向心力与生活中的圆周运动",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "gtanθ",
+   "rhs": "mv²/r",
+   "pid": "139-2",
+   "module": "向心力与生活中的圆周运动",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "N",
+   "rhs": "mv²/r",
+   "pid": "139-3",
+   "module": "向心力与生活中的圆周运动",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "mg",
+   "rhs": "mv²/r",
+   "pid": "139-3",
+   "module": "向心力与生活中的圆周运动",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "gtanθ",
+   "rhs": "mv₀²/R",
+   "pid": "139-4",
+   "module": "向心力与生活中的圆周运动",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "tanθ",
+   "rhs": "v₀²/(gR)",
+   "pid": "139-4",
+   "module": "向心力与生活中的圆周运动",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "N",
+   "rhs": "mv²/r（N 以向下为正）：v 大于 √(gr) 时 N 为正、杆拉小球",
+   "pid": "140-2",
+   "module": "竖直面圆周运动与临界问题",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "F",
+   "rhs": "Gm₁m₂/r²",
+   "pid": "141-2",
+   "module": "开普勒定律与万有引力定律",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "G",
+   "rhs": "6.67×10⁻¹¹ N·m²/kg²",
+   "pid": "141-2",
+   "module": "开普勒定律与万有引力定律",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "GM",
+   "rhs": "gR²",
+   "pid": "141-5",
+   "module": "开普勒定律与万有引力定律",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "M",
+   "rhs": "4π²r³/(GT²)",
+   "pid": "142-1",
+   "module": "万有引力理论的成就",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "ρ",
+   "rhs": "3π/(GT²)",
+   "pid": "142-2",
+   "module": "万有引力理论的成就",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "g",
+   "rhs": "GM/R²",
+   "pid": "142-3",
+   "module": "万有引力理论的成就",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "√(GM/r) 减小",
+   "pid": "142-4",
+   "module": "万有引力理论的成就",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "ω",
+   "rhs": "√(GM/r³) 减小",
+   "pid": "142-4",
+   "module": "万有引力理论的成就",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "T",
+   "rhs": "2π√(r³/GM) 增大",
+   "pid": "142-4",
+   "module": "万有引力理论的成就",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "a",
+   "rhs": "GM/r² 减小",
+   "pid": "142-4",
+   "module": "万有引力理论的成就",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "r",
+   "rhs": "R + h（R 为地球半径、h 为离地高度）",
+   "pid": "143-3",
+   "module": "宇宙航行",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Ek",
+   "rhs": "GMm/(2r)",
+   "pid": "143-6",
+   "module": "宇宙航行",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Ep",
+   "rhs": "−GMm/r",
+   "pid": "143-6",
+   "module": "宇宙航行",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "−GMm/(2r)",
+   "pid": "143-6",
+   "module": "宇宙航行",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "T",
+   "rhs": "2π√(L³/(G(m₁+m₂)))",
+   "pid": "144-1",
+   "module": "双星与卫星综合问题",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "r",
+   "rhs": "L/√3",
+   "pid": "144-2",
+   "module": "双星与卫星综合问题",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "t",
+   "rhs": "2π",
+   "pid": "144-3",
+   "module": "双星与卫星综合问题",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "t",
+   "rhs": "T₁T₂/|T₂ − T₁|（T₁、T₂ 为两卫星周期）",
+   "pid": "144-3",
+   "module": "双星与卫星综合问题",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "GM",
+   "rhs": "gR² 消去未知的 G、M",
+   "pid": "144-4",
+   "module": "双星与卫星综合问题",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "r",
+   "rhs": "R + h",
+   "pid": "144-4",
+   "module": "双星与卫星综合问题",
+   "topic": "必修第二册 · 第三章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "W",
+   "rhs": "Flcosα",
+   "pid": "145-1",
+   "module": "功与功率",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "α",
+   "rhs": "90° 时不做功",
+   "pid": "145-2",
+   "module": "功与功率",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "P",
+   "rhs": "Fvcosα",
+   "pid": "145-5",
+   "module": "功与功率",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "P",
+   "rhs": "Fv",
+   "pid": "145-5",
+   "module": "功与功率",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "vm",
+   "rhs": "P额/f",
+   "pid": "145-6",
+   "module": "功与功率",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "WG",
+   "rhs": "mg(h₁−h₂)",
+   "pid": "146-1",
+   "module": "重力势能与弹性势能",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Ep",
+   "rhs": "mgh",
+   "pid": "146-2",
+   "module": "重力势能与弹性势能",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Ep",
+   "rhs": "½kx²",
+   "pid": "146-4",
+   "module": "重力势能与弹性势能",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Ek",
+   "rhs": "½mv²",
+   "pid": "147-1",
+   "module": "动能定理",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Ek",
+   "rhs": "½mv₂²−½mv₁²",
+   "pid": "147-2",
+   "module": "动能定理",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "W",
+   "rhs": "f·s 进一步求出该力",
+   "pid": "147-4",
+   "module": "动能定理",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "E",
+   "rhs": "Ek+Ep",
+   "pid": "148-1",
+   "module": "机械能守恒定律",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Ek",
+   "rhs": "−ΔEp（动能的增量等于势能的减少量",
+   "pid": "148-3",
+   "module": "机械能守恒定律",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "EA",
+   "rhs": "−ΔEB（系统内一个物体机械能的增量等于另一个的减少量）",
+   "pid": "148-3",
+   "module": "机械能守恒定律",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "Q",
+   "rhs": "f·s相对：一对滑动摩擦力做功之和的绝对值等于系统产生的内能",
+   "pid": "149-2",
+   "module": "功能关系与能量守恒",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "physics",
+   "lhs": "v",
+   "rhs": "√(2gh) 计算速度——该式本身就是机械能守恒的推论",
+   "pid": "150-2",
+   "module": "实验：验证机械能守恒定律",
+   "topic": "必修第二册 · 第四章"
+  },
+  {
+   "subject": "chem",
+   "lhs": "Vm",
+   "rhs": "V ÷ n",
+   "pid": "409-1",
+   "module": "气体摩尔体积",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "chem",
+   "lhs": "c",
+   "rhs": "n ÷ V",
+   "pid": "410-1",
+   "module": "物质的量浓度",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "chem",
+   "lhs": "c",
+   "rhs": "n ÷ V 分析：使 n 偏大或 V 偏小的操作使浓度偏高",
+   "pid": "410-3",
+   "module": "物质的量浓度",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "chem",
+   "lhs": "c",
+   "rhs": "1000ρw ÷ M（ρ 单位 g/mL、w 为质量分数、M 为溶质摩尔质量）",
+   "pid": "410-5",
+   "module": "物质的量浓度",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "chem",
+   "lhs": "w",
+   "rhs": "cM ÷ (1000ρ)",
+   "pid": "410-5",
+   "module": "物质的量浓度",
+   "topic": "必修第一册 · 第二章"
+  },
+  {
+   "subject": "chem",
+   "lhs": "Cu",
+   "rhs": "2Fe²⁺ + Cu²⁺",
+   "pid": "411-6",
+   "module": "铁及其化合物",
+   "topic": "必修第一册 · 第三章"
+  },
+  {
+   "subject": "chem",
+   "lhs": "A",
+   "rhs": "Z+N",
+   "pid": "413-1",
+   "module": "原子结构与核外电子排布",
+   "topic": "必修第一册 · 第四章"
+  },
+  {
+   "subject": "chem",
+   "lhs": "H",
+   "rhs": "反应物键能总和 − 生成物键能总和",
+   "pid": "423-5",
+   "module": "化学能与热能",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "chem",
+   "lhs": "v",
+   "rhs": "Δc/Δt",
+   "pid": "425-1",
+   "module": "化学反应的速率与限度",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "chem",
+   "lhs": "H",
+   "rhs": "−57.3 kJ/mol",
+   "pid": "428-4",
+   "module": "反应热与焓变",
+   "topic": "选择性必修第一册 · 第一章"
+  },
+  {
+   "subject": "chem",
+   "lhs": "Kw",
+   "rhs": "c(H⁺)·c(OH⁻) 适用于任何稀溶液",
+   "pid": "437-1",
+   "module": "水的电离与溶液的酸碱性",
+   "topic": "选择性必修第一册 · 第三章"
+  },
+  {
+   "subject": "chem",
+   "lhs": "pH",
+   "rhs": "−lg c(H⁺)",
+   "pid": "437-3",
+   "module": "水的电离与溶液的酸碱性",
+   "topic": "选择性必修第一册 · 第三章"
+  },
+  {
+   "subject": "chem",
+   "lhs": "pH",
+   "rhs": "7 中性、pH＞7 碱性",
+   "pid": "437-3",
+   "module": "水的电离与溶液的酸碱性",
+   "topic": "选择性必修第一册 · 第三章"
+  },
+  {
+   "subject": "chem",
+   "lhs": "pH",
+   "rhs": "7 为中性只适用于 25 ℃",
+   "pid": "437-6",
+   "module": "水的电离与溶液的酸碱性",
+   "topic": "选择性必修第一册 · 第三章"
+  },
+  {
+   "subject": "chem",
+   "lhs": "C",
+   "rhs": "C（烯烃）、碳碳三键 C≡C（炔烃）、羟基 —OH（醇或酚）、醛基 —CHO（醛）、羧基 —COOH（羧酸）、酯基 —C",
+   "pid": "455-2",
+   "module": "有机化合物的分类与命名",
+   "topic": "选择性必修第三册 · 第一章"
+  },
+  {
+   "subject": "chem",
+   "lhs": "C",
+   "rhs": "O、C—O 的特征峰",
+   "pid": "457-3",
+   "module": "有机化合物结构的研究方法",
+   "topic": "选择性必修第三册 · 第一章"
+  },
+  {
+   "subject": "bio",
+   "lhs": "n",
+   "rhs": "8 为例：间期复制后染色体 8 条、DNA 16 个、染色单体 16 条",
+   "pid": "627-5",
+   "module": "减数分裂",
+   "topic": "必修第二册 · 第二章"
+  },
+  {
+   "subject": "bio",
+   "lhs": "n",
+   "rhs": "8 为例）：体细胞 8 条",
+   "pid": "628-4",
+   "module": "受精作用与配子多样性",
+   "topic": "必修第二册 · 第二章"
+  }
+ ]
+}
