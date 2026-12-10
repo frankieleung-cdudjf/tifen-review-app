@@ -278,14 +278,14 @@
   "subject": "数学",
   "kind": "answer",
   "filename": "2025年新高考II卷数学答案解析.pdf",
-  "size": 974635,
+  "size": 845703,
   "url": "https://raw.githubusercontent.com/frankieleung-cdudjf/tifen-review-app/main/papers/2025/2025年新高考II卷数学答案解析.pdf",
   "duration": 120,
   "structure": {
    "objective": 11,
    "subjective": 8
   },
-  "note": "第三方重排版参考答案（锦宏教育公开版，jhgk.cn）；题干+答案+解答逐题对应（Q1–19全），无试卷卷头/注意事项，属分离版解析文件"
+  "note": "第三方重排版参考答案（锦宏教育公开版，jhgk.cn）；题干+答案+解答逐题对应（Q1–19全）。分离版答案解析：仅含每题【答案】与【解答】，题干重述与卷头已去除（由合订本逐题抽取生成，公式与题图保留原样）"
  },
  {
   "id": "2025-II-math-paper",
