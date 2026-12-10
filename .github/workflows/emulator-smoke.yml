@@ -34,7 +34,9 @@ permissions:
 jobs:
   emulator-smoke:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
-    runs-on: ubuntu-latest
+    # PATCH-V8-1: 必须用 macOS  runner——ubuntu runner 无硬件加速（-accel off 纯软模拟），
+    # x86_64 模拟器 10 分钟都起不来；macOS 有 HAXM 加速，冷启动 1–2 分钟。
+    runs-on: macos-latest
     timeout-minutes: 45
     steps:
       - name: 检出工程
